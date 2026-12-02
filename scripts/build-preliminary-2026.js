@@ -5,6 +5,8 @@
  *
  * Only schools that report ALL SIX percentiles (LSAT 25/50/75 and GPA 25/50/75)
  * for 2026 are included. These are self-reported figures, not ABA 509 data.
+ * Schools missing from the tracker can be added by hand, with a source URL, in
+ * data/raw/preliminary-2026-manual.json.
  *
  * Usage:
  *   node scripts/build-preliminary-2026.js [--dry-run]
@@ -16,6 +18,7 @@ const ROOT = path.join(__dirname, '..');
 const CSV_PATH = path.join(ROOT, 'data', 'raw', 'spivey-2026-tracker.csv');
 const SCHOOLS_PATH = path.join(ROOT, 'data', 'law-schools.json');
 const OUT_PATH = path.join(ROOT, 'data', 'preliminary_2026.json');
+const MANUAL_PATH = path.join(ROOT, 'data', 'raw', 'preliminary-2026-manual.json');
 const DRY_RUN = process.argv.includes('--dry-run');
 
 // Column indices in the tracker's header row (row index 1 of the file).
@@ -193,10 +196,30 @@ for (const r of rows) {
   };
 }
 
+// ── manual entries ──────────────────────────────────────────────────────────
+// Schools that published a full 2026 profile on their own site before Spivey
+// added it to the tracker. The tracker wins when it has all six percentiles.
+const manualOverlap = [];
+if (fs.existsSync(MANUAL_PATH)) {
+  const manual = JSON.parse(fs.readFileSync(MANUAL_PATH, 'utf8')).schools || {};
+  for (const [slug, m] of Object.entries(manual)) {
+    const school = schools.find(s => s.slug === slug);
+    if (!school) throw new Error(`manual entry slug not found in law-schools.json: ${slug}`);
+    const keys = ['lsat25', 'lsat50', 'lsat75', 'gpa25', 'gpa50', 'gpa75'];
+    if (keys.some(k => typeof m[k] !== 'number')) {
+      throw new Error(`manual entry ${slug} is missing one of the six percentiles`);
+    }
+    if (!m.source) throw new Error(`manual entry ${slug} needs a source URL`);
+    if (out[slug]) { manualOverlap.push(slug); continue; }
+    out[slug] = { name: school.name, source: m.source };
+    keys.forEach(k => { out[slug][k] = m[k]; });
+  }
+}
+
 const payload = {
   label: 'Fall 2026 (self-reported)',
   official: false,
-  source: 'Spivey Consulting Group, 2026 vs. 2025 Law School Medians and Class Size Tracker',
+  source: 'Spivey Consulting Group, 2026 vs. 2025 Law School Medians and Class Size Tracker; entries with their own "source" URL were taken from the school\'s website',
   disclaimer: 'Self-reported by the schools and not yet verified against ABA 509 disclosures.',
   generated: new Date().toISOString().slice(0, 10),
   schools: out,
@@ -213,6 +236,12 @@ if (!DRY_RUN) {
 console.log(`${DRY_RUN ? '[DRY RUN] ' : ''}Read ${seen} tracker rows.`);
 console.log(`Included ${Object.keys(sorted).length} schools with all six 2026 percentiles.`);
 console.log(`Skipped ${skippedIncomplete.length} with partial 2026 data.`);
+const manualUsed = Object.values(sorted).filter(s => s.source).length;
+if (manualUsed) console.log(`(${manualUsed} of the included schools come from data/raw/preliminary-2026-manual.json.)`);
+if (manualOverlap.length) {
+  console.log(`\nNOTICE: the tracker now has full data for these manual entries; the tracker was used. Remove them from the manual file:`);
+  manualOverlap.forEach(s => console.log(' - ' + s));
+}
 if (unmatched.length) {
   console.log(`\nUNMATCHED (${unmatched.length}) — needs an ALIASES entry:`);
   unmatched.forEach(u => console.log(' - ' + u));

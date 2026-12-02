@@ -1,0 +1,15 @@
+{
+  "_comment": "Fall 2026 percentiles taken directly from a school's own website, for schools the Spivey tracker has not picked up yet. Merged by scripts/build-preliminary-2026.js. If Spivey later reports all six percentiles for a school, the tracker row wins and the build prints a notice so the entry here can be removed.",
+  "schools": {
+    "loyola-university-chicago-school-of-law": {
+      "lsat25": 159,
+      "lsat50": 162,
+      "lsat75": 164,
+      "gpa25": 3.55,
+      "gpa50": 3.75,
+      "gpa75": 3.87,
+      "source": "https://www.luc.edu/law/admission/bythenumbers/",
+      "added": "2026-12-01"
+    }
+  }
+}
