@@ -187,11 +187,11 @@ for (const r of reported) {
   const p = r.p;
   reportedRows.push(`<tr data-name="${esc(r.name.toLowerCase())}" data-date="${r.date}" data-dl="${r.dLsat ?? ''}" data-dg="${r.dGpa ?? ''}">
   <td class="school"><a href="/schools/${r.slug}/">${esc(r.name)}</a></td>
-  <td class="num"><span class="pct">${fmtLsat(p.lsat25)}</span><strong>${fmtLsat(p.lsat50)}</strong><span class="pct">${fmtLsat(p.lsat75)}</span></td>
-  <td class="num">${delta(r.dLsat, r.prev.lsat50, false)}</td>
-  <td class="num"><span class="pct">${fmtGpa(p.gpa25)}</span><strong>${fmtGpa(p.gpa50)}</strong><span class="pct">${fmtGpa(p.gpa75)}</span></td>
-  <td class="num">${delta(r.dGpa, r.prev.gpa50, true)}</td>
-  <td class="date"><time datetime="${r.date}">${fmtDate(r.date)}</time>${r.revised ? ' <span class="rev" title="Figures revised since first added">rev.</span>' : ''}</td>
+  <td class="num c-lsat" data-label="LSAT 2026"><span class="pct">${fmtLsat(p.lsat25)}</span><strong>${fmtLsat(p.lsat50)}</strong><span class="pct">${fmtLsat(p.lsat75)}</span></td>
+  <td class="num c-dl">${delta(r.dLsat, r.prev.lsat50, false)}</td>
+  <td class="num c-gpa" data-label="GPA 2026"><span class="pct">${fmtGpa(p.gpa25)}</span><strong>${fmtGpa(p.gpa50)}</strong><span class="pct">${fmtGpa(p.gpa75)}</span></td>
+  <td class="num c-dg">${delta(r.dGpa, r.prev.gpa50, true)}</td>
+  <td class="date" data-label="Added"><time datetime="${r.date}">${fmtDate(r.date)}</time>${r.revised ? ' <span class="rev" title="Figures revised since first added">rev.</span>' : ''}</td>
   <td class="src">${sourceCell(r.source)}</td>
 </tr>`);
 }
@@ -200,8 +200,8 @@ const pendingRows = pending.map(s => {
   const a = s.a, pdf = reportPdf(s.slug);
   return `<tr data-name="${esc(s.name.toLowerCase())}">
   <td class="school"><a href="/schools/${s.slug}/">${esc(s.name)}</a></td>
-  <td class="num"><span class="pct">${fmtLsat(a.lsat.p25)}</span><strong>${fmtLsat(a.lsat.p50)}</strong><span class="pct">${fmtLsat(a.lsat.p75)}</span></td>
-  <td class="num"><span class="pct">${fmtGpa(a.gpa.p25)}</span><strong>${fmtGpa(a.gpa.p50)}</strong><span class="pct">${fmtGpa(a.gpa.p75)}</span></td>
+  <td class="num c-lsat" data-label="LSAT 2025"><span class="pct">${fmtLsat(a.lsat.p25)}</span><strong>${fmtLsat(a.lsat.p50)}</strong><span class="pct">${fmtLsat(a.lsat.p75)}</span></td>
+  <td class="num c-gpa" data-label="GPA 2025"><span class="pct">${fmtGpa(a.gpa.p25)}</span><strong>${fmtGpa(a.gpa.p50)}</strong><span class="pct">${fmtGpa(a.gpa.p75)}</span></td>
   <td class="src">${pdf ? `<a href="${pdf}">ABA 509 (PDF)</a>` : 'ABA 509'}</td>
 </tr>`;
 }).join('\n');

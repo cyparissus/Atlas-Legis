@@ -207,6 +207,37 @@
     .footer-links a:hover { color: var(--em-mid); }
     .footer-copy { font-family: var(--sans); font-size: .72rem; color: rgba(244,242,230,0.3); }
 
+    /* ── Narrow screens: each row becomes a card, so nothing scrolls sideways ── */
+    .table-wrap { container-type: inline-size; }
+    @container (max-width: 920px) {
+      table.data, table.data tbody { display: block; }
+      table.data thead { display: none; }
+      table.data tbody tr:not(.grp) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; padding: 14px 2px 13px; border-bottom: 1px solid var(--line-soft); }
+      table.data tbody tr:last-child { border-bottom: none; }
+      table.data tbody tr:not(.grp):hover { background: rgba(26,122,80,0.045); }
+      table.data td { display: block; padding: 0; border: none; background: none !important; }
+      table.data td.school { grid-column: 1 / -1; min-width: 0; font-size: 1.02rem; margin-bottom: 4px; }
+      table.data td.num { text-align: left; white-space: nowrap; }
+      td.num strong { margin: 0 6px; }
+      td.num .pct:first-child { margin-left: 0; }
+      td.c-lsat { grid-column: 1; grid-row: 2; }
+      td.c-gpa { grid-column: 2; grid-row: 2; }
+      td.c-dl { grid-column: 1; grid-row: 3; }
+      td.c-dg { grid-column: 2; grid-row: 3; }
+      td[data-label]::before { content: attr(data-label); display: block; font-family: var(--sans); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+      td.c-dl .d, td.c-dg .d { min-width: 0; font-size: .74rem; }
+      td.c-dl .d-na, td.c-dg .d-na { padding-left: 0; }
+      table.data td.date { grid-column: 1; font-size: .8rem; margin-top: 6px; }
+      table.data td.date::before { display: inline; margin: 0 6px 0 0; }
+      table.data td.src { grid-column: 2; margin-top: 6px; font-size: .8rem; white-space: normal; }
+      #t-pending td.src { grid-column: 1 / -1; margin-top: 4px; }
+      table.data tr.grp { display: block; }
+      table.data tr.grp th { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 2px 8px; }
+      table.data tr.grp th .grp-n { float: none; }
+      tbody tr.grp:first-child th { padding-top: 12px; }
+      table.data tbody tr[hidden] { display: none; }
+    }
+
     .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
 
