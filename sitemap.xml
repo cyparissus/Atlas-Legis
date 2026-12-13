@@ -85,6 +85,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://atlaslegis.com/docket/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://atlaslegis.com/finder/</loc>
     <lastmod>2026-06-15</lastmod>
     <changefreq>monthly</changefreq>

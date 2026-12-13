@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LWMH5ER9YS');</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#04110b"/>
+  <title>Docket — The Daily Law School Guessing Game | Atlas Legis</title>
+  <meta name="description" content="Docket is a free daily law school guessing game from Atlas Legis. Identify the mystery law school from real ABA data clues — LSAT medians, BigLaw placement, bar passage, tuition and more. New case every day, plus an endless Higher or Lower mode."/>
+  <link rel="canonical" href="https://atlaslegis.com/docket/"/>
+  <meta property="og:title" content="Docket — Guess the law school from its data"/>
+  <meta property="og:description" content="A new mystery law school every day. Real ABA data clues. Fewer clues, higher verdict. Can you reach the Supreme Court?"/>
+  <meta property="og:url" content="https://atlaslegis.com/docket/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://atlaslegis.com/180x180%20Favicon.png"/>
+  <meta name="twitter:card" content="summary"/>
+  <meta name="twitter:title" content="Docket — Guess the law school from its data"/>
+  <meta name="twitter:description" content="A new mystery law school every day from Atlas Legis. Real ABA data. How few clues do you need?"/>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Docket by Atlas Legis","url":"https://atlaslegis.com/docket/","description":"A daily guessing game: identify the ABA-accredited law school from real admissions, cost and employment data clues.","genre":["Puzzle","Trivia"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Atlas Legis","url":"https://atlaslegis.com/"}}</script>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
+  <link rel="apple-touch-icon" href="/180x180%20Favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      /* Atlas "abyss": the Atlas Legis greens, taken into the dark */
+      --abyss:#04110b; --shallow:#0a1f16; --shelf:#0e2a1e; --line:#1b3d2d;
+      --hairline:rgba(143,214,174,.18); --foam:#e6f5ec; --drift:#8fb5a0; --dim:#56786a;
+      --lumen:#3df2a0; --lumen-deep:#1a7a50; --cyan:#4de3ff; --pink:#ff5d8f;
+      --gold:#ffd166; --violet:#bfa7ff; --miss:#3d5a4a;
+      --hit:#22c47a; --near:#e8b931; --far:#c2415f;
+      --pixel:'VT323','VT323 Fallback',ui-monospace,monospace;
+      --serif:'Instrument Serif','Playfair Display',Georgia,serif;
+      --sans:'DM Sans',system-ui,sans-serif;
+      --ease-out:cubic-bezier(.22,1,.36,1); --ease-snap:cubic-bezier(.34,1.56,.64,1);
+    }
+    html{background:var(--abyss);}
+    body{
+      font-family:var(--pixel); color:var(--foam); min-height:100vh; min-height:100dvh;
+      background:
+        radial-gradient(ellipse 70% 45% at 50% -5%,rgba(61,242,160,.16),transparent 70%),
+        radial-gradient(ellipse 50% 40% at 100% 100%,rgba(77,227,255,.07),transparent 70%),
+        radial-gradient(ellipse 45% 35% at 0% 85%,rgba(26,122,80,.18),transparent 70%),
+        var(--abyss);
+      -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    }
+    /* Atlas graticule: a faint latitude/longitude grid */
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+      background-image:linear-gradient(rgba(143,214,174,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,214,174,.045) 1px,transparent 1px);
+      background-size:48px 48px;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 30%,transparent 85%);}
+    /* CRT scanlines */
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:100;
+      background:repeating-linear-gradient(180deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);mix-blend-mode:multiply;opacity:.55;}
+    a{color:inherit;text-decoration:none;}
+    button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;}
+    .wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 16px 64px;}
+
+    /* ── HEADER ── */
+    .top{position:sticky;top:0;z-index:50;background:rgba(4,17,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline);}
+    .top-inner{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0;}
+    .brand img{width:34px;height:34px;display:block;image-rendering:auto;box-shadow:0 0 0 1px rgba(61,242,160,.35),0 0 18px rgba(61,242,160,.25);}
+    .brand-text{display:flex;flex-direction:column;line-height:1;}
+    .brand-atlas{font-family:var(--serif);font-size:.98rem;color:var(--drift);letter-spacing:.01em;}
+    .brand-atlas:hover{color:var(--foam);}
+    .brand-game{font-family:var(--pixel);font-size:1.9rem;letter-spacing:.14em;color:var(--lumen);text-shadow:0 0 12px rgba(61,242,160,.55),0 0 2px rgba(61,242,160,.9);margin-top:-1px;}
+    .top-spacer{flex:1;}
+    .icon-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid var(--hairline);background:var(--shallow);color:var(--drift);font-size:1.3rem;transition:color .15s,border-color .15s,transform .15s var(--ease-snap);}
+    .icon-btn:hover{color:var(--lumen);border-color:rgba(61,242,160,.5);transform:translateY(-1px);}
+    .icon-btn svg{width:18px;height:18px;}
+    .site-link{font-size:1.05rem;color:var(--dim);letter-spacing:.06em;padding:0 4px;white-space:nowrap;}
+    .site-link:hover{color:var(--lumen);}
+
+    /* ── MODE TABS ── */
+    .tabs{display:flex;margin:18px 0 0;border:1px solid var(--line);background:var(--shallow);}
+    .tab{flex:1;padding:9px 6px 7px;font-size:1.2rem;letter-spacing:.12em;color:var(--dim);border-right:1px solid var(--line);transition:color .15s,background .15s;}
+    .tab:last-child{border-right:none;}
+    .tab:hover{color:var(--foam);}
+    .tab.on{color:var(--abyss);background:var(--lumen);text-shadow:none;}
+
+    /* ── CASE HEADER ── */
+    .case-head{margin-top:20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+    .case-no{font-size:1.15rem;letter-spacing:.2em;color:var(--drift);}
+    .case-no b{color:var(--foam);font-weight:400;}
+    .case-title{font-size:2.6rem;line-height:.9;letter-spacing:.04em;margin-top:4px;}
+    .case-title span{color:var(--lumen);}
+    .archive-banner{margin-top:12px;padding:7px 12px;border:1px dashed rgba(255,209,102,.5);color:var(--gold);font-size:1.1rem;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .archive-banner a{text-decoration:underline;}
+
+    /* ── VERDICT METER ── */
+    .meter{margin-top:14px;border:1px solid var(--line);background:var(--shallow);padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;}
+    .meter-label{font-size:1.05rem;letter-spacing:.14em;color:var(--dim);}
+    .meter-bar{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;height:14px;}
+    .meter-bar i{display:block;background:var(--line);transition:background .3s;}
+    .meter-bar i.on{background:var(--tierc,var(--lumen));box-shadow:0 0 8px var(--tierc,var(--lumen));}
+    .meter-val{font-size:1.25rem;letter-spacing:.06em;color:var(--tierc,var(--lumen));white-space:nowrap;text-align:right;}
+    .meter-val small{display:block;font-size:.95rem;color:var(--drift);letter-spacing:.08em;}
+
+    /* ── EXHIBITS (clues) ── */
+    .sec-label{margin:22px 0 8px;font-size:1.1rem;letter-spacing:.22em;color:var(--dim);display:flex;justify-content:space-between;}
+    .exhibits{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+    .ex{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,var(--shelf),var(--shallow));padding:9px 11px 10px 14px;min-height:86px;overflow:hidden;}
+    .ex::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--bandc);}
+    .ex.H{--bandc:var(--pink);} .ex.M{--bandc:var(--cyan);} .ex.E{--bandc:var(--gold);}
+    .ex-top{display:flex;justify-content:space-between;gap:8px;font-size:.98rem;letter-spacing:.12em;color:var(--drift);}
+    .ex-tag{color:var(--bandc);white-space:nowrap;}
+    .ex-val{font-size:2.15rem;line-height:1;margin-top:6px;color:var(--foam);letter-spacing:.02em;word-break:break-word;}
+    .ex-val.sm{font-size:1.6rem;}
+    .ex-pct{margin-top:7px;display:flex;align-items:center;gap:7px;font-size:.95rem;color:var(--dim);letter-spacing:.06em;}
+    .ex-pct .bar{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:72px;height:7px;}
+    .ex-pct .bar i{background:var(--line);} .ex-pct .bar i.on{background:var(--bandc);}
+    .ex.new{animation:card-in .55s var(--ease-out) both;}
+    .ex.new::after{content:'';position:absolute;inset:0;background:var(--bandc);opacity:0;animation:crt-zap .5s ease-out;pointer-events:none;}
+    .ex.sealed{border-style:dashed;background:repeating-linear-gradient(135deg,rgba(143,214,174,.03) 0 8px,transparent 8px 16px);display:flex;align-items:center;justify-content:center;gap:8px;color:var(--miss);font-size:1.2rem;letter-spacing:.2em;}
+    .ex.sealed::before{display:none;}
+    .ex.wide{grid-column:1/-1;}
+
+    /* ── GUESS INPUT ── */
+    .guess-box{margin-top:18px;position:relative;}
+    .guess-row{display:flex;gap:8px;}
+    .guess-input{flex:1;min-width:0;height:50px;padding:0 14px;background:var(--abyss);border:1px solid var(--line);color:var(--foam);font-family:var(--pixel);font-size:1.5rem;letter-spacing:.03em;outline:none;transition:border-color .15s,box-shadow .15s;}
+    .guess-input::placeholder{color:var(--dim);}
+    .guess-input:focus{border-color:var(--lumen);box-shadow:0 0 0 1px var(--lumen),0 0 18px rgba(61,242,160,.25);}
+    .btn{height:50px;padding:0 18px;font-family:var(--pixel);font-size:1.4rem;letter-spacing:.12em;border:1px solid var(--lumen);background:var(--lumen);color:var(--abyss);box-shadow:4px 4px 0 var(--lumen-deep);transition:transform .12s var(--ease-snap),box-shadow .12s,filter .15s;white-space:nowrap;}
+    .btn:hover{filter:brightness(1.08);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--lumen-deep);}
+    .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--lumen-deep);}
+    .btn:disabled{opacity:.35;pointer-events:none;}
+    .btn.ghost{background:var(--shallow);color:var(--drift);border-color:var(--line);box-shadow:4px 4px 0 #020a06;}
+    .btn.ghost:hover{color:var(--gold);border-color:rgba(255,209,102,.5);}
+    .btn.gold{background:var(--gold);border-color:var(--gold);box-shadow:4px 4px 0 #9a6f12;}
+    .sub-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px;flex-wrap:wrap;font-size:1.1rem;color:var(--dim);letter-spacing:.08em;}
+    .pips{display:flex;gap:4px;}
+    .pips i{width:14px;height:14px;border:1px solid var(--line);display:block;}
+    .pips i.used{background:var(--far);border-color:var(--far);}
+    .pips i.win{background:var(--hit);border-color:var(--hit);}
+    .ac{position:absolute;left:0;right:0;top:54px;z-index:30;background:var(--shallow);border:1px solid var(--lumen);max-height:290px;overflow-y:auto;box-shadow:0 18px 40px rgba(0,0,0,.6);display:none;}
+    .ac.open{display:block;}
+    .ac-item{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:1.3rem;cursor:pointer;border-bottom:1px solid rgba(27,61,45,.6);}
+    .ac-item small{color:var(--dim);font-size:1.05rem;white-space:nowrap;}
+    .ac-item.hl,.ac-item:hover{background:var(--lumen);color:var(--abyss);}
+    .ac-item.hl small,.ac-item:hover small{color:var(--lumen-deep);}
+    .ac-empty{padding:10px 12px;color:var(--dim);font-size:1.2rem;}
+
+    /* ── GUESS LOG ── */
+    .log{display:flex;flex-direction:column;gap:6px;}
+    .log-head{display:grid;grid-template-columns:1fr 112px 74px 82px;gap:6px;font-size:.95rem;letter-spacing:.14em;color:var(--dim);padding:0 2px;}
+    .log-row{display:grid;grid-template-columns:1fr 112px 74px 82px;gap:6px;animation:card-in .45s var(--ease-out) both;}
+    .tile{border:1px solid;padding:6px 8px;white-space:nowrap;font-size:1.25rem;line-height:1.05;display:flex;align-items:center;gap:6px;min-height:42px;}
+    .tile.name{font-size:1.2rem;white-space:normal;}
+    .tile.hit{border-color:var(--hit);background:rgba(34,196,122,.16);color:#c9ffe4;}
+    .tile.near{border-color:var(--near);background:rgba(232,185,49,.13);color:#ffeeb8;}
+    .tile.far{border-color:rgba(194,65,95,.7);background:rgba(194,65,95,.12);color:#ffd2dd;}
+    .tile .arr{margin-left:auto;font-size:1.35rem;}
+    .shake{animation:shake .42s;}
+
+    /* ── VERDICT ── */
+    .verdict{margin-top:20px;border:1px solid var(--tierc);background:linear-gradient(180deg,rgba(14,42,30,.95),var(--shallow));padding:20px 18px 18px;text-align:center;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 40px -10px var(--tierc);}
+    .verdict.gold{animation:gold-breathe 2.4s ease-in-out infinite;}
+    .stamp{display:inline-block;font-size:2.7rem;letter-spacing:.14em;color:var(--tierc);border:3px solid var(--tierc);padding:2px 16px 0;transform:rotate(-4deg);text-shadow:0 0 14px var(--tierc);animation:slam .6s var(--ease-snap) both;}
+    .v-pts{font-size:1.35rem;color:var(--drift);letter-spacing:.14em;margin-top:12px;}
+    .v-pts b{color:var(--foam);font-weight:400;font-size:1.7rem;}
+    .v-answer{margin-top:14px;font-size:1.05rem;color:var(--dim);letter-spacing:.2em;}
+    .v-name{font-family:var(--serif);font-size:1.9rem;color:var(--foam);line-height:1.1;margin-top:4px;}
+    .v-city{font-size:1.15rem;color:var(--drift);margin-top:2px;letter-spacing:.06em;}
+    .v-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;}
+    .v-next{margin-top:16px;font-size:1.15rem;color:var(--dim);letter-spacing:.12em;}
+    .v-next b{color:var(--lumen);font-weight:400;font-size:1.45rem;letter-spacing:.08em;}
+    .v-learn{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--sans);font-size:.86rem;color:var(--drift);line-height:1.55;}
+    .v-learn a{color:var(--lumen);text-decoration:underline;}
+
+    /* ── HIGHER / LOWER ── */
+    .hl-head{margin-top:20px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;}
+    .hl-score{text-align:right;font-size:1.1rem;color:var(--dim);letter-spacing:.14em;}
+    .hl-score b{display:block;font-size:2.3rem;line-height:1;color:var(--lumen);font-weight:400;letter-spacing:.04em;}
+    .hl-metric{margin-top:16px;text-align:center;font-size:1.15rem;letter-spacing:.18em;color:var(--drift);}
+    .hl-metric b{display:block;color:var(--cyan);font-size:1.85rem;font-weight:400;letter-spacing:.08em;margin-top:2px;text-shadow:0 0 12px rgba(77,227,255,.4);}
+    .hl-board{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-top:14px;}
+    .hl-card{border:1px solid var(--line);background:linear-gradient(180deg,var(--shelf),var(--shallow));padding:16px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;text-align:center;position:relative;}
+    .hl-card .nm{font-family:var(--serif);font-size:1.35rem;line-height:1.15;color:var(--foam);}
+    .hl-card .ct{font-size:1.05rem;color:var(--dim);letter-spacing:.08em;margin-top:4px;}
+    .hl-card .val{font-size:2.9rem;line-height:1;color:var(--foam);margin-top:14px;}
+    .hl-card .val.hidden{color:var(--miss);}
+    .hl-vs{display:flex;align-items:center;font-size:1.6rem;color:var(--dim);letter-spacing:.1em;}
+    .hl-btns{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+    .hl-btns .btn{height:44px;font-size:1.3rem;}
+    .hl-card.right{border-color:var(--hit);box-shadow:0 0 24px -6px var(--hit);}
+    .hl-card.wrong{border-color:var(--far);box-shadow:0 0 24px -6px var(--far);}
+    .ruling{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font-size:2rem;letter-spacing:.14em;padding:0 10px;border:3px solid;background:rgba(4,17,11,.85);white-space:nowrap;animation:slam .5s var(--ease-snap) both;z-index:3;}
+    .ruling.ok{color:var(--hit);border-color:var(--hit);text-shadow:0 0 10px var(--hit);}
+    .ruling.no{color:var(--pink);border-color:var(--pink);text-shadow:0 0 10px var(--pink);}
+    .hl-note{margin-top:14px;font-family:var(--sans);font-size:.82rem;color:var(--dim);text-align:center;line-height:1.5;}
+
+    /* ── ARCHIVE ── */
+    .arch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:16px;}
+    .arch-cell{border:1px solid var(--line);background:var(--shallow);padding:8px 4px 6px;text-align:center;font-size:1.3rem;transition:border-color .15s,transform .15s var(--ease-snap);}
+    .arch-cell small{display:block;font-size:.9rem;color:var(--dim);letter-spacing:.06em;}
+    .arch-cell:hover{border-color:var(--lumen);transform:translateY(-2px);}
+    .arch-cell.won{border-color:rgba(34,196,122,.6);color:#c9ffe4;}
+    .arch-cell.lost{border-color:rgba(194,65,95,.6);color:#ffd2dd;}
+    .arch-cell.today{box-shadow:inset 0 0 0 1px var(--gold);}
+
+    /* ── EXPLORE / FOOTER ── */
+    .explore{margin-top:34px;border-top:1px solid var(--hairline);padding-top:18px;}
+    .explore-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;}
+    .explore-grid a{border:1px solid var(--line);background:var(--shallow);padding:10px 12px;font-size:1.2rem;letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;transition:border-color .15s,color .15s;}
+    .explore-grid a:hover{border-color:var(--lumen);color:var(--lumen);}
+    .explore-grid a span{color:var(--dim);}
+    .foot{margin-top:22px;font-family:var(--sans);font-size:.76rem;color:var(--dim);line-height:1.6;text-align:center;}
+    .foot a{text-decoration:underline;}
+    .foot .wm{font-family:var(--serif);font-size:1rem;color:var(--drift);}
+
+    /* ── MODALS ── */
+    .modal-bg{position:fixed;inset:0;z-index:200;background:rgba(2,8,5,.78);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px);}
+    .modal-bg.open{display:flex;}
+    .modal{width:100%;max-width:470px;max-height:88vh;overflow-y:auto;background:var(--shallow);border:1px solid var(--lumen);box-shadow:8px 8px 0 #020a06,0 0 60px -20px var(--lumen);padding:20px 20px 22px;position:relative;animation:card-in .35s var(--ease-out) both;}
+    .modal h2{font-weight:400;font-size:2rem;letter-spacing:.12em;color:var(--lumen);}
+    .modal .x{position:absolute;top:10px;right:12px;font-size:1.8rem;color:var(--dim);}
+    .modal .x:hover{color:var(--foam);}
+    .modal p,.modal li{font-family:var(--sans);font-size:.9rem;line-height:1.6;color:#cfe5d8;}
+    .modal p{margin-top:10px;}
+    .modal ul{margin:8px 0 0 18px;}
+    .modal li{margin-top:4px;}
+    .modal .k{font-family:var(--pixel);font-size:1.15rem;letter-spacing:.06em;color:var(--foam);}
+    .legend{display:grid;gap:6px;margin-top:12px;}
+    .legend div{display:flex;align-items:center;gap:10px;font-size:1.15rem;}
+    .legend i{width:16px;height:16px;display:block;flex-shrink:0;}
+    .tiers{display:grid;gap:4px;margin-top:10px;}
+    .tiers div{display:flex;justify-content:space-between;font-size:1.2rem;letter-spacing:.06em;padding:4px 10px;border-left:3px solid var(--c);background:rgba(4,17,11,.5);color:var(--c);}
+    .tiers div span{color:var(--drift);}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px;}
+    .stat{border:1px solid var(--line);background:var(--abyss);padding:8px 4px;text-align:center;}
+    .stat b{display:block;font-size:2rem;line-height:1;font-weight:400;color:var(--foam);}
+    .stat small{font-size:.92rem;color:var(--dim);letter-spacing:.08em;}
+    .dist{margin-top:16px;display:grid;gap:5px;}
+    .dist-row{display:grid;grid-template-columns:128px 1fr;gap:8px;align-items:center;font-size:1.1rem;letter-spacing:.04em;}
+    .dist-row .b{height:18px;background:var(--c);min-width:20px;display:flex;align-items:center;justify-content:flex-end;padding:0 5px;color:var(--abyss);font-size:1rem;}
+
+    .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-10px);z-index:300;background:var(--foam);color:var(--abyss);font-size:1.3rem;letter-spacing:.08em;padding:8px 16px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease-out);box-shadow:4px 4px 0 var(--lumen-deep);}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+    .boot{margin-top:60px;text-align:center;font-size:1.5rem;color:var(--drift);letter-spacing:.2em;}
+    .boot::after{content:'_';animation:blink 1s steps(1) infinite;}
+    .hidden{display:none !important;}
+
+    @keyframes card-in{from{opacity:0;transform:translateY(10px) scale(.98);}to{opacity:1;transform:none;}}
+    @keyframes crt-zap{0%{opacity:.55;}100%{opacity:0;}}
+    @keyframes shake{0%,100%{transform:none;}20%{transform:translateX(-7px);}40%{transform:translateX(6px);}60%{transform:translateX(-4px);}80%{transform:translateX(3px);}}
+    @keyframes slam{0%{opacity:0;transform:scale(2.4) rotate(-4deg);}60%{opacity:1;transform:scale(.92) rotate(-4deg);}100%{transform:scale(1) rotate(-4deg);}}
+    @keyframes gold-breathe{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 30px -12px var(--gold);}50%{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 0 60px -6px var(--gold);}}
+    @keyframes blink{50%{opacity:0;}}
+    .ruling{animation-name:slam-r;}
+    @keyframes slam-r{0%{opacity:0;transform:translate(-50%,-50%) scale(2.4) rotate(-8deg);}60%{opacity:1;transform:translate(-50%,-50%) scale(.92) rotate(-8deg);}100%{transform:translate(-50%,-50%) scale(1) rotate(-8deg);}}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important;}}
+
+    @media (max-width:560px){
+      .site-link{display:none;}
+      .brand-game{font-size:1.65rem;}
+      .case-title{font-size:2.15rem;}
+      .ex-val{font-size:1.85rem;}
+      .log-head,.log-row{grid-template-columns:1fr 92px 58px 66px;gap:4px;}
+      .tile{font-size:1.1rem;padding:5px 6px;}
+      .tile.name{font-size:1.05rem;}
+      .hl-board{grid-template-columns:1fr;}
+      .hl-vs{justify-content:center;}
+      .hl-card{min-height:0;}
+      .meter{grid-template-columns:1fr auto;}
+      .meter-bar{grid-column:1/-1;grid-row:2;}
+      .btn{padding:0 14px;}
+      .tab{font-size:1.02rem;letter-spacing:.06em;white-space:nowrap;}
+      .stamp{font-size:2rem;letter-spacing:.08em;white-space:nowrap;padding:2px 10px 0;}
+      .hl-head .case-title{font-size:1.9rem;}
+      .hl-score b{font-size:1.9rem;}
+      .explore .sec-label span+span{display:none;}
+      .hl-card .val{font-size:2.4rem;}
+    }
+    html,body{max-width:100%;overflow-x:hidden;}
+    .hl-head>div:first-child{min-width:0;}
+    .hl-score{flex-shrink:0;}
+    .hl-card .nm{overflow-wrap:anywhere;}
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <a href="/" aria-label="Atlas Legis home"><img src="/180x180%20Favicon.png" alt="Atlas Legis logo" width="34" height="34"/></a>
+      <div class="brand-text">
+        <a class="brand-atlas" href="/">Atlas Legis</a>
+        <a class="brand-game" href="/docket/" aria-label="Docket — daily game">DOCKET</a>
+      </div>
+    </div>
+    <div class="top-spacer"></div>
+    <a class="site-link" href="/">&larr; ATLASLEGIS.COM</a>
+    <button class="icon-btn" id="btnHelp" aria-label="How to play" title="How to play">?</button>
+    <button class="icon-btn" id="btnStats" aria-label="Your stats" title="Your stats">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="6" width="4" height="15"/><rect x="17" y="2" width="4" height="19"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-mode="daily" role="tab">DAILY CASE</button>
+    <button class="tab" data-mode="hl" role="tab">HIGHER / LOWER</button>
+    <button class="tab" data-mode="archive" role="tab">ARCHIVE</button>
+  </nav>
+
+  <div id="boot" class="boot">LOADING CASE FILES</div>
+
+  <!-- DAILY -->
+  <section id="viewDaily" class="hidden">
+    <div class="case-head">
+      <div>
+        <div class="case-no">CASE <b id="caseNo">#—</b> · <span id="caseDate"></span></div>
+        <h1 class="case-title">NAME THAT <span>LAW SCHOOL</span></h1>
+      </div>
+    </div>
+    <div id="archiveBanner" class="archive-banner hidden"></div>
+
+    <div class="meter" id="meter">
+      <div class="meter-label">VERDICT IF SOLVED</div>
+      <div class="meter-bar" id="meterBar"></div>
+      <div class="meter-val" id="meterVal"></div>
+    </div>
+
+    <div class="sec-label"><span>EXHIBITS</span><span id="exCount"></span></div>
+    <div class="exhibits" id="exhibits"></div>
+
+    <div id="playArea">
+      <div class="guess-box">
+        <div class="guess-row">
+          <input id="guessInput" class="guess-input" type="text" placeholder="Type a law school…" autocomplete="off" spellcheck="false" aria-label="Guess a law school" aria-autocomplete="list" aria-controls="ac"/>
+          <button class="btn" id="btnGuess">FILE</button>
+        </div>
+        <div class="ac" id="ac" role="listbox"></div>
+        <div class="sub-row">
+          <div style="display:flex;align-items:center;gap:10px;"><span>GUESSES</span><div class="pips" id="pips"></div></div>
+          <button class="btn ghost" id="btnPeek" style="height:38px;font-size:1.15rem;">🔍 PEEK  −5</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="verdict"></div>
+
+    <div class="sec-label" id="logLabel"><span>FILINGS</span><span></span></div>
+    <div class="log" id="log"></div>
+  </section>
+
+  <!-- HIGHER / LOWER -->
+  <section id="viewHL" class="hidden">
+    <div class="hl-head">
+      <div>
+        <div class="case-no">ENDLESS MODE</div>
+        <h1 class="case-title">HIGHER <span>OR</span> LOWER</h1>
+      </div>
+      <div class="hl-score">STREAK<b id="hlStreak">0</b>BEST <span id="hlBest">0</span></div>
+    </div>
+    <div class="hl-metric">WHICH SCHOOL HAS THE HIGHER…<b id="hlMetric">—</b></div>
+    <div class="hl-board" id="hlBoard"></div>
+    <div id="hlOver"></div>
+    <p class="hl-note">Every number is from the schools’ own ABA disclosures. Ties count in your favor.</p>
+  </section>
+
+  <!-- ARCHIVE -->
+  <section id="viewArchive" class="hidden">
+    <div class="case-head"><div>
+      <div class="case-no">COLD CASES</div>
+      <h1 class="case-title">THE <span>ARCHIVE</span></h1>
+    </div></div>
+    <p class="hl-note" style="text-align:left;">Missed a day? Replay any past case. Archive cases don’t count toward your streak.</p>
+    <div class="arch-grid" id="archGrid"></div>
+  </section>
+
+  <section class="explore">
+    <div class="sec-label" style="margin-top:0;"><span>BEYOND THE GAME</span><span>ATLAS LEGIS TOOLS</span></div>
+    <div class="explore-grid">
+      <a href="/">Law School Map <span>&rarr;</span></a>
+      <a href="/finder/">School Finder <span>&rarr;</span></a>
+      <a href="/scholarship-estimator/">Scholarship Estimator <span>&rarr;</span></a>
+      <a href="/debt-planner/">Debt Planner <span>&rarr;</span></a>
+      <a href="/rankings/">Data Rankings <span>&rarr;</span></a>
+      <a href="/schools/">All 197 Schools <span>&rarr;</span></a>
+    </div>
+    <div class="foot">
+      <div class="wm">Atlas Legis · Docket</div>
+      Data from ABA Standard 509 disclosures and ABA employment summaries (Class of 2024). Employment percentages use total graduates as the denominator.
+      <br/><a href="/sources.html">Sources</a> · <a href="/methodology.html">Methodology</a> · <a href="/contact.html">Report a data issue</a>
+      <br/>Not affiliated with the ABA, LSAC or any law school.
+    </div>
+  </section>
+</main>
+
+<!-- HOW TO PLAY -->
+<div class="modal-bg" id="mHelp" role="dialog" aria-modal="true" aria-labelledby="hHelp">
+  <div class="modal">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="hHelp">HOW TO PLAY</h2>
+    <p>Every day there’s a new <span class="k">mystery law school</span>. Work out which one it is from <b>exhibits</b>, which are real data points from its ABA disclosures.</p>
+    <ul>
+      <li>You start with <span class="k">3 exhibits</span>. Every wrong guess unseals <span class="k">2 more</span>. You get <span class="k">8 guesses</span>.</li>
+      <li>Exhibits start obscure and get easier: <span class="k" style="color:var(--pink)">HARD</span> → <span class="k" style="color:var(--cyan)">MEDIUM</span> → <span class="k" style="color:var(--gold)">EASY</span>. The location comes last.</li>
+      <li>Stuck? <span class="k">🔍 Peek</span> unseals one exhibit for 5 points.</li>
+      <li>Each guess shows how your school compares to the answer:</li>
+    </ul>
+    <div class="legend">
+      <div><i style="background:var(--hit)"></i>Match, or very close</div>
+      <div><i style="background:var(--near)"></i>Close (within 300 miles, ±2 LSAT, ±6 pts BigLaw)</div>
+      <div><i style="background:var(--far)"></i>Not close. The arrow points toward the answer.</div>
+    </div>
+    <p>Fewer exhibits means a higher verdict:</p>
+    <div class="tiers" id="tierList"></div>
+    <p>A new case opens at midnight your local time. There’s also an endless <span class="k">Higher / Lower</span> mode.</p>
+    <button class="btn" data-close style="width:100%;margin-top:16px;">OPEN THE CASE</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="modal-bg" id="mStats" role="dialog" aria-modal="true" aria-labelledby="hStats">
+  <div class="modal">
+    <button class="x" data-close aria-label="Close">×</button>
+    <h2 id="hStats">YOUR RECORD</h2>
+    <div class="stats" id="statsGrid"></div>
+    <div class="sec-label" style="margin-top:18px;"><span>VERDICTS</span><span></span></div>
+    <div class="dist" id="statsDist"></div>
+    <p style="font-size:.78rem;color:var(--dim);">Your stats are saved only on this device. No account needed.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ═════════════ CONFIG ═════════════ */
+// Case #1 is this local calendar date (month is 0-based). Set it to the launch day.
+const EPOCH = [2026, 11, 13];
+const MAX_GUESSES = 8;
+const START_CLUES = 3;
+const CLUES_PER_MISS = 2;
+const STORE_KEY = 'atlas-docket-v1';
+const POOL_SEED = 'atlas-legis-docket';
+
+const TIERS = [
+  {min:100, name:'SUPREME COURT',  c:'var(--gold)',   emoji:'👑'},
+  {min:80,  name:'CIRCUIT COURT',  c:'var(--cyan)',   emoji:'⚖️'},
+  {min:60,  name:'DISTRICT COURT', c:'var(--lumen)',  emoji:'🏛️'},
+  {min:40,  name:'STATE COURT',    c:'var(--violet)', emoji:'📜'},
+  {min:1,   name:'SMALL CLAIMS',   c:'var(--drift)',  emoji:'🗂️'},
+  {min:0,   name:'DISMISSED',      c:'var(--pink)',   emoji:'❌'}
+];
+const tierFor = pts => TIERS.find(t => pts >= t.min);
+
+/* ═════════════ UTILITIES ═════════════ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function shuffle(arr,rng){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const EPOCH_UTC = Date.UTC(EPOCH[0],EPOCH[1],EPOCH[2]);
+function todayN(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH_UTC)/864e5)+1;}
+function dateLabel(n){const d=new Date(EPOCH_UTC+(n-1)*864e5);return d.toLocaleDateString('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',year:'numeric'}).toUpperCase();}
+const fmtInt = v => Math.round(v).toLocaleString('en-US');
+const fmtPct = v => (v>=10?v.toFixed(0):v.toFixed(1))+'%';
+const fmtMoney = v => '$'+Math.round(v).toLocaleString('en-US');
+const fmtSigned = (v,d=1) => (v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(d);
+const titleState = s => s ? s.replace(/\b(Of|And)\b/g, m => m.toLowerCase()) : s;
+function track(name, params){ try{ if(typeof gtag==='function') gtag('event', name, params||{}); }catch(e){} }
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
+
+/* ═════════════ GEOGRAPHY ═════════════ */
+const REGION = {};
+[['NEW ENGLAND','ME NH VT MA RI CT'],['MID-ATLANTIC','NY NJ PA DE MD DC'],['SOUTH ATLANTIC','VA WV NC SC GA FL'],
+ ['SOUTH CENTRAL','AL MS TN KY AR LA TX OK'],['MIDWEST','OH MI IN IL WI MN IA MO ND SD NE KS'],
+ ['MOUNTAIN WEST','AZ NM CO UT NV ID MT WY'],['PACIFIC','CA OR WA HI AK'],['PUERTO RICO','PR']]
+ .forEach(([r,list]) => list.split(' ').forEach(s => REGION[s] = r));
+function haversine(a,b){const R=3958.8,toR=x=>x*Math.PI/180;const dLat=toR(b.lat-a.lat),dLng=toR(b.lng-a.lng);const h=Math.sin(dLat/2)**2+Math.cos(toR(a.lat))*Math.cos(toR(b.lat))*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+function bearingArrow(a,b){const toR=x=>x*Math.PI/180;const y=Math.sin(toR(b.lng-a.lng))*Math.cos(toR(b.lat));const x=Math.cos(toR(a.lat))*Math.sin(toR(b.lat))-Math.sin(toR(a.lat))*Math.cos(toR(b.lat))*Math.cos(toR(b.lng-a.lng));const deg=(Math.atan2(y,x)*180/Math.PI+360)%360;return['↑','↗','→','↘','↓','↙','←','↖'][Math.round(deg/45)%8];}
+
+/* ═════════════ DATA ═════════════ */
+let SCHOOLS=[], BY_SLUG={}, POOL=[], PCT={};
+
+function rankBand(r){
+  if(r==null) return 'UNRANKED';
+  if(r<=14) return 'T14';
+  if(r<=30) return '#15–30';
+  if(r<=50) return '#31–50';
+  if(r<=100) return '#51–100';
+  return '#101+';
+}
+
+function enrich(s, hist){
+  const e=s.employment||{}, g=e.graduates, lf=e.lawFirms||{}, cl=e.clerkships||{}, sec=e.sectors||{}, jd=e.judicial||{};
+  const P = v => (g && v!=null) ? v/g*100 : null;
+  const sd = e.stateDistribution||[];
+  const ad = s.admissions||{}, fin=s.financials||{}, gr=fin.grants||{}, amt=gr.amounts||{}, bp=s.barPassage||{};
+  // Some schools report tuition per credit and are stored as 0. Treat 0 as missing.
+  const tr=fin.tuition||{}, pos=v=>(v!=null&&v>0)?v:null, t={ftResident:pos(tr.ftResident), ftNonResident:pos(tr.ftNonResident)};
+  const st = (s.city||'').split(', ').pop();
+  let trend=null; const h=hist[s.slug];
+  if(h){const ks=Object.keys(h).sort();if(ks.length>=2){const a=h[ks[0]].lsat50,b=h[ks[ks.length-1]].lsat50;if(a!=null&&b!=null)trend=b-a;}}
+  const cs=ad.conditionalScholarships; let cond=null;
+  if(cs && cs.inSection!==undefined){cond = (cs.inSection==null||cs.inSection==='None'||cs.inSection===0) ? 0 : 1;}
+  const small = (lf.solo!=null||lf.s10!=null) ? P((lf.solo||0)+(lf.s10||0)+(lf.s25||0)+(lf.s50||0)) : null;
+  const unemp = (jd.us!=null||jd.un!=null) ? P((jd.us||0)+(jd.un||0)) : null;
+  return {
+    slug:s.slug, name:s.name, city:s.city, st, region:REGION[st]||'—', lat:s.lat, lng:s.lng, rank:s.rank,
+    v:{
+      grads:g||null, gov:P(sec.government), pi:P(sec.publicInterest), unemp, jda:P(sec.jdAdvantaged), small,
+      state2:sd[1]?titleState(sd[1].st):null, state3:sd[2]?titleState(sd[2].st):null, topState:sd[0]?titleState(sd[0].st):null,
+      barDiff:bp.passDifference??null, bar:bp.schoolPassRate??null,
+      lsat25:ad.lsat?.p25??null, lsat50:ad.lsat?.p50??null, gpa50:ad.gpa?.p50??null,
+      accept:ad.acceptRate??null, classSize:ad.classSize??null,
+      grant50:pos(amt.p50), grant75:pos(amt.p75), fed:P(cl.federal), big:P(lf.biglaw),
+      tuition:t.ftResident??null,
+      pubpriv:(t.ftResident!=null&&t.ftNonResident!=null)?(t.ftNonResident>t.ftResident?1:0):null,
+      cond, trend, rankBand:rankBand(s.rank), region:REGION[st]||null, location:s.city||null
+    }
+  };
+}
+
+/* ═════════════ CLUES ═════════════ */
+// band: H = hard, M = medium, E = easy. pct: show the percentile meter for numeric clues.
+const CLUE = {
+  grads:    {band:'H', label:'2024 GRADUATES',          fmt:fmtInt, pct:true},
+  gov:      {band:'H', label:'GRADS IN GOVERNMENT',     fmt:fmtPct, pct:true},
+  pi:       {band:'H', label:'GRADS IN PUBLIC INTEREST',fmt:fmtPct, pct:true},
+  unemp:    {band:'H', label:'GRADS UNEMPLOYED (10 MO)',fmt:fmtPct, pct:true},
+  jda:      {band:'H', label:'JD-ADVANTAGE JOBS',       fmt:fmtPct, pct:true},
+  small:    {band:'H', label:'GRADS AT FIRMS OF 1–50',  fmt:fmtPct, pct:true},
+  state3:   {band:'H', label:'#3 GRAD DESTINATION',     fmt:v=>v.toUpperCase(), sm:true},
+  barDiff:  {band:'H', label:'BAR PASS VS STATE AVG',   fmt:v=>fmtSigned(v)+' PTS', pct:true},
+  lsat25:   {band:'H', label:'LSAT 25TH PERCENTILE',    fmt:v=>String(v), pct:true},
+  grant75:  {band:'H', label:'75TH PCT SCHOLARSHIP',    fmt:fmtMoney, pct:true},
+  cond:     {band:'H', label:'CONDITIONAL SCHOLARSHIPS',fmt:v=>v?'YES':'NONE', sm:true},
+  trend:    {band:'H', label:'MEDIAN LSAT, 2 YR CHANGE',fmt:v=>v===0?'NO CHANGE':fmtSigned(v,0)+' PTS', sm:true},
+  accept:   {band:'M', label:'ACCEPTANCE RATE',         fmt:fmtPct, pct:true},
+  classSize:{band:'M', label:'ENTERING 1L CLASS',       fmt:fmtInt, pct:true},
+  gpa50:    {band:'M', label:'MEDIAN GPA',              fmt:v=>v.toFixed(2), pct:true},
+  grant50:  {band:'M', label:'MEDIAN SCHOLARSHIP',      fmt:fmtMoney, pct:true},
+  fed:      {band:'M', label:'FEDERAL CLERKSHIPS',      fmt:fmtPct, pct:true},
+  big:      {band:'M', label:'BIGLAW PLACEMENT',        fmt:fmtPct, pct:true},
+  bar:      {band:'M', label:'FIRST-TIME BAR PASS',     fmt:fmtPct, pct:true},
+  pubpriv:  {band:'M', label:'TUITION STRUCTURE',       fmt:v=>v?'IN-STATE DISCOUNT':'ONE PRICE FOR ALL', sm:true},
+  state2:   {band:'M', label:'#2 GRAD DESTINATION',     fmt:v=>v.toUpperCase(), sm:true},
+  lsat50:   {band:'E', label:'MEDIAN LSAT',             fmt:v=>String(v), pct:true},
+  tuition:  {band:'E', label:'RESIDENT TUITION',        fmt:fmtMoney, pct:true},
+  rankBand: {band:'E', label:'U.S. NEWS RANK BAND',     fmt:v=>v},
+  topState: {band:'E', label:'#1 GRAD DESTINATION',     fmt:v=>v.toUpperCase(), sm:true},
+  region:   {band:'E', label:'REGION',                  fmt:v=>v, sm:true},
+  location: {band:'E', label:'LOCATION',                fmt:v=>{const [c,st]=v.split(', ');return c.charAt(0)+'•'.repeat(Math.max(2,Math.min(c.length-1,8)))+', '+st;}, wide:true}
+};
+const HARD = Object.keys(CLUE).filter(k=>CLUE[k].band==='H');
+const MED  = Object.keys(CLUE).filter(k=>CLUE[k].band==='M');
+const BAND_NAME = {H:'HARD',M:'MEDIUM',E:'EASY'};
+
+function buildPercentiles(){
+  Object.keys(CLUE).filter(k=>CLUE[k].pct).forEach(k=>{
+    PCT[k] = SCHOOLS.map(s=>s.v[k]).filter(v=>v!=null && !Number.isNaN(v)).sort((a,b)=>a-b);
+  });
+}
+function percentile(k,v){
+  const arr=PCT[k]; if(!arr||!arr.length) return null;
+  let lo=0,eq=0; for(const x of arr){ if(x<v) lo++; else if(x===v) eq++; }
+  return Math.round(100*(lo+eq/2)/arr.length);
+}
+
+function buildDeck(n, ans){
+  const rng = mulberry32(hashStr('docket-clues-'+n));
+  const has = k => ans.v[k]!=null && !Number.isNaN(ans.v[k]);
+  const hard = shuffle(HARD.filter(has), rng).slice(0,6);
+  const med  = shuffle(MED.filter(has), rng).slice(0,5);
+  const easy = shuffle(['lsat50','tuition','rankBand','topState'].filter(has), rng);
+  return [...hard, ...med, ...easy, ...['region','location'].filter(has)];
+}
+
+function answerFor(n){ return BY_SLUG[POOL[((n-1)%POOL.length+POOL.length)%POOL.length]]; }
+
+/* ═════════════ STORAGE ═════════════ */
+function load(){ try{ return JSON.parse(localStorage.getItem(STORE_KEY)) || {games:{},hlBest:0,seenHelp:false}; }catch(e){ return {games:{},hlBest:0,seenHelp:false}; } }
+let STORE = load();
+function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(STORE)); }catch(e){} }
+
+/* ═════════════ DAILY GAME ═════════════ */
+let G = null; // {n, ans, deck, game, isArchive}
+
+function startCase(n){
+  const today = todayN();
+  if(!(n>=1 && n<=today)) n = today;
+  const ans = answerFor(n);
+  const deck = buildDeck(n, ans);
+  if(!STORE.games[n]) STORE.games[n] = {g:[], p:0, done:false, won:false, pts:0, live: n===today};
+  G = {n, ans, deck, game:STORE.games[n], isArchive: n!==today, lastShown: -1};
+  $('#caseNo').textContent = '#'+String(n).padStart(3,'0');
+  $('#caseDate').textContent = dateLabel(n);
+  const ab = $('#archiveBanner');
+  if(G.isArchive){ ab.classList.remove('hidden'); ab.innerHTML = '<span>📁 ARCHIVE CASE. DOESN’T COUNT TOWARD YOUR STREAK.</span><a href="/docket/">TODAY’S CASE →</a>'; }
+  else ab.classList.add('hidden');
+  if(!G.game.g.length && !G.game.done) track('docket_start',{case:n, archive:G.isArchive});
+  renderDaily(true);
+}
+
+function revealedCount(){
+  const gm=G.game; const misses = gm.won ? gm.g.length-1 : gm.g.length;
+  const base = gm.done ? G.deck.length : START_CLUES + CLUES_PER_MISS*misses + gm.p;
+  return Math.min(G.deck.length, base);
+}
+function potentialPts(){ const gm=G.game; return Math.max(10, 100 - 10*gm.g.length - 5*gm.p); }
+
+function renderDaily(initial){
+  const gm=G.game, deck=G.deck, shown=revealedCount();
+  // Verdict meter
+  const pts = gm.done ? gm.pts : potentialPts();
+  const tier = tierFor(pts);
+  const meter=$('#meter'); meter.style.setProperty('--tierc', tier.c);
+  $('#meterBar').innerHTML = Array.from({length:10},(_,i)=>`<i class="${i < Math.round(pts/10) ? 'on':''}"></i>`).join('');
+  $('#meterVal').innerHTML = `${pts} PTS<small>${tier.name}</small>`;
+  meter.querySelector('.meter-label').textContent = gm.done ? 'FINAL VERDICT' : 'VERDICT IF SOLVED';
+
+  // Exhibits
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let html='';
+  deck.forEach((k,i)=>{
+    const c=CLUE[k];
+    if(i<shown){
+      const v=G.ans.v[k];
+      const isNew = !initial && i>G.lastShown;
+      let pctHtml='';
+      if(c.pct){ const p=percentile(k,v); if(p!=null){ const on=Math.max(1,Math.round(p/10)); pctHtml=`<div class="ex-pct"><span class="bar">${Array.from({length:10},(_,j)=>`<i class="${j<on?'on':''}"></i>`).join('')}</span>${ordinal(p)} PCTL</div>`; } }
+      html+=`<div class="ex ${c.band}${c.wide?' wide':''}${isNew?' new':''}" style="${isNew?`animation-delay:${(i-G.lastShown-1)*.12}s`:''}">
+        <div class="ex-top"><span>EXHIBIT ${letters[i]}</span><span class="ex-tag">${BAND_NAME[c.band]}</span></div>
+        <div class="ex-top" style="margin-top:2px;color:var(--foam);letter-spacing:.08em;">${c.label}</div>
+        <div class="ex-val${c.sm?' sm':''}">${esc(c.fmt(v))}</div>${pctHtml}</div>`;
+    }
+  });
+  const sealed = deck.length - shown;
+  if(sealed>0) html += `<div class="ex sealed${(shown%2===0)?' wide':''}">🔒 ${sealed} EXHIBIT${sealed>1?'S':''} SEALED</div>`;
+  $('#exhibits').innerHTML = html;
+  $('#exCount').textContent = `${shown} / ${deck.length} UNSEALED`;
+  G.lastShown = shown-1;
+
+  // Pips
+  $('#pips').innerHTML = Array.from({length:MAX_GUESSES},(_,i)=>{
+    let cls=''; if(i<gm.g.length) cls = (gm.won && i===gm.g.length-1) ? 'win':'used';
+    return `<i class="${cls}"></i>`;
+  }).join('');
+  $('#btnPeek').disabled = gm.done || shown>=deck.length;
+
+  // Log
+  renderLog();
+  $('#playArea').classList.toggle('hidden', gm.done);
+  renderVerdict();
+}
+function ordinal(n){const s=['TH','ST','ND','RD'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0]);}
+
+function compare(guess, ans){
+  const d = guess.slug===ans.slug ? 0 : haversine(guess, ans);
+  const arrow = d===0 ? '🎯' : bearingArrow(guess, ans);
+  const dl = (ans.v.lsat50??0) - (guess.v.lsat50??0);
+  const db = (ans.v.big??0) - (guess.v.big??0);
+  return {
+    correct: guess.slug===ans.slug,
+    dist:{txt: d===0?'0 MI':fmtInt(d)+' MI', arr:arrow, cls: d===0?'hit': d<300?'near':'far'},
+    lsat:{txt: guess.v.lsat50??'—', arr: dl>0?'▲':dl<0?'▼':'=', cls: dl===0?'hit': Math.abs(dl)<=2?'near':'far'},
+    big:{txt: guess.v.big!=null?fmtPct(guess.v.big):'—', arr: Math.abs(db)<1.5?'=':db>0?'▲':'▼', cls: Math.abs(db)<1.5?'hit': Math.abs(db)<=6?'near':'far'},
+    sameRegion: guess.region===ans.region, d
+  };
+}
+
+function renderLog(){
+  const gm=G.game;
+  $('#logLabel').classList.toggle('hidden', !gm.g.length);
+  if(!gm.g.length){ $('#log').innerHTML=''; return; }
+  let html = `<div class="log-head"><span>SCHOOL</span><span>DISTANCE</span><span>LSAT</span><span>BIGLAW</span></div>`;
+  gm.g.slice().reverse().forEach(slug=>{
+    const s=BY_SLUG[slug]; if(!s) return;
+    const c=compare(s,G.ans);
+    const nameCls = c.correct?'hit':c.sameRegion?'near':'far';
+    html += `<div class="log-row">
+      <div class="tile name ${nameCls}">${esc(shortName(s.name))}</div>
+      <div class="tile ${c.dist.cls}">${c.dist.txt}<span class="arr">${c.dist.arr}</span></div>
+      <div class="tile ${c.lsat.cls}">${c.lsat.txt}<span class="arr">${c.lsat.arr}</span></div>
+      <div class="tile ${c.big.cls}">${c.big.txt}<span class="arr">${c.big.arr}</span></div></div>`;
+  });
+  $('#log').innerHTML = html;
+}
+function shortName(n){ return n.replace(/ (School|College) of Law$/,'').replace(/ Law School$/,' Law').replace(/^University of /,'U. of '); }
+
+function submitGuess(slug){
+  const gm=G.game; if(gm.done) return;
+  const s=BY_SLUG[slug]; if(!s) return;
+  if(gm.g.includes(slug)){ toast('ALREADY FILED'); return; }
+  gm.g.push(slug);
+  const correct = slug===G.ans.slug;
+  if(correct){ gm.won=true; gm.done=true; gm.pts=Math.max(10, 100-10*(gm.g.length-1)-5*gm.p); }
+  else if(gm.g.length>=MAX_GUESSES){ gm.done=true; gm.won=false; gm.pts=0; }
+  save();
+  $('#guessInput').value=''; closeAC();
+  renderDaily(false);
+  if(!correct && !gm.done){ const box=$('.guess-box'); box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); }
+  if(gm.done){
+    track(gm.won?'docket_win':'docket_loss',{case:G.n, guesses:gm.g.length, peeks:gm.p, points:gm.pts, archive:G.isArchive});
+    setTimeout(()=>$('#verdict').scrollIntoView({behavior:'smooth',block:'center'}),200);
+  }
+}
+
+function peek(){
+  const gm=G.game; if(gm.done || revealedCount()>=G.deck.length) return;
+  gm.p++; save(); renderDaily(false); track('docket_peek',{case:G.n});
+}
+
+/* Verdict + share */
+function renderVerdict(){
+  const gm=G.game, el=$('#verdict');
+  if(!gm.done){ el.innerHTML=''; return; }
+  const tier = tierFor(gm.pts), a=G.ans;
+  el.innerHTML = `<div class="verdict${tier.min===100?' gold':''}" style="--tierc:${tier.c}">
+    <div class="stamp">${tier.name}</div>
+    <div class="v-pts">${gm.won?`SOLVED IN <b>${gm.g.length}</b> ${gm.g.length===1?'GUESS':'GUESSES'} · <b>${gm.pts}</b> PTS`:'CASE DISMISSED. BETTER LUCK TOMORROW.'}</div>
+    <div class="v-answer">THE SCHOOL WAS</div>
+    <div class="v-name">${esc(a.name)}</div>
+    <div class="v-city">${esc(a.city.toUpperCase())}${a.rank?` · U.S. NEWS #${a.rank}`:''}</div>
+    <div class="v-actions">
+      <button class="btn gold" id="btnShare">SHARE RESULT</button>
+      <a class="btn ghost" style="display:inline-flex;align-items:center;" href="/schools/${a.slug}/" id="btnProfile">FULL PROFILE →</a>
+    </div>
+    ${G.isArchive?'':`<div class="v-next">NEXT CASE IN <b id="countdown">--:--:--</b></div>`}
+    <div class="v-learn">${funFact(a)} <a href="/schools/${a.slug}/">See all of ${esc(a.name)}’s outcomes on Atlas Legis.</a> Or keep playing: <a href="#" id="goHL">Higher / Lower</a>.</div>
+  </div>`;
+  $('#btnShare').onclick = share;
+  $('#btnProfile').addEventListener('click',()=>track('docket_profile_click',{school:a.slug}));
+  $('#goHL').onclick = e => { e.preventDefault(); setMode('hl'); };
+  tickCountdown();
+}
+
+function funFact(a){
+  const v=a.v, facts=[];
+  if(v.big!=null && v.fed!=null) facts.push(`${fmtPct(v.big)} of its 2024 grads went to BigLaw and ${fmtPct(v.fed)} to federal clerkships.`);
+  if(v.bar!=null && v.barDiff!=null) facts.push(`Its first-time bar pass rate was ${fmtPct(v.bar)}, ${fmtSigned(v.barDiff)} pts vs. its state average.`);
+  if(v.grant50!=null && v.tuition!=null) facts.push(`Resident tuition is ${fmtMoney(v.tuition)}; the median scholarship is ${fmtMoney(v.grant50)}.`);
+  return facts.length ? facts[G.n % facts.length] : '';
+}
+
+function shareText(){
+  const gm=G.game, tier=tierFor(gm.pts);
+  const squares = gm.g.map(slug=>{ const s=BY_SLUG[slug]; if(slug===G.ans.slug) return '🟩'; const c=compare(s,G.ans); return (c.sameRegion||c.d<300)?'🟨':'🟥'; }).join('');
+  const shown = gm.won ? Math.min(G.deck.length, START_CLUES + CLUES_PER_MISS*(gm.g.length-1) + gm.p) : G.deck.length;
+  return `Atlas Legis DOCKET #${String(G.n).padStart(3,'0')}\n${tier.emoji} ${tier.name} · ${gm.pts} pts\n${squares}${gm.p?` 🔍×${gm.p}`:''}\n📁 ${gm.won?shown:'all'} exhibits\natlaslegis.com/docket`;
+}
+async function share(){
+  const text = shareText();
+  track('docket_share',{case:G.n, points:G.game.pts});
+  if(navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)){
+    try{ await navigator.share({text}); return; }catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  try{ await navigator.clipboard.writeText(text); toast('COPIED TO CLIPBOARD'); }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); toast('COPIED TO CLIPBOARD');}catch(_){} ta.remove(); }
+}
+
+function tickCountdown(){
+  const el=document.getElementById('countdown'); if(!el) return;
+  const now=new Date(), next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  let s=Math.max(0,Math.floor((next-now)/1000));
+  const h=String(Math.floor(s/3600)).padStart(2,'0'); s%=3600;
+  el.textContent = `${h}:${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+}
+setInterval(()=>{ tickCountdown(); if(G && !G.isArchive && todayN()!==G.n && mode==='daily'){ startCase(todayN()); } },1000);
+
+/* ═════════════ AUTOCOMPLETE ═════════════ */
+const ALIASES = {
+  'nyu-school-of-law':'nyu new york university',
+  'university-of-virginia-school-of-law':'uva virginia','penn-carey-law':'penn upenn university of pennsylvania',
+  'university-of-chicago-law-school':'uchicago chicago','georgetown-university-law-center':'gulc georgetown',
+  'university-of-michigan-law-school':'umich michigan','uc-berkeley-school-of-law':'berkeley cal boalt',
+  'ucla-school-of-law':'ucla','usc-gould-school-of-law':'usc southern california','university-of-texas-school-of-law':'ut texas austin',
+  'vanderbilt-university-law-school':'vandy vanderbilt','washington-university-in-st-louis-school-of-law':'washu wustl',
+  'university-of-north-carolina-school-of-law':'unc carolina','university-of-notre-dame-law-school':'nd notre dame',
+  'boston-university-school-of-law':'bu','boston-college-law-school':'bc','george-washington-university-law-school':'gw gwu',
+  'george-mason-antonin-scalia-law-school':'gmu scalia','university-of-georgia-school-of-law':'uga georgia',
+  'byu-j-reuben-clark-law-school':'byu brigham young','ohio-state-university-moritz-college-of-law':'osu ohio state',
+  'university-of-florida-levin-college-of-law':'uf florida','florida-state-university-college-of-law':'fsu',
+  'arizona-state-sandra-day-oconnor-college-of-law':'asu arizona state','university-of-illinois-college-of-law':'uiuc illinois',
+  'university-of-minnesota-law-school':'umn minnesota','university-of-wisconsin-law-school':'uw wisconsin',
+  'university-of-washington-school-of-law':'uw udub washington','uc-irvine-school-of-law':'uci irvine','uc-davis-school-of-law':'ucd davis',
+  'william-mary-law-school':'w&m william and mary','washington-and-lee-university-school-of-law':'w&l wlu',
+  'smu-dedman-school-of-law':'smu southern methodist','texas-a-m-university-school-of-law':'tamu texas a&m',
+  'unlv-william-s-boyd-school-of-law':'unlv','lsu-paul-m-hebert-law-center':'lsu louisiana state',
+  'uc-college-of-the-law-san-francisco':'hastings uc law sf','cuny-school-of-law':'cuny',
+  'university-of-illinois-chicago-school-of-law':'uic john marshall','cardozo-school-of-law':'cardozo yeshiva',
+  'northwestern-pritzker-school-of-law':'nu northwestern'
+};
+const norm = s => s.toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+let SEARCH=[];
+function buildSearch(){
+  SEARCH = SCHOOLS.map(s=>{
+    const extra = ALIASES[s.slug] || '';
+    const words = norm(s.name+' '+s.city+' '+extra).split(' ');
+    return {s, words, nameN:norm(s.name), alias:norm(extra)};
+  });
+}
+function searchSchools(q){
+  const qn=norm(q); if(!qn) return [];
+  const toks=qn.split(' ');
+  const out=[];
+  for(const it of SEARCH){
+    if(!toks.every(t=>it.words.some(w=>w.startsWith(t)))) continue;
+    let score=0;
+    if(it.nameN.startsWith(qn)) score+=5;
+    if(it.alias.split(' ').includes(qn)) score+=8;
+    if(it.nameN.includes(qn)) score+=2;
+    score -= it.s.name.length/200;
+    out.push({s:it.s,score});
+  }
+  return out.sort((a,b)=>b.score-a.score).slice(0,8).map(o=>o.s);
+}
+let acItems=[], acIdx=-1;
+function openAC(){
+  const q=$('#guessInput').value; const ac=$('#ac');
+  if(!q.trim()){ closeAC(); return; }
+  const guessed = new Set(G?G.game.g:[]);
+  acItems = searchSchools(q).filter(s=>!guessed.has(s.slug));
+  acIdx = acItems.length?0:-1;
+  ac.innerHTML = acItems.length
+    ? acItems.map((s,i)=>`<div class="ac-item${i===acIdx?' hl':''}" role="option" data-slug="${s.slug}"><span>${esc(s.name)}</span><small>${esc(s.city)}</small></div>`).join('')
+    : `<div class="ac-empty">NO MATCHING SCHOOL</div>`;
+  ac.classList.add('open');
+}
+function closeAC(){ $('#ac').classList.remove('open'); acIdx=-1; }
+function hlAC(){ document.querySelectorAll('.ac-item').forEach((el,i)=>el.classList.toggle('hl',i===acIdx)); const el=document.querySelectorAll('.ac-item')[acIdx]; if(el) el.scrollIntoView({block:'nearest'}); }
+
+/* ═════════════ HIGHER / LOWER ═════════════ */
+const HL_METRICS = [
+  {k:'big', label:'BIGLAW PLACEMENT', fmt:fmtPct},
+  {k:'fed', label:'FEDERAL CLERKSHIP RATE', fmt:fmtPct},
+  {k:'bar', label:'FIRST-TIME BAR PASS RATE', fmt:fmtPct},
+  {k:'lsat50', label:'MEDIAN LSAT', fmt:v=>String(v)},
+  {k:'gpa50', label:'MEDIAN GPA', fmt:v=>v.toFixed(2)},
+  {k:'accept', label:'ACCEPTANCE RATE', fmt:fmtPct},
+  {k:'tuition', label:'RESIDENT TUITION', fmt:fmtMoney},
+  {k:'grant50', label:'MEDIAN SCHOLARSHIP', fmt:fmtMoney},
+  {k:'classSize', label:'1L CLASS SIZE', fmt:fmtInt},
+  {k:'pi', label:'PUBLIC INTEREST PLACEMENT', fmt:fmtPct}
+];
+let HL = null;
+const rnd = arr => arr[Math.floor(Math.random()*arr.length)];
+function hlPick(exclude, metric, notVal){
+  const cands = SCHOOLS.filter(s=>s.slug!==exclude && s.v[metric.k]!=null && (notVal==null || s.v[metric.k]!==notVal));
+  return rnd(cands);
+}
+function hlNewRound(keepA){
+  // The previous right-hand school carries over as the new left-hand school, so the metric changes each round.
+  for(let tries=0; tries<60; tries++){
+    const metric = rnd(HL_METRICS.filter(m=>!HL.metric || m.k!==HL.metric.k));
+    const a = (keepA && tries<40) ? keepA : hlPick(null, metric);
+    if(!a || a.v[metric.k]==null) continue;
+    const b = hlPick(a.slug, metric, a.v[metric.k]);
+    if(!b) continue;
+    HL.a=a; HL.b=b; HL.metric=metric; HL.locked=false;
+    renderHL(); return;
+  }
+}
+function startHL(){ HL={streak:0}; $('#hlOver').innerHTML=''; hlNewRound(null); track('docket_hl_start'); }
+function renderHL(result){
+  const {a,b,metric}=HL;
+  $('#hlStreak').textContent=HL.streak; $('#hlBest').textContent=STORE.hlBest||0;
+  $('#hlMetric').textContent=metric.label;
+  const revealed = !!result;
+  $('#hlBoard').innerHTML = `
+    <div class="hl-card"><div><div class="nm">${esc(a.name)}</div><div class="ct">${esc(a.city.toUpperCase())}</div></div>
+      <div class="val">${metric.fmt(a.v[metric.k])}</div></div>
+    <div class="hl-vs">VS</div>
+    <div class="hl-card ${revealed?(result==='ok'?'right':'wrong'):''}">
+      ${revealed?`<div class="ruling ${result}">${result==='ok'?'SUSTAINED':'OVERRULED'}</div>`:''}
+      <div><div class="nm">${esc(b.name)}</div><div class="ct">${esc(b.city.toUpperCase())}</div></div>
+      <div class="val ${revealed?'':'hidden'}" id="hlBVal">${revealed?metric.fmt(b.v[metric.k]):'???'}</div>
+      ${revealed?'':`<div class="hl-btns"><button class="btn" data-hl="hi">▲ HIGHER</button><button class="btn ghost" data-hl="lo">▼ LOWER</button></div>`}
+    </div>`;
+  document.querySelectorAll('[data-hl]').forEach(btn=>btn.onclick=()=>hlGuess(btn.dataset.hl));
+}
+function hlGuess(dir){
+  if(HL.locked) return; HL.locked=true;
+  const av=HL.a.v[HL.metric.k], bv=HL.b.v[HL.metric.k];
+  const ok = bv===av || (dir==='hi' ? bv>av : bv<av);
+  if(ok){
+    HL.streak++;
+    if(HL.streak>(STORE.hlBest||0)){ STORE.hlBest=HL.streak; save(); }
+    renderHL('ok');
+    setTimeout(()=>hlNewRound(HL.b), 1250);
+  } else {
+    renderHL('no');
+    track('docket_hl_end',{streak:HL.streak});
+    $('#hlOver').innerHTML = `<div class="verdict" style="--tierc:var(--pink);margin-top:16px;">
+      <div class="stamp">OBJECTION</div>
+      <div class="v-pts">FINAL STREAK <b>${HL.streak}</b> · BEST <b>${STORE.hlBest||0}</b></div>
+      <div class="v-actions"><button class="btn" id="hlRetry">NEW TRIAL</button><button class="btn gold" id="hlShare">SHARE</button></div></div>`;
+    $('#hlRetry').onclick=startHL;
+    $('#hlShare').onclick=async()=>{
+      const text=`Atlas Legis DOCKET · Higher/Lower\n⚖️ ${HL.streak} in a row${HL.streak>=(STORE.hlBest||0)&&HL.streak>0?' (personal best)':''}\nCan you beat it? atlaslegis.com/docket/#higher-lower`;
+      track('docket_hl_share',{streak:HL.streak});
+      try{ await navigator.clipboard.writeText(text); toast('COPIED TO CLIPBOARD'); }catch(e){ toast('COPY FAILED'); }
+    };
+  }
+}
+
+/* ═════════════ ARCHIVE ═════════════ */
+function renderArchive(){
+  const t=todayN(); let html='';
+  for(let n=t;n>=1;n--){
+    const gm=STORE.games[n];
+    const cls = gm&&gm.done ? (gm.won?'won':'lost') : '';
+    const sub = gm&&gm.done ? (gm.won?gm.pts+' PTS':'LOST') : (gm&&gm.g.length?'IN PROGRESS':(n===t?'TODAY':'OPEN'));
+    html+=`<a class="arch-cell ${cls}${n===t?' today':''}" href="/docket/?case=${n}" data-case="${n}">#${n}<small>${sub}</small></a>`;
+  }
+  $('#archGrid').innerHTML=html;
+  document.querySelectorAll('[data-case]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const n=+a.dataset.case; history.pushState(null,'',n===t?'/docket/':'/docket/?case='+n); setMode('daily'); startCase(n); window.scrollTo({top:0}); });
+}
+
+/* ═════════════ STATS ═════════════ */
+function renderStats(){
+  const live = Object.entries(STORE.games).filter(([,g])=>g.live && g.done);
+  const played=live.length, wins=live.filter(([,g])=>g.won).length;
+  const t=todayN(); let streak=0, start = STORE.games[t]&&STORE.games[t].done ? t : t-1;
+  for(let n=start; n>=1; n--){ const g=STORE.games[n]; if(g&&g.live&&g.won) streak++; else break; }
+  let best=0, run=0; const nums=live.map(([n])=>+n).sort((a,b)=>a-b); let prev=null;
+  for(const n of nums){ const g=STORE.games[n]; if(g.won && prev!==null && n===prev+1 && run>0) run++; else run = g.won?1:0; best=Math.max(best,run); prev=n; }
+  $('#statsGrid').innerHTML = [[played,'PLAYED'],[played?Math.round(100*wins/played)+'%':'—','WIN %'],[streak,'STREAK'],[best,'BEST']].map(([v,l])=>`<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('');
+  const counts = TIERS.map(tr=>live.filter(([,g])=>tierFor(g.pts)===tr).length);
+  const max = Math.max(1,...counts);
+  $('#statsDist').innerHTML = TIERS.map((tr,i)=>`<div class="dist-row" style="--c:${tr.c}"><span style="color:${tr.c}">${tr.name}</span><div class="b" style="width:${Math.max(8,100*counts[i]/max)}%">${counts[i]}</div></div>`).join('');
+}
+
+/* ═════════════ MODES / MODALS ═════════════ */
+let mode='daily';
+function setMode(m){
+  mode=m;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.mode===m));
+  $('#viewDaily').classList.toggle('hidden',m!=='daily');
+  $('#viewHL').classList.toggle('hidden',m!=='hl');
+  $('#viewArchive').classList.toggle('hidden',m!=='archive');
+  if(m==='hl'){ if(!HL) startHL(); if(location.hash!=='#higher-lower') history.replaceState(null,'',location.pathname+location.search+'#higher-lower'); }
+  else if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  if(m==='archive') renderArchive();
+}
+function openModal(id){ if(id==='mStats') renderStats(); $('#'+id).classList.add('open'); }
+function closeModals(){ document.querySelectorAll('.modal-bg').forEach(m=>m.classList.remove('open')); }
+
+function wire(){
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.mode));
+  $('#btnHelp').onclick=()=>openModal('mHelp');
+  $('#btnStats').onclick=()=>openModal('mStats');
+  document.querySelectorAll('.modal-bg').forEach(bg=>bg.addEventListener('click',e=>{ if(e.target===bg || e.target.hasAttribute('data-close')) closeModals(); }));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModals(); });
+  $('#tierList').innerHTML = TIERS.map(t=>`<div style="--c:${t.c}">${t.emoji} ${t.name}<span>${t.min===100?'100 PTS':t.min===0?'NOT SOLVED':t.min===1?'10–35 PTS':t.min+'+ PTS'}</span></div>`).join('');
+  const inp=$('#guessInput');
+  inp.addEventListener('input',openAC);
+  inp.addEventListener('focus',()=>{ if(inp.value) openAC(); });
+  inp.addEventListener('keydown',e=>{
+    const open=$('#ac').classList.contains('open');
+    if(e.key==='ArrowDown'&&open){ e.preventDefault(); acIdx=Math.min(acItems.length-1,acIdx+1); hlAC(); }
+    else if(e.key==='ArrowUp'&&open){ e.preventDefault(); acIdx=Math.max(0,acIdx-1); hlAC(); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(open && acItems[acIdx]) submitGuess(acItems[acIdx].slug); }
+    else if(e.key==='Escape') closeAC();
+  });
+  $('#ac').addEventListener('mousedown',e=>{ const it=e.target.closest('.ac-item'); if(it){ e.preventDefault(); submitGuess(it.dataset.slug); } });
+  document.addEventListener('click',e=>{ if(!e.target.closest('.guess-box')) closeAC(); });
+  $('#btnGuess').onclick=()=>{ if(acItems[acIdx] && $('#ac').classList.contains('open')) submitGuess(acItems[acIdx].slug); else { const r=searchSchools(inp.value); if(r.length===1) submitGuess(r[0].slug); else { openAC(); inp.focus(); } } };
+  $('#btnPeek').onclick=peek;
+  window.addEventListener('popstate',()=>{ const n=+new URLSearchParams(location.search).get('case')||todayN(); setMode('daily'); startCase(n); });
+}
+
+/* ═════════════ BOOT ═════════════ */
+async function boot(){
+  try{
+    const [master, hist] = await Promise.all([
+      fetch('/data/master.json').then(r=>r.json()),
+      fetch('/data/admissions_history.json').then(r=>r.json()).catch(()=>({}))
+    ]);
+    const raw = Array.isArray(master.schools) ? master.schools : Object.values(master.schools||master);
+    SCHOOLS = raw.filter(s=>s && s.slug && s.lat!=null && s.lng!=null && s.city).map(s=>enrich(s,hist));
+    SCHOOLS.forEach(s=>BY_SLUG[s.slug]=s);
+    buildPercentiles(); buildSearch();
+    // Answer pool: only schools with enough data for a fair case
+    const core = ['lsat50','gpa50','accept','big','fed','bar','grads','topState','grant50'];
+    const eligible = SCHOOLS.filter(s=>core.every(k=>s.v[k]!=null)).map(s=>s.slug).sort();
+    POOL = shuffle(eligible, mulberry32(hashStr(POOL_SEED)));
+  }catch(err){
+    $('#boot').textContent='COULD NOT LOAD CASE FILES. PLEASE REFRESH.'; console.error(err); return;
+  }
+  $('#boot').classList.add('hidden');
+  $('#viewDaily').classList.remove('hidden');
+  wire();
+  const n = +new URLSearchParams(location.search).get('case') || todayN();
+  startCase(n);
+  if(location.hash==='#higher-lower') setMode('hl');
+  if(!STORE.seenHelp){ openModal('mHelp'); STORE.seenHelp=true; save(); }
+}
+boot();
+})();
+</script>
+</body>
+</html>

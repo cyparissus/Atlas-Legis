@@ -16,6 +16,7 @@ const ICONS = {
   finder: '<path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/>',
   estimator: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/>',
   debtPlanner: '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/>',
+  docket: '<path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/>',
   methodology: '<circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/>',
   sources: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
   contact: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/>',
@@ -651,6 +652,7 @@ ${d.gtagBlock}${d.headBlock}
     <a class="sb-link" href="https://atlaslegis.com/finder/">${svg('finder')}School Finder</a>
     <a class="sb-link" href="https://atlaslegis.com/scholarship-estimator/">${svg('estimator')}Scholarship Estimator</a>
     <a class="sb-link" href="https://atlaslegis.com/debt-planner/">${svg('debtPlanner')}Debt Planner</a>
+    <a class="sb-link" href="https://atlaslegis.com/docket/">${svg('docket')}Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
   </div>
   <div class="sb-spacer"></div>
   <div class="sb-foot">
