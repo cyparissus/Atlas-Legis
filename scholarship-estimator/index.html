@@ -1,46 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS"></script>
+  <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "G-LWMH5ER9YS");
+    (function (h) {
+      if (h !== 'atlaslegis.com' && h !== 'www.atlaslegis.com') { window.AL_ANALYTICS_OFF = true; return; }
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      var cfg = {};
+      if (location.pathname.indexOf('/debt-planner') === 0) cfg.page_location = location.origin + location.pathname;
+      gtag('config', 'G-LWMH5ER9YS', cfg);
+    })(location.hostname);
+    function alTrack(name, params) {
+      try {
+        if (window.AL_ANALYTICS_OFF) { console.info('[analytics off] ' + name, params || {}); return; }
+        gtag('event', name, params || {});
+      } catch (e) {}
+    }
+    // Declarative tracking: <a data-al-event="name" data-al-params='{"k":"v"}'>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-al-event]') : null;
+      if (!el) return;
+      var p = {};
+      try { p = JSON.parse(el.getAttribute('data-al-params') || '{}'); } catch (x) {}
+      alTrack(el.getAttribute('data-al-event'), p);
+    }, true);
   </script>
+  <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <title>Scholarship Estimator — Atlas Legis</title>
-  <meta name="description" content="Estimate merit scholarship amounts at ABA-accredited law schools based on your LSAT and GPA, using historical ABA 509 disclosure data.">
+  <title>Law School Scholarship Estimator — Merit Aid by LSAT &amp; GPA | Atlas Legis</title>
+  <meta name="description" content="Estimate merit scholarships at 197 ABA-accredited law schools from your LSAT and GPA, using each school's official ABA 509 grant data. Free, no account.">
+  <link rel="canonical" href="https://atlaslegis.com/scholarship-estimator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Atlas Legis" />
+  <meta property="og:title" content="Law School Scholarship Estimator — Merit Aid by LSAT &amp; GPA" />
+  <meta property="og:description" content="Estimate merit scholarships at 197 ABA-accredited law schools from your LSAT and GPA, using each school's official ABA 509 grant data." />
+  <meta property="og:url" content="https://atlaslegis.com/scholarship-estimator/" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Law School Scholarship Estimator",
+    "url": "https://atlaslegis.com/scholarship-estimator/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "description": "Estimates merit scholarship amounts at ABA-accredited law schools from an applicant's LSAT and GPA, using each school's ABA Standard 509 grant percentiles.",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "Atlas Legis", "url": "https://atlaslegis.com/" }
+  }, {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://atlaslegis.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Scholarship Estimator", "item": "https://atlaslegis.com/scholarship-estimator/" }
+    ]
+  }]
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --em:       #1a7a50;
-      --em-deep:  #0f5132;
-      --em-mid:   #22a86a;
-      --em-pale:  #d1ece0;
-      --ink:      #0e2018;
-      --ink-soft: #2d4a38;
-      --muted:    #6b8c78;
-      --soft:     #f0f7f3;
-      --border:   rgba(26,122,80,0.12);
-      --shadow:   rgba(14,32,24,0.08);
-      --green:    #16a34a;
-      --yellow:   #ca8a04;
-      --red:      #dc2626;
+      --em:        #1a7a50;
+      --em-deep:   #0f5132;
+      --em-mid:    #22a86a;
+      --em-pale:   #d7ecdf;
+      --ink:       #141d18;
+      --ink-soft:  #3c4f44;
+      --muted:     #6f8478;
+      --paper:     #faf9f4;
+      --line:      rgba(20,29,24,0.86);
+      --line-soft: rgba(20,29,24,0.14);
+      --dark:      #0d1310;
+      --dark-line: rgba(247,246,238,0.14);
+      --dark-text: #f4f2e6;
+      --dark-muted:rgba(244,242,230,0.56);
+      --down:      #a23b2a;
+      --amber:     #9a6a0a;
+      --serif: 'Source Serif 4', Georgia, serif;
+      --display: 'Fraunces', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
     }
 
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: #f5f8f6;
-      min-height: 100vh;
-      color: var(--ink);
-    }
+    body { font-family: var(--sans); background: var(--paper); min-height: 100vh; color: var(--ink); }
 
     /* ── Global sidebar (site-wide) ── */
     .al-mobile-topbar { display: none; position: sticky; top: 0; z-index: 250; background: #ffffff; border-bottom: 1px solid #e2e8f0; align-items: center; gap: 10px; padding: 10px 14px; }
@@ -78,443 +129,262 @@
       .al-shell { margin-left: 0; }
     }
 
-    /* ── Hero ── */
-    .hero {
-      background:
-        radial-gradient(ellipse at 18% 50%, rgba(34,168,106,0.15) 0%, transparent 55%),
-        radial-gradient(ellipse at 82% 15%, rgba(15,81,50,0.10) 0%, transparent 50%),
-        linear-gradient(155deg, #e8f3ed 0%, #daeae2 60%, #e4efe9 100%);
-      padding: 72px 24px 80px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-inner { max-width: 740px; margin: 0 auto; }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--em); font-weight: 600; margin-bottom: 22px;
-    }
-    .hero-eyebrow::before {
-      content: ''; display: block; width: 22px; height: 1.5px;
-      background: var(--em); border-radius: 2px;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 700; color: var(--em-deep);
-      line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 24px;
-    }
-    .hero h1 em { font-style: italic; color: var(--em); }
-    .hero-lead {
-      font-size: 1.08rem; color: var(--ink-soft);
-      line-height: 1.75; font-weight: 300; max-width: 580px;
-    }
+    /* ══ Estimator — medians/sources design language: paper, hairlines, sharp corners ══ */
+    .eyebrow { font-family: var(--sans); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+
+    /* ── Dark band: heading + the three inputs ── */
+    .band { position: relative; background: var(--dark); overflow: hidden; isolation: isolate; }
+    .band::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 760px 420px at 50% -10%, rgba(34,168,106,0.24) 0%, transparent 62%), radial-gradient(ellipse 480px 480px at 96% 110%, rgba(34,168,106,0.08) 0%, transparent 60%); }
+    .band::after { content: ''; position: absolute; inset: 0; opacity: .3; mix-blend-mode: overlay; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .band-inner { position: relative; z-index: 1; max-width: 1104px; margin: 0 auto; padding: 44px 32px 40px; }
+    .band-eyebrow { color: var(--dark-muted); margin-bottom: 14px; }
+    .band h1 { font-family: var(--display); font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 600; color: var(--dark-text); line-height: 1.12; letter-spacing: -.01em; }
+    .band h1 em { font-style: italic; color: var(--em-mid); }
+
+    .inputs { display: grid; grid-template-columns: 1fr 1fr 1.15fr; border-top: 1px solid var(--dark-line); border-left: 1px solid var(--dark-line); margin-top: 28px; }
+    .in-cell { border-right: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); padding: 16px 20px 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .in-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--dark-muted); }
+    .in-label span { letter-spacing: .02em; text-transform: none; font-weight: 500; opacity: .75; }
+
+    .stepper { display: flex; align-items: center; gap: 6px; }
+    .stepper-btn { flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--dark-line); color: var(--dark-text); font: 400 1.35rem/1 var(--sans); cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; transition: background .14s, border-color .14s; }
+    .stepper-btn:hover { background: rgba(244,242,230,0.08); border-color: rgba(244,242,230,0.3); }
+    .stepper-btn:active { background: rgba(34,168,106,0.22); }
+    .stepper-input { flex: 1; min-width: 0; width: 100%; background: transparent; border: none; border-bottom: 1px solid transparent; color: var(--dark-text); font: 500 2.5rem/1 var(--serif); text-align: center; font-variant-numeric: tabular-nums; padding: 0 0 2px; outline: none; -moz-appearance: textfield; transition: border-color .15s; }
+    .stepper-input:hover { border-bottom-color: var(--dark-line); }
+    .stepper-input:focus { border-bottom-color: var(--em-mid); }
+    .stepper-input::-webkit-outer-spin-button, .stepper-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+    .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--dark-line); }
+    .seg button { font: 500 .88rem/1.2 var(--sans); color: var(--dark-muted); background: transparent; border: none; padding: 13px 8px; cursor: pointer; transition: background .14s, color .14s; }
+    .seg button + button { border-left: 1px solid var(--dark-line); }
+    .seg button:hover { color: var(--dark-text); }
+    .seg button[aria-pressed="true"] { background: var(--paper); color: var(--dark); }
+    .in-note { font-size: .74rem; color: var(--dark-muted); line-height: 1.4; }
+
+    .focus-note { display: none; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin-top: 18px; padding: 11px 16px; border: 1px solid rgba(34,168,106,0.45); background: rgba(34,168,106,0.1); font-family: var(--serif); font-size: .95rem; color: var(--dark-text); }
+    .focus-note.on { display: flex; }
+    .focus-note strong { font-weight: 600; }
+    .focus-note button { margin-left: auto; font: 500 .8rem var(--sans); color: var(--em-mid); background: none; border: none; cursor: pointer; padding: 2px 0; border-bottom: 1px solid rgba(34,168,106,0.4); }
+    .focus-note button:hover { border-color: var(--em-mid); }
+
+    /* ── Sticky mini bar (appears once the band scrolls away) ── */
+    .mini { position: fixed; top: 0; left: 252px; right: 0; z-index: 200; background: rgba(13,19,16,0.97); border-bottom: 1px solid var(--dark-line); transform: translateY(-100%); transition: transform .2s ease; backdrop-filter: blur(6px); }
+    .mini.on { transform: translateY(0); }
+    .mini-inner { max-width: 1104px; margin: 0 auto; padding: 8px 32px; display: flex; align-items: center; gap: 18px; height: 56px; }
+    .mini-lbl { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--dark-muted); }
+    .mini .stepper { gap: 2px; }
+    .mini .stepper-btn { width: 30px; height: 30px; font-size: 1rem; }
+    .mini .stepper-input { font-size: 1.25rem; width: 64px; flex: none; }
+    .mini-field { display: flex; align-items: center; gap: 8px; }
+    .mini-top { margin-left: auto; font: 500 .78rem var(--sans); color: var(--dark-muted); background: none; border: 1px solid var(--dark-line); padding: 7px 12px; cursor: pointer; }
+    .mini-top:hover { color: var(--dark-text); }
 
     /* ── Main ── */
-    .main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px 100px;
+    .main { max-width: 1104px; margin: 0 auto; padding: 34px 32px 100px; }
+
+    /* Summary strip — doubles as the strength filter */
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .sum-cell { position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; padding: 16px 20px 15px; text-align: left; background: transparent; font: inherit; color: inherit; min-width: 0; }
+    button.sum-cell { cursor: pointer; transition: background .14s; }
+    button.sum-cell:hover { background: rgba(26,122,80,0.05); }
+    button.sum-cell[aria-pressed="true"] { background: var(--em-pale); }
+    button.sum-cell[aria-pressed="true"]::after { content: 'Filtering · click to clear'; position: absolute; top: 16px; right: 16px; font-size: .64rem; letter-spacing: .04em; color: var(--em-deep); font-weight: 600; }
+    .sum-val { font-family: var(--serif); font-size: 2rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; }
+    .sum-val i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .sum-lbl { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; margin-top: 9px; }
+    .sum-desc { font-size: .76rem; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+    /* Toolbar */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 26px 0 0; padding-bottom: 12px; }
+    .search { position: relative; flex: 1; min-width: 220px; max-width: 380px; }
+    .search svg { position: absolute; left: 12px; top: 50%; width: 15px; height: 15px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+    .search input { width: 100%; font: .9rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line-soft); border-radius: 0; padding: 10px 12px 10px 35px; outline: none; transition: border-color .15s; }
+    .search input:focus { border-color: var(--em); }
+    .tb-select { font: .86rem var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line-soft); border-radius: 0; padding: 10px 10px; outline: none; display: none; }
+    .tb-select.tb-region { display: block; }
+    .tb-select:focus { border-color: var(--em); }
+    .tb-select.tb-region.on { border-color: var(--em); background: var(--em-pale); color: var(--em-deep); font-weight: 500; }
+    .region-note { display: none; font-size: .8rem; color: var(--muted); margin: -4px 0 12px; }
+    .region-note.on { display: block; }
+    .region-note strong { color: var(--ink-soft); font-weight: 600; }
+    .region-note button { font: 600 .78rem var(--sans); color: var(--em-deep); background: none; border: none; border-bottom: 1px solid var(--em); cursor: pointer; margin-left: 8px; padding: 0; }
+    .need-toggle { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--ink-soft); cursor: pointer; user-select: none; }
+    .need-toggle input { width: 15px; height: 15px; accent-color: var(--em); cursor: pointer; }
+    .tb-meta { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .tb-meta strong { color: var(--ink); font-weight: 600; }
+    .data-badge { font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--em-deep); border: 1px solid var(--em); padding: 2px 6px; }
+
+    /* Results table */
+    .results { container-type: inline-size; }
+    table.data { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .88rem; color: var(--ink); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    table.data thead th { position: sticky; top: 0; z-index: 2; background: var(--paper); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted); text-align: right; vertical-align: bottom; line-height: 1.35; padding: 13px 10px 11px; border-bottom: 1px solid var(--line); white-space: normal; cursor: pointer; user-select: none; transition: color .14s, top .2s ease; }
+    body.mini-on table.data thead th { top: 56px; }
+    table.data thead th:first-child { text-align: left; }
+    table.data thead th.c-tag { text-align: left; }
+    table.data thead th:hover { color: var(--ink); }
+    table.data thead th.sorted { color: var(--em-deep); }
+    .sort-icon { display: inline-block; width: 10px; margin-left: 2px; opacity: 0; transition: opacity .14s; }
+    th:hover .sort-icon { opacity: .45; }
+    th.sorted .sort-icon { opacity: 1; }
+    table.data td { padding: 12px 10px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; text-align: right; white-space: nowrap; }
+    table.data tbody tr { cursor: pointer; }
+    table.data tbody tr:last-child td { border-bottom: none; }
+    table.data tbody tr:hover td { background: rgba(26,122,80,0.045); }
+    td.school-cell { text-align: left !important; white-space: normal !important; width: 34%; min-width: 240px; }
+    table.data thead th.c-school { text-align: left; }
+    table.data thead th.c-rank { text-align: left; padding-left: 4px; width: 64px; }
+    td.c-rank { text-align: left !important; padding-left: 4px !important; font-size: .82rem; color: var(--ink-soft); }
+    td.c-rank .nr { font-size: .74rem; color: var(--muted); }
+    td.c-rank .rng { font-size: .76rem; }
+    .rank-in { display: none; }
+    .sc { display: flex; align-items: baseline; gap: 12px; }
+    .rank { flex-shrink: 0; width: 22px; text-align: right; font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .rank.top { color: var(--em-deep); font-weight: 700; }
+    .school-link { font-family: var(--serif); font-size: 1rem; color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
+    tr:hover .school-link { color: var(--em-deep); border-color: rgba(15,81,50,0.35); }
+    .pdf-link { font-size: .62rem; font-weight: 600; letter-spacing: .05em; color: var(--muted); text-decoration: none; border: 1px solid var(--line-soft); padding: 0 4px; margin-left: 7px; vertical-align: 2px; transition: color .14s, border-color .14s; }
+    .pdf-link:hover { color: var(--em-deep); border-color: var(--em); }
+    .focus-tag { display: inline-block; font-size: .6rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--em-deep); border: 1px solid var(--em); padding: 0 5px; margin-left: 7px; vertical-align: 2px; }
+    tbody tr.focus-row td { background: var(--em-pale) !important; }
+    tbody tr.focus-row td:first-child { box-shadow: inset 3px 0 0 var(--em); }
+
+    .grant { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; color: var(--ink); }
+    .grant-bar { height: 2px; background: var(--line-soft); margin: 6px 0 0 auto; width: 88px; }
+    .grant-bar i { display: block; height: 100%; background: var(--em); margin-left: auto; }
+    .amount { color: var(--ink-soft); }
+    .zero { color: var(--muted); }
+    .no-data { color: var(--muted); font-size: .8rem; }
+    .need-tag { font-size: .7rem; font-weight: 600; letter-spacing: .03em; color: var(--muted); border: 1px dashed var(--line-soft); padding: 1px 6px; white-space: nowrap; }
+    .capped { border-bottom: 1px dotted var(--muted); cursor: help; }
+
+    td.c-tag { text-align: left; }
+    .tag { display: inline-block; font-size: .72rem; font-weight: 600; padding: 2px 8px; border: 1px solid currentColor; }
+    .tag-strong { color: var(--em); background: rgba(26,122,80,0.07); }
+    .tag-competitive { color: var(--amber); background: rgba(154,106,10,0.07); }
+    .tag-reach { color: var(--down); background: rgba(162,59,42,0.06); }
+    .conf { display: inline-flex; align-items: center; gap: 7px; font-size: .8rem; color: var(--ink-soft); }
+    .conf::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .conf-high { color: var(--em); }
+    .conf-med { color: var(--amber); }
+    .conf-low { color: var(--muted); }
+    .conf span { color: var(--ink-soft); }
+    .conf-sfx { display: none; }
+    .state-cell { text-align: center !important; padding: 44px 16px !important; font-family: var(--serif); color: var(--muted); white-space: normal !important; cursor: default; }
+    .state-cell.error { color: var(--down); }
+    .state-cell code { display: block; margin-top: 8px; font-size: .78rem; }
+    .state-cell button { font: 600 .84rem var(--sans); color: var(--em-deep); background: none; border: none; border-bottom: 1px solid var(--em); cursor: pointer; margin-top: 10px; }
+
+    /* Cards when the results column is narrow */
+    @container (max-width: 900px) {
+      table.data { border-top: none; }
+      table.data thead { display: none; }
+      table.data, table.data tbody { display: block; }
+      table.data tbody tr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; padding: 16px 2px 15px; border-bottom: 1px solid var(--line-soft); }
+      table.data tbody tr:first-child { border-top: 1px solid var(--line); }
+      table.data tbody tr:last-child { border-bottom: 1px solid var(--line); }
+      table.data td { display: block; padding: 0; border: none; text-align: left; background: none !important; white-space: normal; }
+      table.data tbody tr:hover { background: rgba(26,122,80,0.045); }
+      tbody tr.focus-row { background: var(--em-pale); box-shadow: inset 3px 0 0 var(--em); padding-left: 12px; }
+      tbody tr.focus-row td:first-child { box-shadow: none; }
+      td.school-cell { grid-column: 1 / -1; width: auto; }
+      td.c-rank { display: none !important; }
+      .rank-in { display: inline-block; font-family: var(--sans); font-size: .7rem; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--line-soft); padding: 0 5px; margin-right: 8px; vertical-align: 2px; }
+      td.c-grant { grid-column: 1 / -1; display: flex !important; align-items: baseline; gap: 10px; }
+      td.c-grant::after { content: 'per year, estimated'; font-size: .74rem; color: var(--muted); }
+      td.c-grant.no-after::after { content: none; }
+      .grant { font-size: 1.5rem; }
+      .grant-bar { display: none; }
+      td[data-label]::before { content: attr(data-label); display: block; font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 600; color: var(--muted); margin-bottom: 3px; }
+      td.c-strength { grid-column: 1 / 2; }
+      td.c-conf { grid-column: 2 / -1; }
+      td.c-strength::before, td.c-conf::before { display: none !important; }
+      td.c-conf { align-self: center; }
+      td.state-cell { grid-column: 1 / -1; }
+      .tb-select { display: block; }
+      .conf-sfx { display: inline; }
     }
 
-    /* ── Section chrome ── */
-    .section { padding: 56px 0 0; }
-    .section-label {
-      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--em); font-weight: 600; margin-bottom: 10px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.55rem; font-weight: 700; color: var(--ink);
-      line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 20px;
-    }
-    .divider { border: none; border-top: 1px solid var(--border); margin: 56px 0 0; }
+    /* How it works */
+    .how { max-width: 1040px; margin: 84px auto 0; scroll-margin-top: 76px; }
+    .how-title { font-family: var(--serif); font-size: 1.85rem; font-weight: 500; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
+    .how-meta { font-size: .8rem; color: var(--muted); font-weight: 500; }
+    .how-meta a, .note-card a { color: var(--em-deep); text-decoration: none; border-bottom: 1px solid rgba(20,29,24,0.28); }
+    .how-meta a:hover, .note-card a:hover { border-color: var(--em-deep); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 26px; }
+    .step { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 22px 22px; }
+    .step-n { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--em-deep); margin-bottom: 10px; }
+    .step h3 { font-family: var(--serif); font-size: 1.15rem; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+    .step p { font-family: var(--serif); font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
+    .note-card { background: var(--em-pale); border: 1px solid var(--em); padding: 20px 24px; margin-top: 22px; }
+    .note-card p { font-family: var(--serif); font-size: .98rem; color: var(--ink); line-height: 1.55; }
+    .note-card p + p { margin-top: 10px; }
+    .note-card strong { font-weight: 600; }
 
-    /* ── Callout ── */
-    .callout {
-      background: rgba(26,122,80,0.04);
-      border: 1px solid rgba(26,122,80,0.15);
-      border-left: 3px solid var(--em);
-      border-radius: 0 12px 12px 0;
-      padding: 18px 22px;
-      margin-top: 20px;
-    }
-    .callout p {
-      font-size: 0.88rem; color: var(--ink-soft);
-      line-height: 1.72; font-weight: 300; margin: 0;
-    }
-    .callout p + p { margin-top: 10px; }
-    .callout p strong { font-weight: 600; color: var(--ink); }
+    /* Bottom CTA */
+    .bottom-cta { max-width: 1040px; margin: 64px auto 0; background: var(--dark); padding: 48px 36px; text-align: center; position: relative; overflow: hidden; isolation: isolate; }
+    .bottom-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 520px 340px at 50% 0%, rgba(34,168,106,0.22) 0%, transparent 65%); pointer-events: none; z-index: -1; }
+    .bottom-cta .eyebrow { color: var(--dark-muted); margin-bottom: 14px; }
+    .bottom-cta h2 { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.85rem); font-weight: 500; color: var(--dark-text); line-height: 1.25; margin-bottom: 12px; }
+    .bottom-cta p { font-family: var(--serif); font-size: 1rem; color: var(--dark-muted); line-height: 1.55; max-width: 470px; margin: 0 auto 24px; }
+    .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font: 400 .94rem var(--sans); padding: 9px 18px; border-radius: 8px; text-decoration: none; transition: background .15s; }
+    .btn svg { width: 14px; height: 14px; }
+    .btn-light { background: var(--paper); color: var(--dark); }
+    .btn-light:hover { background: var(--em-pale); }
+    .btn-ghost { color: var(--dark-text); border: 1px solid var(--dark-line); }
+    .btn-ghost:hover { background: rgba(244,242,230,0.08); }
 
-    /* ── Stats bar ── */
-    .results-meta {
-      display: flex; align-items: center; gap: 10px;
-      margin: 28px 0 12px; flex-wrap: wrap;
-    }
-    .results-count {
-      font-size: 0.8rem; color: var(--muted); font-weight: 400;
-    }
-    .results-count strong { color: var(--em-deep); font-weight: 600; }
-    .data-badge {
-      font-size: 0.7rem; font-weight: 600; color: var(--em);
-      background: var(--em-pale); padding: 3px 10px;
-      border-radius: 999px; letter-spacing: 0.04em;
-    }
-    .need-toggle {
-      margin-left: auto; display: flex; align-items: center;
-      gap: 6px; font-size: 0.78rem; color: var(--ink-soft);
-      cursor: pointer; user-select: none;
-    }
-    .need-toggle input[type="checkbox"] {
-      accent-color: var(--em); width: 14px; height: 14px; cursor: pointer;
-    }
+    /* Footer */
+    .footer { background: var(--dark); padding: 36px 20px; border-top: 1px solid var(--dark-line); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .footer-brand { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--dark-text); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; list-style: none; }
+    .footer-links a { font-size: .78rem; color: var(--dark-muted); text-decoration: none; transition: color .14s; }
+    .footer-links a:hover { color: var(--em-mid); }
+    .footer-copy { font-size: .72rem; color: rgba(244,242,230,0.3); }
 
-    /* ── Input panel ── */
-    .input-panel {
-      background: #fff;
-      border: 1px solid rgba(26,122,80,0.09);
-      border-radius: 16px;
-      padding: 28px 28px 24px;
-      box-shadow: 0 2px 16px var(--shadow), 0 1px 4px rgba(14,32,24,0.05);
-      margin-top: 32px;
-    }
-    .panel-label {
-      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--em); font-weight: 600; margin-bottom: 20px;
-    }
-    .inputs-row {
-      display: flex;
-      gap: 24px;
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
+    :focus-visible { outline: 2px solid var(--em-mid); outline-offset: 2px; }
 
-    /* ── Stepper ── */
-    .stepper-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      min-width: 180px;
-      max-width: 260px;
+    @media (max-width: 900px) {
+      .mini { left: 0; top: 55px; }
+      body.mini-on table.data thead th { top: 111px; }
     }
-    .stepper-field-label {
-      font-size: 0.78rem; font-weight: 600; color: var(--ink-soft);
-      letter-spacing: 0.01em;
+    @media (max-width: 860px) {
+      .steps { grid-template-columns: 1fr; }
     }
-    .stepper {
-      display: inline-flex;
-      align-items: stretch;
-      border: 1.5px solid rgba(26,122,80,0.22);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fff;
-      transition: border-color 0.15s;
-      width: 100%;
-    }
-    .stepper:focus-within { border-color: var(--em); }
-    .stepper-btn {
-      flex-shrink: 0;
-      width: 40px;
-      background: var(--soft);
-      border: none;
-      cursor: pointer;
-      font-size: 1.2rem;
-      font-weight: 300;
-      color: var(--em-deep);
-      line-height: 1;
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.12s, color 0.12s;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: manipulation;
-    }
-    .stepper-btn:hover { background: var(--em-pale); color: var(--em-deep); }
-    .stepper-btn:active { background: #b8dece; }
-    .stepper-input {
-      flex: 1;
-      border: none;
-      outline: none;
-      text-align: center;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--em-deep);
-      background: transparent;
-      min-width: 0;
-      padding: 10px 4px;
-      /* hide browser spinner arrows */
-      -moz-appearance: textfield;
-    }
-    .stepper-input::-webkit-outer-spin-button,
-    .stepper-input::-webkit-inner-spin-button { -webkit-appearance: none; }
-    .stepper-hint {
-      font-size: 0.68rem; color: var(--muted); font-weight: 400;
-    }
-
-    /* ── Filter row ── */
-    .filter-row {
-      display: flex;
-      gap: 16px;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(26,122,80,0.08);
-      flex: 1;
-    }
-    .filter-group { display: flex; flex-direction: column; gap: 6px; }
-    .filter-group label {
-      font-size: 0.72rem; font-weight: 600;
-      color: var(--ink-soft); letter-spacing: 0.01em;
-    }
-    .filter-group.grow { flex: 2; min-width: 200px; }
-    .filter-group.narrow { flex: 1; min-width: 160px; }
-    .filter-input, .filter-select {
-      padding: 8px 12px;
-      border: 1.5px solid rgba(26,122,80,0.2);
-      border-radius: 8px;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.875rem;
-      color: var(--ink);
-      background: #fff;
-      outline: none;
-      transition: border-color 0.15s;
-      width: 100%;
-    }
-    .filter-input:focus, .filter-select:focus { border-color: var(--em); }
-    .filter-input::placeholder { color: var(--muted); }
-    .filter-select {
-      cursor: pointer; appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath fill='%236b8c78' d='M5 7L0 2h10z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 32px;
-    }
-
-    /* ── Table ── */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 14px;
-      border: 1px solid rgba(26,122,80,0.12);
-      box-shadow: 0 2px 16px var(--shadow), 0 1px 4px rgba(14,32,24,0.04);
-    }
-    table {
-      width: 100%; border-collapse: collapse;
-      font-size: 0.875rem; background: #fff;
-    }
-    thead tr { background: var(--em-deep); }
-    thead th {
-      padding: 12px 14px;
-      text-align: left;
-      font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: rgba(255,255,255,0.82);
-      white-space: nowrap; cursor: pointer; user-select: none;
-      transition: background 0.12s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    thead th:hover { background: #1a5c3d; }
-    thead th.sorted { background: var(--em); color: #fff; }
-    thead th .sort-icon {
-      margin-left: 4px; font-size: 0.6rem; opacity: 0.5; vertical-align: middle;
-    }
-    thead th.sorted .sort-icon { opacity: 1; }
-
-    tbody tr {
-      border-bottom: 1px solid rgba(26,122,80,0.06);
-      transition: background 0.08s;
-    }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: #f7fbf9; }
-    tbody td { padding: 11px 14px; vertical-align: middle; }
-
-    .school-cell { max-width: 240px; }
-    .school-link {
-      color: var(--em-deep); text-decoration: none; font-weight: 600;
-      font-size: 0.84rem; line-height: 1.3; transition: color 0.12s;
-    }
-    .school-link:hover { color: var(--em); text-decoration: underline; }
-
-    .pdf-link {
-      display: inline-block; margin-left: 6px;
-      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em;
-      color: var(--muted); border: 1px solid var(--border);
-      border-radius: 4px; padding: 1px 5px; text-decoration: none;
-      vertical-align: middle; transition: color 0.12s, border-color 0.12s, background 0.12s;
-    }
-    .pdf-link:hover { color: var(--em-deep); border-color: var(--em-pale); background: var(--soft); }
-
-    /* Need-based tag */
-    .need-tag {
-      display: inline-block; font-size: 0.64rem; color: #92400e;
-      background: #fef3c7; border-radius: 4px;
-      padding: 2px 6px; margin-top: 3px;
-      font-weight: 600; letter-spacing: 0.02em;
-    }
-
-    .amount { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .amount-pos { font-weight: 600; color: #166534; font-variant-numeric: tabular-nums; }
-    .no-data { color: #b8ccc0; font-style: italic; font-size: 0.78rem; }
-    .zero-grant { color: var(--muted); font-size: 0.82rem; }
-    .net-unavail {
-      font-size: 0.75rem; color: #b8ccc0;
-      font-style: italic;
-    }
-
-    /* Strength badges */
-    .badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 3px 10px; border-radius: 999px;
-      font-size: 0.68rem; font-weight: 600;
-      letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap;
-    }
-    .badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; }
-    .badge-strong      { background: #dcfce7; color: #166534; }
-    .badge-strong::before { background: #16a34a; }
-    .badge-competitive { background: #fef9c3; color: #92400e; }
-    .badge-competitive::before { background: #ca8a04; }
-    .badge-reach       { background: #fee2e2; color: #991b1b; }
-    .badge-reach::before { background: #dc2626; }
-
-    /* Confidence */
-    .conf {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 0.74rem; font-weight: 500;
-    }
-    .conf::before { content: ''; width: 7px; height: 7px; border-radius: 50%; }
-    .conf-high { color: var(--green); }
-    .conf-high::before { background: var(--green); }
-    .conf-med  { color: var(--yellow); }
-    .conf-med::before  { background: var(--yellow); }
-    .conf-low  { color: var(--red); }
-    .conf-low::before  { background: var(--red); }
-
-    /* Table states */
-    .state-cell {
-      padding: 56px 24px; text-align: center;
-      color: var(--muted); font-style: italic; font-size: 0.9rem;
-    }
-    .state-cell.error { color: var(--red); font-style: normal; font-size: 0.875rem; }
-    .state-cell code {
-      display: block; margin-top: 8px; font-size: 0.78rem; color: var(--muted);
-    }
-
-    /* ── Methodology prose ── */
-    .prose {
-      font-size: 0.94rem; color: var(--ink-soft); line-height: 1.82; font-weight: 300;
-    }
-    .prose p { margin-bottom: 16px; }
-    .prose p:last-child { margin-bottom: 0; }
-    .prose strong { font-weight: 600; color: var(--ink); }
-
-    /* ── Medals ── */
-    .medal { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-size: 0.72rem; font-weight: 700; line-height: 1; }
-    .medal-gold   { background: #FEF3C7; color: #92400E; border: 1.5px solid #FCD34D; }
-    .medal-silver { background: #F1F5F9; color: #475569; border: 1.5px solid #CBD5E1; }
-    .medal-bronze { background: #FFF7ED; color: #78350F; border: 1.5px solid #FCD34D; opacity: .85; }
-    /* ── Progress bars (grant column) ── */
-    .pct-bar { width: 56px; height: 3px; background: rgba(26,122,80,0.12); border-radius: 2px; margin-top: 4px; }
-    .pct-fill { height: 3px; background: var(--em); border-radius: 2px; }
-    .pct-fill.hi { background: #166534; }
-    /* ── Row hover ── */
-    tbody tr { cursor: pointer; }
-    /* ── Fade-up ── */
-    .fade-up {
-      opacity: 0; transform: translateY(18px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    .fade-up.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── Footer (exact match to about.html) ── */
-    .footer { background: #0d1117; padding: 36px 20px; }
-    .footer-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
-    }
-    .footer-brand {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 1.05rem; font-weight: 400; color: rgba(255,255,255,.75);
-    }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; list-style: none; }
-    .footer-links a { font-size: .78rem; color: rgba(255,255,255,.35); transition: color .14s; text-decoration: none; }
-    .footer-links a:hover { color: rgba(255,255,255,.7); }
-    .footer-copy { font-size: .72rem; color: rgba(255,255,255,.25); }
-
-    /* ── Responsive ── */
-    @media (max-width: 768px) {
-      .hero { padding: 48px 20px 56px; }
-      .hero h1 { font-size: 2rem; }
-      .hero-lead { font-size: 0.97rem; }
-      .main { padding: 0 16px 72px; }
-      .section { padding: 44px 0 0; }
-      .divider { margin: 44px 0 0; }
-      .input-panel { padding: 20px; }
-      .stepper-group { max-width: 100%; }
-      .inputs-row { gap: 16px; }
-    }
-    @media (max-width: 500px) {
-      .filter-row { flex-direction: column; }
-      .filter-group.grow, .filter-group.narrow { min-width: 0; width: 100%; }
-    }
-
-    /* ── Mobile table: hide 3 least critical columns to fit 4 cols on screen ── */
     @media (max-width: 640px) {
-      /* Hide: Est. 3-Year Total (3), % Receiving Aid (5), Confidence (7) */
-      thead th:nth-child(3), tbody td:nth-child(3),
-      thead th:nth-child(5), tbody td:nth-child(5),
-      thead th:nth-child(7), tbody td:nth-child(7) { display: none; }
-
-      /* Tighter cell padding */
-      thead th { padding: 10px 10px; }
-      tbody td { padding: 9px 10px; }
-      .school-cell { max-width: 150px; }
-
-      /* Hero */
-      .hero h1 { font-size: 1.8rem; }
-      .hero-lead { font-size: 0.92rem; }
-
-      /* "Hide need-based" toggle: remove auto left margin so it wraps cleanly */
-      .need-toggle { margin-left: 0; width: 100%; }
-
-      /* ── Input card ── */
-      .input-panel { padding: 20px 16px; }
-
-      /* Tighten the flex gap so steppers + filter-row breathe evenly */
-      .inputs-row { gap: 12px; }
-
-      /* Lock the two steppers side-by-side at exactly 50% each */
-      .stepper-group {
-        flex: 0 0 calc(50% - 6px);
-        min-width: 0;
-        max-width: none;
-      }
-
-      /* Filter row: full-width block, column layout, no extra top margin */
-      .filter-row {
-        flex: 0 0 100%;
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 0;
-        padding-top: 16px;
-      }
-
-      /* Every filter control full-width */
-      .filter-group,
-      .filter-group.grow,
-      .filter-group.narrow {
-        flex: none;
-        min-width: 0;
-        width: 100%;
-      }
+      .band-inner { padding: 26px 18px 22px; }
+      .band h1 { font-size: 1.55rem; }
+      .band-eyebrow { font-size: .68rem; margin-bottom: 10px; }
+      .inputs { grid-template-columns: 1fr 1fr; margin-top: 20px; }
+      .in-cell { padding: 12px 12px 12px; gap: 8px; }
+      .in-tuition { grid-column: 1 / -1; }
+      .stepper-btn { width: 38px; height: 40px; }
+      .stepper-input { font-size: 1.85rem; }
+      .in-note { display: none; }
+      .main { padding: 22px 16px 70px; }
+      .sum-cell { padding: 12px 12px 11px; }
+      .sum-val { font-size: 1.55rem; gap: 7px; }
+      .sum-val i { width: 7px; height: 7px; }
+      .sum-lbl { font-size: .64rem; margin-top: 6px; }
+      .sum-desc { display: none; }
+      button.sum-cell[aria-pressed="true"]::after { content: '× clear'; top: 10px; right: 10px; }
+      .toolbar { margin-top: 18px; gap: 10px; }
+      .search { max-width: none; flex-basis: 100%; }
+      .tb-select { flex: 1 1 40%; min-width: 0; }
+      .need-toggle { flex-basis: 100%; }
+      .tb-meta { margin-left: 0; width: 100%; justify-content: space-between; order: 3; }
+      .mini-inner { padding: 8px 14px; gap: 12px; }
+      .mini-lbl, .mini-top { display: none; }
+      .mini-field { flex: 1; justify-content: center; }
+      .how { margin-top: 60px; }
+      .how-title { font-size: 1.5rem; }
+      .bottom-cta { padding: 38px 20px; }
     }
-
-    @media (max-width: 400px) {
-      thead th { padding: 9px 8px; font-size: 0.6rem; }
-      tbody td { padding: 8px 8px; }
-      .school-cell { max-width: 120px; }
-      .school-link { font-size: 0.78rem; }
-    }
+    @media (prefers-reduced-motion: reduce) { .mini, table.data thead th { transition: none; } }
   </style>
+
   <link rel="stylesheet" href="/theme.css">
   <script src="/theme.js"></script>
 </head>
@@ -537,6 +407,7 @@
   <div class="al-sb-nav">
     <a class="al-sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
     <a class="al-sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
+    <a class="al-sb-link" href="/medians/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
     <a class="al-sb-link" href="/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Guides</a>
     <a class="al-sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
     <a class="al-sb-link active" href="/scholarship-estimator/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
@@ -559,131 +430,179 @@
 
 <div class="al-shell">
 
-<!-- Hero -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">ABA 509 Data</div>
-    <h1>Estimate your<br><em>scholarship</em> at every<br>law school.</h1>
-    <p class="hero-lead">Enter your LSAT and GPA to see estimated merit scholarship amounts across all ABA-accredited schools — calculated from official 509 disclosure data. No account. No paywall.</p>
-  </div>
-</section>
+<!-- Band: heading + inputs, in the first viewport -->
+<section class="band" id="band">
+  <div class="band-inner">
+    <div class="eyebrow band-eyebrow">Scholarship Estimator · ABA 509 data · 197 schools</div>
+    <h1>Estimate your scholarship at <em>every law school.</em></h1>
 
-<div class="main">
-
-  <!-- Estimator section -->
-  <div class="section fade-up">
-    <div class="section-label">Your Profile</div>
-    <div class="section-title">Enter your stats</div>
-
-    <div class="input-panel">
-      <div class="panel-label">Stats</div>
-      <div class="inputs-row">
-
-        <!-- LSAT stepper -->
-        <div class="stepper-group">
-          <div class="stepper-field-label">LSAT Score</div>
-          <div class="stepper" id="lsat-stepper">
-            <button type="button" class="stepper-btn" id="lsat-dec" aria-label="Decrease LSAT by 1">−</button>
-            <input type="number" class="stepper-input" id="lsat-input"
-                   value="160" min="120" max="180" step="1" aria-label="LSAT score">
-            <button type="button" class="stepper-btn" id="lsat-inc" aria-label="Increase LSAT by 1">+</button>
-          </div>
-          <div class="stepper-hint">Range 120–180</div>
+    <div class="inputs" role="group" aria-label="Your stats">
+      <div class="in-cell">
+        <label class="in-label" for="lsat-input">LSAT <span>120–180</span></label>
+        <div class="stepper" id="lsat-stepper">
+          <button type="button" class="stepper-btn" id="lsat-dec" aria-label="Decrease LSAT by 1">−</button>
+          <input type="number" class="stepper-input" id="lsat-input" inputmode="numeric"
+                 value="160" min="120" max="180" step="1" aria-label="LSAT score">
+          <button type="button" class="stepper-btn" id="lsat-inc" aria-label="Increase LSAT by 1">+</button>
         </div>
-
-        <!-- GPA stepper -->
-        <div class="stepper-group">
-          <div class="stepper-field-label">Undergraduate GPA</div>
-          <div class="stepper" id="gpa-stepper">
-            <button type="button" class="stepper-btn" id="gpa-dec" aria-label="Decrease GPA by 0.01">−</button>
-            <input type="number" class="stepper-input" id="gpa-input"
-                   value="3.60" min="2.00" max="4.33" step="0.01" aria-label="GPA">
-            <button type="button" class="stepper-btn" id="gpa-inc" aria-label="Increase GPA by 0.01">+</button>
-          </div>
-          <div class="stepper-hint">Range 2.00–4.33</div>
+      </div>
+      <div class="in-cell">
+        <label class="in-label" for="gpa-input">GPA <span>2.00–4.33</span></label>
+        <div class="stepper" id="gpa-stepper">
+          <button type="button" class="stepper-btn" id="gpa-dec" aria-label="Decrease GPA by 0.01">−</button>
+          <input type="number" class="stepper-input" id="gpa-input" inputmode="decimal"
+                 value="3.60" min="2.00" max="4.33" step="0.01" aria-label="GPA">
+          <button type="button" class="stepper-btn" id="gpa-inc" aria-label="Increase GPA by 0.01">+</button>
         </div>
-
-        <!-- Filters -->
-        <div class="filter-row">
-          <div class="filter-group grow">
-            <label for="school-search">Search Schools</label>
-            <input type="text" id="school-search" class="filter-input"
-                   placeholder="Filter by school name…" autocomplete="off">
-          </div>
-          <div class="filter-group narrow">
-            <label for="strength-filter">Show</label>
-            <select id="strength-filter" class="filter-select">
-              <option value="all">All Schools</option>
-              <option value="strong">Strong applicant</option>
-              <option value="competitive">Competitive or better</option>
-              <option value="reach">Reaches only</option>
-            </select>
-          </div>
-          <div class="filter-group narrow">
-            <label for="tuition-type">Tuition</label>
-            <select id="tuition-type" class="filter-select">
-              <option value="resident">In-State / Resident</option>
-              <option value="nonresident">Out-of-State / Non-Resident</option>
-            </select>
-          </div>
+      </div>
+      <div class="in-cell in-tuition">
+        <div class="in-label" id="tuition-lbl">Tuition</div>
+        <div class="seg" id="tuition-type" role="group" aria-labelledby="tuition-lbl">
+          <button type="button" data-tuition="resident" aria-pressed="true">In-state</button>
+          <button type="button" data-tuition="nonresident" aria-pressed="false">Out-of-state</button>
         </div>
-
+        <div class="in-note">Sets the sticker price used for net cost. Hold − or + to step quickly.</div>
       </div>
     </div>
 
-    <!-- Results meta bar -->
-    <div class="results-meta">
-      <span class="results-count">Showing <strong id="result-count">—</strong> schools</span>
+    <div class="focus-note" id="focus-note" role="status">
+      <span>Estimating for <strong id="focus-name"></strong>. It stays pinned at the top of your results.</span>
+      <button type="button" id="focus-clear">Show all schools equally</button>
+    </div>
+  </div>
+</section>
+
+<!-- Sticky mini bar -->
+<div class="mini" id="mini" aria-hidden="true">
+  <div class="mini-inner">
+    <span class="mini-lbl">Your stats</span>
+    <div class="mini-field">
+      <span class="mini-lbl" style="display:inline">LSAT</span>
+      <div class="stepper">
+        <button type="button" class="stepper-btn" id="mlsat-dec" aria-label="Decrease LSAT by 1" tabindex="-1">−</button>
+        <input type="number" class="stepper-input" id="mlsat-input" inputmode="numeric" value="160" min="120" max="180" step="1" aria-label="LSAT score" tabindex="-1">
+        <button type="button" class="stepper-btn" id="mlsat-inc" aria-label="Increase LSAT by 1" tabindex="-1">+</button>
+      </div>
+    </div>
+    <div class="mini-field">
+      <span class="mini-lbl" style="display:inline">GPA</span>
+      <div class="stepper">
+        <button type="button" class="stepper-btn" id="mgpa-dec" aria-label="Decrease GPA by 0.01" tabindex="-1">−</button>
+        <input type="number" class="stepper-input" id="mgpa-input" inputmode="decimal" value="3.60" min="2.00" max="4.33" step="0.01" aria-label="GPA" tabindex="-1">
+        <button type="button" class="stepper-btn" id="mgpa-inc" aria-label="Increase GPA by 0.01" tabindex="-1">+</button>
+      </div>
+    </div>
+    <button type="button" class="mini-top" id="mini-top" tabindex="-1">Back to top ↑</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- Summary: where you stand; each count filters the list -->
+  <div class="summary" id="summary">
+    <button type="button" class="sum-cell" data-filter="strong" aria-pressed="false">
+      <div class="sum-val"><i style="background:var(--em)"></i><span id="n-strong">—</span></div>
+      <div class="sum-lbl">Strong</div>
+      <div class="sum-desc">Your stats are above most of the class</div>
+    </button>
+    <button type="button" class="sum-cell" data-filter="competitive" aria-pressed="false">
+      <div class="sum-val"><i style="background:var(--amber)"></i><span id="n-competitive">—</span></div>
+      <div class="sum-lbl">Competitive</div>
+      <div class="sum-desc">Your stats sit near the middle</div>
+    </button>
+    <button type="button" class="sum-cell" data-filter="reach" aria-pressed="false">
+      <div class="sum-val"><i style="background:var(--down)"></i><span id="n-reach">—</span></div>
+      <div class="sum-lbl">Reach</div>
+      <div class="sum-desc">Your stats are below most of the class</div>
+    </button>
+  </div>
+
+  <div class="results">
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="search" id="school-search" placeholder="Search schools" autocomplete="off" aria-label="Search schools">
+    </div>
+    <select id="region-select" class="tb-select tb-region" aria-label="Filter by region">
+      <option value="">All regions</option>
+    </select>
+    <select id="sort-select" class="tb-select" aria-label="Sort schools">
+      <option value="grant">Sort: Highest grant</option>
+      <option value="rank">Sort: U.S. News rank</option>
+      <option value="net">Sort: Lowest net cost</option>
+      <option value="pct">Sort: Most students aided</option>
+      <option value="strength">Sort: Strongest fit</option>
+      <option value="conf">Sort: Highest confidence</option>
+      <option value="name">Sort: School name</option>
+    </select>
+    <label class="need-toggle"><input type="checkbox" id="hide-need-based"> Hide need-based schools</label>
+    <div class="tb-meta">
+      <span><strong id="result-count">—</strong> schools</span>
       <span class="data-badge" id="data-year-note" style="display:none;"></span>
-      <label class="need-toggle">
-        <input type="checkbox" id="hide-need-based">
-        Hide need-based schools
-      </label>
     </div>
+  </div>
 
-    <!-- Results table -->
-    <div class="table-wrap">
-      <table aria-label="Scholarship estimates by school">
-        <thead>
-          <tr>
-            <th data-col="name" data-default-dir="asc">School <span class="sort-icon">↕</span></th>
-            <th data-col="grant" data-default-dir="desc">Est. Grant / Year <span class="sort-icon">↕</span></th>
-            <th data-col="grant3" data-default-dir="desc">Est. 3-Year Total <span class="sort-icon">↕</span></th>
-            <th data-col="net" data-default-dir="asc">
-              Est. Net Cost / Yr
-              <span class="sort-icon">↕</span>
-            </th>
-            <th data-col="pct" data-default-dir="desc">% Receiving Aid <span class="sort-icon">↕</span></th>
-            <th data-col="strength" data-default-dir="desc">Strength <span class="sort-icon">↕</span></th>
-            <th data-col="conf" data-default-dir="desc">Confidence <span class="sort-icon">↕</span></th>
-          </tr>
-        </thead>
-        <tbody id="results-body">
-          <tr><td colspan="7" class="state-cell">Loading scholarship data…</td></tr>
-        </tbody>
-      </table>
+  <div class="region-note" id="region-note" role="status"></div>
+
+  <!-- Results -->
+    <table class="data" aria-label="Scholarship estimates by school">
+      <thead>
+        <tr>
+          <th data-col="rank" data-default-dir="asc" class="c-rank" title="U.S. News &amp; World Report, 2026 Best Law Schools">U.S. News <span class="sort-icon">↕</span></th>
+          <th data-col="name" data-default-dir="asc" class="c-school">School <span class="sort-icon">↕</span></th>
+          <th data-col="grant" data-default-dir="desc">Est. Grant / Year <span class="sort-icon">↕</span></th>
+          <th data-col="grant3" data-default-dir="desc">Est. 3-Year Total <span class="sort-icon">↕</span></th>
+          <th data-col="net" data-default-dir="asc">Est. Net Cost / Yr <span class="sort-icon">↕</span></th>
+          <th data-col="pct" data-default-dir="desc">% Receiving Aid <span class="sort-icon">↕</span></th>
+          <th data-col="strength" data-default-dir="desc" class="c-tag">Strength <span class="sort-icon">↕</span></th>
+          <th data-col="conf" data-default-dir="desc" class="c-tag">Confidence <span class="sort-icon">↕</span></th>
+        </tr>
+      </thead>
+      <tbody id="results-body">
+        <tr><td colspan="8" class="state-cell">Loading scholarship data…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- How it works -->
+  <section class="how" id="how">
+    <h2 class="how-title">How estimates work</h2>
+    <div class="how-meta">From each school's ABA Standard 509 disclosure. <a href="/estimator-methodology.html">Full methodology</a></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">01 · Position</div>
+        <h3>Where your stats fall</h3>
+        <p>Your LSAT and GPA are placed within the school's 25th, 50th and 75th percentiles by linear interpolation, weighted 60% LSAT and 40% GPA. That position is your applicant strength.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02 · Grant</div>
+        <h3>What that position pays</h3>
+        <p>Your position is mapped onto the school's reported full-time grant percentiles. Near the 65th percentile, the estimate sits between the school's median and 75th-percentile grant.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03 · Confidence</div>
+        <h3>How far to trust it</h3>
+        <p>High means both your LSAT and GPA fall inside the school's 25th–75th band. Low means one or both fall well outside it, where the estimate is less reliable.</p>
+      </div>
     </div>
-
-  </div><!-- /section -->
-
-  <hr class="divider fade-up">
-
-  <!-- Methodology -->
-  <div class="section fade-up">
-    <div class="section-label">Methodology</div>
-    <div class="section-title">How estimates are calculated</div>
-    <div class="prose">
-      <p>Your LSAT and GPA are each compared to the school's published 25th, 50th, and 75th percentiles from ABA 509 disclosures. Linear interpolation determines where your stats fall within that distribution — your position becomes your "applicant strength" for that school. LSAT is weighted at 60% and GPA at 40%, reflecting typical merit-scholarship practice.</p>
-      <p>That strength score is then mapped to an estimated grant amount by interpolating across the school's reported full-time grant percentiles (p25 / p50 / p75). If your combined strength puts you near the school's 65th percentile, the estimate sits between that school's p50 and p75 grant amounts.</p>
-      <p><strong>Confidence</strong> reflects how close your stats are to the school's reported enrollment range. "High" means your LSAT and GPA both fall within the school's 25th–75th percentile band. "Low" means one or both fall significantly outside it — the further outside, the less reliable the interpolation.</p>
+    <div class="note-card">
+      <p><strong>These are statistical estimates, not guarantees.</strong> Actual awards depend on the cycle, class composition, competing offers and each school's priorities. Use them as a budgeting starting point; real offers can differ significantly.</p>
+      <p><strong>Need-based schools</strong>, including Harvard, Yale and Stanford, award aid mainly on financial need, so no merit estimate is shown. Contact their financial aid offices directly.</p>
+      <p><strong>% Receiving Aid</strong> is the share of full-time students receiving grants. A school's reported count can exceed its full-time enrollment (students who change status during the year are counted); those figures are shown as 100%.</p>
+      <p><strong>Rank</strong> is from U.S. News &amp; World Report's 2026 Best Law Schools. Schools U.S. News places in its bottom tier are shown as the published range (175–194); schools it does not rank are marked “NR.” <strong>Regions</strong> follow each school's state: <span id="region-defs"></span>.</p>
     </div>
-    <div class="callout">
-      <p><strong>These are statistical estimates, not guarantees.</strong> Actual awards depend on many factors not captured here: application cycle, class composition, demonstrated interest, competing offers, and institutional priorities. Use these figures as a budgeting starting point — real scholarship letters can and do vary significantly from any estimate.</p>
-      <p><strong>Need-based schools</strong> — including Harvard, Yale, and Stanford — award financial aid primarily on demonstrated financial need, not LSAT/GPA credentials. Estimates for those schools are suppressed. Contact each school's financial aid office directly for accurate aid information.</p>
+  </section>
+
+  <div class="bottom-cta">
+    <div class="eyebrow">Next step</div>
+    <h2>Turn an estimate into a plan</h2>
+    <p>See what three years would cost after your scholarship, or find the schools where your numbers stand out most.</p>
+    <div class="btns">
+      <a class="btn btn-light" href="/debt-planner/" data-al-event="debt_planner_cta_click" data-al-params='{"cta_location":"estimator_bottom"}'>Plan your debt <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      <a class="btn btn-ghost" href="/finder/">Open the School Finder</a>
     </div>
-    <p style="margin-top:16px; font-size:0.82rem; color:var(--muted);">
-      <a href="/estimator-methodology.html" style="color:var(--em); text-decoration:none; border-bottom:1px solid rgba(26,122,80,0.3); transition:border-color 0.15s;">View full methodology</a> — how estimates are calculated from ABA 509 data.
-    </p>
   </div>
 
 </div><!-- /main -->
@@ -709,6 +628,20 @@
 
 const DATA_URL    = '/data/scholarship_data.json';
 const TUITION_URL = '/data/tuition_data.json';
+const SCHOOLS_URL = '/data/law-schools.json';   // U.S. News rank + city/state, keyed by slug
+
+// Regions by state (two-letter codes). Every state with an ABA-accredited school is in exactly one.
+const REGIONS = [
+  { id: 'new-england',  label: 'New England',              states: ['CT', 'ME', 'MA', 'NH', 'RI', 'VT'] },
+  { id: 'mid-atlantic', label: 'Mid-Atlantic',             states: ['NY', 'NJ', 'PA', 'DE', 'MD', 'DC'] },
+  { id: 'southeast',    label: 'Southeast',                states: ['VA', 'WV', 'KY', 'TN', 'NC', 'SC', 'GA', 'FL', 'AL', 'MS'] },
+  { id: 'midwest',      label: 'Midwest',                  states: ['OH', 'MI', 'IN', 'IL', 'WI', 'MN', 'IA', 'MO', 'KS', 'NE', 'ND', 'SD'] },
+  { id: 'southwest',    label: 'Southwest & South Central', states: ['TX', 'OK', 'AR', 'LA', 'NM', 'AZ'] },
+  { id: 'mountain',     label: 'Mountain West',            states: ['CO', 'UT', 'NV', 'ID', 'MT', 'WY'] },
+  { id: 'pacific',      label: 'Pacific',                  states: ['CA', 'OR', 'WA', 'AK', 'HI'] },
+  { id: 'puerto-rico',  label: 'Puerto Rico',              states: ['PR'] },
+];
+const STATE_REGION = Object.fromEntries(REGIONS.flatMap(r => r.states.map(st => [st, r.id])));
 
 // ── State ────────────────────────────────────────────────────────────────────
 let schoolData  = {};
@@ -717,7 +650,12 @@ let sortCol     = 'grant';
 let sortAsc     = false;
 let currentLsat    = 160;
 let currentGpa     = 3.60;
+let focusSchool    = null;   // ABA name of the school passed as ?school=<slug>, if any
+let focusSlug      = null;
 let currentTuition = 'resident';
+let regionFilter = '';        // '' or a REGIONS id
+let schoolMeta = {};          // slug → { rank, rankLabel, state, region }
+let strengthFilter = 'all';   // 'all' | 'strong' | 'competitive' | 'reach' (summary strip)
 
 // ── URL slug (for linking to Atlas Legis school pages) ───────────────────────
 const SCHOOL_SLUGS = {
@@ -1233,97 +1171,86 @@ const fmt$ = n => (n == null || isNaN(n)) ? null : '$' + Math.round(n).toLocaleS
 function strengthBadge(s) {
   if (!s) return '<span class="no-data">—</span>';
   const label = { strong: 'Strong', competitive: 'Competitive', reach: 'Reach' }[s];
-  return `<span class="badge badge-${s}">${label}</span>`;
+  return `<span class="tag tag-${s}">${label}</span>`;
 }
 
 function confBadge(c) {
   if (!c) return '<span class="no-data">—</span>';
   const label = { high: 'High', med: 'Medium', low: 'Low' }[c];
-  return `<span class="conf conf-${c}">${label}</span>`;
-}
-
-// ── Medal helper ─────────────────────────────────────────────────────────────
-function rankCell(i) {
-  if (i === 0) return '<span class="medal medal-gold">1</span>';
-  if (i === 1) return '<span class="medal medal-silver">2</span>';
-  if (i === 2) return '<span class="medal medal-bronze">3</span>';
-  return `<span style="font-size:.82rem;color:var(--muted)">${i + 1}</span>`;
+  return `<span class="conf conf-${c}"><span>${label}<span class="conf-sfx"> confidence</span></span></span>`;
 }
 
 let currentMaxGrant = 0;
+
+// U.S. News 2026: "#7" / "T-7" (tied) / "175–194" (published range) / "NR" (not ranked)
+function usnRank(name) {
+  const m = schoolMeta[toSlug(name)];
+  if (!m || m.rank == null || m.rank >= 9999) return { sort: 1e6, html: '<span class="nr" title="Not ranked by U.S. News">NR</span>', text: 'NR' };
+  if (/–/.test(m.rankLabel)) return { sort: m.rank + 0.5, html: `<span class="rng" title="U.S. News ranks these schools as a group">${m.rankLabel}</span>`, text: m.rankLabel };
+  const t = (m.tied ? 'T-' : '#') + m.rank;
+  return { sort: m.rank, html: t, text: t };
+}
+
+function stickerPrice(t) {
+  if (!t) return null;
+  return currentTuition === 'nonresident'
+    ? (t.ftNonResident ?? t.ftResident ?? null)
+    : (t.ftResident ?? t.ftNonResident ?? null);
+}
 
 // ── Row HTML ──────────────────────────────────────────────────────────────────
 function renderRow(r, i) {
   const slug        = toSlug(r.name);
   const profileUrl  = `/schools/${slug}/`;
   const displayName = SCHOOL_DISPLAY_NAMES[r.name] || r.name;
+  const dash        = '<span class="no-data">—</span>';
 
-  let grantCell, grant3Cell, netCell;
+  let grantCell, grant3Cell, netCell, grantClass = 'c-grant';
 
   if (r.school.needBased) {
-    grantCell  = '<span class="need-tag">Need-based — contact school</span>';
-    grant3Cell = '<span class="no-data">—</span>';
-    netCell    = '<span class="no-data">—</span>';
+    grantCell  = '<span class="need-tag">Need-based · contact school</span>';
+    grant3Cell = dash; netCell = dash; grantClass += ' no-after';
 
   } else if (r.grantAmt === null) {
     grantCell  = '<span class="no-data">Insufficient data</span>';
-    grant3Cell = '<span class="no-data">—</span>';
-    netCell    = '<span class="no-data">—</span>';
+    grant3Cell = dash; netCell = dash; grantClass += ' no-after';
 
   } else if (r.grantAmt === 0) {
-    grantCell  = '<span class="zero-grant">Est. $0</span>';
-    grant3Cell = '<span class="zero-grant">$0</span>';
+    grantCell  = '<span class="grant zero">$0</span>';
+    grant3Cell = '<span class="zero">$0</span>';
     // Net cost when grant is $0 = full sticker price
-    if (r.tuition) {
-      const sticker = currentTuition === 'nonresident'
-        ? (r.tuition.ftNonResident ?? r.tuition.ftResident ?? null)
-        : (r.tuition.ftResident ?? r.tuition.ftNonResident ?? null);
-      netCell = sticker != null
-        ? `<span class="amount">${fmt$(sticker)}</span>`
-        : '<span class="no-data">—</span>';
-    } else {
-      netCell = '<span class="no-data">—</span>';
-    }
+    const sticker = stickerPrice(r.tuition);
+    netCell = sticker != null ? `<span class="amount">${fmt$(sticker)}</span>` : dash;
 
   } else {
     const barPct = currentMaxGrant > 0 && r.grantAmt > 0
       ? Math.round((r.grantAmt / currentMaxGrant) * 100)
       : 0;
-    const hiBar = barPct >= 75 ? ' hi' : '';
-    const barHtml = barPct > 0
-      ? `<div class="pct-bar"><div class="pct-fill${hiBar}" style="width:${barPct}%"></div></div>`
-      : '';
-    grantCell  = `<span class="amount-pos">${fmt$(r.grantAmt)}</span>${barHtml}`;
+    const barHtml = barPct > 0 ? `<div class="grant-bar"><i style="width:${barPct}%"></i></div>` : '';
+    grantCell  = `<span class="grant">${fmt$(r.grantAmt)}</span>${barHtml}`;
     grant3Cell = `<span class="amount">${fmt$(r.grantAmt * 3)}</span>`;
-    if (r.netCost != null) {
-      netCell = `<span class="amount">${fmt$(r.netCost)}</span>`;
-    } else {
-      netCell = '<span class="no-data">—</span>';
-    }
+    netCell    = r.netCost != null ? `<span class="amount">${fmt$(r.netCost)}</span>` : dash;
   }
 
+  // Reported counts can exceed full-time enrollment (status changes); show at most 100%.
   const pctRecv = r.school.grants.percentReceiving;
-  const pctCell = pctRecv != null
-    ? `<span style="font-weight:500;color:var(--ink-soft)">${pctRecv}%</span>`
-    : '<span class="no-data">—</span>';
+  const pctCell = pctRecv == null ? dash
+    : pctRecv > 100
+      ? `<span class="amount capped" title="Reported as ${pctRecv}%: the school's count of grant recipients exceeds its full-time enrollment">100%</span>`
+      : `<span class="amount">${pctRecv}%</span>`;
 
   const pdfUrl = `/reports/${slug}.pdf`;
 
-  return `<tr onclick="if(!event.target.closest('a'))window.location='${profileUrl}'" style="cursor:pointer">
-    <td class="school-cell" style="display:flex;align-items:flex-start;gap:8px;">
-      <span style="flex-shrink:0;margin-top:1px">${rankCell(i)}</span>
-      <span>
-        <a class="school-link" href="${profileUrl}">${displayName}</a>
-        <a class="pdf-link" href="${pdfUrl}" target="_blank" rel="noopener noreferrer" title="View full report PDF">PDF</a>
-        ${r.school.needBased ? '<br><span class="need-tag">Need-based</span>' : ''}
-      </span>
-    </td>
-    <td>${grantCell}</td>
-    <td>${grant3Cell}</td>
-    <td>${netCell}</td>
-    <td>${pctCell}</td>
-    <td>${strengthBadge(r.strength)}</td>
-    <td>${confBadge(r.conf)}</td>
+  const rk = usnRank(r.name);
+  return `<tr onclick="if(!event.target.closest('a'))window.location='${profileUrl}'">
+    <td class="c-rank">${rk.html}</td>
+    <td class="school-cell"><div class="sc"><span><span class="rank-in" title="U.S. News 2026">${rk.text}</span><a class="school-link" href="${profileUrl}">${displayName}</a><a class="pdf-link" href="${pdfUrl}" target="_blank" rel="noopener noreferrer" title="Open the school's ABA 509 report (PDF)">509</a></span></div></td>
+    <td class="${grantClass}">${grantCell}</td>
+    <td class="c-g3" data-label="3-year total">${grant3Cell}</td>
+    <td class="c-net" data-label="Net cost / yr">${netCell}</td>
+    <td class="c-pct" data-label="Receiving aid">${pctCell}</td>
+    <td class="c-tag c-strength">${strengthBadge(r.strength)}</td>
+    <td class="c-tag c-conf">${confBadge(r.conf)}</td>
   </tr>`;
 }
 
@@ -1331,6 +1258,7 @@ function renderRow(r, i) {
 function sortKey(r, col) {
   switch (col) {
     case 'name':     return r.name.toLowerCase();
+    case 'rank':     return usnRank(r.name).sort;
     case 'grant':    return r.school.needBased ? -2 : (r.grantAmt ?? -1);
     case 'grant3':   return r.school.needBased ? -2 : (r.grantAmt != null ? r.grantAmt * 3 : -1);
     case 'net':      return r.netCost ?? 1e9;
@@ -1344,17 +1272,20 @@ function sortKey(r, col) {
 // ── Main render ───────────────────────────────────────────────────────────────
 function renderTable() {
   const searchQ   = document.getElementById('school-search').value.toLowerCase().trim();
-  const strFilter = document.getElementById('strength-filter').value;
+  const strFilter = strengthFilter;
   const hideNeed  = document.getElementById('hide-need-based').checked;
+  syncStatInputs();
 
   let rows = Object.entries(schoolData).map(([name, school]) =>
     calcRow(name, school, currentLsat, currentGpa)
   );
+  if (hideNeed) rows = rows.filter(r => !r.school.needBased);
+  if (regionFilter) rows = rows.filter(r => (schoolMeta[toSlug(r.name)] || {}).region === regionFilter);
+  renderSummary(rows);
+  renderRegionNote(rows.length);
 
   if (searchQ)  rows = rows.filter(r => (SCHOOL_DISPLAY_NAMES[r.name] || r.name).toLowerCase().includes(searchQ));
-  if (strFilter === 'competitive') rows = rows.filter(r => r.strength === 'strong' || r.strength === 'competitive');
-  else if (strFilter !== 'all')    rows = rows.filter(r => r.strength === strFilter);
-  if (hideNeed) rows = rows.filter(r => !r.school.needBased);
+  if (strFilter !== 'all') rows = rows.filter(r => r.strength === strFilter);
 
   const dir = sortAsc ? 1 : -1;
   rows.sort((a, b) => {
@@ -1365,9 +1296,85 @@ function renderTable() {
   currentMaxGrant = Math.max(0, ...rows.map(r => r.grantAmt ?? 0));
   document.getElementById('result-count').textContent = rows.length;
   const tbody = document.getElementById('results-body');
+  // Pin the selected school to the top, keeping its real rank number.
+  const ranked = rows.map((r, i) => ({ r, i }));
+  const fi = focusSchool ? ranked.findIndex(x => x.r.name === focusSchool) : -1;
+  if (fi > 0) ranked.unshift(ranked.splice(fi, 1)[0]);
   tbody.innerHTML = rows.length
-    ? rows.map((r, i) => renderRow(r, i)).join('')
-    : '<tr><td colspan="7" class="state-cell">No schools match your filters.</td></tr>';
+    ? ranked.map(({ r, i }) => {
+        const html = renderRow(r, i);
+        return r.name === focusSchool
+          ? html.replace('<tr ', '<tr class="focus-row" ').replace('</a>', '</a><span class="focus-tag">Selected</span>')
+          : html;
+      }).join('')
+    : '<tr><td colspan="8" class="state-cell">No schools match your filters.<br><button type="button" id="clear-filters">Clear search and filters</button></td></tr>';
+  saveStats();
+}
+
+// ── Summary strip: counts by strength + the single highest estimate ─────────
+function renderSummary(rows) {
+  const n = { strong: 0, competitive: 0, reach: 0 };
+  rows.forEach(r => {
+    if (r.strength) n[r.strength]++;
+  });
+  Object.keys(n).forEach(k => { document.getElementById('n-' + k).textContent = n[k]; });
+  document.querySelectorAll('.sum-cell[data-filter]').forEach(b =>
+    b.setAttribute('aria-pressed', String(b.dataset.filter === strengthFilter)));
+}
+
+function renderRegionNote(count) {
+  const el = document.getElementById('region-note');
+  const reg = REGIONS.find(r => r.id === regionFilter);
+  document.getElementById('region-select').classList.toggle('on', !!reg);
+  el.classList.toggle('on', !!reg);
+  el.innerHTML = reg
+    ? `<strong>${reg.label}</strong> · ${reg.states.join(', ')} · ${count} school${count === 1 ? '' : 's'}<button type="button" id="region-clear">Show all regions</button>`
+    : '';
+}
+
+// ── Keep the band and the mini bar showing the same numbers ────────────────────
+function syncStatInputs() {
+  const l = String(currentLsat), g = currentGpa.toFixed(2);
+  ['lsat-input', 'mlsat-input'].forEach(id => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = l; });
+  ['gpa-input', 'mgpa-input'].forEach(id => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = g; });
+}
+
+// ── Remember the last stats on this device only (never sent anywhere) ────────
+const STATS_KEY = 'atlas-estimator-stats';
+function saveStats() {
+  try { localStorage.setItem(STATS_KEY, JSON.stringify({ lsat: currentLsat, gpa: currentGpa, tuition: currentTuition })); } catch (e) {}
+}
+function restoreStats() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+    if (!s) return;
+    if (Number.isFinite(s.lsat) && s.lsat >= 120 && s.lsat <= 180) currentLsat = Math.round(s.lsat);
+    if (Number.isFinite(s.gpa) && s.gpa >= 2 && s.gpa <= 4.33) currentGpa = Math.round(s.gpa * 100) / 100;
+    if (s.tuition === 'resident' || s.tuition === 'nonresident') currentTuition = s.tuition;
+  } catch (e) {}
+}
+
+function setRegion(v) {
+  regionFilter = REGIONS.some(r => r.id === v) ? v : '';
+  document.getElementById('region-select').value = regionFilter;
+}
+
+function setTuition(v) {
+  currentTuition = v;
+  document.querySelectorAll('#tuition-type button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tuition === v)));
+}
+
+function setSort(col, asc) {
+  sortCol = col; sortAsc = asc;
+  document.querySelectorAll('thead th[data-col]').forEach(h => {
+    const on = h.dataset.col === col;
+    h.classList.toggle('sorted', on);
+    h.setAttribute('aria-sort', on ? (asc ? 'ascending' : 'descending') : 'none');
+    const icon = h.querySelector('.sort-icon');
+    if (icon) icon.textContent = on ? (asc ? '↑' : '↓') : '↕';
+  });
+  const sel = document.getElementById('sort-select');
+  if (sel && [...sel.options].some(o => o.value === col)) sel.value = col;
 }
 
 // ── Stepper wiring ────────────────────────────────────────────────────────────
@@ -1427,49 +1434,126 @@ function wireStepper(inputId, decId, incId, step, decimals, min, max, setter) {
 // ── Sort header wiring ────────────────────────────────────────────────────────
 function wireSortHeaders() {
   document.querySelectorAll('thead th[data-col]').forEach(th => {
-    th.addEventListener('click', () => {
+    th.tabIndex = 0;
+    const go = () => {
       const col = th.dataset.col;
-      if (sortCol === col) {
-        sortAsc = !sortAsc;
-      } else {
-        sortCol = col;
-        sortAsc = th.dataset.defaultDir === 'asc';
-      }
-      document.querySelectorAll('thead th').forEach(h => {
-        h.classList.remove('sorted');
-        const icon = h.querySelector('.sort-icon');
-        if (icon) icon.textContent = '↕';
-      });
-      th.classList.add('sorted');
-      const icon = th.querySelector('.sort-icon');
-      if (icon) icon.textContent = sortAsc ? '↑' : '↓';
+      setSort(col, sortCol === col ? !sortAsc : th.dataset.defaultDir === 'asc');
       renderTable();
-    });
+    };
+    th.addEventListener('click', go);
+    th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
-  // Initial indicator
-  const th0 = document.querySelector(`thead th[data-col="${sortCol}"]`);
-  if (th0) {
-    th0.classList.add('sorted');
-    const icon = th0.querySelector('.sort-icon');
-    if (icon) icon.textContent = '↓';
-  }
+  setSort(sortCol, sortAsc);
+  // Card layout (narrow screens) sorts from a menu instead of column headers.
+  document.getElementById('sort-select').addEventListener('change', e => {
+    const th = document.querySelector(`thead th[data-col="${e.target.value}"]`);
+    setSort(e.target.value, th ? th.dataset.defaultDir === 'asc' : false);
+    renderTable();
+  });
+}
+
+// ── Analytics: one "estimator_complete" per visit, 1.5 s after the visitor first
+// changes LSAT or GPA. Never sends the scores themselves.
+let estimateTimer = null, estimateSent = false;
+function noteEstimate() {
+  if (estimateSent) return;
+  clearTimeout(estimateTimer);
+  estimateTimer = setTimeout(() => {
+    estimateSent = true;
+    if (typeof alTrack === 'function') alTrack('estimator_complete', { from_school_link: !!focusSlug, school: focusSlug || '(none)' });
+  }, 1500);
 }
 
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('footer-year').textContent = new Date().getFullYear();
+  restoreStats();
+  setTuition(currentTuition);
+  syncStatInputs();
 
   wireStepper('lsat-input', 'lsat-dec', 'lsat-inc',
-    1, 0, 120, 180, v => { currentLsat = Math.round(v); });
+    1, 0, 120, 180, v => { const n = Math.round(v); if (n !== currentLsat) noteEstimate(); currentLsat = n; });
 
   wireStepper('gpa-input', 'gpa-dec', 'gpa-inc',
-    0.01, 2, 2.00, 4.33, v => { currentGpa = Math.round(v * 100) / 100; });
+    0.01, 2, 2.00, 4.33, v => { const n = Math.round(v * 100) / 100; if (n !== currentGpa) noteEstimate(); currentGpa = n; });
+
+  // The sticky mini bar edits the same values.
+  wireStepper('mlsat-input', 'mlsat-dec', 'mlsat-inc',
+    1, 0, 120, 180, v => { const n = Math.round(v); if (n !== currentLsat) noteEstimate(); currentLsat = n; });
+  wireStepper('mgpa-input', 'mgpa-dec', 'mgpa-inc',
+    0.01, 2, 2.00, 4.33, v => { const n = Math.round(v * 100) / 100; if (n !== currentGpa) noteEstimate(); currentGpa = n; });
+
+  // Show the mini bar once the band's inputs have scrolled out of view.
+  const mini = document.getElementById('mini');
+  const setMini = on => {
+    mini.classList.toggle('on', on);
+    document.body.classList.toggle('mini-on', on);
+    mini.setAttribute('aria-hidden', String(!on));
+    mini.querySelectorAll('button, input').forEach(el => { el.tabIndex = on ? 0 : -1; });
+  };
+  new IntersectionObserver(([e]) => setMini(!e.isIntersecting && e.boundingClientRect.top < 0))
+    .observe(document.querySelector('.inputs'));
+  document.getElementById('mini-top').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('lsat-input').focus({ preventScroll: true });
+  });
+
+  // ?school=<slug> from a school profile, the map or the homepage: pin that school.
+  const qSlug = new URLSearchParams(location.search).get('school');
+  if (qSlug) {
+    const aba = Object.keys(SCHOOL_SLUGS).find(k => SCHOOL_SLUGS[k] === qSlug);
+    if (aba) {
+      focusSchool = aba; focusSlug = qSlug;
+      document.getElementById('focus-name').textContent = SCHOOL_DISPLAY_NAMES[aba] || aba;
+      document.getElementById('focus-note').classList.add('on');
+    }
+  }
+  document.getElementById('focus-clear').addEventListener('click', () => {
+    focusSchool = null; focusSlug = null;
+    document.getElementById('focus-note').classList.remove('on');
+    history.replaceState(null, '', location.pathname);
+    renderTable();
+  });
+
+  // Which school a visitor opens from the results (slug only).
+  document.getElementById('results-body').addEventListener('click', e => {
+    if (e.target.closest('.pdf-link')) return;
+    const tr = e.target.closest('tr');
+    const link = tr && tr.querySelector('a.school-link');
+    if (!link || typeof alTrack !== 'function') return;
+    alTrack('estimator_school_click', { school: link.getAttribute('href').split('/')[2], selected: tr.classList.contains('focus-row') });
+  }, true);
 
   document.getElementById('school-search').addEventListener('input', renderTable);
-  document.getElementById('strength-filter').addEventListener('change', renderTable);
   document.getElementById('hide-need-based').addEventListener('change', renderTable);
-  document.getElementById('tuition-type').addEventListener('change', e => {
-    currentTuition = e.target.value;
+  const regionSel = document.getElementById('region-select');
+  REGIONS.forEach(r => regionSel.add(new Option(r.label, r.id)));
+  document.getElementById('region-defs').textContent = REGIONS.map(r => `${r.label} (${r.states.join(', ')})`).join('; ');
+  regionSel.addEventListener('change', e => {
+    setRegion(e.target.value);
+    renderTable();
+    if (regionFilter && typeof alTrack === 'function') alTrack('estimator_region_filter', { region: regionFilter });
+  });
+  document.getElementById('region-note').addEventListener('click', e => {
+    if (!e.target.closest('#region-clear')) return;
+    setRegion('');
+    renderTable();
+  });
+  document.querySelectorAll('#tuition-type button').forEach(b => b.addEventListener('click', () => {
+    setTuition(b.dataset.tuition);
+    renderTable();
+  }));
+  // Summary counts filter the list; clicking the active one clears it.
+  document.querySelectorAll('.sum-cell[data-filter]').forEach(b => b.addEventListener('click', () => {
+    strengthFilter = strengthFilter === b.dataset.filter ? 'all' : b.dataset.filter;
+    renderTable();
+  }));
+  document.getElementById('results-body').addEventListener('click', e => {
+    if (!e.target.closest('#clear-filters')) return;
+    strengthFilter = 'all';
+    setRegion('');
+    document.getElementById('school-search').value = '';
+    document.getElementById('hide-need-based').checked = false;
     renderTable();
   });
 
@@ -1492,8 +1576,15 @@ document.addEventListener('DOMContentLoaded', () => {
     fetch(TUITION_URL)
       .then(r => r.ok ? r.json() : { schools: {} })
       .catch(() => ({ schools: {} })),
+    fetch(SCHOOLS_URL)
+      .then(r => r.ok ? r.json() : [])
+      .catch(() => []),
   ])
-  .then(([schData, tuData]) => {
+  .then(([schData, tuData, lsData]) => {
+    (Array.isArray(lsData) ? lsData : []).forEach(s => {
+      const st = (/,\s*([A-Z]{2})\s*$/.exec(s.city || '') || [])[1] || null;
+      schoolMeta[s.slug] = { rank: s.rank, rankLabel: s.rankDisplay || '', tied: !!s.rankTied, state: st, region: STATE_REGION[st] || null };
+    });
     schoolData  = schData.schools || {};
     tuitionData = tuData.schools  || {};
 
@@ -1502,16 +1593,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const yrs  = meta.yearsIncluded;
       const note = document.getElementById('data-year-note');
       note.textContent = `ABA ${yrs.length === 1 ? yrs[0] : yrs[0] + '–' + yrs[yrs.length - 1]}`;
+      note.title = 'Years of ABA 509 data included';
       note.style.display = '';
     }
     renderTable();
   })
   .catch(err => {
     document.getElementById('results-body').innerHTML = `
-      <tr><td colspan="7" class="state-cell error">
-        <strong>Could not load scholarship data.</strong>
-        Make sure <code>scholarship_data.json</code> is in the same directory as this page
-        and was generated by running <code>python build_scholarship_data.py</code>.
+      <tr><td colspan="8" class="state-cell error">
+        <strong>Could not load scholarship data.</strong> Please refresh the page.
         <code>${err.message}</code>
       </td></tr>`;
   });

@@ -1,8 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LWMH5ER9YS');</script>
+  <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function (h) {
+      if (h !== 'atlaslegis.com' && h !== 'www.atlaslegis.com') { window.AL_ANALYTICS_OFF = true; return; }
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      var cfg = {};
+      if (location.pathname.indexOf('/debt-planner') === 0) cfg.page_location = location.origin + location.pathname;
+      gtag('config', 'G-LWMH5ER9YS', cfg);
+    })(location.hostname);
+    function alTrack(name, params) {
+      try {
+        if (window.AL_ANALYTICS_OFF) { console.info('[analytics off] ' + name, params || {}); return; }
+        gtag('event', name, params || {});
+      } catch (e) {}
+    }
+    // Declarative tracking: <a data-al-event="name" data-al-params='{"k":"v"}'>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-al-event]') : null;
+      if (!el) return;
+      var p = {};
+      try { p = JSON.parse(el.getAttribute('data-al-params') || '{}'); } catch (x) {}
+      alTrack(el.getAttribute('data-al-event'), p);
+    }, true);
+  </script>
+  <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
   <meta name="theme-color" content="#123126"/>

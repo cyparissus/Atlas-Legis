@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function (h) {
+      if (h !== 'atlaslegis.com' && h !== 'www.atlaslegis.com') { window.AL_ANALYTICS_OFF = true; return; }
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      var cfg = {};
+      if (location.pathname.indexOf('/debt-planner') === 0) cfg.page_location = location.origin + location.pathname;
+      gtag('config', 'G-LWMH5ER9YS', cfg);
+    })(location.hostname);
+    function alTrack(name, params) {
+      try {
+        if (window.AL_ANALYTICS_OFF) { console.info('[analytics off] ' + name, params || {}); return; }
+        gtag('event', name, params || {});
+      } catch (e) {}
+    }
+    // Declarative tracking: <a data-al-event="name" data-al-params='{"k":"v"}'>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-al-event]') : null;
+      if (!el) return;
+      var p = {};
+      try { p = JSON.parse(el.getAttribute('data-al-params') || '{}'); } catch (x) {}
+      alTrack(el.getAttribute('data-al-event'), p);
+    }, true);
+  </script>
+  <!-- AL-ANALYTICS-END -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Law School Medians Tracker — LSAT &amp; GPA Updates | Atlas Legis</title>
+  <meta name="description" content="Fall 2026 law school LSAT and GPA medians as schools post them: 100 of 197 so far, each compared with 2025 ABA 509 data and linked to its source." />
+  <link rel="canonical" href="https://atlaslegis.com/medians/" />
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Atlas Legis" />
+  <meta property="og:title" content="2026 Law School Medians Tracker — LSAT &amp; GPA Updates" />
+  <meta property="og:description" content="Fall 2026 law school LSAT and GPA medians as schools post them: 100 of 197 so far, each compared with 2025 ABA 509 data and linked to its source." />
+  <meta property="og:url" content="https://atlaslegis.com/medians/" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "2026 Law School LSAT & GPA Medians Tracker",
+    "description": "Fall 2026 law school LSAT and GPA medians as schools post them: 100 of 197 so far, each compared with 2025 ABA 509 data and linked to its source.",
+    "url": "https://atlaslegis.com/medians/",
+    "dateModified": "2026-12-02",
+    "creator": {
+      "@type": "Organization",
+      "name": "Atlas Legis",
+      "url": "https://atlaslegis.com/"
+    },
+    "isBasedOn": [
+      "https://www.spiveyconsulting.com",
+      "https://www.abarequireddisclosures.org"
+    ],
+    "variableMeasured": [
+      "LSAT 25th percentile",
+      "LSAT median",
+      "LSAT 75th percentile",
+      "GPA 25th percentile",
+      "GPA median",
+      "GPA 75th percentile"
+    ],
+    "isAccessibleForFree": true
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://atlaslegis.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "2026 Medians Tracker",
+        "item": "https://atlaslegis.com/medians/"
+      }
+    ]
+  }
+]
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --em:        #1a7a50;
+      --em-deep:   #0f5132;
+      --em-mid:    #22a86a;
+      --em-pale:   #d7ecdf;
+      --ink:       #141d18;
+      --ink-soft:  #3c4f44;
+      --muted:     #6f8478;
+      --paper:     #faf9f4;
+      --line:      rgba(20,29,24,0.86);
+      --line-soft: rgba(20,29,24,0.14);
+      --dark:      #0d1310;
+      --dark-line: rgba(247,246,238,0.14);
+      --dark-text: #f4f2e6;
+      --dark-muted:rgba(244,242,230,0.52);
+      --down:      #a23b2a;
+      --serif: 'Source Serif 4', Georgia, serif;
+      --display: 'Fraunces', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    body { font-family: var(--sans); background: var(--paper); min-height: 100vh; color: var(--ink); }
+
+    /* ── Global sidebar (site-wide) ── */
+    .al-mobile-topbar { display: none; position: sticky; top: 0; z-index: 250; background: #ffffff; border-bottom: 1px solid #e2e8f0; align-items: center; gap: 10px; padding: 10px 14px; }
+    .al-mobile-topbar-word { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-size: 1.05rem; color: #047857; letter-spacing: -.01em; }
+    .al-mt-toggle { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 7px; background: #ffffff; border: 1px solid #e2e8f0; cursor: pointer; }
+    .al-mt-toggle svg { width: 17px; height: 17px; color: #0d1117; }
+    .al-sb-scrim { display: none; position: fixed; inset: 0; background: rgba(13,17,23,.35); z-index: 255; }
+    .al-sb-scrim.open { display: block; }
+    .al-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 252px; background: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 22px 16px 18px; overflow-y: auto; z-index: 260; transition: transform .22s ease; font-family: 'DM Sans', system-ui, sans-serif; }
+    .al-sb-brand { padding: 2px 8px 4px; text-decoration: none; display: block; }
+    .al-sb-wordmark { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-size: 1.32rem; color: #047857; letter-spacing: -.01em; line-height: 1; }
+    .al-sb-tagline { font-size: .68rem; font-weight: 500; color: #94a3b8; letter-spacing: .03em; margin-top: 4px; }
+    .al-sb-map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #059669; color: #fff; font-size: .82rem; font-weight: 600; padding: 9px 14px; border-radius: 7px; margin: 12px 8px 4px; transition: background .14s; text-decoration: none; }
+    .al-sb-map-btn:hover { background: #047857; }
+    .al-sb-map-btn svg { width: 15px; height: 15px; color: #fff; flex-shrink: 0; }
+    .al-sb-group-lbl { font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #94a3b8; padding: 4px 8px; margin-top: 14px; }
+    .al-sb-nav { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
+    .al-sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: 7px; font-size: .84rem; font-weight: 500; color: #64748b; transition: background .12s, color .12s; position: relative; text-decoration: none; }
+    .al-sb-link svg { width: 17px; height: 17px; flex-shrink: 0; color: #94a3b8; transition: color .12s; }
+    .al-sb-link:hover { background: #ecfdf5; color: #0d1117; }
+    .al-sb-link:hover svg { color: #059669; }
+    .al-sb-link.active { background: #ecfdf5; color: #0d1117; font-weight: 600; }
+    .al-sb-link.active svg { color: #059669; }
+    .al-sb-link.active::before { content: ''; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: #059669; }
+    .al-sb-spacer { flex: 1; }
+    .al-sb-foot { display: flex; flex-direction: column; gap: 1px; padding-top: 6px; border-top: 1px solid #f1f5f9; }
+    .al-sb-foot .al-sb-link { color: #94a3b8; font-size: .8rem; }
+    .al-sb-foot .al-sb-link svg { width: 16px; height: 16px; }
+    .al-sb-foot button.al-sb-link { border: none; background: none; font: inherit; cursor: pointer; width: 100%; text-align: left; }
+    .al-shell { margin-left: 252px; }
+    @media (max-width: 900px) {
+      .al-sidebar { transform: translateX(-100%); }
+      .al-sidebar.open { transform: translateX(0); }
+      .al-mobile-topbar { display: flex; }
+      .al-shell { margin-left: 0; }
+    }
+
+    /* ── shared UI chrome (matches sources/methodology/about) ── */
+    .eyebrow { font-family: var(--sans); font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 0.94rem; font-weight: 400; padding: 9px 18px; border-radius: 8px; text-decoration: none; transition: background 0.15s, color 0.15s; }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .btn-light { background: var(--paper); color: var(--dark); }
+    .btn-light:hover { background: var(--em-pale); }
+    .btn-ghost { color: var(--dark-text); border: 1px solid var(--dark-line); }
+    .btn-ghost:hover { background: rgba(244,242,230,0.08); }
+
+    /* ── HERO ── */
+    .hero { position: relative; background: var(--dark); overflow: hidden; isolation: isolate; min-height: 76vh; display: flex; flex-direction: column; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 700px 460px at 50% 8%, rgba(34,168,106,0.24) 0%, transparent 62%), radial-gradient(ellipse 520px 520px at 92% 100%, rgba(34,168,106,0.09) 0%, transparent 60%); pointer-events: none; }
+    .hero::after { content: ''; position: absolute; inset: 0; opacity: 0.3; mix-blend-mode: overlay; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .hero-topbar { position: relative; z-index: 1; display: flex; justify-content: flex-end; padding: 28px 32px 0; }
+    .hero-body { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 24px 0; }
+    .hero-eyebrow { color: var(--dark-muted); margin-bottom: 22px; }
+    .hero-eyebrow .live { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--em-mid); margin-right: 9px; vertical-align: 2px; box-shadow: 0 0 0 0 rgba(34,168,106,.6); animation: pulse 2.4s ease-out infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,168,106,.55); } 70% { box-shadow: 0 0 0 9px rgba(34,168,106,0); } 100% { box-shadow: 0 0 0 0 rgba(34,168,106,0); } }
+    .hero h1 { font-family: var(--display); font-size: clamp(2.2rem, 5.8vw, 3.8rem); font-weight: 600; color: var(--dark-text); line-height: 1.1; letter-spacing: -0.01em; max-width: 760px; }
+    .hero h1 em { font-style: italic; color: var(--em-mid); }
+    .hero-sub { position: relative; z-index: 1; font-family: var(--serif); font-size: 1.05rem; color: var(--dark-muted); line-height: 1.6; max-width: 560px; margin: 20px auto 0; }
+    .hero-toc { position: relative; z-index: 1; width: 100%; max-width: 460px; margin: 40px auto 0; padding: 0 24px; display: flex; flex-direction: column; gap: 11px; }
+    .hero-toc a { display: flex; align-items: baseline; gap: 10px; font-family: var(--serif); font-size: 0.95rem; color: var(--dark-muted); text-decoration: none; transition: color 0.15s; }
+    .hero-toc a .idx { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .hero-toc a .leader { flex: 1; border-bottom: 1px dotted rgba(244,242,230,0.28); margin-bottom: 4px; }
+    .hero-toc a .lbl { flex-shrink: 0; }
+    .hero-toc a:hover, .hero-toc a.active { color: var(--dark-text); }
+    .hero-toc a.active .leader { border-bottom-color: var(--em-mid); }
+    .hero-toc a.active .idx { color: var(--em-mid); }
+    .hero-scroll { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 36px 0 28px; font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dark-muted); }
+    .hero-scroll-line { width: 1px; height: 22px; background: linear-gradient(var(--em-mid), transparent); animation: heroScroll 1.8s ease-in-out infinite; }
+    @keyframes heroScroll { 0% { transform: scaleY(0); transform-origin: top; opacity: 0; } 40% { transform: scaleY(1); transform-origin: top; opacity: 1; } 60% { transform: scaleY(1); transform-origin: bottom; opacity: 1; } 100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; } }
+
+    /* ── MAIN — 640px reading column; tables break out to a wider measure ── */
+    .main { max-width: 640px; margin: 0 auto; padding: 76px 24px 110px; }
+    .breakout { width: min(1040px, calc(100vw - 252px - 48px)); margin-left: 50%; transform: translateX(-50%); }
+    .lede { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; line-height: 1.3; color: var(--ink); margin-bottom: 20px; }
+
+    .section { padding-top: 72px; }
+    .section:first-of-type { padding-top: 0; }
+    .section-title { font-family: var(--serif); font-size: 2rem; font-weight: 500; color: var(--ink); line-height: 1.2; letter-spacing: -0.005em; margin-bottom: 10px; }
+    .section-meta { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); font-weight: 500; letter-spacing: 0.01em; margin-bottom: 26px; }
+    .section-meta a { color: var(--em-deep); text-decoration: none; border-bottom: 1px solid rgba(20,29,24,0.28); transition: border-color 0.15s; }
+    .section-meta a:hover { border-color: var(--em-deep); }
+
+    .prose { font-family: var(--serif); font-size: 1.0625rem; color: var(--ink); line-height: 1.55; }
+    .prose p { margin-bottom: 20px; }
+    .prose p:last-child { margin-bottom: 0; }
+    .prose strong { font-weight: 600; }
+    .prose a { color: var(--em-deep); text-decoration: none; border-bottom: 1px solid rgba(20,29,24,0.32); transition: border-color 0.15s; }
+    .prose a:hover { border-color: var(--em-deep); }
+
+    /* ── HAIRLINE GRID (stats) ── */
+    .grid-box { display: grid; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 30px; }
+    .grid-box.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-cell { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 20px 22px 22px; }
+    .grid-cell .cell-value { font-family: var(--serif); font-size: 1.9rem; font-weight: 500; color: var(--ink); line-height: 1; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+    .grid-cell .cell-value small { font-size: .55em; color: var(--muted); font-weight: 400; }
+    .grid-cell .cell-label { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    .grid-cell .cell-desc { font-family: var(--sans); font-size: 0.81rem; color: var(--muted); line-height: 1.55; margin-top: 8px; }
+    .grid-cell .cell-desc b { font-weight: 600; color: var(--ink-soft); }
+
+    /* ── NOTE CARD ── */
+    .note-card { background: var(--em-pale); border: 1px solid var(--em); padding: 22px 24px; margin-top: 26px; }
+    .note-card .note-label { color: var(--em-deep); margin-bottom: 10px; display: block; }
+    .note-card p { font-family: var(--serif); font-size: 1rem; color: var(--ink); line-height: 1.55; margin: 0; }
+    .note-card p + p { margin-top: 12px; }
+    .note-card p a { color: var(--em-deep); border-bottom: 1px solid rgba(20,29,24,0.32); text-decoration: none; }
+
+    /* ── TABLE TOOLBAR ── */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+    .toolbar input, .toolbar select { font-family: var(--sans); font-size: .86rem; color: var(--ink); background: #fff; border: 1px solid var(--line-soft); border-radius: 0; padding: 9px 12px; outline: none; transition: border-color .15s; }
+    .toolbar input { flex: 1; min-width: 200px; }
+    .toolbar input:focus, .toolbar select:focus { border-color: var(--em); }
+    .toolbar .count { font-size: .78rem; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
+
+    /* ── DATA TABLE (hairline rules, sharp corners) ── */
+    .table-wrap { overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
+    table.data { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .88rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+    table.data thead th { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted); text-align: left; padding: 12px 12px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--paper); position: sticky; top: 0; z-index: 1; }
+    table.data thead th.num { text-align: center; }
+    table.data thead th .sub { display: block; font-weight: 500; letter-spacing: .04em; text-transform: none; font-size: .68rem; color: var(--muted); opacity: .8; margin-top: 2px; }
+    table.data td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: middle; }
+    table.data tbody tr:last-child td { border-bottom: none; }
+    table.data tbody tr:not(.grp):hover td { background: rgba(26,122,80,0.045); }
+    table.data td.school { font-family: var(--serif); font-size: .98rem; min-width: 230px; }
+    table.data td.school a { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s, color .15s; }
+    table.data td.school a:hover { color: var(--em-deep); border-color: var(--em-deep); }
+    table.data td.num { text-align: center; white-space: nowrap; }
+    td.num .pct { color: var(--muted); font-size: .8rem; }
+    td.num strong { font-family: var(--serif); font-weight: 600; font-size: 1.02rem; margin: 0 9px; }
+    .d { display: inline-block; min-width: 44px; padding: 2px 7px; font-size: .78rem; font-weight: 600; border: 1px solid currentColor; cursor: help; }
+    .d-up   { color: var(--em); background: rgba(26,122,80,0.07); }
+    .d-down { color: var(--down); background: rgba(162,59,42,0.06); }
+    .d-flat { color: var(--muted); border-color: var(--line-soft); }
+    .d-na   { color: var(--muted); border: none; cursor: default; }
+    table.data td.date { white-space: nowrap; color: var(--ink-soft); font-size: .82rem; }
+    .rev { font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: var(--em-deep); border: 1px solid var(--em); padding: 0 4px; margin-left: 4px; cursor: help; }
+    table.data td.src { white-space: nowrap; font-size: .8rem; color: var(--muted); }
+    table.data td.src a { color: var(--em-deep); text-decoration: none; border-bottom: 1px solid rgba(20,29,24,0.25); }
+    table.data td.src a:hover { border-color: var(--em-deep); }
+    .src-note { cursor: help; border-bottom: 1px dotted var(--muted); }
+    tr.grp th { text-align: left; padding: 22px 12px 8px; border-bottom: 1px solid var(--line); background: var(--paper); font-family: var(--sans); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--em-deep); }
+    tr.grp th .grp-n { float: right; color: var(--muted); font-weight: 500; letter-spacing: .04em; text-transform: none; font-size: .74rem; }
+    tbody tr.grp:first-child th { padding-top: 14px; }
+    .empty { display: none; padding: 26px 12px; text-align: center; font-family: var(--serif); color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; font-size: .76rem; color: var(--muted); }
+    .legend .d { cursor: default; min-width: 0; margin-right: 6px; }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta { margin-top: 80px; background: var(--dark); padding: 56px 40px; text-align: center; position: relative; overflow: hidden; isolation: isolate; }
+    .bottom-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 520px 340px at 50% 0%, rgba(34,168,106,0.22) 0%, transparent 65%); pointer-events: none; }
+    .bottom-cta-eyebrow { color: var(--dark-muted); margin-bottom: 18px; position: relative; z-index: 1; }
+    .bottom-cta h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; color: var(--dark-text); line-height: 1.25; margin-bottom: 16px; position: relative; z-index: 1; }
+    .bottom-cta p { font-family: var(--serif); font-size: 1rem; color: var(--dark-muted); line-height: 1.55; max-width: 460px; margin: 0 auto 28px; position: relative; z-index: 1; }
+    .bottom-cta .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    /* ── FOOTER ── */
+    .footer { background: var(--dark); padding: 36px 20px; border-top: 1px solid var(--dark-line); }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .footer-brand { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--dark-text); }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; list-style: none; }
+    .footer-links a { font-family: var(--sans); font-size: .78rem; color: var(--dark-muted); transition: color .14s; text-decoration: none; }
+    .footer-links a:hover { color: var(--em-mid); }
+    .footer-copy { font-family: var(--sans); font-size: .72rem; color: rgba(244,242,230,0.3); }
+
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .breakout { width: calc(100vw - 36px); }
+    }
+    @media (max-width: 768px) {
+      .hero { min-height: 70vh; }
+      .hero h1 { font-size: 2rem; }
+      .hero-sub { font-size: 0.95rem; }
+      .hero-toc a { font-size: 0.86rem; }
+      .main { padding: 56px 18px 80px; }
+      .lede { font-size: 1.4rem; }
+      .section { padding-top: 52px; }
+      .section-title { font-size: 1.55rem; }
+      .grid-box.cols-3 { grid-template-columns: 1fr; }
+      .bottom-cta { padding: 44px 22px; margin-top: 56px; }
+      table.data td.school { min-width: 180px; }
+    }
+  </style>
+<link rel="stylesheet" href="/theme.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+
+<div class="al-mobile-topbar">
+  <button class="al-mt-toggle" id="alSbToggle" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <span class="al-mobile-topbar-word">Atlas Legis</span>
+</div>
+<div class="al-sb-scrim" id="alSbScrim"></div>
+
+<aside class="al-sidebar" id="alSidebar" aria-label="Site navigation">
+  <a href="/" class="al-sb-brand">
+    <div class="al-sb-wordmark">Atlas Legis</div>
+    <div class="al-sb-tagline">Law School Analytics</div>
+  </a>
+  <a class="al-sb-map-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
+
+  <div class="al-sb-group-lbl">Explore</div>
+  <div class="al-sb-nav">
+    <a class="al-sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
+    <a class="al-sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
+    <a class="al-sb-link active" href="/medians/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
+    <a class="al-sb-link" href="/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Guides</a>
+    <a class="al-sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
+    <a class="al-sb-link" href="/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
+    <a class="al-sb-link" href="/debt-planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
+    <a class="al-sb-link" href="/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
+  </div>
+
+  <div class="al-sb-spacer"></div>
+  <div class="al-sb-foot">
+    <button class="al-sb-link al-theme-toggle" id="alThemeToggle" type="button" aria-label="Toggle dark mode">
+      <svg id="alThemeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg id="alThemeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <a class="al-sb-link" href="/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
+    <a class="al-sb-link" href="/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
+    <a class="al-sb-link" href="/about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a>
+    <a class="al-sb-link" href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
+  </div>
+</aside>
+
+<div class="al-shell">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-topbar">
+    <a href="/" class="btn btn-light">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Back to the Map
+    </a>
+  </div>
+  <div class="hero-body">
+    <div class="hero-eyebrow eyebrow"><span class="live" aria-hidden="true"></span>Fall 2026 Admissions · Updated December 1, 2026</div>
+    <h1>The 2026 medians,<br><em>as schools post them.</em></h1>
+    <p class="hero-sub">100 of 197 ABA-accredited law schools have published their Fall 2026 LSAT and GPA figures. Each one is listed below beside its official 2025 numbers, with a link to where it came from.</p>
+  </div>
+  <nav class="hero-toc" aria-label="Page sections">
+    <a href="#updated"><span class="idx">(01)</span><span class="leader"></span><span class="lbl">Updated for 2026</span></a>
+    <a href="#pending"><span class="idx">(02)</span><span class="leader"></span><span class="lbl">Still on 2025 figures</span></a>
+    <a href="#sources"><span class="idx">(03)</span><span class="leader"></span><span class="lbl">Sources &amp; dates</span></a>
+  </nav>
+  <div class="hero-scroll"><div class="hero-scroll-line"></div>Scroll</div>
+</section>
+
+<div class="main">
+
+  <div class="section fade-up" id="overview">
+    <p class="lede">Schools start announcing their entering-class numbers in the fall, months before the official ABA reports arrive. This page collects them in one place and marks what changed.</p>
+    <div class="grid-box cols-3">
+      <div class="grid-cell">
+        <div class="cell-value">100<small> / 197</small></div>
+        <div class="cell-label">Schools reported</div>
+        <div class="cell-desc"><b>1</b> added in the latest update, December 1, 2026.</div>
+      </div>
+      <div class="grid-cell">
+        <div class="cell-value">77<small> up</small></div>
+        <div class="cell-label">Median LSAT vs. 2025</div>
+        <div class="cell-desc"><b>4</b> down · <b>19</b> unchanged</div>
+      </div>
+      <div class="grid-cell">
+        <div class="cell-value">75<small> up</small></div>
+        <div class="cell-label">Median GPA vs. 2025</div>
+        <div class="cell-desc"><b>13</b> down · <b>12</b> unchanged</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPDATED -->
+  <div class="section" id="updated">
+    <div class="section-title">Updated for 2026</div>
+    <div class="section-meta">Self-reported by the schools · Not yet verified against ABA 509 reports · Newest first</div>
+    <div class="breakout">
+      <div class="toolbar">
+        <input type="search" id="q-updated" placeholder="Search schools…" aria-label="Search schools with 2026 figures" />
+        <select id="sort-updated" aria-label="Sort schools with 2026 figures">
+          <option value="recent">Most recently added</option>
+          <option value="name">School name (A–Z)</option>
+          <option value="lsat-up">Biggest LSAT median increase</option>
+          <option value="lsat-down">Biggest LSAT median decrease</option>
+          <option value="gpa-up">Biggest GPA median increase</option>
+          <option value="gpa-down">Biggest GPA median decrease</option>
+        </select>
+        <span class="count" id="count-updated">100 schools</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="t-updated">
+          <thead>
+            <tr>
+              <th scope="col">School</th>
+              <th scope="col" class="num">LSAT 2026<span class="sub">25th · median · 75th</span></th>
+              <th scope="col" class="num">Δ Median<span class="sub">vs. 2025</span></th>
+              <th scope="col" class="num">GPA 2026<span class="sub">25th · median · 75th</span></th>
+              <th scope="col" class="num">Δ Median<span class="sub">vs. 2025</span></th>
+              <th scope="col">Added</th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr class="grp" data-grp><th colspan="7" scope="rowgroup"><span>Added December 1, 2026</span><span class="grp-n">1 school</span></th></tr>
+<tr data-name="loyola university chicago school of law" data-date="2026-12-01" data-dl="1" data-dg="0.05">
+  <td class="school"><a href="/schools/loyola-university-chicago-school-of-law/">Loyola University Chicago School of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.55</span><strong>3.75</strong><span class="pct">3.87</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.70">+0.05</span></td>
+  <td class="date"><time datetime="2026-12-01">Dec 1, 2026</time></td>
+  <td class="src"><a href="https://www.luc.edu/law/admission/bythenumbers/" target="_blank" rel="noopener nofollow">School website</a></td>
+</tr>
+<tr class="grp" data-grp><th colspan="7" scope="rowgroup"><span>Added November 17, 2026</span><span class="grp-n">9 schools</span></th></tr>
+<tr data-name="campbell university norman adrian wiggins school of law" data-date="2026-11-17" data-dl="1" data-dg="0.09">
+  <td class="school"><a href="/schools/campbell-university-norman-adrian-wiggins-school-of-law/">Campbell University Norman Adrian Wiggins School of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>157</strong><span class="pct">160</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 156">+1</span></td>
+  <td class="num"><span class="pct">3.31</span><strong>3.60</strong><span class="pct">3.78</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.51">+0.09</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://drive.google.com/file/d/1tObsCxqV0FwKyiuGohuR3Ysj8q-RQ6jA/view?usp=sharing" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="chicago-kent college of law (iit)" data-date="2026-11-17" data-dl="1" data-dg="0.03">
+  <td class="school"><a href="/schools/chicago-kent-college-of-law-iit/">Chicago-Kent College of Law (IIT)</a></td>
+  <td class="num"><span class="pct">157</span><strong>162</strong><span class="pct">165</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.58</span><strong>3.75</strong><span class="pct">3.88</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.72">+0.03</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://issuu.com/illinois_tech/docs/quick_facts_2025-26_chicago-kent_college_of_law?fr=sN2NmNTg1NjkzNTY" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="duke university school of law" data-date="2026-11-17" data-dl="0" data-dg="0.01">
+  <td class="school"><a href="/schools/duke-university-school-of-law/">Duke University School of Law</a></td>
+  <td class="num"><span class="pct">169</span><strong>171</strong><span class="pct">172</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 171">±0</span></td>
+  <td class="num"><span class="pct">3.85</span><strong>3.92</strong><span class="pct">3.97</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.91">+0.01</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://law.duke.edu/apply/classprofile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="penn state dickinson law" data-date="2026-11-17" data-dl="0" data-dg="0.03">
+  <td class="school"><a href="/schools/penn-state-dickinson-law/">Penn State Dickinson Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>159</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 159">±0</span></td>
+  <td class="num"><span class="pct">3.55</span><strong>3.74</strong><span class="pct">3.90</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.71">+0.03</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://dickinsonlaw.psu.edu/admissions/jd-admissions/profile-first-year-class" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="stetson university college of law" data-date="2026-11-17" data-dl="2" data-dg="0.07">
+  <td class="school"><a href="/schools/stetson-university-college-of-law/">Stetson University College of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>161</strong><span class="pct">163</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 159">+2</span></td>
+  <td class="num"><span class="pct">3.44</span><strong>3.70</strong><span class="pct">3.84</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.63">+0.07</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://www.stetson.edu/law/admissions/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of nebraska college of law" data-date="2026-11-17" data-dl="2" data-dg="0.06">
+  <td class="school"><a href="/schools/university-of-nebraska-college-of-law/">University of Nebraska College of Law</a></td>
+  <td class="num"><span class="pct">157</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 160">+2</span></td>
+  <td class="num"><span class="pct">3.63</span><strong>3.87</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.81">+0.06</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://law.unl.edu/prospective/class-profiles/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of oregon school of law" data-date="2026-11-17" data-dl="2" data-dg="0.04">
+  <td class="school"><a href="/schools/university-of-oregon-school-of-law/">University of Oregon School of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 160">+2</span></td>
+  <td class="num"><span class="pct">3.41</span><strong>3.66</strong><span class="pct">3.83</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.62">+0.04</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://drive.google.com/file/d/1UOyX1KfsGGdoOu6y0eZSmorzpEQbkPBK/view?usp=sharing" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of utah s.j. quinney college of law" data-date="2026-11-17" data-dl="1" data-dg="0.04">
+  <td class="school"><a href="/schools/university-of-utah-s-j-quinney-college-of-law/">University of Utah S.J. Quinney College of Law</a></td>
+  <td class="num"><span class="pct">163</span><strong>167</strong><span class="pct">169</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 166">+1</span></td>
+  <td class="num"><span class="pct">3.76</span><strong>3.91</strong><span class="pct">3.95</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.87">+0.04</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://drive.google.com/file/d/1VMJYdVTA6ShkdXscvQbmqSiFRVTpMWRV/view?usp=sharing" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="washington university in st. louis school of law" data-date="2026-11-17" data-dl="-2" data-dg="0">
+  <td class="school"><a href="/schools/washington-university-in-st-louis-school-of-law/">Washington University in St. Louis School of Law</a></td>
+  <td class="num"><span class="pct">166</span><strong>173</strong><span class="pct">175</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 175">−2</span></td>
+  <td class="num"><span class="pct">3.59</span><strong>3.96</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.96">±0.00</span></td>
+  <td class="date"><time datetime="2026-11-17">Nov 17, 2026</time></td>
+  <td class="src"><a href="https://law.washu.edu/jd-admissions-brochure/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr class="grp" data-grp><th colspan="7" scope="rowgroup"><span>Added October 20, 2026</span><span class="grp-n">5 schools</span></th></tr>
+<tr data-name="northern kentucky university chase college of law" data-date="2026-10-20" data-dl="1" data-dg="0.08">
+  <td class="school"><a href="/schools/northern-kentucky-university-chase-college-of-law/">Northern Kentucky University Chase College of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>155</strong><span class="pct">159</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 154">+1</span></td>
+  <td class="num"><span class="pct">3.20</span><strong>3.49</strong><span class="pct">3.71</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.41">+0.08</span></td>
+  <td class="date"><time datetime="2026-10-20">Oct 20, 2026</time></td>
+  <td class="src"><a href="https://chaselaw.nku.edu/academics/juris-doctor/jd-application/profile/index.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="penn carey law" data-date="2026-10-20" data-dl="1" data-dg="0.01">
+  <td class="school"><a href="/schools/penn-carey-law/">Penn Carey Law</a></td>
+  <td class="num"><span class="pct">167</span><strong>174</strong><span class="pct">176</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 173">+1</span></td>
+  <td class="num"><span class="pct">3.81</span><strong>3.96</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.95">+0.01</span></td>
+  <td class="date"><time datetime="2026-10-20">Oct 20, 2026</time></td>
+  <td class="src"><a href="https://www.law.upenn.edu/admissions/jd/entering-class-profile.php" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="santa clara university school of law" data-date="2026-10-20" data-dl="2" data-dg="0.02">
+  <td class="school"><a href="/schools/santa-clara-university-school-of-law/">Santa Clara University School of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>161</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 159">+2</span></td>
+  <td class="num"><span class="pct">3.18</span><strong>3.52</strong><span class="pct">3.72</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.50">+0.02</span></td>
+  <td class="date"><time datetime="2026-10-20">Oct 20, 2026</time></td>
+  <td class="src"><a href="https://law.scu.edu/admissions/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of montana school of law" data-date="2026-10-20" data-dl="0" data-dg="-0.05">
+  <td class="school"><a href="/schools/university-of-montana-school-of-law/">University of Montana School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>156</strong><span class="pct">159</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 156">±0</span></td>
+  <td class="num"><span class="pct">3.41</span><strong>3.59</strong><span class="pct">3.83</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.64">−0.05</span></td>
+  <td class="date"><time datetime="2026-10-20">Oct 20, 2026</time></td>
+  <td class="src"><a href="https://www.umt.edu/law/admissions/viewbook/default.php" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of washington school of law" data-date="2026-10-20" data-dl="1" data-dg="0.04">
+  <td class="school"><a href="/schools/university-of-washington-school-of-law/">University of Washington School of Law</a></td>
+  <td class="num"><span class="pct">164</span><strong>166</strong><span class="pct">169</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 165">+1</span></td>
+  <td class="num"><span class="pct">3.66</span><strong>3.80</strong><span class="pct">3.90</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.76">+0.04</span></td>
+  <td class="date"><time datetime="2026-10-20">Oct 20, 2026</time></td>
+  <td class="src"><a href="https://www.law.uw.edu/admissions/jd/class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr class="grp" data-grp><th colspan="7" scope="rowgroup"><span>Added October 11, 2026</span><span class="grp-n">18 schools</span></th></tr>
+<tr data-name="atlanta's john marshall law school" data-date="2026-10-11" data-dl="1" data-dg="0.07">
+  <td class="school"><a href="/schools/atlantas-john-marshall-law-school/">Atlanta's John Marshall Law School</a></td>
+  <td class="num"><span class="pct">151</span><strong>153</strong><span class="pct">155</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 152">+1</span></td>
+  <td class="num"><span class="pct">2.79</span><strong>3.20</strong><span class="pct">3.53</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.13">+0.07</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.johnmarshall.edu/futurestudent/admissions-aid/quick-facts/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="columbia law school" data-date="2026-10-11" data-dl="0" data-dg="0.03">
+  <td class="school"><a href="/schools/columbia-law-school/">Columbia Law School</a></td>
+  <td class="num"><span class="pct">171</span><strong>173</strong><span class="pct">175</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 173">±0</span></td>
+  <td class="num"><span class="pct">3.88</span><strong>3.95</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.92">+0.03</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.law.columbia.edu/admissions/jd/entering" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="drake university law school" data-date="2026-10-11" data-dl="0" data-dg="0.04">
+  <td class="school"><a href="/schools/drake-university-law-school/">Drake University Law School</a></td>
+  <td class="num"><span class="pct">154</span><strong>156</strong><span class="pct">160</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 156">±0</span></td>
+  <td class="num"><span class="pct">3.56</span><strong>3.71</strong><span class="pct">3.88</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.67">+0.04</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.drake.edu/law/about/class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="lincoln memorial university duncan school of law" data-date="2026-10-11" data-dl="-2" data-dg="0.13">
+  <td class="school"><a href="/schools/lincoln-memorial-university-duncan-school-of-law/">Lincoln Memorial University Duncan School of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>151</strong><span class="pct">155</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 153">−2</span></td>
+  <td class="num"><span class="pct">3.26</span><strong>3.57</strong><span class="pct">3.84</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.44">+0.13</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.lmunet.edu/duncan-school-of-law/admissions/class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="northwestern pritzker school of law" data-date="2026-10-11" data-dl="1" data-dg="-0.01">
+  <td class="school"><a href="/schools/northwestern-pritzker-school-of-law/">Northwestern Pritzker School of Law</a></td>
+  <td class="num"><span class="pct">169</span><strong>174</strong><span class="pct">176</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 173">+1</span></td>
+  <td class="num"><span class="pct">3.79</span><strong>3.95</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.96">−0.01</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.law.northwestern.edu/admissions/profile/jdprofile.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="nova southeastern university shepard broad college of law" data-date="2026-10-11" data-dl="1" data-dg="0.03">
+  <td class="school"><a href="/schools/nova-southeastern-university-shepard-broad-college-of-law/">Nova Southeastern University Shepard Broad College of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>156</strong><span class="pct">158</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 155">+1</span></td>
+  <td class="num"><span class="pct">3.35</span><strong>3.55</strong><span class="pct">3.72</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.52">+0.03</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://law.nova.edu/admission/entering-class-profile.html#" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="ohio state university moritz college of law" data-date="2026-10-11" data-dl="1" data-dg="0.03">
+  <td class="school"><a href="/schools/ohio-state-university-moritz-college-of-law/">Ohio State University Moritz College of Law</a></td>
+  <td class="num"><span class="pct">161</span><strong>169</strong><span class="pct">170</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 168">+1</span></td>
+  <td class="num"><span class="pct">3.77</span><strong>3.94</strong><span class="pct">3.98</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.91">+0.03</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://moritzlaw.osu.edu/class-2029-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="st. mary's university school of law" data-date="2026-10-11" data-dl="0" data-dg="-0.01">
+  <td class="school"><a href="/schools/st-marys-university-school-of-law/">St. Mary's University School of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>153</strong><span class="pct">155</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 153">±0</span></td>
+  <td class="num"><span class="pct">3.14</span><strong>3.48</strong><span class="pct">3.73</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.49">−0.01</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://law.stmarytx.edu/admission/applying-j-d/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of alabama school of law" data-date="2026-10-11" data-dl="2" data-dg="0.01">
+  <td class="school"><a href="/schools/university-of-alabama-school-of-law/">University of Alabama School of Law</a></td>
+  <td class="num"><span class="pct">161</span><strong>169</strong><span class="pct">170</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 167">+2</span></td>
+  <td class="num"><span class="pct">3.63</span><strong>3.98</strong><span class="pct">4.06</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.97">+0.01</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://law.ua.edu/admissions/quick-facts/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of connecticut school of law" data-date="2026-10-11" data-dl="0" data-dg="0">
+  <td class="school"><a href="/schools/university-of-connecticut-school-of-law/">University of Connecticut School of Law</a></td>
+  <td class="num"><span class="pct">160</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 162">±0</span></td>
+  <td class="num"><span class="pct">3.60</span><strong>3.78</strong><span class="pct">3.90</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.78">±0.00</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://law.uconn.edu/admissions/jd-admissions/incoming-class-profile-2026-2/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of memphis humphreys school of law" data-date="2026-10-11" data-dl="1" data-dg="0.05">
+  <td class="school"><a href="/schools/university-of-memphis-humphreys-school-of-law/">University of Memphis Humphreys School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>156</strong><span class="pct">159</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 155">+1</span></td>
+  <td class="num"><span class="pct">3.26</span><strong>3.58</strong><span class="pct">3.80</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.53">+0.05</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.memphis.edu/law/documents/admissions_profilesheet_2026.pdf" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of minnesota law school" data-date="2026-10-11" data-dl="0" data-dg="0.05">
+  <td class="school"><a href="/schools/university-of-minnesota-law-school/">University of Minnesota Law School</a></td>
+  <td class="num"><span class="pct">165</span><strong>171</strong><span class="pct">172</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 171">±0</span></td>
+  <td class="num"><span class="pct">3.69</span><strong>3.93</strong><span class="pct">3.98</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.88">+0.05</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://law.umn.edu/magazine/summer-2026/welcome-minnesota-law-class-2029 &amp; https://law.umn.edu/admissions/minnesota-law-numbers" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of notre dame law school" data-date="2026-10-11" data-dl="1" data-dg="0.01">
+  <td class="school"><a href="/schools/university-of-notre-dame-law-school/">University of Notre Dame Law School</a></td>
+  <td class="num"><span class="pct">168</span><strong>171</strong><span class="pct">172</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 170">+1</span></td>
+  <td class="num"><span class="pct">3.74</span><strong>3.90</strong><span class="pct">3.98</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.89">+0.01</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.instagram.com/p/DcjiU5MHHde/ &amp; https://drive.google.com/file/d/1IwMg2CCltcFUKJ8h1ojkMM3I3ZbnOK4h/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of san francisco school of law" data-date="2026-10-11" data-dl="2" data-dg="0.07">
+  <td class="school"><a href="/schools/university-of-san-francisco-school-of-law/">University of San Francisco School of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>157</strong><span class="pct">159</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 155">+2</span></td>
+  <td class="num"><span class="pct">3.28</span><strong>3.54</strong><span class="pct">3.74</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.47">+0.07</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://www.usfca.edu/law/admissions/jd/class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="widener university commonwealth law school" data-date="2026-10-11" data-dl="-1" data-dg="0.03">
+  <td class="school"><a href="/schools/widener-university-commonwealth-law-school/">Widener University Commonwealth Law School</a></td>
+  <td class="num"><span class="pct">147</span><strong>149</strong><span class="pct">153</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 150">−1</span></td>
+  <td class="num"><span class="pct">3.02</span><strong>3.36</strong><span class="pct">3.62</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.33">+0.03</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://commonwealthlaw.widener.edu/prospective-students/why-widener/entering-class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="widener university delaware law school" data-date="2026-10-11" data-dl="1" data-dg="0.07">
+  <td class="school"><a href="/schools/widener-university-delaware-law-school/">Widener University Delaware Law School</a></td>
+  <td class="num"><span class="pct">151</span><strong>153</strong><span class="pct">156</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 152">+1</span></td>
+  <td class="num"><span class="pct">3.06</span><strong>3.40</strong><span class="pct">3.66</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.33">+0.07</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://delawarelaw.widener.edu/prospective-students/jd-program/full-and-part-time-enrollment/3-year-program-full-time/delaware-class-profile-and-sample-class-schedule" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="wilmington university school of law" data-date="2026-10-11" data-dl="0" data-dg="0.18">
+  <td class="school"><a href="/schools/wilmington-university-school-of-law/">Wilmington University School of Law</a></td>
+  <td class="num"><span class="pct">146</span><strong>149</strong><span class="pct">152</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 149">±0</span></td>
+  <td class="num"><span class="pct">2.94</span><strong>3.31</strong><span class="pct">3.64</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.13">+0.18</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://law.wilmu.edu/admission/class-profile.aspx" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="yale law school" data-date="2026-10-11" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/yale-law-school/">Yale Law School</a></td>
+  <td class="num"><span class="pct">171</span><strong>175</strong><span class="pct">178</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 174">+1</span></td>
+  <td class="num"><span class="pct">3.92</span><strong>3.98</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.96">+0.02</span></td>
+  <td class="date"><time datetime="2026-10-11">Oct 11, 2026</time></td>
+  <td class="src"><a href="https://law.yale.edu/admissions-financial-aid/jd-admissions/profiles-statistics" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr class="grp" data-grp><th colspan="7" scope="rowgroup"><span>Added September 22, 2026</span><span class="grp-n">67 schools</span></th></tr>
+<tr data-name="american university washington college of law" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/american-university-washington-college-of-law/">American University Washington College of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>163</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 162">+1</span></td>
+  <td class="num"><span class="pct">3.31</span><strong>3.65</strong><span class="pct">3.76</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.63">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.american.edu/wcl/school/admissions/jd/apply/first-year/profile.cfm" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="baylor law school" data-date="2026-09-22" data-dl="3" data-dg="0.03">
+  <td class="school"><a href="/schools/baylor-law-school/">Baylor Law School</a></td>
+  <td class="num"><span class="pct">162</span><strong>167</strong><span class="pct">168</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 164">+3</span></td>
+  <td class="num"><span class="pct">3.22</span><strong>3.80</strong><span class="pct">3.89</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.77">+0.03</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.baylor.edu/admissions/apply/quick-facts" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="belmont university college of law" data-date="2026-09-22" data-dl="1" data-dg="-0.03">
+  <td class="school"><a href="/schools/belmont-university-college-of-law/">Belmont University College of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.62</span><strong>3.81</strong><span class="pct">3.92</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.84">−0.03</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.belmont.edu/law/admissions/viewbook.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="boston college law school" data-date="2026-09-22" data-dl="0" data-dg="0.02">
+  <td class="school"><a href="/schools/boston-college-law-school/">Boston College Law School</a></td>
+  <td class="num"><span class="pct">165</span><strong>168</strong><span class="pct">169</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 168">±0</span></td>
+  <td class="num"><span class="pct">3.72</span><strong>3.85</strong><span class="pct">3.91</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.83">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.bc.edu/bc-web/schools/law/about/facts.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="boston university school of law" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/boston-university-school-of-law/">Boston University School of Law</a></td>
+  <td class="num"><span class="pct">164</span><strong>171</strong><span class="pct">172</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 170">+1</span></td>
+  <td class="num"><span class="pct">3.70</span><strong>3.90</strong><span class="pct">3.94</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.88">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.bu.edu/law/admissions-aid/jd-admissions/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="brooklyn law school" data-date="2026-09-22" data-dl="1" data-dg="0.05">
+  <td class="school"><a href="/schools/brooklyn-law-school/">Brooklyn Law School</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.64</strong><span class="pct">3.78</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.59">+0.05</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.brooklaw.edu/admissions/admission-stats/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="byu j. reuben clark law school" data-date="2026-09-22" data-dl="2" data-dg="0">
+  <td class="school"><a href="/schools/byu-j-reuben-clark-law-school/">BYU J. Reuben Clark Law School</a></td>
+  <td class="num"><span class="pct">167</span><strong>172</strong><span class="pct">173</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 170">+2</span></td>
+  <td class="num"><span class="pct">3.82</span><strong>3.95</strong><span class="pct">3.99</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.95">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src">Reported by school</td>
+</tr>
+<tr data-name="california western school of law" data-date="2026-09-22" data-dl="2" data-dg="0.04">
+  <td class="school"><a href="/schools/california-western-school-of-law/">California Western School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>157</strong><span class="pct">160</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 155">+2</span></td>
+  <td class="num"><span class="pct">3.19</span><strong>3.54</strong><span class="pct">3.73</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.50">+0.04</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.cwsl.edu/admissions_and_aid/class_profile.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="capital university law school" data-date="2026-09-22" data-dl="1" data-dg="0.03">
+  <td class="school"><a href="/schools/capital-university-law-school/">Capital University Law School</a></td>
+  <td class="num"><span class="pct">149</span><strong>152</strong><span class="pct">156</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 151">+1</span></td>
+  <td class="num"><span class="pct">3.08</span><strong>3.47</strong><span class="pct">3.76</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.44">+0.03</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.law.capital.edu/admission-aid/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="cardozo school of law" data-date="2026-09-22" data-dl="2" data-dg="0">
+  <td class="school"><a href="/schools/cardozo-school-of-law/">Cardozo School of Law</a></td>
+  <td class="num"><span class="pct">164</span><strong>167</strong><span class="pct">169</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 165">+2</span></td>
+  <td class="num"><span class="pct">3.60</span><strong>3.78</strong><span class="pct">3.87</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.78">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src">Reported by school</td>
+</tr>
+<tr data-name="catholic university of america columbus school of law" data-date="2026-09-22" data-dl="2" data-dg="0.07">
+  <td class="school"><a href="/schools/catholic-university-of-america-columbus-school-of-law/">Catholic University of America Columbus School of Law</a></td>
+  <td class="num"><span class="pct">161</span><strong>163</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+2</span></td>
+  <td class="num"><span class="pct">3.61</span><strong>3.75</strong><span class="pct">3.85</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.68">+0.07</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://drive.google.com/file/d/1vr44VeJPGkOThg2LByBh_iSnSYN38lRv/view" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="cornell law school" data-date="2026-09-22" data-dl="0" data-dg="0.02">
+  <td class="school"><a href="/schools/cornell-law-school/">Cornell Law School</a></td>
+  <td class="num"><span class="pct">167</span><strong>173</strong><span class="pct">175</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 173">±0</span></td>
+  <td class="num"><span class="pct">3.77</span><strong>3.94</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.92">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.lawschool.cornell.edu/admissions/jd-admissions/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="depaul university college of law" data-date="2026-09-22" data-dl="1" data-dg="0.11">
+  <td class="school"><a href="/schools/depaul-university-college-of-law/">DePaul University College of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>159</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 158">+1</span></td>
+  <td class="num"><span class="pct">3.43</span><strong>3.72</strong><span class="pct">3.87</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.61">+0.11</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.depaul.edu/admission/jd-admission/enrollment-statistics" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="drexel university kline school of law" data-date="2026-09-22" data-dl="0" data-dg="0.04">
+  <td class="school"><a href="/schools/drexel-university-kline-school-of-law/">Drexel University Kline School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>160</strong><span class="pct">162</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 160">±0</span></td>
+  <td class="num"><span class="pct">3.50</span><strong>3.80</strong><span class="pct">3.91</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.76">+0.04</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://drexel.edu/law/about/facts/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="duquesne university school of law" data-date="2026-09-22" data-dl="2" data-dg="-0.01">
+  <td class="school"><a href="/schools/duquesne-university-school-of-law/">Duquesne University School of Law</a></td>
+  <td class="num"><span class="pct">157</span><strong>159</strong><span class="pct">162</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 157">+2</span></td>
+  <td class="num"><span class="pct">3.40</span><strong>3.61</strong><span class="pct">3.84</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.62">−0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.duq.edu/documents/academics/colleges-and-schools/law/admissionsbythenumbers-senses-sept2026.pdf" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="fordham university school of law" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/fordham-university-school-of-law/">Fordham University School of Law</a></td>
+  <td class="num"><span class="pct">167</span><strong>169</strong><span class="pct">171</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 168">+1</span></td>
+  <td class="num"><span class="pct">3.67</span><strong>3.81</strong><span class="pct">3.88</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.79">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.fordham.edu/school-of-law/admissions/jd-admissions/apply-to-fordham-law/entering-class-profiles/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="georgia state university college of law" data-date="2026-09-22" data-dl="1" data-dg="0.05">
+  <td class="school"><a href="/schools/georgia-state-university-college-of-law/">Georgia State University College of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>161</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 160">+1</span></td>
+  <td class="num"><span class="pct">3.49</span><strong>3.69</strong><span class="pct">3.85</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.64">+0.05</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.gsu.edu/admissions/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="harvard law school" data-date="2026-09-22" data-dl="0" data-dg="0.01">
+  <td class="school"><a href="/schools/harvard-law-school/">Harvard Law School</a></td>
+  <td class="num"><span class="pct">172</span><strong>174</strong><span class="pct">176</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 174">±0</span></td>
+  <td class="num"><span class="pct">3.91</span><strong>3.97</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.96">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://hls.harvard.edu/jdadmissions/apply-to-harvard-law-school/jdapplicants/hls-profile-and-facts/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="lewis &amp; clark law school" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/lewis-clark-law-school/">Lewis &amp; Clark Law School</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">166</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.32</span><strong>3.61</strong><span class="pct">3.83</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.59">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.lclark.edu/offices/admissions/who_we_are/entering_class_profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="loyola law school los angeles" data-date="2026-09-22" data-dl="1" data-dg="0.05">
+  <td class="school"><a href="/schools/loyola-law-school-los-angeles/">Loyola Law School Los Angeles</a></td>
+  <td class="num"><span class="pct">160</span><strong>164</strong><span class="pct">166</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 163">+1</span></td>
+  <td class="num"><span class="pct">3.61</span><strong>3.79</strong><span class="pct">3.91</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.74">+0.05</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.lls.edu/admissions/degreeprograms/jdprograms/classprofile/ -- full-time/day program stats only listed here; see link for PT/evening program stats" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="marquette university law school" data-date="2026-09-22" data-dl="1" data-dg="0.07">
+  <td class="school"><a href="/schools/marquette-university-law-school/">Marquette University Law School</a></td>
+  <td class="num"><span class="pct">157</span><strong>159</strong><span class="pct">162</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 158">+1</span></td>
+  <td class="num"><span class="pct">3.63</span><strong>3.77</strong><span class="pct">3.87</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.70">+0.07</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.marquette.edu/prospective-students/class-profiles" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="mercer university walter f. george school of law" data-date="2026-09-22" data-dl="2" data-dg="0.01">
+  <td class="school"><a href="/schools/mercer-university-walter-f-george-school-of-law/">Mercer University Walter F. George School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>159</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 157">+2</span></td>
+  <td class="num"><span class="pct">3.36</span><strong>3.63</strong><span class="pct">3.80</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.62">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.mercer.edu/admissions/jd-admissions/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="michigan state university college of law" data-date="2026-09-22" data-dl="1" data-dg="0.03">
+  <td class="school"><a href="/schools/michigan-state-university-college-of-law/">Michigan State University College of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>163</strong><span class="pct">165</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 162">+1</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.76</strong><span class="pct">3.89</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.73">+0.03</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.msu.edu/admissions/apply/class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="new york law school" data-date="2026-09-22" data-dl="1" data-dg="0.04">
+  <td class="school"><a href="/schools/new-york-law-school/">New York Law School</a></td>
+  <td class="num"><span class="pct">154</span><strong>158</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 157">+1</span></td>
+  <td class="num"><span class="pct">3.45</span><strong>3.67</strong><span class="pct">3.82</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.63">+0.04</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.nyls.edu/admissions/facts-and-stats/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="nyu school of law" data-date="2026-09-22" data-dl="1" data-dg="0">
+  <td class="school"><a href="/schools/nyu-school-of-law/">NYU School of Law</a></td>
+  <td class="num"><span class="pct">170</span><strong>173</strong><span class="pct">175</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 172">+1</span></td>
+  <td class="num"><span class="pct">3.80</span><strong>3.92</strong><span class="pct">3.97</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.92">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src">Reported by school</td>
+</tr>
+<tr data-name="pepperdine caruso school of law" data-date="2026-09-22" data-dl="1" data-dg="0.01">
+  <td class="school"><a href="/schools/pepperdine-caruso-school-of-law/">Pepperdine Caruso School of Law</a></td>
+  <td class="num"><span class="pct">162</span><strong>165</strong><span class="pct">167</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 164">+1</span></td>
+  <td class="num"><span class="pct">3.64</span><strong>3.86</strong><span class="pct">3.93</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.85">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.pepperdine.edu/about/at-a-glance/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="rutgers law school" data-date="2026-09-22" data-dl="2" data-dg="0.01">
+  <td class="school"><a href="/schools/rutgers-law-school/">Rutgers Law School</a></td>
+  <td class="num"><span class="pct">157</span><strong>160</strong><span class="pct">163</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 158">+2</span></td>
+  <td class="num"><span class="pct">3.40</span><strong>3.67</strong><span class="pct">3.85</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.66">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.rutgers.edu/admissions/quick-facts" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="seton hall university school of law" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/seton-hall-university-school-of-law/">Seton Hall University School of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.52</span><strong>3.73</strong><span class="pct">3.85</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.71">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://preview.redd.it/2026-law-school-median-tracker-v0-24ql3z02yzmh1.png?width=2208&amp;format=png&amp;auto=webp&amp;s=70c55ab6191dc5944590ea7ef109278cc773b90f" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="st. john's university school of law" data-date="2026-09-22" data-dl="2" data-dg="-0.05">
+  <td class="school"><a href="/schools/st-johns-university-school-of-law/">St. John's University School of Law</a></td>
+  <td class="num"><span class="pct">160</span><strong>166</strong><span class="pct">168</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 164">+2</span></td>
+  <td class="num"><span class="pct">3.49</span><strong>3.76</strong><span class="pct">3.89</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.81">−0.05</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.stjohns.edu/law/admissions/jd-admissions/what-prospective-students-should-know" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="suffolk university law school" data-date="2026-09-22" data-dl="1" data-dg="0.05">
+  <td class="school"><a href="/schools/suffolk-university-law-school/">Suffolk University Law School</a></td>
+  <td class="num"><span class="pct">152</span><strong>156</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 155">+1</span></td>
+  <td class="num"><span class="pct">3.41</span><strong>3.63</strong><span class="pct">3.81</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.58">+0.05</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.suffolk.edu/law/admission/1l-stats" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="syracuse university college of law" data-date="2026-09-22" data-dl="1" data-dg="0">
+  <td class="school"><a href="/schools/syracuse-university-college-of-law/">Syracuse University College of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>159</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 158">+1</span></td>
+  <td class="num"><span class="pct">3.30</span><strong>3.60</strong><span class="pct">3.78</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.60">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.syracuse.edu/admissions/j-d-admissions/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="temple university beasley school of law" data-date="2026-09-22" data-dl="0" data-dg="0.01">
+  <td class="school"><a href="/schools/temple-university-beasley-school-of-law/">Temple University Beasley School of Law</a></td>
+  <td class="num"><span class="pct">162</span><strong>165</strong><span class="pct">167</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 165">±0</span></td>
+  <td class="num"><span class="pct">3.60</span><strong>3.77</strong><span class="pct">3.89</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.76">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.temple.edu/admissions/jd/entering-class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="texas a&amp;m university school of law" data-date="2026-09-22" data-dl="1" data-dg="0">
+  <td class="school"><a href="/schools/texas-a-m-university-school-of-law/">Texas A&amp;M University School of Law</a></td>
+  <td class="num"><span class="pct">162</span><strong>170</strong><span class="pct">171</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 169">+1</span></td>
+  <td class="num"><span class="pct">3.68</span><strong>4.00</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 4.00">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src">Reported by school</td>
+</tr>
+<tr data-name="tulane university law school" data-date="2026-09-22" data-dl="3" data-dg="0.08">
+  <td class="school"><a href="/schools/tulane-university-law-school/">Tulane University Law School</a></td>
+  <td class="num"><span class="pct">159</span><strong>164</strong><span class="pct">165</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+3</span></td>
+  <td class="num"><span class="pct">3.53</span><strong>3.75</strong><span class="pct">3.83</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.67">+0.08</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.tulane.edu/facts-stats-and-faqs" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="uc berkeley school of law" data-date="2026-09-22" data-dl="1" data-dg="0.01">
+  <td class="school"><a href="/schools/uc-berkeley-school-of-law/">UC Berkeley School of Law</a></td>
+  <td class="num"><span class="pct">169</span><strong>171</strong><span class="pct">173</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 170">+1</span></td>
+  <td class="num"><span class="pct">3.85</span><strong>3.93</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.92">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.law.berkeley.edu/admissions/jd/entering-class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="uc college of the law san francisco" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/uc-college-of-the-law-san-francisco/">UC College of the Law San Francisco</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.54</span><strong>3.73</strong><span class="pct">3.85</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.71">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.uclawsf.edu/admissions/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="uc davis school of law" data-date="2026-09-22" data-dl="0" data-dg="0.05">
+  <td class="school"><a href="/schools/uc-davis-school-of-law/">UC Davis School of Law</a></td>
+  <td class="num"><span class="pct">163</span><strong>165</strong><span class="pct">167</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 165">±0</span></td>
+  <td class="num"><span class="pct">3.56</span><strong>3.75</strong><span class="pct">3.87</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.70">+0.05</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.ucdavis.edu/admissions/jd/student-body-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="uc irvine school of law" data-date="2026-09-22" data-dl="1" data-dg="0.07">
+  <td class="school"><a href="/schools/uc-irvine-school-of-law/">UC Irvine School of Law</a></td>
+  <td class="num"><span class="pct">164</span><strong>170</strong><span class="pct">172</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 169">+1</span></td>
+  <td class="num"><span class="pct">3.67</span><strong>3.87</strong><span class="pct">3.95</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.80">+0.07</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://test.law.uci.edu/admission/class-profile.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="ucla school of law" data-date="2026-09-22" data-dl="0" data-dg="0.01">
+  <td class="school"><a href="/schools/ucla-school-of-law/">UCLA School of Law</a></td>
+  <td class="num"><span class="pct">167</span><strong>171</strong><span class="pct">172</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 171">±0</span></td>
+  <td class="num"><span class="pct">3.77</span><strong>3.96</strong><span class="pct">4.01</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.95">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.ucla.edu/admissions/jd-admissions/class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university at buffalo school of law" data-date="2026-09-22" data-dl="2" data-dg="0.02">
+  <td class="school"><a href="/schools/university-at-buffalo-school-of-law/">University at Buffalo School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>159</strong><span class="pct">162</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 157">+2</span></td>
+  <td class="num"><span class="pct">3.53</span><strong>3.73</strong><span class="pct">3.89</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.71">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.law.buffalo.edu/admissions/class-profile.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of akron school of law" data-date="2026-09-22" data-dl="1" data-dg="0.06">
+  <td class="school"><a href="/schools/university-of-akron-school-of-law/">University of Akron School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>155</strong><span class="pct">158</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 154">+1</span></td>
+  <td class="num"><span class="pct">3.32</span><strong>3.57</strong><span class="pct">3.83</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.51">+0.06</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.uakron.edu/law/admissions/facts.dot" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of cincinnati college of law" data-date="2026-09-22" data-dl="0" data-dg="0.05">
+  <td class="school"><a href="/schools/university-of-cincinnati-college-of-law/">University of Cincinnati College of Law</a></td>
+  <td class="num"><span class="pct">157</span><strong>159</strong><span class="pct">162</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 159">±0</span></td>
+  <td class="num"><span class="pct">3.72</span><strong>3.85</strong><span class="pct">3.96</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.80">+0.05</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.law.uc.edu/jd-program/jd-class-profile.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of colorado law school" data-date="2026-09-22" data-dl="2" data-dg="0.02">
+  <td class="school"><a href="/schools/university-of-colorado-law-school/">University of Colorado Law School</a></td>
+  <td class="num"><span class="pct">163</span><strong>166</strong><span class="pct">168</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 164">+2</span></td>
+  <td class="num"><span class="pct">3.66</span><strong>3.83</strong><span class="pct">3.93</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.81">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.colorado.edu/law/admissions/entering-class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of dayton school of law" data-date="2026-09-22" data-dl="1" data-dg="0.04">
+  <td class="school"><a href="/schools/university-of-dayton-school-of-law/">University of Dayton School of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>158</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 157">+1</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.64</strong><span class="pct">3.86</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.60">+0.04</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://udayton.edu/law/admissions/class-profile.php" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of denver sturm college of law" data-date="2026-09-22" data-dl="1" data-dg="0.04">
+  <td class="school"><a href="/schools/university-of-denver-sturm-college-of-law/">University of Denver Sturm College of Law</a></td>
+  <td class="num"><span class="pct">157</span><strong>161</strong><span class="pct">163</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 160">+1</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.70</strong><span class="pct">3.83</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.66">+0.04</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.du.edu/sites/default/files/2026-08/26-DU-100-AtAGlance.pdf" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of florida levin college of law" data-date="2026-09-22" data-dl="1" data-dg="0.06">
+  <td class="school"><a href="/schools/university-of-florida-levin-college-of-law/">University of Florida Levin College of Law</a></td>
+  <td class="num"><span class="pct">167</span><strong>170</strong><span class="pct">171</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 169">+1</span></td>
+  <td class="num"><span class="pct">3.78</span><strong>3.97</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.91">+0.06</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.ufl.edu/admissions-aid/admitted-students/entering-class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of hawaii richardson school of law" data-date="2026-09-22" data-dl="1" data-dg="-0.01">
+  <td class="school"><a href="/schools/university-of-hawaii-richardson-school-of-law/">University of Hawaii Richardson School of Law</a></td>
+  <td class="num"><span class="pct">157</span><strong>159</strong><span class="pct">162</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 158">+1</span></td>
+  <td class="num"><span class="pct">3.40</span><strong>3.61</strong><span class="pct">3.81</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.62">−0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src">Reported by school</td>
+</tr>
+<tr data-name="university of illinois college of law" data-date="2026-09-22" data-dl="2" data-dg="0.04">
+  <td class="school"><a href="/schools/university-of-illinois-college-of-law/">University of Illinois College of Law</a></td>
+  <td class="num"><span class="pct">164</span><strong>168</strong><span class="pct">170</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 166">+2</span></td>
+  <td class="num"><span class="pct">3.55</span><strong>3.85</strong><span class="pct">3.94</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.81">+0.04</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.linkedin.com/posts/weve-run-the-numbers-and-the-class-of-2029-ugcPost-7499171967280001024-bIsJ/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of louisville brandeis school of law" data-date="2026-09-22" data-dl="-1" data-dg="0">
+  <td class="school"><a href="/schools/university-of-louisville-brandeis-school-of-law/">University of Louisville Brandeis School of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>156</strong><span class="pct">159</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 157">−1</span></td>
+  <td class="num"><span class="pct">3.29</span><strong>3.67</strong><span class="pct">3.89</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.67">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.louisville.edu/admission/viewbook" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of maine school of law" data-date="2026-09-22" data-dl="2" data-dg="0.01">
+  <td class="school"><a href="/schools/university-of-maine-school-of-law/">University of Maine School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>160</strong><span class="pct">163</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 158">+2</span></td>
+  <td class="num"><span class="pct">3.38</span><strong>3.71</strong><span class="pct">3.87</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.70">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://mainelaw.edu/admissions/entering-class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of michigan law school" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/university-of-michigan-law-school/">University of Michigan Law School</a></td>
+  <td class="num"><span class="pct">168</span><strong>172</strong><span class="pct">173</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 171">+1</span></td>
+  <td class="num"><span class="pct">3.74</span><strong>3.90</strong><span class="pct">3.96</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.88">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src">Reported by school</td>
+</tr>
+<tr data-name="university of missouri school of law" data-date="2026-09-22" data-dl="1" data-dg="0.1">
+  <td class="school"><a href="/schools/university-of-missouri-school-of-law/">University of Missouri School of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 161">+1</span></td>
+  <td class="num"><span class="pct">3.68</span><strong>3.82</strong><span class="pct">3.95</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.72">+0.10</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.missouri.edu/admissions/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of missouri-kansas city school of law" data-date="2026-09-22" data-dl="2" data-dg="-0.03">
+  <td class="school"><a href="/schools/university-of-missouri-kansas-city-school-of-law/">University of Missouri-Kansas City School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>158</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 156">+2</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.62</strong><span class="pct">3.81</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.65">−0.03</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.umkc.edu/docs/stat-card.pdf" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of north carolina school of law" data-date="2026-09-22" data-dl="2" data-dg="0.01">
+  <td class="school"><a href="/schools/university-of-north-carolina-school-of-law/">University of North Carolina School of Law</a></td>
+  <td class="num"><span class="pct">168</span><strong>170</strong><span class="pct">171</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 168">+2</span></td>
+  <td class="num"><span class="pct">3.70</span><strong>3.90</strong><span class="pct">3.97</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.89">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.unc.edu/news/2026/08/record-setting-class-points-to-carolina-laws-growing-national-reach/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of pittsburgh school of law" data-date="2026-09-22" data-dl="3" data-dg="0.04">
+  <td class="school"><a href="/schools/university-of-pittsburgh-school-of-law/">University of Pittsburgh School of Law</a></td>
+  <td class="num"><span class="pct">160</span><strong>163</strong><span class="pct">165</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 160">+3</span></td>
+  <td class="num"><span class="pct">3.34</span><strong>3.58</strong><span class="pct">3.77</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.54">+0.04</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.law.pitt.edu/index%2ephp/admissions/apply-pitt-law" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of richmond school of law" data-date="2026-09-22" data-dl="1" data-dg="0">
+  <td class="school"><a href="/schools/university-of-richmond-school-of-law/">University of Richmond School of Law</a></td>
+  <td class="num"><span class="pct">160</span><strong>165</strong><span class="pct">166</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 164">+1</span></td>
+  <td class="num"><span class="pct">3.52</span><strong>3.81</strong><span class="pct">3.88</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.81">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.richmond.edu/admissions/profile.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of san diego school of law" data-date="2026-09-22" data-dl="3" data-dg="0">
+  <td class="school"><a href="/schools/university-of-san-diego-school-of-law/">University of San Diego School of Law</a></td>
+  <td class="num"><span class="pct">163</span><strong>166</strong><span class="pct">168</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 163">+3</span></td>
+  <td class="num"><span class="pct">3.61</span><strong>3.84</strong><span class="pct">3.93</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.84">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.sandiego.edu/law/admissions/jd/enrollment-statistics.php" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of st. thomas school of law" data-date="2026-09-22" data-dl="1" data-dg="-0.02">
+  <td class="school"><a href="/schools/university-of-st-thomas-school-of-law/">University of St. Thomas School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>160</strong><span class="pct">164</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 159">+1</span></td>
+  <td class="num"><span class="pct">3.52</span><strong>3.70</strong><span class="pct">3.86</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.72">−0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.stthomas.edu/jd-program/admissions-tuition/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of the pacific mcgeorge school of law" data-date="2026-09-22" data-dl="1" data-dg="-0.01">
+  <td class="school"><a href="/schools/university-of-the-pacific-mcgeorge-school-of-law/">University of the Pacific McGeorge School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>157</strong><span class="pct">161</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 156">+1</span></td>
+  <td class="num"><span class="pct">3.17</span><strong>3.51</strong><span class="pct">3.73</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.52">−0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.pacific.edu/law/entering-class" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="university of virginia school of law" data-date="2026-09-22" data-dl="0" data-dg="0">
+  <td class="school"><a href="/schools/university-of-virginia-school-of-law/">University of Virginia School of Law</a></td>
+  <td class="num"><span class="pct">168</span><strong>173</strong><span class="pct">175</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 173">±0</span></td>
+  <td class="num"><span class="pct">3.82</span><strong>3.99</strong><span class="pct">4.04</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.99">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.law.virginia.edu/class-2029-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="unlv william s. boyd school of law" data-date="2026-09-22" data-dl="0" data-dg="-0.01">
+  <td class="school"><a href="/schools/unlv-william-s-boyd-school-of-law/">UNLV William S. Boyd School of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>160</strong><span class="pct">162</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 160">±0</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.75</strong><span class="pct">3.88</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.76">−0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.unlv.edu/about/class-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="usc gould school of law" data-date="2026-09-22" data-dl="1" data-dg="0.02">
+  <td class="school"><a href="/schools/usc-gould-school-of-law/">USC Gould School of Law</a></td>
+  <td class="num"><span class="pct">166</span><strong>170</strong><span class="pct">171</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 169">+1</span></td>
+  <td class="num"><span class="pct">3.81</span><strong>3.93</strong><span class="pct">4.00</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.91">+0.02</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://gould.usc.edu/academics/degrees/jd/class-profile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="vanderbilt university law school" data-date="2026-09-22" data-dl="1" data-dg="-0.01">
+  <td class="school"><a href="/schools/vanderbilt-university-law-school/">Vanderbilt University Law School</a></td>
+  <td class="num"><span class="pct">167</span><strong>171</strong><span class="pct">172</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 170">+1</span></td>
+  <td class="num"><span class="pct">3.74</span><strong>3.90</strong><span class="pct">3.98</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.91">−0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.vanderbilt.edu/meet-the-vanderbilt-jd-class-of-2029/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="villanova university widger school of law" data-date="2026-09-22" data-dl="2" data-dg="0.01">
+  <td class="school"><a href="/schools/villanova-university-widger-school-of-law/">Villanova University Widger School of Law</a></td>
+  <td class="num"><span class="pct">161</span><strong>166</strong><span class="pct">167</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 164">+2</span></td>
+  <td class="num"><span class="pct">3.64</span><strong>3.81</strong><span class="pct">3.91</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.80">+0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://www.villanova.edu/university/law/admissions/how-to-apply/class-profile.html" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="wake forest university school of law" data-date="2026-09-22" data-dl="1" data-dg="0">
+  <td class="school"><a href="/schools/wake-forest-university-school-of-law/">Wake Forest University School of Law</a></td>
+  <td class="num"><span class="pct">166</span><strong>167</strong><span class="pct">169</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 166">+1</span></td>
+  <td class="num"><span class="pct">3.59</span><strong>3.79</strong><span class="pct">3.90</span></td>
+  <td class="num"><span class="d d-flat" title="2025 median (ABA 509): 3.79">±0.00</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.wfu.edu/admissions/jd/#facts" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="washington and lee university school of law" data-date="2026-09-22" data-dl="1" data-dg="0.06">
+  <td class="school"><a href="/schools/washington-and-lee-university-school-of-law/">Washington and Lee University School of Law</a></td>
+  <td class="num"><span class="pct">163</span><strong>168</strong><span class="pct">169</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 167">+1</span></td>
+  <td class="num"><span class="pct">3.58</span><strong>3.81</strong><span class="pct">3.85</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 3.75">+0.06</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.wlu.edu/admissions/program-information/jd-program/class-of-2029-profile" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+<tr data-name="william &amp; mary law school" data-date="2026-09-22" data-dl="1" data-dg="-0.01">
+  <td class="school"><a href="/schools/william-mary-law-school/">William &amp; Mary Law School</a></td>
+  <td class="num"><span class="pct">163</span><strong>167</strong><span class="pct">168</span></td>
+  <td class="num"><span class="d d-up" title="2025 median (ABA 509): 166">+1</span></td>
+  <td class="num"><span class="pct">3.49</span><strong>3.81</strong><span class="pct">3.91</span></td>
+  <td class="num"><span class="d d-down" title="2025 median (ABA 509): 3.82">−0.01</span></td>
+  <td class="date"><time datetime="2026-09-22">Sep 22, 2026</time></td>
+  <td class="src"><a href="https://law.wm.edu/admissions/jdprograms/facts-figures-policies/1lclassprofile/" target="_blank" rel="noopener nofollow">school</a></td>
+</tr>
+          </tbody>
+        </table>
+        <div class="empty" id="empty-updated">No school with 2026 figures matches that search.</div>
+      </div>
+      <div class="legend">
+        <span><span class="d d-up">+1</span>Median rose from 2025</span>
+        <span><span class="d d-down">−1</span>Median fell</span>
+        <span><span class="d d-flat">±0</span>Unchanged</span>
+        <span>Hover a change to see the 2025 median.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENDING -->
+  <div class="section" id="pending">
+    <div class="section-title">Still on 2025 figures</div>
+    <div class="section-meta">97 schools · No Fall 2026 numbers published yet · Showing official ABA 509 percentiles</div>
+    <div class="breakout">
+      <div class="toolbar">
+        <input type="search" id="q-pending" placeholder="Search schools…" aria-label="Search schools without 2026 figures" />
+        <span class="count" id="count-pending">97 schools</span>
+      </div>
+      <div class="table-wrap">
+        <table class="data" id="t-pending">
+          <thead>
+            <tr>
+              <th scope="col">School</th>
+              <th scope="col" class="num">LSAT 2025<span class="sub">25th · median · 75th</span></th>
+              <th scope="col" class="num">GPA 2025<span class="sub">25th · median · 75th</span></th>
+              <th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr data-name="albany law school">
+  <td class="school"><a href="/schools/albany-law-school/">Albany Law School</a></td>
+  <td class="num"><span class="pct">154</span><strong>158</strong><span class="pct">161</span></td>
+  <td class="num"><span class="pct">3.16</span><strong>3.54</strong><span class="pct">3.75</span></td>
+  <td class="src"><a href="/reports/albany-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="appalachian school of law">
+  <td class="school"><a href="/schools/appalachian-school-of-law/">Appalachian School of Law</a></td>
+  <td class="num"><span class="pct">145</span><strong>146</strong><span class="pct">151</span></td>
+  <td class="num"><span class="pct">2.72</span><strong>3.20</strong><span class="pct">3.53</span></td>
+  <td class="src"><a href="/reports/appalachian-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="arizona state sandra day o'connor college of law">
+  <td class="school"><a href="/schools/arizona-state-sandra-day-oconnor-college-of-law/">Arizona State Sandra Day O'Connor College of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>165</strong><span class="pct">167</span></td>
+  <td class="num"><span class="pct">3.58</span><strong>3.91</strong><span class="pct">3.98</span></td>
+  <td class="src"><a href="/reports/arizona-state-sandra-day-oconnor-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="ave maria school of law">
+  <td class="school"><a href="/schools/ave-maria-school-of-law/">Ave Maria School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>155</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.07</span><strong>3.36</strong><span class="pct">3.66</span></td>
+  <td class="src"><a href="/reports/ave-maria-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="barry university dwayne o. andreas school of law">
+  <td class="school"><a href="/schools/barry-university-dwayne-o-andreas-school-of-law/">Barry University Dwayne O. Andreas School of Law</a></td>
+  <td class="num"><span class="pct">148</span><strong>150</strong><span class="pct">152</span></td>
+  <td class="num"><span class="pct">2.93</span><strong>3.23</strong><span class="pct">3.48</span></td>
+  <td class="src"><a href="/reports/barry-university-dwayne-o-andreas-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="case western reserve university school of law">
+  <td class="school"><a href="/schools/case-western-reserve-university-school-of-law/">Case Western Reserve University School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="pct">3.51</span><strong>3.76</strong><span class="pct">3.89</span></td>
+  <td class="src"><a href="/reports/case-western-reserve-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="chapman university fowler school of law">
+  <td class="school"><a href="/schools/chapman-university-fowler-school-of-law/">Chapman University Fowler School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>163</strong><span class="pct">164</span></td>
+  <td class="num"><span class="pct">3.32</span><strong>3.70</strong><span class="pct">3.82</span></td>
+  <td class="src"><a href="/reports/chapman-university-fowler-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="charleston school of law">
+  <td class="school"><a href="/schools/charleston-school-of-law/">Charleston School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>154</strong><span class="pct">157</span></td>
+  <td class="num"><span class="pct">3.26</span><strong>3.51</strong><span class="pct">3.75</span></td>
+  <td class="src"><a href="/reports/charleston-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="cleveland state university college of law">
+  <td class="school"><a href="/schools/cleveland-state-university-college-of-law/">Cleveland State University College of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>155</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.11</span><strong>3.50</strong><span class="pct">3.76</span></td>
+  <td class="src"><a href="/reports/cleveland-state-university-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="creighton university school of law">
+  <td class="school"><a href="/schools/creighton-university-school-of-law/">Creighton University School of Law</a></td>
+  <td class="num"><span class="pct">150</span><strong>153</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.14</span><strong>3.51</strong><span class="pct">3.74</span></td>
+  <td class="src"><a href="/reports/creighton-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="cuny school of law">
+  <td class="school"><a href="/schools/cuny-school-of-law/">CUNY School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>155</strong><span class="pct">161</span></td>
+  <td class="num"><span class="pct">3.26</span><strong>3.54</strong><span class="pct">3.77</span></td>
+  <td class="src"><a href="/reports/cuny-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="elon university school of law">
+  <td class="school"><a href="/schools/elon-university-school-of-law/">Elon University School of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>154</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.11</span><strong>3.40</strong><span class="pct">3.70</span></td>
+  <td class="src"><a href="/reports/elon-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="emory university school of law">
+  <td class="school"><a href="/schools/emory-university-school-of-law/">Emory University School of Law</a></td>
+  <td class="num"><span class="pct">162</span><strong>166</strong><span class="pct">168</span></td>
+  <td class="num"><span class="pct">3.68</span><strong>3.82</strong><span class="pct">3.87</span></td>
+  <td class="src"><a href="/reports/emory-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="faulkner university thomas goode jones school of law">
+  <td class="school"><a href="/schools/faulkner-university-thomas-goode-jones-school-of-law/">Faulkner University Thomas Goode Jones School of Law</a></td>
+  <td class="num"><span class="pct">148</span><strong>150</strong><span class="pct">154</span></td>
+  <td class="num"><span class="pct">2.99</span><strong>3.33</strong><span class="pct">3.66</span></td>
+  <td class="src"><a href="/reports/faulkner-university-thomas-goode-jones-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="florida a&amp;m university college of law">
+  <td class="school"><a href="/schools/florida-a-m-university-college-of-law/">Florida A&amp;M University College of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>152</strong><span class="pct">155</span></td>
+  <td class="num"><span class="pct">3.18</span><strong>3.48</strong><span class="pct">3.74</span></td>
+  <td class="src"><a href="/reports/florida-a-m-university-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="florida international university college of law">
+  <td class="school"><a href="/schools/florida-international-university-college-of-law/">Florida International University College of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>161</strong><span class="pct">162</span></td>
+  <td class="num"><span class="pct">3.66</span><strong>3.80</strong><span class="pct">3.89</span></td>
+  <td class="src"><a href="/reports/florida-international-university-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="florida state university college of law">
+  <td class="school"><a href="/schools/florida-state-university-college-of-law/">Florida State University College of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>166</strong><span class="pct">167</span></td>
+  <td class="num"><span class="pct">3.60</span><strong>3.93</strong><span class="pct">3.99</span></td>
+  <td class="src"><a href="/reports/florida-state-university-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="george mason antonin scalia law school">
+  <td class="school"><a href="/schools/george-mason-antonin-scalia-law-school/">George Mason Antonin Scalia Law School</a></td>
+  <td class="num"><span class="pct">162</span><strong>169</strong><span class="pct">171</span></td>
+  <td class="num"><span class="pct">3.55</span><strong>3.93</strong><span class="pct">3.98</span></td>
+  <td class="src"><a href="/reports/george-mason-antonin-scalia-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="george washington university law school">
+  <td class="school"><a href="/schools/george-washington-university-law-school/">George Washington University Law School</a></td>
+  <td class="num"><span class="pct">162</span><strong>168</strong><span class="pct">170</span></td>
+  <td class="num"><span class="pct">3.55</span><strong>3.86</strong><span class="pct">3.93</span></td>
+  <td class="src"><a href="/reports/george-washington-university-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="georgetown university law center">
+  <td class="school"><a href="/schools/georgetown-university-law-center/">Georgetown University Law Center</a></td>
+  <td class="num"><span class="pct">166</span><strong>171</strong><span class="pct">173</span></td>
+  <td class="num"><span class="pct">3.75</span><strong>3.93</strong><span class="pct">3.98</span></td>
+  <td class="src"><a href="/reports/georgetown-university-law-center.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="gonzaga university school of law">
+  <td class="school"><a href="/schools/gonzaga-university-school-of-law/">Gonzaga University School of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>155</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.24</span><strong>3.55</strong><span class="pct">3.76</span></td>
+  <td class="src"><a href="/reports/gonzaga-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="hofstra university deane school of law">
+  <td class="school"><a href="/schools/hofstra-university-deane-school-of-law/">Hofstra University Deane School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>157</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.35</span><strong>3.65</strong><span class="pct">3.83</span></td>
+  <td class="src"><a href="/reports/hofstra-university-deane-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="howard university school of law">
+  <td class="school"><a href="/schools/howard-university-school-of-law/">Howard University School of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>156</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.40</span><strong>3.63</strong><span class="pct">3.80</span></td>
+  <td class="src"><a href="/reports/howard-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="indiana university maurer school of law">
+  <td class="school"><a href="/schools/indiana-university-maurer-school-of-law/">Indiana University Maurer School of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>164</strong><span class="pct">166</span></td>
+  <td class="num"><span class="pct">3.63</span><strong>3.91</strong><span class="pct">3.98</span></td>
+  <td class="src"><a href="/reports/indiana-university-maurer-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="indiana university mckinney school of law">
+  <td class="school"><a href="/schools/indiana-university-mckinney-school-of-law/">Indiana University McKinney School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>155</strong><span class="pct">159</span></td>
+  <td class="num"><span class="pct">3.33</span><strong>3.58</strong><span class="pct">3.82</span></td>
+  <td class="src"><a href="/reports/indiana-university-mckinney-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="inter american university of puerto rico school of law">
+  <td class="school"><a href="/schools/inter-american-university-of-puerto-rico-school-of-law/">Inter American University of Puerto Rico School of Law</a></td>
+  <td class="num"><span class="pct">140</span><strong>144</strong><span class="pct">148</span></td>
+  <td class="num"><span class="pct">3.18</span><strong>3.39</strong><span class="pct">3.65</span></td>
+  <td class="src"><a href="/reports/inter-american-university-of-puerto-rico-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="jacksonville university school of law">
+  <td class="school"><a href="/schools/jacksonville-university-school-of-law/">Jacksonville University School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>156</strong><span class="pct">159</span></td>
+  <td class="num"><span class="pct">3.28</span><strong>3.48</strong><span class="pct">3.68</span></td>
+  <td class="src"><a href="/reports/jacksonville-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="kenneth f. kahn school of law at high point university">
+  <td class="school"><a href="/schools/kenneth-f-kahn-school-of-law-at-high-point-university/">Kenneth F. Kahn School of Law at High Point University</a></td>
+  <td class="num"><span class="pct">147</span><strong>150</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.04</span><strong>3.33</strong><span class="pct">3.68</span></td>
+  <td class="src"><a href="/reports/kenneth-f-kahn-school-of-law-at-high-point-university.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="liberty university school of law">
+  <td class="school"><a href="/schools/liberty-university-school-of-law/">Liberty University School of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>154</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.36</span><strong>3.54</strong><span class="pct">3.81</span></td>
+  <td class="src"><a href="/reports/liberty-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="loyola university new orleans college of law">
+  <td class="school"><a href="/schools/loyola-university-new-orleans-college-of-law/">Loyola University New Orleans College of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>154</strong><span class="pct">157</span></td>
+  <td class="num"><span class="pct">3.21</span><strong>3.47</strong><span class="pct">3.71</span></td>
+  <td class="src"><a href="/reports/loyola-university-new-orleans-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="lsu paul m. hebert law center">
+  <td class="school"><a href="/schools/lsu-paul-m-hebert-law-center/">LSU Paul M. Hebert Law Center</a></td>
+  <td class="num"><span class="pct">155</span><strong>157</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.48</span><strong>3.74</strong><span class="pct">3.93</span></td>
+  <td class="src"><a href="/reports/lsu-paul-m-hebert-law-center.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="mississippi college school of law">
+  <td class="school"><a href="/schools/mississippi-college-school-of-law/">Mississippi College School of Law</a></td>
+  <td class="num"><span class="pct">148</span><strong>152</strong><span class="pct">155</span></td>
+  <td class="num"><span class="pct">3.03</span><strong>3.37</strong><span class="pct">3.73</span></td>
+  <td class="src"><a href="/reports/mississippi-college-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="mitchell hamline school of law">
+  <td class="school"><a href="/schools/mitchell-hamline-school-of-law/">Mitchell Hamline School of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>154</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">2.96</span><strong>3.29</strong><span class="pct">3.60</span></td>
+  <td class="src"><a href="/reports/mitchell-hamline-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="new england law boston">
+  <td class="school"><a href="/schools/new-england-law-boston/">New England Law Boston</a></td>
+  <td class="num"><span class="pct">149</span><strong>153</strong><span class="pct">157</span></td>
+  <td class="num"><span class="pct">3.06</span><strong>3.37</strong><span class="pct">3.68</span></td>
+  <td class="src"><a href="/reports/new-england-law-boston.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="north carolina central university school of law">
+  <td class="school"><a href="/schools/north-carolina-central-university-school-of-law/">North Carolina Central University School of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>151</strong><span class="pct">154</span></td>
+  <td class="num"><span class="pct">3.05</span><strong>3.31</strong><span class="pct">3.56</span></td>
+  <td class="src"><a href="/reports/north-carolina-central-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="northeastern university school of law">
+  <td class="school"><a href="/schools/northeastern-university-school-of-law/">Northeastern University School of Law</a></td>
+  <td class="num"><span class="pct">161</span><strong>164</strong><span class="pct">166</span></td>
+  <td class="num"><span class="pct">3.61</span><strong>3.77</strong><span class="pct">3.86</span></td>
+  <td class="src"><a href="/reports/northeastern-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="northern illinois university college of law">
+  <td class="school"><a href="/schools/northern-illinois-university-college-of-law/">Northern Illinois University College of Law</a></td>
+  <td class="num"><span class="pct">148</span><strong>150</strong><span class="pct">154</span></td>
+  <td class="num"><span class="pct">3.17</span><strong>3.41</strong><span class="pct">3.64</span></td>
+  <td class="src"><a href="/reports/northern-illinois-university-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="ohio northern university pettit college of law">
+  <td class="school"><a href="/schools/ohio-northern-university-pettit-college-of-law/">Ohio Northern University Pettit College of Law</a></td>
+  <td class="num"><span class="pct">146</span><strong>149</strong><span class="pct">151</span></td>
+  <td class="num"><span class="pct">3.06</span><strong>3.34</strong><span class="pct">3.67</span></td>
+  <td class="src"><a href="/reports/ohio-northern-university-pettit-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="oklahoma city university school of law">
+  <td class="school"><a href="/schools/oklahoma-city-university-school-of-law/">Oklahoma City University School of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>151</strong><span class="pct">155</span></td>
+  <td class="num"><span class="pct">3.21</span><strong>3.56</strong><span class="pct">3.78</span></td>
+  <td class="src"><a href="/reports/oklahoma-city-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="pace university elisabeth haub school of law">
+  <td class="school"><a href="/schools/pace-university-elisabeth-haub-school-of-law/">Pace University Elisabeth Haub School of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>154</strong><span class="pct">157</span></td>
+  <td class="num"><span class="pct">3.31</span><strong>3.54</strong><span class="pct">3.74</span></td>
+  <td class="src"><a href="/reports/pace-university-elisabeth-haub-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="pontifical catholic university of puerto rico school of law">
+  <td class="school"><a href="/schools/pontifical-catholic-university-of-puerto-rico-school-of-law/">Pontifical Catholic University of Puerto Rico School of Law</a></td>
+  <td class="num"><span class="pct">136</span><strong>139</strong><span class="pct">143</span></td>
+  <td class="num"><span class="pct">2.97</span><strong>3.33</strong><span class="pct">3.61</span></td>
+  <td class="src"><a href="/reports/pontifical-catholic-university-of-puerto-rico-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="quinnipiac university school of law">
+  <td class="school"><a href="/schools/quinnipiac-university-school-of-law/">Quinnipiac University School of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>155</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.41</span><strong>3.65</strong><span class="pct">3.84</span></td>
+  <td class="src"><a href="/reports/quinnipiac-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="regent university school of law">
+  <td class="school"><a href="/schools/regent-university-school-of-law/">Regent University School of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>158</strong><span class="pct">161</span></td>
+  <td class="num"><span class="pct">3.37</span><strong>3.68</strong><span class="pct">3.89</span></td>
+  <td class="src"><a href="/reports/regent-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="roger williams university school of law">
+  <td class="school"><a href="/schools/roger-williams-university-school-of-law/">Roger Williams University School of Law</a></td>
+  <td class="num"><span class="pct">147</span><strong>150</strong><span class="pct">154</span></td>
+  <td class="num"><span class="pct">3.02</span><strong>3.43</strong><span class="pct">3.73</span></td>
+  <td class="src"><a href="/reports/roger-williams-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="saint louis university school of law">
+  <td class="school"><a href="/schools/saint-louis-university-school-of-law/">Saint Louis University School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>157</strong><span class="pct">161</span></td>
+  <td class="num"><span class="pct">3.37</span><strong>3.61</strong><span class="pct">3.83</span></td>
+  <td class="src"><a href="/reports/saint-louis-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="samford university cumberland school of law">
+  <td class="school"><a href="/schools/samford-university-cumberland-school-of-law/">Samford University Cumberland School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>156</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.63</strong><span class="pct">3.84</span></td>
+  <td class="src"><a href="/reports/samford-university-cumberland-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="seattle university school of law">
+  <td class="school"><a href="/schools/seattle-university-school-of-law/">Seattle University School of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>159</strong><span class="pct">162</span></td>
+  <td class="num"><span class="pct">3.22</span><strong>3.60</strong><span class="pct">3.80</span></td>
+  <td class="src"><a href="/reports/seattle-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="smu dedman school of law">
+  <td class="school"><a href="/schools/smu-dedman-school-of-law/">SMU Dedman School of Law</a></td>
+  <td class="num"><span class="pct">163</span><strong>167</strong><span class="pct">168</span></td>
+  <td class="num"><span class="pct">3.52</span><strong>3.81</strong><span class="pct">3.92</span></td>
+  <td class="src"><a href="/reports/smu-dedman-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="south texas college of law houston">
+  <td class="school"><a href="/schools/south-texas-college-of-law-houston/">South Texas College of Law Houston</a></td>
+  <td class="num"><span class="pct">153</span><strong>155</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.08</span><strong>3.41</strong><span class="pct">3.65</span></td>
+  <td class="src"><a href="/reports/south-texas-college-of-law-houston.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="southern illinois university school of law">
+  <td class="school"><a href="/schools/southern-illinois-university-school-of-law/">Southern Illinois University School of Law</a></td>
+  <td class="num"><span class="pct">146</span><strong>149</strong><span class="pct">155</span></td>
+  <td class="num"><span class="pct">2.93</span><strong>3.38</strong><span class="pct">3.78</span></td>
+  <td class="src"><a href="/reports/southern-illinois-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="southern university law center">
+  <td class="school"><a href="/schools/southern-university-law-center/">Southern University Law Center</a></td>
+  <td class="num"><span class="pct">145</span><strong>147</strong><span class="pct">150</span></td>
+  <td class="num"><span class="pct">2.86</span><strong>3.15</strong><span class="pct">3.48</span></td>
+  <td class="src"><a href="/reports/southern-university-law-center.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="southwestern law school">
+  <td class="school"><a href="/schools/southwestern-law-school/">Southwestern Law School</a></td>
+  <td class="num"><span class="pct">154</span><strong>157</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.23</span><strong>3.51</strong><span class="pct">3.72</span></td>
+  <td class="src"><a href="/reports/southwestern-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="st. thomas university school of law">
+  <td class="school"><a href="/schools/st-thomas-university-school-of-law/">St. Thomas University School of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>152</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.11</span><strong>3.42</strong><span class="pct">3.65</span></td>
+  <td class="src"><a href="/reports/st-thomas-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="stanford law school">
+  <td class="school"><a href="/schools/stanford-law-school/">Stanford Law School</a></td>
+  <td class="num"><span class="pct">171</span><strong>173</strong><span class="pct">176</span></td>
+  <td class="num"><span class="pct">3.87</span><strong>3.96</strong><span class="pct">4.00</span></td>
+  <td class="src"><a href="/reports/stanford-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="texas southern university thurgood marshall school of law">
+  <td class="school"><a href="/schools/texas-southern-university-thurgood-marshall-school-of-law/">Texas Southern University Thurgood Marshall School of Law</a></td>
+  <td class="num"><span class="pct">148</span><strong>150</strong><span class="pct">152</span></td>
+  <td class="num"><span class="pct">2.99</span><strong>3.33</strong><span class="pct">3.62</span></td>
+  <td class="src"><a href="/reports/texas-southern-university-thurgood-marshall-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="texas tech university school of law">
+  <td class="school"><a href="/schools/texas-tech-university-school-of-law/">Texas Tech University School of Law</a></td>
+  <td class="num"><span class="pct">157</span><strong>159</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.41</span><strong>3.69</strong><span class="pct">3.85</span></td>
+  <td class="src"><a href="/reports/texas-tech-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="thomas m. cooley law school">
+  <td class="school"><a href="/schools/thomas-m-cooley-law-school/">Thomas M. Cooley Law School</a></td>
+  <td class="num"><span class="pct">145</span><strong>147</strong><span class="pct">151</span></td>
+  <td class="num"><span class="pct">2.67</span><strong>3.09</strong><span class="pct">3.45</span></td>
+  <td class="src"><a href="/reports/thomas-m-cooley-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="touro university jacob d. fuchsberg law center">
+  <td class="school"><a href="/schools/touro-university-jacob-d-fuchsberg-law-center/">Touro University Jacob D. Fuchsberg Law Center</a></td>
+  <td class="num"><span class="pct">151</span><strong>153</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.05</span><strong>3.35</strong><span class="pct">3.66</span></td>
+  <td class="src"><a href="/reports/touro-university-jacob-d-fuchsberg-law-center.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="ua little rock bowen school of law">
+  <td class="school"><a href="/schools/ua-little-rock-bowen-school-of-law/">UA Little Rock Bowen School of Law</a></td>
+  <td class="num"><span class="pct">150</span><strong>153</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">2.98</span><strong>3.41</strong><span class="pct">3.72</span></td>
+  <td class="src"><a href="/reports/ua-little-rock-bowen-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of arizona james e. rogers college of law">
+  <td class="school"><a href="/schools/university-of-arizona-james-e-rogers-college-of-law/">University of Arizona James E. Rogers College of Law</a></td>
+  <td class="num"><span class="pct">162</span><strong>163</strong><span class="pct">165</span></td>
+  <td class="num"><span class="pct">3.54</span><strong>3.78</strong><span class="pct">3.90</span></td>
+  <td class="src"><a href="/reports/university-of-arizona-james-e-rogers-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of arkansas school of law">
+  <td class="school"><a href="/schools/university-of-arkansas-school-of-law/">University of Arkansas School of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>158</strong><span class="pct">161</span></td>
+  <td class="num"><span class="pct">3.54</span><strong>3.71</strong><span class="pct">3.87</span></td>
+  <td class="src"><a href="/reports/university-of-arkansas-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of baltimore school of law">
+  <td class="school"><a href="/schools/university-of-baltimore-school-of-law/">University of Baltimore School of Law</a></td>
+  <td class="num"><span class="pct">152</span><strong>155</strong><span class="pct">158</span></td>
+  <td class="num"><span class="pct">3.12</span><strong>3.45</strong><span class="pct">3.70</span></td>
+  <td class="src"><a href="/reports/university-of-baltimore-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of chicago law school">
+  <td class="school"><a href="/schools/university-of-chicago-law-school/">University of Chicago Law School</a></td>
+  <td class="num"><span class="pct">171</span><strong>174</strong><span class="pct">176</span></td>
+  <td class="num"><span class="pct">3.87</span><strong>3.97</strong><span class="pct">4.00</span></td>
+  <td class="src"><a href="/reports/university-of-chicago-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of detroit mercy school of law">
+  <td class="school"><a href="/schools/university-of-detroit-mercy-school-of-law/">University of Detroit Mercy School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>156</strong><span class="pct">159</span></td>
+  <td class="num"><span class="pct">3.16</span><strong>3.52</strong><span class="pct">3.73</span></td>
+  <td class="src"><a href="/reports/university-of-detroit-mercy-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of georgia school of law">
+  <td class="school"><a href="/schools/university-of-georgia-school-of-law/">University of Georgia School of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>169</strong><span class="pct">171</span></td>
+  <td class="num"><span class="pct">3.70</span><strong>3.92</strong><span class="pct">3.97</span></td>
+  <td class="src"><a href="/reports/university-of-georgia-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of houston law center">
+  <td class="school"><a href="/schools/university-of-houston-law-center/">University of Houston Law Center</a></td>
+  <td class="num"><span class="pct">160</span><strong>163</strong><span class="pct">165</span></td>
+  <td class="num"><span class="pct">3.56</span><strong>3.79</strong><span class="pct">3.90</span></td>
+  <td class="src"><a href="/reports/university-of-houston-law-center.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of idaho college of law">
+  <td class="school"><a href="/schools/university-of-idaho-college-of-law/">University of Idaho College of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>153</strong><span class="pct">157</span></td>
+  <td class="num"><span class="pct">3.07</span><strong>3.54</strong><span class="pct">3.81</span></td>
+  <td class="src"><a href="/reports/university-of-idaho-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of illinois chicago school of law">
+  <td class="school"><a href="/schools/university-of-illinois-chicago-school-of-law/">University of Illinois Chicago School of Law</a></td>
+  <td class="num"><span class="pct">150</span><strong>153</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.13</span><strong>3.40</strong><span class="pct">3.64</span></td>
+  <td class="src"><a href="/reports/university-of-illinois-chicago-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of iowa college of law">
+  <td class="school"><a href="/schools/university-of-iowa-college-of-law/">University of Iowa College of Law</a></td>
+  <td class="num"><span class="pct">161</span><strong>164</strong><span class="pct">165</span></td>
+  <td class="num"><span class="pct">3.62</span><strong>3.78</strong><span class="pct">3.92</span></td>
+  <td class="src"><a href="/reports/university-of-iowa-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of kansas school of law">
+  <td class="school"><a href="/schools/university-of-kansas-school-of-law/">University of Kansas School of Law</a></td>
+  <td class="num"><span class="pct">158</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="pct">3.58</span><strong>3.85</strong><span class="pct">3.95</span></td>
+  <td class="src"><a href="/reports/university-of-kansas-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of kentucky college of law">
+  <td class="school"><a href="/schools/university-of-kentucky-college-of-law/">University of Kentucky College of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>159</strong><span class="pct">162</span></td>
+  <td class="num"><span class="pct">3.52</span><strong>3.72</strong><span class="pct">3.90</span></td>
+  <td class="src"><a href="/reports/university-of-kentucky-j-david-rosenberg-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of maryland carey school of law">
+  <td class="school"><a href="/schools/university-of-maryland-carey-school-of-law/">University of Maryland Carey School of Law</a></td>
+  <td class="num"><span class="pct">156</span><strong>164</strong><span class="pct">166</span></td>
+  <td class="num"><span class="pct">3.37</span><strong>3.72</strong><span class="pct">3.88</span></td>
+  <td class="src"><a href="/reports/university-of-maryland-carey-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of massachusetts school of law">
+  <td class="school"><a href="/schools/university-of-massachusetts-school-of-law/">University of Massachusetts School of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>152</strong><span class="pct">155</span></td>
+  <td class="num"><span class="pct">3.10</span><strong>3.36</strong><span class="pct">3.69</span></td>
+  <td class="src"><a href="/reports/university-of-massachusetts-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of miami school of law">
+  <td class="school"><a href="/schools/university-of-miami-school-of-law/">University of Miami School of Law</a></td>
+  <td class="num"><span class="pct">160</span><strong>164</strong><span class="pct">165</span></td>
+  <td class="num"><span class="pct">3.58</span><strong>3.79</strong><span class="pct">3.88</span></td>
+  <td class="src"><a href="/reports/university-of-miami-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of mississippi school of law">
+  <td class="school"><a href="/schools/university-of-mississippi-school-of-law/">University of Mississippi School of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>157</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.44</span><strong>3.68</strong><span class="pct">3.87</span></td>
+  <td class="src"><a href="/reports/university-of-mississippi-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of new hampshire franklin pierce school of law">
+  <td class="school"><a href="/schools/university-of-new-hampshire-franklin-pierce-school-of-law/">University of New Hampshire Franklin Pierce School of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>155</strong><span class="pct">159</span></td>
+  <td class="num"><span class="pct">3.10</span><strong>3.50</strong><span class="pct">3.72</span></td>
+  <td class="src"><a href="/reports/university-of-new-hampshire-franklin-pierce-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of new mexico school of law">
+  <td class="school"><a href="/schools/university-of-new-mexico-school-of-law/">University of New Mexico School of Law</a></td>
+  <td class="num"><span class="pct">154</span><strong>157</strong><span class="pct">161</span></td>
+  <td class="num"><span class="pct">3.12</span><strong>3.56</strong><span class="pct">3.82</span></td>
+  <td class="src"><a href="/reports/university-of-new-mexico-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of north dakota school of law">
+  <td class="school"><a href="/schools/university-of-north-dakota-school-of-law/">University of North Dakota School of Law</a></td>
+  <td class="num"><span class="pct">148</span><strong>151</strong><span class="pct">155</span></td>
+  <td class="num"><span class="pct">3.24</span><strong>3.48</strong><span class="pct">3.75</span></td>
+  <td class="src"><a href="/reports/university-of-north-dakota-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of north texas dallas college of law">
+  <td class="school"><a href="/schools/university-of-north-texas-dallas-college-of-law/">University of North Texas Dallas College of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>153</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.18</span><strong>3.41</strong><span class="pct">3.66</span></td>
+  <td class="src"><a href="/reports/university-of-north-texas-dallas-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of oklahoma college of law">
+  <td class="school"><a href="/schools/university-of-oklahoma-college-of-law/">University of Oklahoma College of Law</a></td>
+  <td class="num"><span class="pct">159</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="pct">3.42</span><strong>3.73</strong><span class="pct">3.88</span></td>
+  <td class="src"><a href="/reports/university-of-oklahoma-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of puerto rico school of law">
+  <td class="school"><a href="/schools/university-of-puerto-rico-school-of-law/">University of Puerto Rico School of Law</a></td>
+  <td class="num"><span class="pct">146</span><strong>152</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.57</span><strong>3.77</strong><span class="pct">3.90</span></td>
+  <td class="src"><a href="/reports/university-of-puerto-rico-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of south carolina school of law">
+  <td class="school"><a href="/schools/university-of-south-carolina-school-of-law/">University of South Carolina School of Law</a></td>
+  <td class="num"><span class="pct">160</span><strong>162</strong><span class="pct">164</span></td>
+  <td class="num"><span class="pct">3.43</span><strong>3.67</strong><span class="pct">3.86</span></td>
+  <td class="src"><a href="/reports/university-of-south-carolina-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of south dakota school of law">
+  <td class="school"><a href="/schools/university-of-south-dakota-school-of-law/">University of South Dakota School of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>152</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.16</span><strong>3.47</strong><span class="pct">3.81</span></td>
+  <td class="src"><a href="/reports/university-of-south-dakota-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of tennessee college of law">
+  <td class="school"><a href="/schools/university-of-tennessee-college-of-law/">University of Tennessee College of Law</a></td>
+  <td class="num"><span class="pct">160</span><strong>164</strong><span class="pct">166</span></td>
+  <td class="num"><span class="pct">3.67</span><strong>3.89</strong><span class="pct">3.95</span></td>
+  <td class="src"><a href="/reports/university-of-tennessee-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of texas school of law">
+  <td class="school"><a href="/schools/university-of-texas-school-of-law/">University of Texas School of Law</a></td>
+  <td class="num"><span class="pct">166</span><strong>172</strong><span class="pct">173</span></td>
+  <td class="num"><span class="pct">3.75</span><strong>3.89</strong><span class="pct">3.96</span></td>
+  <td class="src"><a href="/reports/university-of-texas-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of the district of columbia david a. clarke school of law">
+  <td class="school"><a href="/schools/university-of-the-district-of-columbia-david-a-clarke-school-of-law/">University of the District of Columbia David A. Clarke School of Law</a></td>
+  <td class="num"><span class="pct">148</span><strong>151</strong><span class="pct">153</span></td>
+  <td class="num"><span class="pct">3.05</span><strong>3.28</strong><span class="pct">3.55</span></td>
+  <td class="src"><a href="/reports/university-of-the-district-of-columbia-david-a-clarke-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of toledo college of law">
+  <td class="school"><a href="/schools/university-of-toledo-college-of-law/">University of Toledo College of Law</a></td>
+  <td class="num"><span class="pct">150</span><strong>153</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.37</span><strong>3.53</strong><span class="pct">3.79</span></td>
+  <td class="src"><a href="/reports/university-of-toledo-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of tulsa college of law">
+  <td class="school"><a href="/schools/university-of-tulsa-college-of-law/">University of Tulsa College of Law</a></td>
+  <td class="num"><span class="pct">155</span><strong>157</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.27</span><strong>3.45</strong><span class="pct">3.72</span></td>
+  <td class="src"><a href="/reports/university-of-tulsa-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of wisconsin law school">
+  <td class="school"><a href="/schools/university-of-wisconsin-law-school/">University of Wisconsin Law School</a></td>
+  <td class="num"><span class="pct">161</span><strong>167</strong><span class="pct">169</span></td>
+  <td class="num"><span class="pct">3.61</span><strong>3.81</strong><span class="pct">3.93</span></td>
+  <td class="src"><a href="/reports/university-of-wisconsin-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="university of wyoming college of law">
+  <td class="school"><a href="/schools/university-of-wyoming-college-of-law/">University of Wyoming College of Law</a></td>
+  <td class="num"><span class="pct">153</span><strong>156</strong><span class="pct">160</span></td>
+  <td class="num"><span class="pct">3.32</span><strong>3.55</strong><span class="pct">3.80</span></td>
+  <td class="src"><a href="/reports/university-of-wyoming-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="vermont law school">
+  <td class="school"><a href="/schools/vermont-law-school/">Vermont Law School</a></td>
+  <td class="num"><span class="pct">148</span><strong>152</strong><span class="pct">157</span></td>
+  <td class="num"><span class="pct">2.81</span><strong>3.25</strong><span class="pct">3.61</span></td>
+  <td class="src"><a href="/reports/vermont-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="washburn university school of law">
+  <td class="school"><a href="/schools/washburn-university-school-of-law/">Washburn University School of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>155</strong><span class="pct">159</span></td>
+  <td class="num"><span class="pct">3.37</span><strong>3.68</strong><span class="pct">3.88</span></td>
+  <td class="src"><a href="/reports/washburn-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="wayne state university law school">
+  <td class="school"><a href="/schools/wayne-state-university-law-school/">Wayne State University Law School</a></td>
+  <td class="num"><span class="pct">157</span><strong>164</strong><span class="pct">166</span></td>
+  <td class="num"><span class="pct">3.56</span><strong>3.89</strong><span class="pct">3.95</span></td>
+  <td class="src"><a href="/reports/wayne-state-university-law-school.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="west virginia university college of law">
+  <td class="school"><a href="/schools/west-virginia-university-college-of-law/">West Virginia University College of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>155</strong><span class="pct">159</span></td>
+  <td class="num"><span class="pct">3.34</span><strong>3.65</strong><span class="pct">3.89</span></td>
+  <td class="src"><a href="/reports/west-virginia-university-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="western new england university school of law">
+  <td class="school"><a href="/schools/western-new-england-university-school-of-law/">Western New England University School of Law</a></td>
+  <td class="num"><span class="pct">149</span><strong>153</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">2.84</span><strong>3.27</strong><span class="pct">3.57</span></td>
+  <td class="src"><a href="/reports/western-new-england-university-school-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="western state college of law at westcliff university">
+  <td class="school"><a href="/schools/western-state-college-of-law-at-westcliff-university/">Western State College of Law at Westcliff University</a></td>
+  <td class="num"><span class="pct">150</span><strong>152</strong><span class="pct">156</span></td>
+  <td class="num"><span class="pct">3.03</span><strong>3.36</strong><span class="pct">3.62</span></td>
+  <td class="src"><a href="/reports/western-state-college-of-law-at-westcliff-university.pdf">ABA 509 (PDF)</a></td>
+</tr>
+<tr data-name="willamette university college of law">
+  <td class="school"><a href="/schools/willamette-university-college-of-law/">Willamette University College of Law</a></td>
+  <td class="num"><span class="pct">151</span><strong>154</strong><span class="pct">157</span></td>
+  <td class="num"><span class="pct">3.22</span><strong>3.48</strong><span class="pct">3.70</span></td>
+  <td class="src"><a href="/reports/willamette-university-college-of-law.pdf">ABA 509 (PDF)</a></td>
+</tr>
+          </tbody>
+        </table>
+        <div class="empty" id="empty-pending">No school without 2026 figures matches that search.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="section fade-up" id="sources">
+    <div class="section-title">Sources &amp; dates</div>
+    <div class="section-meta">Spivey Consulting Group · <a href="https://www.spiveyconsulting.com" target="_blank" rel="noopener">spiveyconsulting.com</a> · ABA · <a href="https://www.abarequireddisclosures.org" target="_blank" rel="noopener">abarequireddisclosures.org</a></div>
+    <div class="prose">
+      <p>The <strong>2026 figures</strong> come from Spivey Consulting Group's 2026 vs. 2025 medians tracker, which collects the numbers schools publish themselves. Where the tracker lists a school's own page, it is linked as “school”; schools that sent their figures to the tracker directly are marked “Reported by school”. When a school has posted a full Fall 2026 profile that the tracker hasn't picked up yet, the figures are taken directly from that school's website and linked as “School website”. A school appears here only once all six percentiles (LSAT and GPA at the 25th, 50th and 75th) are available.</p>
+      <p>The <strong>2025 figures</strong> are the official ABA Standard 509 percentiles, the same numbers shown on each school's Atlas Legis profile. Each school's 509 report is linked as a PDF.</p>
+      <p>The <strong>“Added” date</strong> is the day the figures first appeared on Atlas Legis, not the day the school announced them. Atlas Legis started tracking on September 22, 2026, so schools that had already reported by then share that date. A <span class="rev">rev.</span> tag means the figures changed after they were first added, and the date shows that later change.</p>
+    </div>
+    <div class="note-card">
+      <span class="note-label eyebrow">Preliminary data</span>
+      <p>2026 figures are self-reported and haven't yet been checked against the ABA's Standard 509 reports. When the official reports are published, they replace these numbers across the site. Always confirm current figures with the school before you apply.</p>
+      <p>Tracker data last refreshed December 2, 2026. See <a href="/sources.html#preliminary">Sources</a> and <a href="/methodology.html">Methodology</a> for more.</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM CTA -->
+  <div class="bottom-cta fade-up">
+    <div class="bottom-cta-eyebrow eyebrow">Put the Numbers to Work</div>
+    <h2>See where your LSAT and GPA land</h2>
+    <p>Compare your numbers to every school's range, then estimate the merit scholarship each one might offer.</p>
+    <div class="btns">
+      <a href="/finder/" class="btn btn-light">School Finder</a>
+      <a href="/scholarship-estimator/" class="btn btn-ghost">Scholarship Estimator</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer" aria-label="Site footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Atlas Legis</div>
+    <ul class="footer-links" role="list">
+      <li><a href="/about.html">About</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+      <li><a href="/sources.html">Sources</a></li>
+      <li><a href="/methodology.html">Methodology</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Atlas Legis. 2026 figures self-reported by schools via Spivey Consulting; 2025 figures from ABA Required Disclosures.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up').forEach(function (el) { observer.observe(el); });
+
+  var tocLinks = document.querySelectorAll('.hero-toc a');
+  var tocObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      tocLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+  ['updated', 'pending', 'sources'].forEach(function (id) { var el = document.getElementById(id); if (el) tocObserver.observe(el); });
+
+  // Search + sort. Only the query's presence is sent to analytics, never its text.
+  var searched = {};
+  function wire(key, sortable) {
+    var q = document.getElementById('q-' + key);
+    var sel = sortable ? document.getElementById('sort-' + key) : null;
+    var tbody = document.querySelector('#t-' + key + ' tbody');
+    var count = document.getElementById('count-' + key);
+    var empty = document.getElementById('empty-' + key);
+    var original = Array.prototype.slice.call(tbody.children);
+    var rows = original.filter(function (r) { return !r.hasAttribute('data-grp'); });
+
+    function num(r, attr) { var v = r.getAttribute(attr); return v === '' ? null : Number(v); }
+    function sorter(mode) {
+      var by = function (attr, dir) {
+        return function (a, b) {
+          var x = num(a, attr), y = num(b, attr);
+          if (x === null && y === null) return 0;
+          if (x === null) return 1;
+          if (y === null) return -1;
+          return dir * (x - y) || a.dataset.name.localeCompare(b.dataset.name);
+        };
+      };
+      return ({
+        'name': function (a, b) { return a.dataset.name.localeCompare(b.dataset.name); },
+        'lsat-up': by('data-dl', -1), 'lsat-down': by('data-dl', 1),
+        'gpa-up': by('data-dg', -1), 'gpa-down': by('data-dg', 1)
+      })[mode];
+    }
+    function apply() {
+      var term = q.value.trim().toLowerCase();
+      var mode = sel ? sel.value : 'recent';
+      var ordered = mode === 'recent' ? original : rows.slice().sort(sorter(mode));
+      var shown = 0;
+      original.forEach(function (r) { if (r.hasAttribute('data-grp')) r.hidden = !!term || mode !== 'recent'; });
+      ordered.forEach(function (r) {
+        if (r.hasAttribute('data-grp')) { r.hidden = !!term || mode !== 'recent'; tbody.appendChild(r); return; }
+        var ok = !term || r.dataset.name.indexOf(term) !== -1;
+        r.hidden = !ok; if (ok) shown++;
+        tbody.appendChild(r);
+      });
+      count.textContent = shown + (shown === 1 ? ' school' : ' schools');
+      empty.style.display = shown ? 'none' : 'block';
+    }
+    q.addEventListener('input', function () {
+      apply();
+      if (q.value.trim() && !searched[key]) { searched[key] = true; alTrack('medians_search', { table: key }); }
+    });
+    if (sel) sel.addEventListener('change', function () { apply(); alTrack('medians_sort', { sort: sel.value }); });
+  }
+  wire('updated', true);
+  wire('pending', false);
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('td.school a');
+    if (a) alTrack('medians_school_click', { school: a.getAttribute('href').split('/')[2] });
+  });
+})();
+</script>
+
+</div><!-- /al-shell -->
+
+<script>
+(function () {
+  var sidebar = document.getElementById('alSidebar');
+  var toggle = document.getElementById('alSbToggle');
+  var scrim = document.getElementById('alSbScrim');
+  var themeBtn = document.getElementById('alThemeToggle');
+  var iconMoon = document.getElementById('alThemeIconMoon');
+  var iconSun = document.getElementById('alThemeIconSun');
+  function syncTheme() {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    iconMoon.style.display = isDark ? 'none' : 'block';
+    iconSun.style.display = isDark ? 'block' : 'none';
+  }
+  syncTheme();
+  themeBtn.addEventListener('click', function () {
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    localStorage.setItem('atlas-theme', isDark ? 'light' : 'dark');
+    syncTheme();
+  });
+  function closeNav() { sidebar.classList.remove('open'); scrim.classList.remove('open'); }
+  function openNav() { sidebar.classList.add('open'); scrim.classList.add('open'); }
+  toggle.addEventListener('click', function () {
+    sidebar.classList.contains('open') ? closeNav() : openNav();
+  });
+  scrim.addEventListener('click', closeNav);
+  sidebar.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.innerWidth <= 900) closeNav(); });
+  });
+})();
+</script>
+
+</body>
+</html>

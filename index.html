@@ -1,14 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS"></script>
+  <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "G-LWMH5ER9YS");
+    (function (h) {
+      if (h !== 'atlaslegis.com' && h !== 'www.atlaslegis.com') { window.AL_ANALYTICS_OFF = true; return; }
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      var cfg = {};
+      if (location.pathname.indexOf('/debt-planner') === 0) cfg.page_location = location.origin + location.pathname;
+      gtag('config', 'G-LWMH5ER9YS', cfg);
+    })(location.hostname);
+    function alTrack(name, params) {
+      try {
+        if (window.AL_ANALYTICS_OFF) { console.info('[analytics off] ' + name, params || {}); return; }
+        gtag('event', name, params || {});
+      } catch (e) {}
+    }
+    // Declarative tracking: <a data-al-event="name" data-al-params='{"k":"v"}'>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-al-event]') : null;
+      if (!el) return;
+      var p = {};
+      try { p = JSON.parse(el.getAttribute('data-al-params') || '{}'); } catch (x) {}
+      alTrack(el.getAttribute('data-al-event'), p);
+    }, true);
   </script>
+  <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
@@ -617,6 +639,12 @@
       transition: opacity 0.15s ease;
     }
     .sidebar-profile-link:hover { opacity: 1; }
+    .sidebar-estimate-link {
+      display: block; margin-top: 12px; text-align: center;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem; font-weight: 600;
+      color: var(--em); text-decoration: none; letter-spacing: 0.01em;
+    }
+    .sidebar-estimate-link:hover { color: var(--em-deep); text-decoration: underline; }
     .sidebar-body { padding: 16px 22px 24px; }
     .info-section { margin-bottom: 20px; }
     .section-title {
@@ -2659,6 +2687,10 @@
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
       Rankings
     </a>
+    <a href="/medians/" class="left-nav__tile">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+      2026 Medians
+    </a>
     <a href="/guides/" class="left-nav__tile">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
       Guides
@@ -2973,7 +3005,7 @@
         </li>
         <li>
           <span class="onb-icon">🎲</span>
-          <div><strong>Docket: daily game</strong><p>Guess the mystery law school from real ABA data clues. New case every day. <a href="/docket/" class="onb-link">Play today’s case →</a></p></div>
+          <div><strong>Daily Docket</strong><p>Guess the mystery law school from real ABA data clues. New case every day. <a href="/docket/" class="onb-link">Play today’s case →</a></p></div>
         </li>
       </ul>
       <button class="onb-cta" id="onb-close">Get Started</button>
@@ -3170,6 +3202,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Add to Compare
       </button>
+      <a id="s-estimate" class="sidebar-estimate-link" href="/scholarship-estimator/" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"map_panel"}'>Estimate your scholarship here →</a>
     </div>
   </div>
 </div>
@@ -3474,6 +3507,9 @@ function openSidebar(s) {
   document.getElementById('s-gpa75').textContent    = fmtG(adm.gpa75);
   document.getElementById('s-link').href = s.url || '#';
   document.getElementById('s-profile').href = s.slug ? '/schools/' + s.slug + '/' : '#';
+  const est = document.getElementById('s-estimate');
+  est.href = s.slug ? '/scholarship-estimator/?school=' + s.slug : '/scholarship-estimator/';
+  est.setAttribute('data-al-params', JSON.stringify({ cta_location: 'map_panel', school: s.slug || '(none)' }));
   document.getElementById('s-prelim-profile').href = s.slug ? '/schools/' + s.slug + '/#admissions' : '#';
 
   // Phase 3 — Admissions & Aid fields
@@ -4317,6 +4353,7 @@ function addToCompare(school) {
   }
   selectedSchools.push(school);
   syncCompareUI();
+  if (typeof alTrack === 'function') alTrack('compare_add', { school: school.slug || '(none)', count: selectedSchools.length });
 }
 
 function removeFromCompare(schoolName) {
@@ -4387,6 +4424,7 @@ function showMaxMsg() {
 function openComparePanel() {
   const panel = document.getElementById('comparison-panel');
   const tray  = document.getElementById('compare-tray');
+  if (typeof alTrack === 'function') alTrack('compare_open', { count: selectedSchools.length });
   panel.classList.add('open');
   document.body.classList.add('compare-open');
   // On desktop: float tray above the panel instead of over it
@@ -4621,7 +4659,7 @@ function setCanonical(url) {
 function openSchoolBySlug(slug) {
   const s = lawSchools.find(s => s.slug === slug);
   if (!s) return;
-  setCanonical('https://atlaslegis.com/school/' + slug + '/');
+  setCanonical('https://atlaslegis.com/schools/' + slug + '/');
   // Activate marker
   if (activeEl) activeEl.classList.remove('active');
   s._el.classList.add('active');
@@ -4679,7 +4717,7 @@ function renderSEOContent(s) {
     <p>Full-Time Annual Tuition: ${s.tuition ? '$' + Number(s.tuition).toLocaleString() : 'N/A'}</p>
     <p>Median Grant: ${s.grantP50 ? '$' + Number(s.grantP50).toLocaleString() : 'N/A'}</p>
     ${empHtml}
-    <p><a href="/school/${s.slug}">${s.name} profile on Atlas Legis</a></p>
+    <p><a href="/schools/${s.slug}/">${s.name} profile on Atlas Legis</a></p>
   `;
 }
 
@@ -4723,6 +4761,7 @@ lawSchools.forEach(s => {
   s._marker.on('click', () => {
     const newUrl = `/school/${s.slug}`;
     window.history.pushState({ school: s.slug }, '', newUrl);
+    setCanonical('https://atlaslegis.com/schools/' + s.slug + '/');
     renderSEOContent(s);
   });
 });
@@ -4887,6 +4926,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <span class="footer-nav-sep">·</span>
     <a href="/rankings/" class="footer-nav-link">Rankings</a>
     <span class="footer-nav-sep">·</span>
+    <a href="/medians/" class="footer-nav-link">2026 Medians</a>
+    <span class="footer-nav-sep">·</span>
     <a href="/guides/" class="footer-nav-link">Guides</a>
     <span class="footer-nav-sep">·</span>
     <a href="/finder/" class="footer-nav-link">School Finder</a>
@@ -4919,11 +4960,12 @@ document.addEventListener('DOMContentLoaded', function () {
   <nav aria-label="Footer drawer navigation">
     <a href="/schools/index.html" class="footer-drawer-link">Schools</a>
     <a href="/rankings/" class="footer-drawer-link">Rankings</a>
+    <a href="/medians/" class="footer-drawer-link">2026 Medians</a>
     <a href="/guides/" class="footer-drawer-link">Guides</a>
     <a href="/finder/" class="footer-drawer-link">School Finder</a>
     <a href="/scholarship-estimator/" class="footer-drawer-link">Scholarships</a>
     <a href="/debt-planner/" class="footer-drawer-link">Debt Planner</a>
-    <a href="/docket/" class="footer-drawer-link">Docket (daily game)</a>
+    <a href="/docket/" class="footer-drawer-link">Daily Docket</a>
     <a href="/about.html" class="footer-drawer-link">About</a>
     <a href="/methodology.html" class="footer-drawer-link">Methodology</a>
     <a href="/sources.html" class="footer-drawer-link">Sources</a>
@@ -4947,13 +4989,106 @@ document.addEventListener('DOMContentLoaded', function () {
   </a>
   <a class="tools-dd-item" href="/docket/" role="menuitem">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>
-    Docket: Daily Game
+    Daily Docket
   </a>
   <a class="tools-dd-item" href="/schools/index.html" role="menuitem">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
     Schools Directory
   </a>
 </div>
+
+<!-- Docket promo pop-out: shows once per session, ~1.5 s after load, gone 20 s after load -->
+<style>
+  #docket-promo {
+    position: fixed; top: 112px; right: 20px; z-index: 1100; width: 252px;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border: 1px solid rgba(26,122,80,0.16); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 32px rgba(15,81,50,0.16), 0 0 0 1px rgba(26,122,80,0.04);
+    font-family: 'DM Sans', sans-serif;
+    opacity: 0; transform: translateY(-8px); pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  #docket-promo.show { opacity: 1; transform: none; pointer-events: auto; }
+  body.sidebar-open #docket-promo, body.compare-open #docket-promo { opacity: 0; pointer-events: none; }
+  .dp-body { display: flex; gap: 11px; padding: 13px 14px 12px; }
+  .dp-icon { flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; background: #059669; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .dp-icon svg { width: 15px; height: 15px; }
+  .dp-text { flex: 1; min-width: 0; }
+  .dp-top { display: flex; align-items: center; gap: 6px; }
+  .dp-new { font-size: .56rem; font-weight: 700; letter-spacing: .07em; color: #fff; background: #059669; padding: 2px 5px; border-radius: 4px; }
+  .dp-title { font-family: 'Playfair Display', Georgia, serif; font-size: .98rem; font-weight: 600; color: #0e2018; }
+  .dp-sub { font-size: .74rem; color: #4a6656; line-height: 1.4; margin-top: 3px; }
+  .dp-go { display: inline-block; margin-top: 7px; font-size: .76rem; font-weight: 600; color: #1a7a50; text-decoration: none; }
+  .dp-go:hover { color: #0f5132; text-decoration: underline; }
+  .dp-close { position: absolute; top: 6px; right: 7px; width: 22px; height: 22px; border: none; background: none; color: #8aa597; font-size: 15px; line-height: 1; cursor: pointer; border-radius: 6px; }
+  .dp-close:hover { background: rgba(26,122,80,0.08); color: #0f5132; }
+  .dp-timer { height: 2px; background: #1a7a50; opacity: .55; transform-origin: left; }
+  @media (max-width: 768px) {
+    #docket-promo { width: auto; max-width: 270px; right: 60px; left: 10px; }
+  }
+</style>
+<div id="docket-promo" role="complementary" aria-label="Try Docket">
+  <button class="dp-close" type="button" aria-label="Dismiss">×</button>
+  <div class="dp-body">
+    <div class="dp-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg></div>
+    <div class="dp-text">
+      <div class="dp-top"><span class="dp-title">Try Docket</span><span class="dp-new">NEW</span></div>
+      <div class="dp-sub">Guess the mystery law school from real ABA data. A new case every day.</div>
+      <a class="dp-go" href="/docket/" data-al-event="docket_promo_click" data-al-params='{"cta_location":"map_popout"}'>Play today’s case →</a>
+    </div>
+  </div>
+  <div class="dp-timer" id="dp-timer"></div>
+</div>
+<script>
+(function () {
+  var el = document.getElementById('docket-promo');
+  if (!el) return;
+  var KEY = 'atlas-docket-promo-shown';
+  var HIDE_AT = 20000, SHOW_AT = 1500, start = Date.now();
+  try { if (sessionStorage.getItem(KEY)) { el.remove(); return; } } catch (e) {}
+  var onb = document.getElementById('onboarding-modal');
+  var timer = document.getElementById('dp-timer');
+  var hideTimer;
+
+  function place() {
+    // On mobile, sit at the top of the map, left of the "?" button.
+    if (window.innerWidth > 768) { el.style.top = ''; return; }
+    var m = document.getElementById('map');
+    if (m) el.style.top = Math.max(10, m.getBoundingClientRect().top + 12) + 'px';
+  }
+  function hide() { el.classList.remove('show'); clearTimeout(hideTimer); setTimeout(function () { el.remove(); }, 400); }
+  function show() {
+    var left = HIDE_AT - (Date.now() - start);
+    if (left < 3000) { el.remove(); return; }
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    place();
+    el.classList.add('show');
+    timer.style.transition = 'none'; timer.style.transform = 'scaleX(1)';
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      timer.style.transition = 'transform ' + left + 'ms linear'; timer.style.transform = 'scaleX(0)';
+    }); });
+    hideTimer = setTimeout(hide, left);
+  }
+  function tryShow() {
+    // Wait for the first-visit welcome modal to close before showing.
+    if (onb && onb.classList.contains('visible')) {
+      var obs = new MutationObserver(function () {
+        if (!onb.classList.contains('visible')) { obs.disconnect(); show(); }
+      });
+      obs.observe(onb, { attributes: true, attributeFilter: ['class'] });
+      setTimeout(function () { obs.disconnect(); if (!el.classList.contains('show')) el.remove(); }, HIDE_AT);
+      return;
+    }
+    show();
+  }
+  el.querySelector('.dp-close').addEventListener('click', function () {
+    if (typeof alTrack === 'function') alTrack('docket_promo_dismiss', {});
+    hide();
+  });
+  window.addEventListener('resize', place);
+  setTimeout(tryShow, SHOW_AT);
+})();
+</script>
 
 </body>
 </html>

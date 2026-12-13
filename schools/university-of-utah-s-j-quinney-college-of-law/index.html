@@ -1,17 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS"></script>
+<!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "G-LWMH5ER9YS");
+    (function (h) {
+      if (h !== 'atlaslegis.com' && h !== 'www.atlaslegis.com') { window.AL_ANALYTICS_OFF = true; return; }
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      var cfg = {};
+      if (location.pathname.indexOf('/debt-planner') === 0) cfg.page_location = location.origin + location.pathname;
+      gtag('config', 'G-LWMH5ER9YS', cfg);
+    })(location.hostname);
+    function alTrack(name, params) {
+      try {
+        if (window.AL_ANALYTICS_OFF) { console.info('[analytics off] ' + name, params || {}); return; }
+        gtag('event', name, params || {});
+      } catch (e) {}
+    }
+    // Declarative tracking: <a data-al-event="name" data-al-params='{"k":"v"}'>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-al-event]') : null;
+      if (!el) return;
+      var p = {};
+      try { p = JSON.parse(el.getAttribute('data-al-params') || '{}'); } catch (x) {}
+      alTrack(el.getAttribute('data-al-event'), p);
+    }, true);
   </script>
+  <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="University of Utah S.J. Quinney College of Law is located in Salt Lake City, UT and enrolls approximately 107 first-year (1L) students. The median LSAT is 166 and median GPA is 3.87. In the most recent reporting year, 89.2% of graduates secured full-time, bar-required employment, with 7.5% at large firms (251+ attorneys) and 0% in federal clerkships." />
+  <meta name="description" content="University of Utah S.J. Quinney College of Law: median LSAT 166, GPA 3.87, 25.28% acceptance rate. ABA admissions, jobs and bar passage data." />
   <link rel="canonical" href="https://atlaslegis.com/schools/university-of-utah-s-j-quinney-college-of-law/" />
+  <!-- AL-SEO:HEAD -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Atlas Legis" />
+  <meta property="og:title" content="University of Utah S.J. Quinney College of Law — Admissions, Employment & Scholarships | Atlas Legis" />
+  <meta property="og:description" content="University of Utah S.J. Quinney College of Law: median LSAT 166, GPA 3.87, 25.28% acceptance rate. ABA admissions, jobs and bar passage data." />
+  <meta property="og:url" content="https://atlaslegis.com/schools/university-of-utah-s-j-quinney-college-of-law/" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollegeOrUniversity","name":"University of Utah S.J. Quinney College of Law","url":"https://law.utah.edu","address":{"@type":"PostalAddress","addressLocality":"Salt Lake City","addressRegion":"UT","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.7648,"longitude":-111.8453},"mainEntityOfPage":"https://atlaslegis.com/schools/university-of-utah-s-j-quinney-college-of-law/"}</script>
+  <!-- /AL-SEO:HEAD -->
   <title>University of Utah S.J. Quinney College of Law — Admissions, Employment & Scholarships | Atlas Legis</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -250,6 +282,28 @@
   @media (max-width: 520px) {
     .metric-row { grid-template-columns: 1fr !important; }
   }
+/* AL-SEO-CSS */
+  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .al-est-btn { display: flex; align-items: center; gap: 6px; background: var(--em-600); color: #fff; border-radius: 100px; padding: 8px 14px; font-size: .82rem; font-weight: 600; transition: background .14s; }
+  .al-est-btn:hover { background: var(--em-700); }
+  .al-est-btn svg { width: 13px; height: 13px; }
+  .al-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-2); }
+  .al-cta { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; padding: 7px 13px; border-radius: var(--r-sm); border: 1px solid var(--border); color: var(--ink-3); background: var(--surface); transition: border-color .14s, color .14s, background .14s; }
+  .al-cta svg, .al-est-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .al-cta:hover { border-color: var(--em-500); color: var(--em-700); }
+  .al-cta.primary { background: var(--em-50); border-color: var(--em-200); color: var(--em-800); }
+  .al-cta.primary:hover { background: var(--em-100); border-color: var(--em-400); }
+  .al-sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-2); border-top: 1px solid var(--border-2); }
+  .al-sim { display: block; background: var(--surface); padding: 14px 18px; transition: background .12s; }
+  .al-sim:hover { background: var(--em-50); }
+  .al-sim-name { font-size: .86rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
+  .al-sim-meta { font-size: .74rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .al-sim-foot { padding: 12px 18px; font-size: .74rem; color: var(--subtle); border-top: 1px solid var(--border-2); }
+  .al-sim-foot a { color: var(--em-700); font-weight: 600; }
+  @media (max-width: 900px) { .topbar-actions .al-est-btn { display: flex; } }
+  @media (max-width: 720px) { .al-sim-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 460px) { .al-sim-grid { grid-template-columns: 1fr; } }
+/* /AL-SEO-CSS */
 </style>
 <link rel="stylesheet" href="/theme.css">
 <script src="/theme.js"></script>
@@ -285,7 +339,7 @@
     <div class="sb-wordmark">Atlas Legis</div>
     <div class="sb-tagline">Law School Analytics</div>
   </div>
-  <a class="sb-map-btn" href="https://atlaslegis.com/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
+  <a class="sb-map-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
   <div class="sb-school">
     <div class="sb-school-name">University of Utah S.J. Quinney College of Law</div>
     <div class="sb-school-loc">Salt Lake City, UT</div>
@@ -301,30 +355,32 @@
   <div class="sb-divider"></div>
   <div class="sb-group-lbl">Tools &amp; Directory</div>
   <div class="sb-nav">
-    <a class="sb-link" href="https://atlaslegis.com/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
-    <a class="sb-link" href="https://atlaslegis.com/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
-    <a class="sb-link" href="https://atlaslegis.com/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
-    <a class="sb-link" href="https://atlaslegis.com/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
-    <a class="sb-link" href="https://atlaslegis.com/debt-planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
-    <a class="sb-link" href="https://atlaslegis.com/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
+    <a class="sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
+    <a class="sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
+    <a class="sb-link" href="/medians/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
+    <a class="sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
+    <a class="sb-link" href="/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
+    <a class="sb-link" href="/debt-planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
+    <a class="sb-link" href="/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
   </div>
   <div class="sb-spacer"></div>
   <div class="sb-foot">
-    <a class="sb-link" href="https://atlaslegis.com/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
-    <a class="sb-link" href="https://atlaslegis.com/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
-    <a class="sb-link" href="https://atlaslegis.com/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
+    <a class="sb-link" href="/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
+    <a class="sb-link" href="/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
+    <a class="sb-link" href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
   </div>
 </aside>
 
 <main class="main" id="overview">
   <div class="topbar">
     <div>
-      <div class="topbar-bc"><a href="https://atlaslegis.com/">Home</a><span>›</span><a href="https://atlaslegis.com/schools/">Schools</a><span>›</span>University of Utah S.J. Quinney College of Law</div>
+      <div class="topbar-bc"><a href="/">Home</a><span>›</span><a href="/schools/">Schools</a><span>›</span>University of Utah S.J. Quinney College of Law</div>
       <h1>University of Utah S.J. Quinney College of Law</h1>
       <div class="topbar-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Salt Lake City, UT</div>
     </div>
     <div class="topbar-actions">
-      <a class="btn-ghost" href="https://atlaslegis.com/reports/university-of-utah-s-j-quinney-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 Report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+      <!-- AL-SEO:TOPBTN --><a class="al-est-btn" href="/scholarship-estimator/?school=university-of-utah-s-j-quinney-college-of-law" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_header","school":"university-of-utah-s-j-quinney-college-of-law"}'>Estimate my scholarship<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><!-- /AL-SEO:TOPBTN -->
+      <a class="btn-ghost" href="/reports/university-of-utah-s-j-quinney-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 Report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
     </div>
   </div>
 
@@ -576,7 +632,11 @@
           <div class="bar-item-val">28</div>
         </div>
       </div>
-      <p class="bar-legend-note">Bars scale to share of all 307 full-time J.D. students.</p>
+      <p class="bar-legend-note">Bars scale to share of all 307 full-time J.D. students.</p><!-- AL-SEO:CTA -->
+      <div class="al-cta-row">
+        <a class="al-cta primary" href="/scholarship-estimator/?school=university-of-utah-s-j-quinney-college-of-law" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"university-of-utah-s-j-quinney-college-of-law"}'>Estimate your scholarship at University of Utah S.J. Quinney College of Law<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="al-cta" href="/debt-planner/?school=university-of-utah-s-j-quinney-college-of-law" data-al-event="debt_planner_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"university-of-utah-s-j-quinney-college-of-law"}'>Plan your debt here<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div><!-- /AL-SEO:CTA -->
     </div>
   </div>
   <div class="two-col">
@@ -622,19 +682,36 @@
         </div>
       </div></div>
 
+  <!-- AL-SEO:SIMILAR -->
+  <div class="card" id="similar">
+    <div class="card-head">
+      <h2>Schools with Similar Medians</h2>
+      <span class="card-note">2025 ABA 509</span>
+    </div>
+    <div class="al-sim-grid">
+      <a class="al-sim" href="/schools/emory-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-utah-s-j-quinney-college-of-law","target":"emory-university-school-of-law"}'><div class="al-sim-name">Emory University School of Law</div><div class="al-sim-meta">LSAT 166 · GPA 3.82 · Atlanta, GA</div></a>
+      <a class="al-sim" href="/schools/william-mary-law-school/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-utah-s-j-quinney-college-of-law","target":"william-mary-law-school"}'><div class="al-sim-name">William &amp; Mary Law School</div><div class="al-sim-meta">LSAT 166 · GPA 3.82 · Williamsburg, VA</div></a>
+      <a class="al-sim" href="/schools/florida-state-university-college-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-utah-s-j-quinney-college-of-law","target":"florida-state-university-college-of-law"}'><div class="al-sim-name">Florida State University College of Law</div><div class="al-sim-meta">LSAT 166 · GPA 3.93 · Tallahassee, FL</div></a>
+      <a class="al-sim" href="/schools/university-of-illinois-college-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-utah-s-j-quinney-college-of-law","target":"university-of-illinois-college-of-law"}'><div class="al-sim-name">University of Illinois College of Law</div><div class="al-sim-meta">LSAT 166 · GPA 3.81 · Champaign, IL</div></a>
+      <a class="al-sim" href="/schools/wake-forest-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-utah-s-j-quinney-college-of-law","target":"wake-forest-university-school-of-law"}'><div class="al-sim-name">Wake Forest University School of Law</div><div class="al-sim-meta">LSAT 166 · GPA 3.79 · Winston-Salem, NC</div></a>
+      <a class="al-sim" href="/schools/arizona-state-sandra-day-oconnor-college-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-utah-s-j-quinney-college-of-law","target":"arizona-state-sandra-day-oconnor-college-of-law"}'><div class="al-sim-name">Arizona State Sandra Day O'Connor College of Law</div><div class="al-sim-meta">LSAT 165 · GPA 3.91 · Phoenix, AZ</div></a>
+    </div>
+    <div class="al-sim-foot">Closest median LSAT, then median GPA, to University of Utah S.J. Quinney College of Law (LSAT 166 · GPA 3.87). See which schools have posted 2026 numbers on the <a href="/medians/">2026 Medians tracker</a>.</div>
+  </div>
+<!-- /AL-SEO:SIMILAR -->
   <div class="page-footer">
     <p class="data-note">
       Data sourced from ABA Standard 509 Information Reports and ABA Employment Summary disclosures.
       Employment percentages use total graduating class as denominator, matching ABA reporting standards.
-      <a href="https://atlaslegis.com/methodology.html">View methodology →</a><br><a href="https://atlaslegis.com/reports/university-of-utah-s-j-quinney-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 Report (PDF) →</a>
+      <a href="/methodology.html">View methodology →</a><br><a href="/reports/university-of-utah-s-j-quinney-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 Report (PDF) →</a>
     </p>
     <div class="footer-links">
-      <a href="https://atlaslegis.com/about.html">About</a>
-      <a href="https://atlaslegis.com/contact.html">Contact</a>
-      <a href="https://atlaslegis.com/sources.html">Sources</a>
-      <a href="https://atlaslegis.com/methodology.html">Methodology</a>
-      <a href="https://atlaslegis.com/schools/">All Schools</a>
-      <a href="https://atlaslegis.com/rankings/">Rankings</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/sources.html">Sources</a>
+      <a href="/methodology.html">Methodology</a>
+      <a href="/schools/">All Schools</a>
+      <a href="/rankings/">Rankings</a>
     </div>
     <div class="footer-copy">© 2026 Atlas Legis. Data from ABA Required Disclosures.</div>
   </div>

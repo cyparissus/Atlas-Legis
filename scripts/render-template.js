@@ -649,6 +649,7 @@ ${d.gtagBlock}${d.headBlock}
   <div class="sb-nav">
     <a class="sb-link" href="https://atlaslegis.com/schools/">${svg('schools')}All Schools</a>
     <a class="sb-link" href="https://atlaslegis.com/rankings/">${svg('rankingsAlt')}Rankings</a>
+    <a class="sb-link" href="/medians/">${svg('trending')}2026 Medians</a>
     <a class="sb-link" href="https://atlaslegis.com/finder/">${svg('finder')}School Finder</a>
     <a class="sb-link" href="https://atlaslegis.com/scholarship-estimator/">${svg('estimator')}Scholarship Estimator</a>
     <a class="sb-link" href="https://atlaslegis.com/debt-planner/">${svg('debtPlanner')}Debt Planner</a>

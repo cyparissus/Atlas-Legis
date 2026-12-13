@@ -44,6 +44,7 @@ Repository layout
 ├── debt-planner/                 # Law-school borrowing planner
 ├── scholarship-estimator/        # Merit-scholarship estimator
 ├── finder/                       # Admissions-positioning tool
+├── medians/                      # 2026 medians tracker (generated)
 ├── guides/                       # Admissions guides
 ├── data/                         # Source-derived JSON datasets
 ├── reports/                      # Downloadable school reports
@@ -54,6 +55,13 @@ Repository layout
 Updating the site
 
 The site is static. Most data and profile-page changes begin in /data/ and are propagated with the scripts in /scripts/; profile pages are generated rather than hand-authored. Changes pushed to main deploy through GitHub Pages.
+
+Maintenance scripts (all safe to re-run):
+
+* node scripts/build-medians-page.js — rebuilds /medians/ (2026 medians tracker) after preliminary data updates
+* node scripts/patch-school-pages.js — school-page SEO tags, structured data, estimator links, similar-schools card
+* node scripts/patch-analytics.js — production-only Google tag on every page (events go through alTrack)
+* node scripts/build-sitemap.js — regenerates sitemap.xml; run last, before deploying
 
 ⸻
 
