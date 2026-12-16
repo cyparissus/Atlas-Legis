@@ -274,7 +274,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var slug = window.location.pathname.replace(/\/+$/, '').split('/').pop();
     if (!slug || slug === 'schools') return;
 
-    // Read current (2024-25) LSAT/GPA from DOM
+    // Read current (most recent ABA year) LSAT/GPA from DOM
     var lsatList = null, gpaList = null;
     var grpLabels = admSection.querySelectorAll('.pct-group-lbl');
     for (var g = 0; g < grpLabels.length; g++) {
@@ -304,7 +304,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var raw = history[slug] || {};
         var rKeys = Object.keys(raw).sort();
         for (var ri = 0; ri < rKeys.length; ri++) hist[rKeys[ri]] = raw[rKeys[ri]];
-        hist['2024\u201325'] = cur;
+        hist['2026'] = cur;
         var years = Object.keys(hist).sort();
         if (years.length < 2) return;
         addYearButtons(admSection, hist, years, lsatList, gpaList);

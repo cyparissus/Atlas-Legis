@@ -356,17 +356,17 @@
       <div class="source-card">
         <div class="source-tag">File 1</div>
         <div class="source-name">First Year Class</div>
-        <div class="source-desc">LSAT and GPA percentiles (p25 / p50 / p75) and full-time enrollment counts for each entering class.</div>
+        <div class="source-desc">LSAT and GPA percentiles (p25 / p50 / p75) for the Fall 2026 entering class, all students.</div>
       </div>
       <div class="source-card">
         <div class="source-tag">File 2</div>
         <div class="source-name">Grants &amp; Scholarships</div>
-        <div class="source-desc">Percentage of students receiving grants and grant amount percentiles. Covers 2021–2025.</div>
+        <div class="source-desc">Percentage of full-time students receiving grants, the share in each grant tier, and full-time grant amount percentiles (2025–26 academic year).</div>
       </div>
       <div class="source-card">
         <div class="source-tag">File 3</div>
         <div class="source-name">Tuition &amp; Living Expenses</div>
-        <div class="source-desc">Annual full-time resident and non-resident tuition. The 2025 filing only — no averaging across years.</div>
+        <div class="source-desc">Annual full-time resident and non-resident tuition for 2026–27.</div>
       </div>
     </div>
   </div>
@@ -375,16 +375,14 @@
 
   <!-- Multi-year averaging -->
   <div class="section fade-up">
-    <div class="section-label">Averaging</div>
-    <div class="section-title">Five-year weighted averages</div>
+    <div class="section-label">Data year</div>
+    <div class="section-title">The most recent ABA report, not an average</div>
     <div class="prose">
-      <p>LSAT percentiles, GPA percentiles, and grant amounts are averaged across five years (2021–2025). Each year is weighted by the school's full-time enrollment that year, so larger classes carry more influence.</p>
-    </div>
-    <div class="formula">
-      weighted average = Σ(value × enrollment) / Σ(enrollment)
+      <p>Every input comes from a single year: the ABA's 2026 Standard 509 release. LSAT and GPA percentiles describe the Fall 2026 entering class; grant percentiles, the share of students receiving aid, and the grant tiers describe the 2025–26 academic year; tuition is for 2026–27.</p>
+      <p>Using the latest report keeps every estimate tied to the numbers a school actually reported most recently, rather than a blend of older years that may no longer reflect its current class or aid budget.</p>
     </div>
     <div class="callout">
-      <p><strong>% Receiving aid</strong> is taken directly from the 2025 filing only — not averaged. Tuition figures also come from 2025 only, since using a single current number is more meaningful than a historical blend.</p>
+      <p><strong>% Receiving aid</strong> is the share of full-time students receiving any grant, as reported in the 2026 filing.</p>
     </div>
   </div>
 
@@ -534,8 +532,8 @@
       <div class="limit-item"><div class="limit-dot"></div><span>The model assumes merit aid scales linearly with applicant strength between the p25 and p75 anchors, which simplifies how schools actually structure their award tiers.</span></div>
       <div class="limit-item"><div class="limit-dot"></div><span>Schools that award grants to nearly all students may show high estimates even for weaker profiles, because the ABA data does not distinguish between merit and nominal aid.</span></div>
       <div class="limit-item"><div class="limit-dot"></div><span>Extrapolation beyond the observed p25–p75 range (flagged as Low confidence) is inherently less reliable than interpolation within it.</span></div>
-      <div class="limit-item"><div class="limit-dot"></div><span>Tuition figures reflect the 2025 ABA filing and do not include fees, living expenses, or bar preparation costs.</span></div>
-      <div class="limit-item"><div class="limit-dot"></div><span>Only schools present in the 2025 grants filing are included. Schools that closed or lost ABA accreditation before 2025 are excluded.</span></div>
+      <div class="limit-item"><div class="limit-dot"></div><span>Tuition figures reflect the 2026 ABA filing and do not include fees, living expenses, or bar preparation costs. Schools that report tuition only per credit show no annual figure.</span></div>
+      <div class="limit-item"><div class="limit-dot"></div><span>Only schools present in the 2026 grants filing are included. Schools that closed or lost ABA accreditation before 2026 are excluded.</span></div>
     </div>
   </div>
 

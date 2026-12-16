@@ -414,7 +414,7 @@
     </div>
     <div class="foot">
       <div class="wm">Atlas Legis · Docket</div>
-      Data from ABA Standard 509 disclosures and ABA employment summaries (Class of 2024). Employment percentages use total graduates as the denominator.
+      Data from ABA Standard 509 disclosures (2026) and ABA employment summaries (Class of 2025). Employment percentages use total graduates as the denominator.
       <br/><a href="/sources.html">Sources</a> · <a href="/methodology.html">Methodology</a> · <a href="/contact.html">Report a data issue</a>
       <br/>Not affiliated with the ABA, LSAC or any law school.
     </div>
@@ -564,7 +564,7 @@ const CLUE = {
   lsat25:   {band:'H', label:'LSAT 25TH PERCENTILE',    fmt:v=>String(v), pct:true},
   grant75:  {band:'H', label:'75TH PCT SCHOLARSHIP',    fmt:fmtMoney, pct:true},
   cond:     {band:'H', label:'CONDITIONAL SCHOLARSHIPS',fmt:v=>v?'YES':'NONE', sm:true},
-  trend:    {band:'H', label:'MEDIAN LSAT, 2 YR CHANGE',fmt:v=>v===0?'NO CHANGE':fmtSigned(v,0)+' PTS', sm:true},
+  trend:    {band:'H', label:'MEDIAN LSAT, 1 YR CHANGE',fmt:v=>v===0?'NO CHANGE':fmtSigned(v,0)+' PTS', sm:true},
   accept:   {band:'M', label:'ACCEPTANCE RATE',         fmt:fmtPct, pct:true},
   classSize:{band:'M', label:'ENTERING 1L CLASS',       fmt:fmtInt, pct:true},
   gpa50:    {band:'M', label:'MEDIAN GPA',              fmt:v=>v.toFixed(2), pct:true},

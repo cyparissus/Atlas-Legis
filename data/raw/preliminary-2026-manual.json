@@ -1,4 +1,0 @@
-{
-  "_comment": "Fall 2026 percentiles taken directly from a school's own website, for schools the Spivey tracker has not picked up yet. Merged by scripts/build-preliminary-2026.js. If Spivey later reports all six percentiles for a school, the tracker row wins and the build prints a notice so the entry here can be removed.",
-  "schools": {}
-}

@@ -44,7 +44,7 @@ Repository layout
 ├── debt-planner/                 # Law-school borrowing planner
 ├── scholarship-estimator/        # Merit-scholarship estimator
 ├── finder/                       # Admissions-positioning tool
-├── medians/                      # 2026 medians tracker (generated)
+├── medians/                      # 2026 medians, official ABA 509 (generated)
 ├── guides/                       # Admissions guides
 ├── data/                         # Source-derived JSON datasets
 ├── reports/                      # Downloadable school reports
@@ -56,9 +56,16 @@ Updating the site
 
 The site is static. Most data and profile-page changes begin in /data/ and are propagated with the scripts in /scripts/; profile pages are generated rather than hand-authored. Changes pushed to main deploy through GitHub Pages.
 
+Yearly ABA 509 update (run in order; all safe to re-run):
+
+* python scripts/convert-aba509-xlsx.py "<folder with the ABA's four 509 spreadsheets>" 2026 — writes data/raw/aba509-2026.json
+* node scripts/update-aba-2026-data.js — writes the figures into master.json, law-schools.json, scholarship_data.json, tuition_data.json, admissions_history.json and the debt planner (saves the prior year's admissions to data/raw/ first)
+* node scripts/apply-aba-2026.js — updates every school page (metrics, trend chart, admissions range, scholarships, insights)
+* then patch-school-pages.js, build-medians-page.js, build-sitemap.js below
+
 Maintenance scripts (all safe to re-run):
 
-* node scripts/build-medians-page.js — rebuilds /medians/ (2026 medians tracker) after preliminary data updates
+* node scripts/build-medians-page.js — rebuilds /medians/ (2026 vs. 2025 ABA 509 medians)
 * node scripts/patch-school-pages.js — school-page SEO tags, structured data, estimator links, similar-schools card
 * node scripts/patch-analytics.js — production-only Google tag on every page (events go through alTrack)
 * node scripts/build-sitemap.js — regenerates sitemap.xml; run last, before deploying

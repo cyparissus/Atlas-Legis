@@ -1,0 +1,2961 @@
+{
+ "year": 2025,
+ "note": "ABA 509 admissions figures the site showed before the 2026 update",
+ "schools": {
+  "stanford-law-school": {
+   "lsat": {
+    "p25": 171,
+    "p50": 173,
+    "p75": 176
+   },
+   "gpa": {
+    "p25": 3.87,
+    "p50": 3.96,
+    "p75": 4
+   },
+   "acceptRate": 6.1,
+   "classSize": 193,
+   "tuition": 77454
+  },
+  "yale-law-school": {
+   "lsat": {
+    "p25": 171,
+    "p50": 174,
+    "p75": 177
+   },
+   "gpa": {
+    "p25": 3.9,
+    "p50": 3.96,
+    "p75": 4
+   },
+   "acceptRate": 4.06,
+   "classSize": 204,
+   "tuition": 76636
+  },
+  "university-of-chicago-law-school": {
+   "lsat": {
+    "p25": 171,
+    "p50": 174,
+    "p75": 176
+   },
+   "gpa": {
+    "p25": 3.87,
+    "p50": 3.97,
+    "p75": 4
+   },
+   "acceptRate": 9.74,
+   "classSize": 203,
+   "tuition": 83316
+  },
+  "university-of-virginia-school-of-law": {
+   "lsat": {
+    "p25": 168,
+    "p50": 173,
+    "p75": 175
+   },
+   "gpa": {
+    "p25": 3.83,
+    "p50": 3.99,
+    "p75": 4.04
+   },
+   "acceptRate": 10.17,
+   "classSize": 309,
+   "tuition": 74078
+  },
+  "penn-carey-law": {
+   "lsat": {
+    "p25": 167,
+    "p50": 173,
+    "p75": 174
+   },
+   "gpa": {
+    "p25": 3.77,
+    "p50": 3.95,
+    "p75": 4
+   },
+   "acceptRate": 8.05,
+   "classSize": 265,
+   "tuition": 78348
+  },
+  "duke-university-school-of-law": {
+   "lsat": {
+    "p25": 169,
+    "p50": 171,
+    "p75": 172
+   },
+   "gpa": {
+    "p25": 3.83,
+    "p50": 3.91,
+    "p75": 3.96
+   },
+   "acceptRate": 12.88,
+   "classSize": 227,
+   "tuition": 80100
+  },
+  "harvard-law-school": {
+   "lsat": {
+    "p25": 171,
+    "p50": 174,
+    "p75": 176
+   },
+   "gpa": {
+    "p25": 3.89,
+    "p50": 3.96,
+    "p75": 4
+   },
+   "acceptRate": 9.2,
+   "classSize": 579,
+   "tuition": 77100
+  },
+  "university-of-michigan-law-school": {
+   "lsat": {
+    "p25": 168,
+    "p50": 171,
+    "p75": 173
+   },
+   "gpa": {
+    "p25": 3.74,
+    "p50": 3.88,
+    "p75": 3.95
+   },
+   "acceptRate": 8.57,
+   "classSize": 343,
+   "tuition": 76108
+  },
+  "nyu-school-of-law": {
+   "lsat": {
+    "p25": 169,
+    "p50": 172,
+    "p75": 174
+   },
+   "gpa": {
+    "p25": 3.81,
+    "p50": 3.92,
+    "p75": 3.97
+   },
+   "acceptRate": 13.39,
+   "classSize": 452,
+   "tuition": 83952
+  },
+  "columbia-law-school": {
+   "lsat": {
+    "p25": 169,
+    "p50": 173,
+    "p75": 175
+   },
+   "gpa": {
+    "p25": 3.85,
+    "p50": 3.92,
+    "p75": 3.98
+   },
+   "acceptRate": 11.84,
+   "classSize": 444,
+   "tuition": 85368
+  },
+  "northwestern-pritzker-school-of-law": {
+   "lsat": {
+    "p25": 167,
+    "p50": 173,
+    "p75": 175
+   },
+   "gpa": {
+    "p25": 3.76,
+    "p50": 3.96,
+    "p75": 4
+   },
+   "acceptRate": 12.3,
+   "classSize": 250,
+   "tuition": 79772
+  },
+  "ucla-school-of-law": {
+   "lsat": {
+    "p25": 166,
+    "p50": 171,
+    "p75": 172
+   },
+   "gpa": {
+    "p25": 3.73,
+    "p50": 3.95,
+    "p75": 4
+   },
+   "acceptRate": 12.05,
+   "classSize": 328,
+   "tuition": 59084
+  },
+  "uc-berkeley-school-of-law": {
+   "lsat": {
+    "p25": 167,
+    "p50": 170,
+    "p75": 172
+   },
+   "gpa": {
+    "p25": 3.84,
+    "p50": 3.92,
+    "p75": 3.99
+   },
+   "acceptRate": 14.84,
+   "classSize": 374,
+   "tuition": 62532
+  },
+  "georgetown-university-law-center": {
+   "lsat": {
+    "p25": 166,
+    "p50": 171,
+    "p75": 173
+   },
+   "gpa": {
+    "p25": 3.75,
+    "p50": 3.93,
+    "p75": 3.98
+   },
+   "acceptRate": 15.75,
+   "classSize": 672,
+   "tuition": 83576
+  },
+  "university-of-texas-school-of-law": {
+   "lsat": {
+    "p25": 166,
+    "p50": 172,
+    "p75": 173
+   },
+   "gpa": {
+    "p25": 3.75,
+    "p50": 3.89,
+    "p75": 3.96
+   },
+   "acceptRate": 13.99,
+   "classSize": 373,
+   "tuition": 38236
+  },
+  "vanderbilt-university-law-school": {
+   "lsat": {
+    "p25": 167,
+    "p50": 170,
+    "p75": 171
+   },
+   "gpa": {
+    "p25": 3.77,
+    "p50": 3.91,
+    "p75": 3.97
+   },
+   "acceptRate": 13.26,
+   "classSize": 172,
+   "tuition": 76440
+  },
+  "washington-university-in-st-louis-school-of-law": {
+   "lsat": {
+    "p25": 165,
+    "p50": 175,
+    "p75": 176
+   },
+   "gpa": {
+    "p25": 3.58,
+    "p50": 3.96,
+    "p75": 4
+   },
+   "acceptRate": 18.96,
+   "classSize": 261,
+   "tuition": 72792
+  },
+  "cornell-law-school": {
+   "lsat": {
+    "p25": 168,
+    "p50": 173,
+    "p75": 175
+   },
+   "gpa": {
+    "p25": 3.75,
+    "p50": 3.92,
+    "p75": 3.97
+   },
+   "acceptRate": 18.19,
+   "classSize": 217,
+   "tuition": 84722
+  },
+  "university-of-north-carolina-school-of-law": {
+   "lsat": {
+    "p25": 165,
+    "p50": 168,
+    "p75": 169
+   },
+   "gpa": {
+    "p25": 3.78,
+    "p50": 3.89,
+    "p75": 3.97
+   },
+   "acceptRate": 11.19,
+   "classSize": 181,
+   "tuition": 28082
+  },
+  "university-of-minnesota-law-school": {
+   "lsat": {
+    "p25": 166,
+    "p50": 171,
+    "p75": 173
+   },
+   "gpa": {
+    "p25": 3.62,
+    "p50": 3.88,
+    "p75": 3.95
+   },
+   "acceptRate": 26.7,
+   "classSize": 228,
+   "tuition": 51440
+  },
+  "university-of-notre-dame-law-school": {
+   "lsat": {
+    "p25": 166,
+    "p50": 170,
+    "p75": 171
+   },
+   "gpa": {
+    "p25": 3.78,
+    "p50": 3.89,
+    "p75": 3.95
+   },
+   "acceptRate": 16.07,
+   "classSize": 185,
+   "tuition": 73430
+  },
+  "boston-university-school-of-law": {
+   "lsat": {
+    "p25": 164,
+    "p50": 170,
+    "p75": 171
+   },
+   "gpa": {
+    "p25": 3.71,
+    "p50": 3.88,
+    "p75": 3.93
+   },
+   "acceptRate": 12.08,
+   "classSize": 238,
+   "tuition": 69870
+  },
+  "university-of-georgia-school-of-law": {
+   "lsat": {
+    "p25": 159,
+    "p50": 169,
+    "p75": 171
+   },
+   "gpa": {
+    "p25": 3.7,
+    "p50": 3.92,
+    "p75": 3.97
+   },
+   "acceptRate": 12.72,
+   "classSize": 186,
+   "tuition": 18044
+  },
+  "texas-a-m-university-school-of-law": {
+   "lsat": {
+    "p25": 161,
+    "p50": 169,
+    "p75": 170
+   },
+   "gpa": {
+    "p25": 3.67,
+    "p50": 4,
+    "p75": 4
+   },
+   "acceptRate": 12.1,
+   "classSize": 128,
+   "tuition": 32634
+  },
+  "boston-college-law-school": {
+   "lsat": {
+    "p25": 162,
+    "p50": 168,
+    "p75": 169
+   },
+   "gpa": {
+    "p25": 3.67,
+    "p50": 3.83,
+    "p75": 3.9
+   },
+   "acceptRate": 8.48,
+   "classSize": 219,
+   "tuition": 72380
+  },
+  "usc-gould-school-of-law": {
+   "lsat": {
+    "p25": 165,
+    "p50": 169,
+    "p75": 170
+   },
+   "gpa": {
+    "p25": 3.73,
+    "p50": 3.91,
+    "p75": 3.97
+   },
+   "acceptRate": 11.17,
+   "classSize": 228,
+   "tuition": 84034
+  },
+  "wake-forest-university-school-of-law": {
+   "lsat": {
+    "p25": 163,
+    "p50": 166,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.6,
+    "p50": 3.79,
+    "p75": 3.9
+   },
+   "acceptRate": 24.63,
+   "classSize": 204,
+   "tuition": 57920
+  },
+  "byu-j-reuben-clark-law-school": {
+   "lsat": {
+    "p25": 168,
+    "p50": 170,
+    "p75": 172
+   },
+   "gpa": {
+    "p25": 3.82,
+    "p50": 3.95,
+    "p75": 3.98
+   },
+   "acceptRate": 22.8,
+   "classSize": 122,
+   "tuition": 15992
+  },
+  "ohio-state-university-moritz-college-of-law": {
+   "lsat": {
+    "p25": 163,
+    "p50": 168,
+    "p75": 169
+   },
+   "gpa": {
+    "p25": 3.64,
+    "p50": 3.91,
+    "p75": 3.97
+   },
+   "acceptRate": 24.62,
+   "classSize": 159,
+   "tuition": 35650
+  },
+  "university-of-wisconsin-law-school": {
+   "lsat": {
+    "p25": 161,
+    "p50": 167,
+    "p75": 169
+   },
+   "gpa": {
+    "p25": 3.61,
+    "p50": 3.81,
+    "p75": 3.93
+   },
+   "acceptRate": 19.12,
+   "classSize": 224,
+   "tuition": 36526
+  },
+  "university-of-alabama-school-of-law": {
+   "lsat": {
+    "p25": 161,
+    "p50": 167,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.76,
+    "p50": 3.97,
+    "p75": 4.05
+   },
+   "acceptRate": 25.63,
+   "classSize": 140,
+   "tuition": 24980
+  },
+  "george-mason-antonin-scalia-law-school": {
+   "lsat": {
+    "p25": 162,
+    "p50": 169,
+    "p75": 171
+   },
+   "gpa": {
+    "p25": 3.55,
+    "p50": 3.93,
+    "p75": 3.98
+   },
+   "acceptRate": 15.87,
+   "classSize": 159,
+   "tuition": 24864
+  },
+  "george-washington-university-law-school": {
+   "lsat": {
+    "p25": 162,
+    "p50": 168,
+    "p75": 170
+   },
+   "gpa": {
+    "p25": 3.55,
+    "p50": 3.86,
+    "p75": 3.93
+   },
+   "acceptRate": 27.21,
+   "classSize": 612,
+   "tuition": 75420
+  },
+  "university-of-utah-s-j-quinney-college-of-law": {
+   "lsat": {
+    "p25": 162,
+    "p50": 166,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.62,
+    "p50": 3.87,
+    "p75": 3.94
+   },
+   "acceptRate": 25.28,
+   "classSize": 107,
+   "tuition": 34721
+  },
+  "william-mary-law-school": {
+   "lsat": {
+    "p25": 161,
+    "p50": 166,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.53,
+    "p50": 3.82,
+    "p75": 3.94
+   },
+   "acceptRate": 21.97,
+   "classSize": 184,
+   "tuition": 38734
+  },
+  "university-of-iowa-college-of-law": {
+   "lsat": {
+    "p25": 161,
+    "p50": 164,
+    "p75": 165
+   },
+   "gpa": {
+    "p25": 3.62,
+    "p50": 3.78,
+    "p75": 3.92
+   },
+   "acceptRate": 44.28,
+   "classSize": 159,
+   "tuition": 30944
+  },
+  "washington-and-lee-university-school-of-law": {
+   "lsat": {
+    "p25": 161,
+    "p50": 167,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.51,
+    "p50": 3.75,
+    "p75": 3.85
+   },
+   "acceptRate": 22.73,
+   "classSize": 131,
+   "tuition": 57450
+  },
+  "uc-irvine-school-of-law": {
+   "lsat": {
+    "p25": 166,
+    "p50": 169,
+    "p75": 170
+   },
+   "gpa": {
+    "p25": 3.59,
+    "p50": 3.8,
+    "p75": 3.9
+   },
+   "acceptRate": 14.92,
+   "classSize": 189,
+   "tuition": 59080
+  },
+  "emory-university-school-of-law": {
+   "lsat": {
+    "p25": 162,
+    "p50": 166,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.68,
+    "p50": 3.82,
+    "p75": 3.87
+   },
+   "acceptRate": 30.09,
+   "classSize": 391,
+   "tuition": 69510
+  },
+  "florida-state-university-college-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 166,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.6,
+    "p50": 3.93,
+    "p75": 3.99
+   },
+   "acceptRate": 15.97,
+   "classSize": 153,
+   "tuition": null
+  },
+  "university-of-florida-levin-college-of-law": {
+   "lsat": {
+    "p25": 165,
+    "p50": 169,
+    "p75": 170
+   },
+   "gpa": {
+    "p25": 3.7,
+    "p50": 3.91,
+    "p75": 3.97
+   },
+   "acceptRate": 16.52,
+   "classSize": 229,
+   "tuition": 19139
+  },
+  "fordham-university-school-of-law": {
+   "lsat": {
+    "p25": 165,
+    "p50": 168,
+    "p75": 170
+   },
+   "gpa": {
+    "p25": 3.6,
+    "p50": 3.79,
+    "p75": 3.88
+   },
+   "acceptRate": 16.22,
+   "classSize": 444,
+   "tuition": 78078
+  },
+  "baylor-law-school": {
+   "lsat": {
+    "p25": 159,
+    "p50": 164,
+    "p75": 165
+   },
+   "gpa": {
+    "p25": 3.49,
+    "p50": 3.77,
+    "p75": 3.89
+   },
+   "acceptRate": 20.59,
+   "classSize": 165,
+   "tuition": 0
+  },
+  "smu-dedman-school-of-law": {
+   "lsat": {
+    "p25": 163,
+    "p50": 167,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.52,
+    "p50": 3.81,
+    "p75": 3.92
+   },
+   "acceptRate": 24.59,
+   "classSize": 254,
+   "tuition": 60844
+  },
+  "arizona-state-sandra-day-oconnor-college-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 165,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.58,
+    "p50": 3.91,
+    "p75": 3.98
+   },
+   "acceptRate": 19.78,
+   "classSize": 266,
+   "tuition": 28390
+  },
+  "university-of-colorado-law-school": {
+   "lsat": {
+    "p25": 161,
+    "p50": 164,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.62,
+    "p50": 3.81,
+    "p75": 3.91
+   },
+   "acceptRate": 27.56,
+   "classSize": 199,
+   "tuition": 35992
+  },
+  "indiana-university-maurer-school-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 164,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.63,
+    "p50": 3.91,
+    "p75": 3.98
+   },
+   "acceptRate": 35.77,
+   "classSize": 186,
+   "tuition": 36950
+  },
+  "university-of-illinois-college-of-law": {
+   "lsat": {
+    "p25": 160,
+    "p50": 166,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.55,
+    "p50": 3.81,
+    "p75": 3.92
+   },
+   "acceptRate": 32.93,
+   "classSize": 188,
+   "tuition": 36500
+  },
+  "villanova-university-widger-school-of-law": {
+   "lsat": {
+    "p25": 159,
+    "p50": 164,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.64,
+    "p50": 3.8,
+    "p75": 3.9
+   },
+   "acceptRate": 25.93,
+   "classSize": 232,
+   "tuition": 59800
+  },
+  "uc-davis-school-of-law": {
+   "lsat": {
+    "p25": 160,
+    "p50": 165,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.49,
+    "p50": 3.7,
+    "p75": 3.87
+   },
+   "acceptRate": 15.97,
+   "classSize": 209,
+   "tuition": 57460
+  },
+  "university-of-connecticut-school-of-law": {
+   "lsat": {
+    "p25": 160,
+    "p50": 162,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.55,
+    "p50": 3.78,
+    "p75": 3.9
+   },
+   "acceptRate": 20.05,
+   "classSize": 151,
+   "tuition": 30354
+  },
+  "university-of-kansas-school-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 162,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.58,
+    "p50": 3.85,
+    "p75": 3.95
+   },
+   "acceptRate": 39.08,
+   "classSize": 122,
+   "tuition": 0
+  },
+  "temple-university-beasley-school-of-law": {
+   "lsat": {
+    "p25": 162,
+    "p50": 165,
+    "p75": 168
+   },
+   "gpa": {
+    "p25": 3.59,
+    "p50": 3.76,
+    "p75": 3.9
+   },
+   "acceptRate": 24.38,
+   "classSize": 237,
+   "tuition": 32588
+  },
+  "university-of-washington-school-of-law": {
+   "lsat": {
+    "p25": 162,
+    "p50": 165,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.6,
+    "p50": 3.76,
+    "p75": 3.86
+   },
+   "acceptRate": 19.61,
+   "classSize": 207,
+   "tuition": 45927
+  },
+  "pepperdine-caruso-school-of-law": {
+   "lsat": {
+    "p25": 161,
+    "p50": 164,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.61,
+    "p50": 3.85,
+    "p75": 3.94
+   },
+   "acceptRate": 23.36,
+   "classSize": 227,
+   "tuition": 72920
+  },
+  "university-of-tennessee-college-of-law": {
+   "lsat": {
+    "p25": 160,
+    "p50": 164,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.67,
+    "p50": 3.89,
+    "p75": 3.95
+   },
+   "acceptRate": 24.77,
+   "classSize": 140,
+   "tuition": 16696
+  },
+  "university-of-missouri-school-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 161,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.47,
+    "p50": 3.72,
+    "p75": 3.91
+   },
+   "acceptRate": 41.98,
+   "classSize": 129,
+   "tuition": 0
+  },
+  "university-of-san-diego-school-of-law": {
+   "lsat": {
+    "p25": 160,
+    "p50": 163,
+    "p75": 165
+   },
+   "gpa": {
+    "p25": 3.59,
+    "p50": 3.84,
+    "p75": 3.92
+   },
+   "acceptRate": 23.51,
+   "classSize": 240,
+   "tuition": 66950
+  },
+  "university-of-arizona-james-e-rogers-college-of-law": {
+   "lsat": {
+    "p25": 162,
+    "p50": 163,
+    "p75": 165
+   },
+   "gpa": {
+    "p25": 3.54,
+    "p50": 3.78,
+    "p75": 3.9
+   },
+   "acceptRate": 27.91,
+   "classSize": 110,
+   "tuition": 26490
+  },
+  "marquette-university-law-school": {
+   "lsat": {
+    "p25": 156,
+    "p50": 158,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.5,
+    "p50": 3.7,
+    "p75": 3.83
+   },
+   "acceptRate": 22.11,
+   "classSize": 218,
+   "tuition": 51970
+  },
+  "university-of-oklahoma-college-of-law": {
+   "lsat": {
+    "p25": 159,
+    "p50": 162,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.42,
+    "p50": 3.73,
+    "p75": 3.88
+   },
+   "acceptRate": 33.36,
+   "classSize": 200,
+   "tuition": 18739
+  },
+  "penn-state-dickinson-law": {
+   "lsat": {
+    "p25": 157,
+    "p50": 159,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.5,
+    "p50": 3.71,
+    "p75": 3.86
+   },
+   "acceptRate": 42.99,
+   "classSize": 215,
+   "tuition": 60048
+  },
+  "cardozo-school-of-law": {
+   "lsat": {
+    "p25": 162,
+    "p50": 165,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.56,
+    "p50": 3.78,
+    "p75": 3.87
+   },
+   "acceptRate": 29.56,
+   "classSize": 326,
+   "tuition": 74438
+  },
+  "university-of-houston-law-center": {
+   "lsat": {
+    "p25": 160,
+    "p50": 163,
+    "p75": 165
+   },
+   "gpa": {
+    "p25": 3.56,
+    "p50": 3.79,
+    "p75": 3.9
+   },
+   "acceptRate": 22.99,
+   "classSize": 249,
+   "tuition": 31326
+  },
+  "university-of-maryland-carey-school-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 164,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.37,
+    "p50": 3.72,
+    "p75": 3.88
+   },
+   "acceptRate": 26.08,
+   "classSize": 229,
+   "tuition": 37830
+  },
+  "university-of-south-carolina-school-of-law": {
+   "lsat": {
+    "p25": 160,
+    "p50": 162,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.43,
+    "p50": 3.67,
+    "p75": 3.86
+   },
+   "acceptRate": 29.9,
+   "classSize": 221,
+   "tuition": 20322
+  },
+  "st-johns-university-school-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 164,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.44,
+    "p50": 3.81,
+    "p75": 3.91
+   },
+   "acceptRate": 23.05,
+   "classSize": 241,
+   "tuition": 75170
+  },
+  "university-of-kentucky-college-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 159,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.52,
+    "p50": 3.72,
+    "p75": 3.9
+   },
+   "acceptRate": 40.78,
+   "classSize": 147,
+   "tuition": 25685
+  },
+  "northeastern-university-school-of-law": {
+   "lsat": {
+    "p25": 161,
+    "p50": 164,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.61,
+    "p50": 3.77,
+    "p75": 3.86
+   },
+   "acceptRate": 24.22,
+   "classSize": 283,
+   "tuition": 65652
+  },
+  "catholic-university-of-america-columbus-school-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 161,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.46,
+    "p50": 3.68,
+    "p75": 3.85
+   },
+   "acceptRate": 32.4,
+   "classSize": 182,
+   "tuition": 61580
+  },
+  "university-of-cincinnati-college-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 159,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.64,
+    "p50": 3.8,
+    "p75": 3.91
+   },
+   "acceptRate": 32.74,
+   "classSize": 139,
+   "tuition": 24010
+  },
+  "loyola-law-school-los-angeles": {
+   "lsat": {
+    "p25": 160,
+    "p50": 163,
+    "p75": 165
+   },
+   "gpa": {
+    "p25": 3.52,
+    "p50": 3.74,
+    "p75": 3.89
+   },
+   "acceptRate": 26.05,
+   "classSize": 338,
+   "tuition": 70360
+  },
+  "university-of-nebraska-college-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 160,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.6,
+    "p50": 3.81,
+    "p75": 3.98
+   },
+   "acceptRate": 40.15,
+   "classSize": 154,
+   "tuition": 0
+  },
+  "university-of-richmond-school-of-law": {
+   "lsat": {
+    "p25": 159,
+    "p50": 164,
+    "p75": 167
+   },
+   "gpa": {
+    "p25": 3.66,
+    "p50": 3.81,
+    "p75": 3.92
+   },
+   "acceptRate": 39.64,
+   "classSize": 146,
+   "tuition": 57700
+  },
+  "seton-hall-university-school-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 161,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.51,
+    "p50": 3.71,
+    "p75": 3.86
+   },
+   "acceptRate": 34.27,
+   "classSize": 302,
+   "tuition": 69660
+  },
+  "tulane-university-law-school": {
+   "lsat": {
+    "p25": 159,
+    "p50": 161,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.47,
+    "p50": 3.67,
+    "p75": 3.81
+   },
+   "acceptRate": 39.97,
+   "classSize": 241,
+   "tuition": 69578
+  },
+  "wayne-state-university-law-school": {
+   "lsat": {
+    "p25": 157,
+    "p50": 164,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.56,
+    "p50": 3.89,
+    "p75": 3.95
+   },
+   "acceptRate": 24.81,
+   "classSize": 129,
+   "tuition": 38861
+  },
+  "drexel-university-kline-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 160,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.35,
+    "p50": 3.76,
+    "p75": 3.87
+   },
+   "acceptRate": 29.64,
+   "classSize": 181,
+   "tuition": 57000
+  },
+  "georgia-state-university-college-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 160,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.45,
+    "p50": 3.64,
+    "p75": 3.82
+   },
+   "acceptRate": 30.57,
+   "classSize": 237,
+   "tuition": 16162
+  },
+  "loyola-university-chicago-school-of-law": {
+   "lsat": {
+    "p25": 159,
+    "p50": 161,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.55,
+    "p50": 3.7,
+    "p75": 3.83
+   },
+   "acceptRate": 28.18,
+   "classSize": 296,
+   "tuition": 58670
+  },
+  "unlv-william-s-boyd-school-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 160,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.39,
+    "p50": 3.76,
+    "p75": 3.88
+   },
+   "acceptRate": 30.78,
+   "classSize": 156,
+   "tuition": 31518
+  },
+  "university-of-pittsburgh-school-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 160,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.26,
+    "p50": 3.54,
+    "p75": 3.74
+   },
+   "acceptRate": 34.87,
+   "classSize": 155,
+   "tuition": 39936
+  },
+  "belmont-university-college-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 161,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.66,
+    "p50": 3.84,
+    "p75": 3.94
+   },
+   "acceptRate": 37.62,
+   "classSize": 136,
+   "tuition": 55500
+  },
+  "drake-university-law-school": {
+   "lsat": {
+    "p25": 153,
+    "p50": 156,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.38,
+    "p50": 3.67,
+    "p75": 3.89
+   },
+   "acceptRate": 54.82,
+   "classSize": 141,
+   "tuition": 50920
+  },
+  "florida-international-university-college-of-law": {
+   "lsat": {
+    "p25": 159,
+    "p50": 161,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.66,
+    "p50": 3.8,
+    "p75": 3.89
+   },
+   "acceptRate": 18.77,
+   "classSize": 175,
+   "tuition": null
+  },
+  "lsu-paul-m-hebert-law-center": {
+   "lsat": {
+    "p25": 155,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.48,
+    "p50": 3.74,
+    "p75": 3.93
+   },
+   "acceptRate": 38.55,
+   "classSize": 230,
+   "tuition": 19750
+  },
+  "university-of-denver-sturm-college-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 160,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.36,
+    "p50": 3.66,
+    "p75": 3.8
+   },
+   "acceptRate": 41.33,
+   "classSize": 285,
+   "tuition": 63390
+  },
+  "university-of-maine-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 158,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.41,
+    "p50": 3.7,
+    "p75": 3.8
+   },
+   "acceptRate": 37.27,
+   "classSize": 104,
+   "tuition": 26100
+  },
+  "texas-tech-university-school-of-law": {
+   "lsat": {
+    "p25": 157,
+    "p50": 159,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.41,
+    "p50": 3.69,
+    "p75": 3.85
+   },
+   "acceptRate": 25.61,
+   "classSize": 168,
+   "tuition": 22590
+  },
+  "duquesne-university-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.35,
+    "p50": 3.62,
+    "p75": 3.85
+   },
+   "acceptRate": 43.23,
+   "classSize": 184,
+   "tuition": 58898
+  },
+  "university-of-miami-school-of-law": {
+   "lsat": {
+    "p25": 160,
+    "p50": 164,
+    "p75": 165
+   },
+   "gpa": {
+    "p25": 3.58,
+    "p50": 3.79,
+    "p75": 3.88
+   },
+   "acceptRate": 24.65,
+   "classSize": 313,
+   "tuition": 66720
+  },
+  "university-at-buffalo-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 157,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.51,
+    "p50": 3.71,
+    "p75": 3.88
+   },
+   "acceptRate": 42.37,
+   "classSize": 167,
+   "tuition": 26430
+  },
+  "university-of-oregon-school-of-law": {
+   "lsat": {
+    "p25": 157,
+    "p50": 160,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.32,
+    "p50": 3.62,
+    "p75": 3.79
+   },
+   "acceptRate": 54.97,
+   "classSize": 186,
+   "tuition": 47240
+  },
+  "regent-university-school-of-law": {
+   "lsat": {
+    "p25": 153,
+    "p50": 158,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.37,
+    "p50": 3.68,
+    "p75": 3.89
+   },
+   "acceptRate": 44.32,
+   "classSize": 127,
+   "tuition": null
+  },
+  "saint-louis-university-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 157,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.37,
+    "p50": 3.61,
+    "p75": 3.83
+   },
+   "acceptRate": 56.43,
+   "classSize": 222,
+   "tuition": 55260
+  },
+  "university-of-st-thomas-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 159,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.46,
+    "p50": 3.72,
+    "p75": 3.88
+   },
+   "acceptRate": 60.25,
+   "classSize": 431,
+   "tuition": 44730
+  },
+  "university-of-hawaii-richardson-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 158,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.4,
+    "p50": 3.62,
+    "p75": 3.8
+   },
+   "acceptRate": 26.24,
+   "classSize": 140,
+   "tuition": 23304
+  },
+  "lewis-clark-law-school": {
+   "lsat": {
+    "p25": 158,
+    "p50": 161,
+    "p75": 166
+   },
+   "gpa": {
+    "p25": 3.24,
+    "p50": 3.59,
+    "p75": 3.79
+   },
+   "acceptRate": 54.72,
+   "classSize": 176,
+   "tuition": 61434
+  },
+  "university-of-missouri-kansas-city-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 156,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.33,
+    "p50": 3.65,
+    "p75": 3.8
+   },
+   "acceptRate": 45.94,
+   "classSize": 143,
+   "tuition": 0
+  },
+  "university-of-montana-school-of-law": {
+   "lsat": {
+    "p25": 153,
+    "p50": 156,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.33,
+    "p50": 3.64,
+    "p75": 3.8
+   },
+   "acceptRate": 51.41,
+   "classSize": 95,
+   "tuition": 24582
+  },
+  "stetson-university-college-of-law": {
+   "lsat": {
+    "p25": 157,
+    "p50": 159,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.42,
+    "p50": 3.63,
+    "p75": 3.81
+   },
+   "acceptRate": 36.44,
+   "classSize": 336,
+   "tuition": 56521
+  },
+  "american-university-washington-college-of-law": {
+   "lsat": {
+    "p25": 157,
+    "p50": 162,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.32,
+    "p50": 3.63,
+    "p75": 3.75
+   },
+   "acceptRate": 33.28,
+   "classSize": 405,
+   "tuition": 66990
+  },
+  "chapman-university-fowler-school-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 163,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.32,
+    "p50": 3.7,
+    "p75": 3.82
+   },
+   "acceptRate": 20.53,
+   "classSize": 153,
+   "tuition": 63126
+  },
+  "rutgers-law-school": {
+   "lsat": {
+    "p25": 155,
+    "p50": 158,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.35,
+    "p50": 3.66,
+    "p75": 3.82
+   },
+   "acceptRate": 33.54,
+   "classSize": 489,
+   "tuition": 31577
+  },
+  "case-western-reserve-university-school-of-law": {
+   "lsat": {
+    "p25": 156,
+    "p50": 162,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.51,
+    "p50": 3.76,
+    "p75": 3.89
+   },
+   "acceptRate": 34.8,
+   "classSize": 180,
+   "tuition": 64600
+  },
+  "chicago-kent-college-of-law-iit": {
+   "lsat": {
+    "p25": 156,
+    "p50": 161,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.45,
+    "p50": 3.72,
+    "p75": 3.89
+   },
+   "acceptRate": 38.61,
+   "classSize": 245,
+   "tuition": 0
+  },
+  "university-of-dayton-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.31,
+    "p50": 3.6,
+    "p75": 3.87
+   },
+   "acceptRate": 30.66,
+   "classSize": 168,
+   "tuition": 0
+  },
+  "indiana-university-mckinney-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.33,
+    "p50": 3.58,
+    "p75": 3.82
+   },
+   "acceptRate": 55.86,
+   "classSize": 280,
+   "tuition": 0
+  },
+  "mercer-university-walter-f-george-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.3,
+    "p50": 3.62,
+    "p75": 3.8
+   },
+   "acceptRate": 37.75,
+   "classSize": 152,
+   "tuition": 44782
+  },
+  "university-of-new-mexico-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 157,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.12,
+    "p50": 3.56,
+    "p75": 3.82
+   },
+   "acceptRate": 41.41,
+   "classSize": 108,
+   "tuition": 19474
+  },
+  "samford-university-cumberland-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 156,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.42,
+    "p50": 3.63,
+    "p75": 3.84
+   },
+   "acceptRate": 48.97,
+   "classSize": 170,
+   "tuition": 46334
+  },
+  "syracuse-university-college-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 158,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.18,
+    "p50": 3.6,
+    "p75": 3.77
+   },
+   "acceptRate": 34.59,
+   "classSize": 271,
+   "tuition": 64650
+  },
+  "university-of-arkansas-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 158,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.54,
+    "p50": 3.71,
+    "p75": 3.87
+   },
+   "acceptRate": 26.63,
+   "classSize": 135,
+   "tuition": 0
+  },
+  "michigan-state-university-college-of-law": {
+   "lsat": {
+    "p25": 158,
+    "p50": 162,
+    "p75": 164
+   },
+   "gpa": {
+    "p25": 3.47,
+    "p50": 3.73,
+    "p75": 3.87
+   },
+   "acceptRate": 26.02,
+   "classSize": 150,
+   "tuition": 43480
+  },
+  "albany-law-school": {
+   "lsat": {
+    "p25": 154,
+    "p50": 158,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.16,
+    "p50": 3.54,
+    "p75": 3.75
+   },
+   "acceptRate": 37.45,
+   "classSize": 237,
+   "tuition": 63994
+  },
+  "brooklyn-law-school": {
+   "lsat": {
+    "p25": 158,
+    "p50": 161,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.37,
+    "p50": 3.59,
+    "p75": 3.75
+   },
+   "acceptRate": 44,
+   "classSize": 414,
+   "tuition": 75496
+  },
+  "west-virginia-university-college-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 155,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.34,
+    "p50": 3.65,
+    "p75": 3.89
+   },
+   "acceptRate": 40.34,
+   "classSize": 114,
+   "tuition": 26370
+  },
+  "university-of-wyoming-college-of-law": {
+   "lsat": {
+    "p25": 153,
+    "p50": 156,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.32,
+    "p50": 3.55,
+    "p75": 3.8
+   },
+   "acceptRate": 35.82,
+   "classSize": 74,
+   "tuition": 0
+  },
+  "cleveland-state-university-college-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.11,
+    "p50": 3.5,
+    "p75": 3.76
+   },
+   "acceptRate": 34.45,
+   "classSize": 195,
+   "tuition": 29766
+  },
+  "university-of-mississippi-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.44,
+    "p50": 3.68,
+    "p75": 3.87
+   },
+   "acceptRate": 41.96,
+   "classSize": 160,
+   "tuition": 19797
+  },
+  "new-york-law-school": {
+   "lsat": {
+    "p25": 154,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.41,
+    "p50": 3.63,
+    "p75": 3.78
+   },
+   "acceptRate": 39.67,
+   "classSize": 409,
+   "tuition": 71052
+  },
+  "washburn-university-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 155,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.37,
+    "p50": 3.68,
+    "p75": 3.88
+   },
+   "acceptRate": 46.45,
+   "classSize": 137,
+   "tuition": null
+  },
+  "hofstra-university-deane-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.35,
+    "p50": 3.65,
+    "p75": 3.83
+   },
+   "acceptRate": 40.56,
+   "classSize": 263,
+   "tuition": 73344
+  },
+  "university-of-new-hampshire-franklin-pierce-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 155,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.1,
+    "p50": 3.5,
+    "p75": 3.72
+   },
+   "acceptRate": 51.96,
+   "classSize": 248,
+   "tuition": 42000
+  },
+  "university-of-akron-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 154,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.22,
+    "p50": 3.51,
+    "p75": 3.76
+   },
+   "acceptRate": 58.53,
+   "classSize": 203,
+   "tuition": 22359
+  },
+  "howard-university-school-of-law": {
+   "lsat": {
+    "p25": 153,
+    "p50": 156,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.4,
+    "p50": 3.63,
+    "p75": 3.8
+   },
+   "acceptRate": 24.05,
+   "classSize": 176,
+   "tuition": 39780
+  },
+  "seattle-university-school-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 159,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.22,
+    "p50": 3.6,
+    "p75": 3.8
+   },
+   "acceptRate": 38.93,
+   "classSize": 209,
+   "tuition": null
+  },
+  "university-of-south-dakota-school-of-law": {
+   "lsat": {
+    "p25": 149,
+    "p50": 152,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.16,
+    "p50": 3.47,
+    "p75": 3.81
+   },
+   "acceptRate": 62.62,
+   "classSize": 88,
+   "tuition": 12076
+  },
+  "suffolk-university-law-school": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.37,
+    "p50": 3.58,
+    "p75": 3.79
+   },
+   "acceptRate": 61.85,
+   "classSize": 544,
+   "tuition": 62610
+  },
+  "university-of-tulsa-college-of-law": {
+   "lsat": {
+    "p25": 155,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.27,
+    "p50": 3.45,
+    "p75": 3.72
+   },
+   "acceptRate": 56.58,
+   "classSize": 118,
+   "tuition": 30840
+  },
+  "depaul-university-college-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 158,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.17,
+    "p50": 3.61,
+    "p75": 3.8
+   },
+   "acceptRate": 34.81,
+   "classSize": 186,
+   "tuition": 55328
+  },
+  "campbell-university-norman-adrian-wiggins-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 156,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.21,
+    "p50": 3.51,
+    "p75": 3.77
+   },
+   "acceptRate": 50.68,
+   "classSize": 202,
+   "tuition": 51840
+  },
+  "university-of-detroit-mercy-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 156,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.16,
+    "p50": 3.52,
+    "p75": 3.73
+   },
+   "acceptRate": 41.41,
+   "classSize": 247,
+   "tuition": 0
+  },
+  "loyola-university-new-orleans-college-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 154,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.21,
+    "p50": 3.47,
+    "p75": 3.71
+   },
+   "acceptRate": 50.93,
+   "classSize": 223,
+   "tuition": 55024
+  },
+  "northern-kentucky-university-chase-college-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 154,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.15,
+    "p50": 3.41,
+    "p75": 3.68
+   },
+   "acceptRate": 58.7,
+   "classSize": 155,
+   "tuition": 24388
+  },
+  "south-texas-college-of-law-houston": {
+   "lsat": {
+    "p25": 153,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.08,
+    "p50": 3.41,
+    "p75": 3.65
+   },
+   "acceptRate": 33.65,
+   "classSize": 437,
+   "tuition": 42960
+  },
+  "ua-little-rock-bowen-school-of-law": {
+   "lsat": {
+    "p25": 150,
+    "p50": 153,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 2.98,
+    "p50": 3.41,
+    "p75": 3.72
+   },
+   "acceptRate": 54.89,
+   "classSize": 154,
+   "tuition": 13770
+  },
+  "university-of-baltimore-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.12,
+    "p50": 3.45,
+    "p75": 3.7
+   },
+   "acceptRate": 49.5,
+   "classSize": 248,
+   "tuition": 33944
+  },
+  "gonzaga-university-school-of-law": {
+   "lsat": {
+    "p25": 153,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.24,
+    "p50": 3.55,
+    "p75": 3.76
+   },
+   "acceptRate": 51.14,
+   "classSize": 203,
+   "tuition": 57962
+  },
+  "university-of-idaho-college-of-law": {
+   "lsat": {
+    "p25": 149,
+    "p50": 153,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.07,
+    "p50": 3.54,
+    "p75": 3.81
+   },
+   "acceptRate": 66.76,
+   "classSize": 197,
+   "tuition": 27516
+  },
+  "liberty-university-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 154,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.36,
+    "p50": 3.54,
+    "p75": 3.81
+   },
+   "acceptRate": 58.76,
+   "classSize": 141,
+   "tuition": 43150
+  },
+  "pace-university-elisabeth-haub-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 154,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.31,
+    "p50": 3.54,
+    "p75": 3.74
+   },
+   "acceptRate": 44.13,
+   "classSize": 324,
+   "tuition": 56648
+  },
+  "quinnipiac-university-school-of-law": {
+   "lsat": {
+    "p25": 153,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.41,
+    "p50": 3.65,
+    "p75": 3.84
+   },
+   "acceptRate": 43.1,
+   "classSize": 135,
+   "tuition": 56610
+  },
+  "university-of-louisville-brandeis-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 157,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.32,
+    "p50": 3.67,
+    "p75": 3.9
+   },
+   "acceptRate": 63.39,
+   "classSize": 145,
+   "tuition": 27000
+  },
+  "university-of-memphis-humphreys-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.22,
+    "p50": 3.53,
+    "p75": 3.77
+   },
+   "acceptRate": 41.07,
+   "classSize": 96,
+   "tuition": 18634
+  },
+  "creighton-university-school-of-law": {
+   "lsat": {
+    "p25": 150,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.14,
+    "p50": 3.51,
+    "p75": 3.74
+   },
+   "acceptRate": 64.54,
+   "classSize": 162,
+   "tuition": null
+  },
+  "st-marys-university-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.14,
+    "p50": 3.49,
+    "p75": 3.69
+   },
+   "acceptRate": 25.98,
+   "classSize": 282,
+   "tuition": 44910
+  },
+  "northern-illinois-university-college-of-law": {
+   "lsat": {
+    "p25": 148,
+    "p50": 150,
+    "p75": 154
+   },
+   "gpa": {
+    "p25": 3.17,
+    "p50": 3.41,
+    "p75": 3.64
+   },
+   "acceptRate": 44.27,
+   "classSize": 134,
+   "tuition": 23667
+  },
+  "university-of-toledo-college-of-law": {
+   "lsat": {
+    "p25": 150,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.37,
+    "p50": 3.53,
+    "p75": 3.79
+   },
+   "acceptRate": 52.52,
+   "classSize": 126,
+   "tuition": 26446
+  },
+  "willamette-university-college-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 154,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.22,
+    "p50": 3.48,
+    "p75": 3.7
+   },
+   "acceptRate": 61.42,
+   "classSize": 139,
+   "tuition": 56600
+  },
+  "ave-maria-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.07,
+    "p50": 3.36,
+    "p75": 3.66
+   },
+   "acceptRate": 46.95,
+   "classSize": 165,
+   "tuition": 49500
+  },
+  "mitchell-hamline-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 154,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 2.96,
+    "p50": 3.29,
+    "p75": 3.6
+   },
+   "acceptRate": 51.4,
+   "classSize": 364,
+   "tuition": 55300
+  },
+  "southwestern-law-school": {
+   "lsat": {
+    "p25": 154,
+    "p50": 157,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.23,
+    "p50": 3.51,
+    "p75": 3.72
+   },
+   "acceptRate": 36.47,
+   "classSize": 459,
+   "tuition": 63160
+  },
+  "cuny-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 161
+   },
+   "gpa": {
+    "p25": 3.26,
+    "p50": 3.54,
+    "p75": 3.77
+   },
+   "acceptRate": 28.65,
+   "classSize": 219,
+   "tuition": 15450
+  },
+  "santa-clara-university-school-of-law": {
+   "lsat": {
+    "p25": 157,
+    "p50": 159,
+    "p75": 162
+   },
+   "gpa": {
+    "p25": 3.21,
+    "p50": 3.5,
+    "p75": 3.74
+   },
+   "acceptRate": 52.58,
+   "classSize": 256,
+   "tuition": null
+  },
+  "elon-university-school-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 154,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.11,
+    "p50": 3.4,
+    "p75": 3.7
+   },
+   "acceptRate": 53.21,
+   "classSize": 228,
+   "tuition": 45333
+  },
+  "mississippi-college-school-of-law": {
+   "lsat": {
+    "p25": 148,
+    "p50": 152,
+    "p75": 155
+   },
+   "gpa": {
+    "p25": 3.03,
+    "p50": 3.37,
+    "p75": 3.73
+   },
+   "acceptRate": 59.8,
+   "classSize": 179,
+   "tuition": 37980
+  },
+  "oklahoma-city-university-school-of-law": {
+   "lsat": {
+    "p25": 149,
+    "p50": 151,
+    "p75": 155
+   },
+   "gpa": {
+    "p25": 3.21,
+    "p50": 3.56,
+    "p75": 3.78
+   },
+   "acceptRate": 51.61,
+   "classSize": 160,
+   "tuition": null
+  },
+  "university-of-north-dakota-school-of-law": {
+   "lsat": {
+    "p25": 148,
+    "p50": 151,
+    "p75": 155
+   },
+   "gpa": {
+    "p25": 3.24,
+    "p50": 3.48,
+    "p75": 3.75
+   },
+   "acceptRate": 63.09,
+   "classSize": 97,
+   "tuition": 0
+  },
+  "university-of-the-pacific-mcgeorge-school-of-law": {
+   "lsat": {
+    "p25": 153,
+    "p50": 156,
+    "p75": 160
+   },
+   "gpa": {
+    "p25": 3.17,
+    "p50": 3.52,
+    "p75": 3.73
+   },
+   "acceptRate": 54.41,
+   "classSize": 213,
+   "tuition": 62678
+  },
+  "vermont-law-school": {
+   "lsat": {
+    "p25": 148,
+    "p50": 152,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 2.81,
+    "p50": 3.25,
+    "p75": 3.61
+   },
+   "acceptRate": 58.53,
+   "classSize": 290,
+   "tuition": 55382
+  },
+  "uc-college-of-the-law-san-francisco": {
+   "lsat": {
+    "p25": 158,
+    "p50": 161,
+    "p75": 163
+   },
+   "gpa": {
+    "p25": 3.55,
+    "p50": 3.71,
+    "p75": 3.83
+   },
+   "acceptRate": 27.48,
+   "classSize": 380,
+   "tuition": 53087
+  },
+  "university-of-san-francisco-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.16,
+    "p50": 3.47,
+    "p75": 3.68
+   },
+   "acceptRate": 42.38,
+   "classSize": 201,
+   "tuition": 59800
+  },
+  "university-of-illinois-chicago-school-of-law": {
+   "lsat": {
+    "p25": 150,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.13,
+    "p50": 3.4,
+    "p75": 3.64
+   },
+   "acceptRate": 52.57,
+   "classSize": 379,
+   "tuition": 0
+  },
+  "roger-williams-university-school-of-law": {
+   "lsat": {
+    "p25": 147,
+    "p50": 150,
+    "p75": 154
+   },
+   "gpa": {
+    "p25": 3.02,
+    "p50": 3.43,
+    "p75": 3.73
+   },
+   "acceptRate": 61.32,
+   "classSize": 189,
+   "tuition": 47400
+  },
+  "touro-university-jacob-d-fuchsberg-law-center": {
+   "lsat": {
+    "p25": 151,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.05,
+    "p50": 3.35,
+    "p75": 3.66
+   },
+   "acceptRate": 45.62,
+   "classSize": 223,
+   "tuition": 61000
+  },
+  "widener-university-delaware-law-school": {
+   "lsat": {
+    "p25": 149,
+    "p50": 152,
+    "p75": 154
+   },
+   "gpa": {
+    "p25": 2.95,
+    "p50": 3.33,
+    "p75": 3.6
+   },
+   "acceptRate": 59.68,
+   "classSize": 277,
+   "tuition": null
+  },
+  "capital-university-law-school": {
+   "lsat": {
+    "p25": 148,
+    "p50": 151,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.07,
+    "p50": 3.44,
+    "p75": 3.66
+   },
+   "acceptRate": 65.9,
+   "classSize": 180,
+   "tuition": 45066
+  },
+  "university-of-puerto-rico-school-of-law": {
+   "lsat": {
+    "p25": 146,
+    "p50": 152,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.57,
+    "p50": 3.77,
+    "p75": 3.9
+   },
+   "acceptRate": 39.69,
+   "classSize": 122,
+   "tuition": 0
+  },
+  "southern-illinois-university-school-of-law": {
+   "lsat": {
+    "p25": 146,
+    "p50": 149,
+    "p75": 155
+   },
+   "gpa": {
+    "p25": 2.93,
+    "p50": 3.38,
+    "p75": 3.78
+   },
+   "acceptRate": 56.22,
+   "classSize": 133,
+   "tuition": null
+  },
+  "appalachian-school-of-law": {
+   "lsat": {
+    "p25": 145,
+    "p50": 146,
+    "p75": 151
+   },
+   "gpa": {
+    "p25": 2.72,
+    "p50": 3.2,
+    "p75": 3.53
+   },
+   "acceptRate": 60.93,
+   "classSize": 92,
+   "tuition": 41000
+  },
+  "barry-university-dwayne-o-andreas-school-of-law": {
+   "lsat": {
+    "p25": 148,
+    "p50": 150,
+    "p75": 152
+   },
+   "gpa": {
+    "p25": 2.93,
+    "p50": 3.23,
+    "p75": 3.48
+   },
+   "acceptRate": 55.94,
+   "classSize": 258,
+   "tuition": 42000
+  },
+  "california-western-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.16,
+    "p50": 3.5,
+    "p75": 3.66
+   },
+   "acceptRate": 46.92,
+   "classSize": 242,
+   "tuition": 64720
+  },
+  "charleston-school-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 154,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.26,
+    "p50": 3.51,
+    "p75": 3.75
+   },
+   "acceptRate": 50.2,
+   "classSize": 241,
+   "tuition": 48600
+  },
+  "university-of-the-district-of-columbia-david-a-clarke-school-of-law": {
+   "lsat": {
+    "p25": 148,
+    "p50": 151,
+    "p75": 153
+   },
+   "gpa": {
+    "p25": 3.05,
+    "p50": 3.28,
+    "p75": 3.55
+   },
+   "acceptRate": 36.98,
+   "classSize": 83,
+   "tuition": 12438
+  },
+  "faulkner-university-thomas-goode-jones-school-of-law": {
+   "lsat": {
+    "p25": 148,
+    "p50": 150,
+    "p75": 154
+   },
+   "gpa": {
+    "p25": 2.99,
+    "p50": 3.33,
+    "p75": 3.66
+   },
+   "acceptRate": 53.87,
+   "classSize": 167,
+   "tuition": 39900
+  },
+  "florida-a-m-university-college-of-law": {
+   "lsat": {
+    "p25": 149,
+    "p50": 152,
+    "p75": 155
+   },
+   "gpa": {
+    "p25": 3.18,
+    "p50": 3.48,
+    "p75": 3.74
+   },
+   "acceptRate": 34.67,
+   "classSize": 177,
+   "tuition": 0
+  },
+  "north-carolina-central-university-school-of-law": {
+   "lsat": {
+    "p25": 149,
+    "p50": 151,
+    "p75": 154
+   },
+   "gpa": {
+    "p25": 3.05,
+    "p50": 3.31,
+    "p75": 3.56
+   },
+   "acceptRate": 39.06,
+   "classSize": 133,
+   "tuition": 13444
+  },
+  "nova-southeastern-university-shepard-broad-college-of-law": {
+   "lsat": {
+    "p25": 152,
+    "p50": 155,
+    "p75": 158
+   },
+   "gpa": {
+    "p25": 3.34,
+    "p50": 3.52,
+    "p75": 3.71
+   },
+   "acceptRate": 47.33,
+   "classSize": 225,
+   "tuition": 49350
+  },
+  "ohio-northern-university-pettit-college-of-law": {
+   "lsat": {
+    "p25": 146,
+    "p50": 149,
+    "p75": 151
+   },
+   "gpa": {
+    "p25": 3.06,
+    "p50": 3.34,
+    "p75": 3.67
+   },
+   "acceptRate": 31.96,
+   "classSize": 129,
+   "tuition": 33900
+  },
+  "southern-university-law-center": {
+   "lsat": {
+    "p25": 145,
+    "p50": 147,
+    "p75": 150
+   },
+   "gpa": {
+    "p25": 2.86,
+    "p50": 3.15,
+    "p75": 3.48
+   },
+   "acceptRate": 56.55,
+   "classSize": 300,
+   "tuition": 11338
+  },
+  "st-thomas-university-school-of-law": {
+   "lsat": {
+    "p25": 150,
+    "p50": 152,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.12,
+    "p50": 3.42,
+    "p75": 3.65
+   },
+   "acceptRate": 60.25,
+   "classSize": 431,
+   "tuition": 44730
+  },
+  "texas-southern-university-thurgood-marshall-school-of-law": {
+   "lsat": {
+    "p25": 148,
+    "p50": 150,
+    "p75": 152
+   },
+   "gpa": {
+    "p25": 2.99,
+    "p50": 3.33,
+    "p75": 3.62
+   },
+   "acceptRate": 33.12,
+   "classSize": 221,
+   "tuition": 11338
+  },
+  "jacksonville-university-school-of-law": {
+   "lsat": {
+    "p25": 154,
+    "p50": 156,
+    "p75": 159
+   },
+   "gpa": {
+    "p25": 3.28,
+    "p50": 3.48,
+    "p75": 3.68
+   },
+   "acceptRate": 35.14,
+   "classSize": 70,
+   "tuition": null
+  },
+  "lincoln-memorial-university-duncan-school-of-law": {
+   "lsat": {
+    "p25": 150,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.08,
+    "p50": 3.44,
+    "p75": 3.68
+   },
+   "acceptRate": 52.17,
+   "classSize": 163,
+   "tuition": null
+  },
+  "thomas-m-cooley-law-school": {
+   "lsat": {
+    "p25": 145,
+    "p50": 147,
+    "p75": 151
+   },
+   "gpa": {
+    "p25": 2.67,
+    "p50": 3.09,
+    "p75": 3.45
+   },
+   "acceptRate": 52.91,
+   "classSize": 237,
+   "tuition": null
+  },
+  "western-new-england-university-school-of-law": {
+   "lsat": {
+    "p25": 149,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 2.84,
+    "p50": 3.27,
+    "p75": 3.57
+   },
+   "acceptRate": 51.89,
+   "classSize": 115,
+   "tuition": 50320
+  },
+  "university-of-north-texas-dallas-college-of-law": {
+   "lsat": {
+    "p25": 151,
+    "p50": 153,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.18,
+    "p50": 3.41,
+    "p75": 3.66
+   },
+   "acceptRate": 24.22,
+   "classSize": 130,
+   "tuition": 0
+  },
+  "widener-university-commonwealth-law-school": {
+   "lsat": {
+    "p25": 147,
+    "p50": 150,
+    "p75": 153
+   },
+   "gpa": {
+    "p25": 2.98,
+    "p50": 3.33,
+    "p75": 3.64
+   },
+   "acceptRate": 60.4,
+   "classSize": 159,
+   "tuition": null
+  },
+  "pontifical-catholic-university-of-puerto-rico-school-of-law": {
+   "lsat": {
+    "p25": 136,
+    "p50": 139,
+    "p75": 143
+   },
+   "gpa": {
+    "p25": 2.97,
+    "p50": 3.33,
+    "p75": 3.61
+   },
+   "acceptRate": 61.54,
+   "classSize": 161,
+   "tuition": null
+  },
+  "university-of-massachusetts-school-of-law": {
+   "lsat": {
+    "p25": 149,
+    "p50": 152,
+    "p75": 155
+   },
+   "gpa": {
+    "p25": 3.1,
+    "p50": 3.36,
+    "p75": 3.69
+   },
+   "acceptRate": 52.17,
+   "classSize": 141,
+   "tuition": 31766
+  },
+  "inter-american-university-of-puerto-rico-school-of-law": {
+   "lsat": {
+    "p25": 140,
+    "p50": 144,
+    "p75": 148
+   },
+   "gpa": {
+    "p25": 3.18,
+    "p50": 3.39,
+    "p75": 3.65
+   },
+   "acceptRate": 50.92,
+   "classSize": 205,
+   "tuition": 66990
+  },
+  "new-england-law-boston": {
+   "lsat": {
+    "p25": 149,
+    "p50": 153,
+    "p75": 157
+   },
+   "gpa": {
+    "p25": 3.06,
+    "p50": 3.37,
+    "p75": 3.68
+   },
+   "acceptRate": 61.3,
+   "classSize": 451,
+   "tuition": 62896
+  },
+  "wilmington-university-school-of-law": {
+   "lsat": {
+    "p25": 146,
+    "p50": 149,
+    "p75": 152
+   },
+   "gpa": {
+    "p25": 2.67,
+    "p50": 3.13,
+    "p75": 3.49
+   },
+   "acceptRate": 52.01,
+   "classSize": 75,
+   "tuition": null
+  },
+  "atlantas-john-marshall-law-school": {
+   "lsat": {
+    "p25": 150,
+    "p50": 152,
+    "p75": 155
+   },
+   "gpa": {
+    "p25": 2.78,
+    "p50": 3.13,
+    "p75": 3.49
+   },
+   "acceptRate": 68,
+   "classSize": 138,
+   "tuition": 52536
+  },
+  "kenneth-f-kahn-school-of-law-at-high-point-university": {
+   "lsat": {
+    "p25": 147,
+    "p50": 150,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.04,
+    "p50": 3.33,
+    "p75": 3.68
+   },
+   "acceptRate": 70,
+   "classSize": 76,
+   "tuition": 46350
+  },
+  "western-state-college-of-law-at-westcliff-university": {
+   "lsat": {
+    "p25": 150,
+    "p50": 152,
+    "p75": 156
+   },
+   "gpa": {
+    "p25": 3.03,
+    "p50": 3.36,
+    "p75": 3.62
+   },
+   "acceptRate": 58,
+   "classSize": 117,
+   "tuition": 54840
+  }
+ }
+}

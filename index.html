@@ -794,33 +794,6 @@
       font-weight: 400;
     }
 
-    /* ── PRELIMINARY (self-reported) ADMISSIONS NOTE ── */
-    .prelim-note {
-      display: none;
-      font-size: 0.68rem;
-      line-height: 1.45;
-      color: var(--muted);
-      background: rgba(180,83,9,0.06);
-      border: 1px solid rgba(180,83,9,0.18);
-      border-left: 3px solid rgba(180,83,9,0.45);
-      border-radius: 8px;
-      padding: 8px 10px;
-      margin-bottom: 14px;
-    }
-    .prelim-note.visible { display: block; }
-    .prelim-note a { color: #b45309; font-weight: 600; text-decoration: underline; }
-    .prelim-flag {
-      display: inline-block;
-      margin-left: 6px;
-      font-size: 0.55rem;
-      letter-spacing: 0.08em;
-      color: #b45309;
-      background: rgba(180,83,9,0.1);
-      border-radius: 4px;
-      padding: 1px 5px;
-      vertical-align: middle;
-    }
-
     /* ── MARKERS ── */
     .school-marker {
       width: 13px;
@@ -2394,96 +2367,6 @@
       box-shadow: 0 4px 16px var(--em-glow);
     }
 
-    /* ── ABA NOTICE STRIP ── */
-    .aba-notice-row {
-      display: flex;
-      justify-content: center;
-      padding: 0 28px 10px;
-      position: relative;
-      z-index: 1;
-    }
-    .aba-notice-row[hidden] { display: none !important; }
-    .aba-notice-row.aba-fading { opacity: 0; transition: opacity 0.4s ease; }
-    .aba-notice {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px 8px;
-      max-width: 100%;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(202,138,4,0.38);
-      background: rgba(254,243,199,0.92);
-      color: #78350f;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.74rem;
-      font-weight: 500;
-      line-height: 1.35;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .aba-notice:hover {
-      background: rgba(253,230,138,0.95);
-      border-color: rgba(202,138,4,0.6);
-      box-shadow: 0 2px 8px rgba(120,53,15,0.12);
-    }
-    .aba-notice:focus-visible {
-      outline: 2px solid #b45309;
-      outline-offset: 2px;
-    }
-    .aba-notice-icon { flex-shrink: 0; color: #b45309; }
-    .aba-notice-cta {
-      font-weight: 700;
-      white-space: nowrap;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    @media (max-width: 768px) {
-      .aba-notice-row { padding: 0 12px 10px; }
-      .aba-notice { display: block; font-size: 0.68rem; padding: 5px 12px; border-radius: 12px; }
-      .aba-notice-icon { display: inline; vertical-align: -2px; margin-right: 3px; width: 12px; height: 12px; }
-      .aba-notice-cta { margin-left: 4px; }
-    }
-
-    /* ── ABA LETTER MODAL (reuses .onb-* styles) ── */
-    #aba-letter-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-    #aba-letter-modal.visible { opacity: 1; pointer-events: auto; }
-    #aba-letter-modal .aba-letter-box {
-      width: min(560px, calc(100vw - 32px));
-      background: rgba(255,255,255,0.94);
-    }
-    #aba-letter-modal.visible .onb-box { transform: translateY(0) scale(1); }
-    .aba-letter-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--em);
-      letter-spacing: -0.01em;
-      line-height: 1.3;
-      margin-bottom: 6px;
-    }
-    .aba-letter-body { margin-bottom: 22px; }
-    .aba-letter-body p {
-      font-size: 0.86rem;
-      color: var(--ink-soft);
-      line-height: 1.65;
-      margin: 0 0 12px;
-    }
-    .aba-letter-body p:last-child { margin-bottom: 0; }
-
     /* ══════════════════════════════════════════════════════
        LEFT SIDEBAR NAVIGATION (desktop only)
        ══════════════════════════════════════════════════════ */
@@ -2533,8 +2416,6 @@
       header::before, header::after { display: none; }
       .header-main-row { padding: 16px 28px; pointer-events: none; }
       .header-main-row > * { pointer-events: auto; }
-      .aba-notice-row { padding: 0 28px; margin-top: -6px; pointer-events: none; }
-      .aba-notice { pointer-events: auto; box-shadow: 0 2px 10px rgba(14,32,24,0.12); }
       #site-main { padding-top: 0; }
 
       #compare-tray {
@@ -2785,16 +2666,6 @@
     <span class="header-tagline">Compare employment outcomes, medians, and admissions positioning across 197 U.S. law schools.</span>
   </div>
 
-  <!-- ABA accreditation notice strip (persistent) -->
-  <div class="aba-notice-row" id="aba-notice-row">
-    <!-- Hide immediately (before paint) if this visitor has already read the letter -->
-    <script>try{if(localStorage.getItem('atlas-aba-letter-read-v1'))document.getElementById('aba-notice-row').hidden=true;}catch(e){}</script>
-    <button type="button" class="aba-notice" id="aba-notice-btn" aria-haspopup="dialog" aria-controls="aba-letter-modal">
-      <svg class="aba-notice-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-      <span class="aba-notice-text">A note on the ABA's accreditation status and the future of Atlas Legis</span>
-      <span class="aba-notice-cta">Read the letter&nbsp;→</span>
-    </button>
-  </div>
 </header>
 
 <!-- CONTEXT STRIP: crawlable keyword content, visible slim bar above map -->
@@ -2952,24 +2823,6 @@
     </ul>
   </div>
 
-  <!-- ABA LETTER MODAL -->
-  <div id="aba-letter-modal" role="dialog" aria-modal="true" aria-labelledby="aba-letter-title">
-    <div class="onb-backdrop"></div>
-    <div class="onb-box aba-letter-box">
-      <div class="onb-header">
-        <div class="aba-letter-title" id="aba-letter-title">A note on the ABA's accreditation status and the future of Atlas Legis</div>
-        <div class="onb-sub">A letter from Cyparissus, founder of Atlas Legis</div>
-      </div>
-      <div class="aba-letter-body">
-        <p>On December 9th, 2026, the Department of Education terminated the federal recognition of the ABA's accreditation council. As you may know, Atlas Legis uses the ABA 509 reports for much of its information.</p>
-        <p>Many of the schools on Atlas Legis have updated 2026 LSAT and GPA numbers that have been pulled from the schools' self-posted reports. This information will be accurate until next September. However, much of the functionality of the site is still dependent on the statistics pulled from the 509 reports.</p>
-        <p>While I believe that the 509 reports may still exist in some form in the future, I must face the reality that they could cease to exist. However, it would be odd for the statistics on the 509s to disappear from public discourse. Therefore, I am confident that Atlas Legis will be maintainable going forward. We will find out this coming Spring, no doubt!</p>
-        <p>Questions regarding the platform can be directed to: <a class="onb-link" href="mailto:contact@atlaslegis.com">contact@atlaslegis.com</a>.</p>
-      </div>
-      <button class="onb-cta" id="aba-letter-close">Close</button>
-    </div>
-  </div>
-
   <!-- ONBOARDING MODAL -->
   <div id="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onb-title">
     <div class="onb-backdrop"></div>
@@ -3033,18 +2886,8 @@
         </div>
       </div>
 
-      <div class="prelim-note" id="s-prelim-note">
-        <b>Preliminary figures.</b> These LSAT and GPA numbers are self-reported by the
-        school for its Fall 2026 entering class and have not been verified against an
-        ABA 509 disclosure. Only the LSAT and GPA percentiles above are preliminary;
-        class size, tuition and everything below remain 2025 figures.
-        For the most recent official 509 numbers, see the
-        <a id="s-prelim-profile" href="#">school profile</a>, or read the
-        <a href="/sources.html#preliminary-2026">source note</a>.
-      </div>
-
       <div class="info-section">
-        <div class="section-title" id="s-lsat-title">2025 LSAT — 25th / Median / 75th</div>
+        <div class="section-title" id="s-lsat-title">2026 LSAT — 25th / Median / 75th</div>
         <div class="stat-grid">
           <div class="stat-box" id="sb-lsat25"><div class="stat-label">25th %ile</div><div class="stat-value" id="s-lsat25">—</div></div>
           <div class="stat-box" id="sb-lsat50"><div class="stat-label">Median</div><div class="stat-value" id="s-lsat50">—</div></div>
@@ -3053,7 +2896,7 @@
       </div>
 
       <div class="info-section">
-        <div class="section-title" id="s-gpa-title">2025 GPA — 25th / Median / 75th</div>
+        <div class="section-title" id="s-gpa-title">2026 GPA — 25th / Median / 75th</div>
         <div class="stat-grid">
           <div class="stat-box" id="sb-gpa25"><div class="stat-label">25th %ile</div><div class="stat-value" id="s-gpa25">—</div></div>
           <div class="stat-box" id="sb-gpa50"><div class="stat-label">Median</div><div class="stat-value" id="s-gpa50">—</div></div>
@@ -3267,8 +3110,6 @@
 <script>
 let lawSchools = [];
 let EMP_RAW = {};
-// Self-reported Fall 2026 medians (not ABA 509 verified). Keyed by slug; may be empty.
-let PRELIM_2026 = {};
 
 document.getElementById('count-label').textContent = 'Loading…';
 
@@ -3280,16 +3121,11 @@ Promise.all([
   fetch('/data/employment.json').then(r => {
     if (!r.ok) throw new Error('employment.json: ' + r.status);
     return r.json();
-  }),
-  // Non-fatal: the map still works on official data alone if this is unavailable.
-  fetch('/data/preliminary_2026.json')
-    .then(r => (r.ok ? r.json() : null))
-    .catch(() => null)
+  })
 ])
-.then(([schoolsData, empData, prelimData]) => {
+.then(([schoolsData, empData]) => {
   lawSchools  = schoolsData;
   EMP_RAW     = empData;
-  PRELIM_2026 = (prelimData && prelimData.schools) || {};
   initApp();
 })
 .catch(err => {
@@ -3485,19 +3321,7 @@ function openSidebar(s) {
   document.getElementById('s-name').textContent     = s.name;
   document.getElementById('s-location').textContent = s.city;
   document.getElementById('s-rank').innerHTML       = tierBadge(s.tier, s.rank, s.rankDisplay);
-  // Where a school has self-reported a full Fall 2026 profile, show that in place of
-  // the 2025 ABA 509 figures and flag it. Official numbers stay on the school profile.
-  const prelim = (s.slug && PRELIM_2026[s.slug]) || null;
-  const adm    = prelim || s;
-  const flag   = prelim ? '<span class="prelim-flag">PRELIM</span>' : '';
-  const yr     = prelim ? 'Fall 2026 (self-reported)' : '2025';
-  document.getElementById('s-lsat-title').innerHTML = yr + ' LSAT — 25th / Median / 75th' + flag;
-  document.getElementById('s-gpa-title').innerHTML  = yr + ' GPA — 25th / Median / 75th' + flag;
-  // Only LSAT and GPA have preliminary values; everything below is still 2025, so
-  // say so explicitly rather than let it inherit the Fall 2026 heading above.
-  document.getElementById('s-adm-title').textContent     = prelim ? 'Admissions (2025)' : 'Admissions';
-  document.getElementById('s-tuition-title').textContent = prelim ? 'Tuition (Annual, 2025)' : 'Tuition (Annual)';
-  document.getElementById('s-prelim-note').classList.toggle('visible', !!prelim);
+  const adm = s;
 
   document.getElementById('s-lsat25').textContent   = fmt(adm.lsat25);
   document.getElementById('s-lsat50').textContent   = fmt(adm.lsat50);
@@ -3510,7 +3334,6 @@ function openSidebar(s) {
   const est = document.getElementById('s-estimate');
   est.href = s.slug ? '/scholarship-estimator/?school=' + s.slug : '/scholarship-estimator/';
   est.setAttribute('data-al-params', JSON.stringify({ cta_location: 'map_panel', school: s.slug || '(none)' }));
-  document.getElementById('s-prelim-profile').href = s.slug ? '/schools/' + s.slug + '/#admissions' : '#';
 
   // Phase 3 — Admissions & Aid fields
   document.getElementById('s-accept').textContent    = s.acceptRate != null ? s.acceptRate + '%' : '—';
@@ -3562,15 +3385,9 @@ function openSidebar(s) {
     const bc  = bandClass(ev.band);
     const { lsat_score, gpa_score } = ev.breakdown;
 
-    // Color the stat box that matches the user's position. The band itself is always
-    // scored against the official 509 profile, but the highlight has to point at the
-    // numbers actually on screen — which are the preliminary ones when we have them.
-    const lsatPos = prelim
-      ? (userLsat >= adm.lsat75 ? 2 : userLsat >= adm.lsat50 ? 1 : 0)
-      : lsat_score;
-    const gpaPos  = prelim
-      ? (userGpa  >= adm.gpa75  ? 2 : userGpa  >= adm.gpa50  ? 1 : 0)
-      : gpa_score;
+    // Color the stat box that matches the user's position.
+    const lsatPos = lsat_score;
+    const gpaPos  = gpa_score;
 
     const lsatBoxId = lsatPos === 2 ? 'sb-lsat75'
                     : lsatPos === 1 ? 'sb-lsat50'
@@ -4705,7 +4522,7 @@ function renderSEOContent(s) {
   document.getElementById('seo-content').innerHTML = `
     <h1>${s.name} — Law School Profile</h1>
     <p>${s.name} is located in ${s.city}. It is ranked ${rank} (${tier}) by US News &amp; World Report.</p>
-    <h2>2025 Admissions Statistics</h2>
+    <h2>2026 Admissions Statistics</h2>
     <p>LSAT 25th Percentile: ${s.lsat25 ?? 'N/A'}</p>
     <p>LSAT Median: ${s.lsat50 ?? 'N/A'}</p>
     <p>LSAT 75th Percentile: ${s.lsat75 ?? 'N/A'}</p>
@@ -4798,55 +4615,6 @@ document.getElementById('close-btn').addEventListener('click', () => {
 })();
 }
 
-/* ── ABA LETTER MODAL ── */
-(function () {
-  const modal = document.getElementById('aba-letter-modal');
-  const trigger = document.getElementById('aba-notice-btn');
-  if (!modal || !trigger) return;
-  const closeBtn = document.getElementById('aba-letter-close');
-  const row = document.getElementById('aba-notice-row');
-
-  // Once the letter has been open for READ_MS, the visitor counts as having read it:
-  // the strip is retired (now and on future visits). Bump the key's version to
-  // show the strip to everyone again, e.g. after updating the letter.
-  const READ_KEY = 'atlas-aba-letter-read-v1';
-  const READ_MS = 5000;
-  let readTimer = null;
-  let hasRead = false;
-
-  function markRead() {
-    hasRead = true;
-    try { localStorage.setItem(READ_KEY, '1'); } catch (e) {}
-  }
-  function retireStrip() {
-    row.classList.add('aba-fading');
-    setTimeout(() => { row.hidden = true; }, 400);
-  }
-
-  function open() {
-    modal.classList.add('visible');
-    closeBtn.focus();
-    clearTimeout(readTimer);
-    readTimer = setTimeout(markRead, READ_MS);
-  }
-  function close() {
-    modal.classList.remove('visible');
-    clearTimeout(readTimer);
-    if (hasRead) {
-      document.activeElement && document.activeElement.blur();
-      retireStrip();
-    } else {
-      trigger.focus();
-    }
-  }
-
-  trigger.addEventListener('click', open);
-  closeBtn.addEventListener('click', close);
-  modal.querySelector('.onb-backdrop').addEventListener('click', close);
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('visible')) close();
-  });
-})();
 
 /* ── ONBOARDING MODAL ── */
 (function () {

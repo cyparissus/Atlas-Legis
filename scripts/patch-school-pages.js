@@ -7,13 +7,13 @@
  * markers and is removed and re-added on each run, so it is safe to re-run.
  *
  *   - canonical/breadcrumb URL = the page's own folder (fixes renamed slugs)
- *   - meta description ≤ 160 chars, built from master.json (the 2025 ABA 509 values
+ *   - meta description ≤ 160 chars, built from master.json (the 2026 ABA 509 values
  *     the page itself shows; the script stops if they disagree with the page)
  *   - Open Graph / Twitter tags and CollegeOrUniversity structured data
  *   - internal links root-relative (local testing no longer jumps to production)
  *   - Scholarship Estimator button in the header, estimator + debt planner links in
  *     the Scholarship Distribution card, carrying the school via ?school=<slug>
- *   - "Similar 2025 medians" card: the 6 schools nearest by median LSAT, then GPA
+ *   - "Similar 2026 medians" card: the 6 schools nearest by median LSAT, then GPA
  *   - pages with no admissions data (e.g. the JAG School) get noindex instead
  *
  * Usage: node scripts/patch-school-pages.js [--dry-run] [--only=slug,slug]
@@ -178,12 +178,12 @@ function patch(slug, html) {
   <div class="card" id="similar">
     <div class="card-head">
       <h2>Schools with Similar Medians</h2>
-      <span class="card-note">2025 ABA 509</span>
+      <span class="card-note">2026 ABA 509</span>
     </div>
     <div class="al-sim-grid">
 ${sims.map(o => `      <a class="al-sim" href="/schools/${o.slug}/" data-al-event="similar_school_click" data-al-params='${attrJson({ school: slug, target: o.slug })}'><div class="al-sim-name">${esc(o.name)}</div><div class="al-sim-meta">LSAT ${o.admissions.lsat.p50} · GPA ${Number(o.admissions.gpa.p50).toFixed(2)} · ${esc(o.city)}</div></a>`).join('\n')}
     </div>
-    <div class="al-sim-foot">Closest median LSAT, then median GPA, to ${esc(display)} (LSAT ${s.admissions.lsat.p50} · GPA ${Number(s.admissions.gpa.p50).toFixed(2)}). See which schools have posted 2026 numbers on the <a href="/medians/">2026 Medians tracker</a>.</div>
+    <div class="al-sim-foot">Closest median LSAT, then median GPA, to ${esc(display)} (LSAT ${s.admissions.lsat.p50} · GPA ${Number(s.admissions.gpa.p50).toFixed(2)}). Compare every school's 2026 and 2025 medians on the <a href="/medians/">2026 Medians page</a>.</div>
   </div>
 `);
   const foot = out.indexOf('\n  <div class="page-footer">');

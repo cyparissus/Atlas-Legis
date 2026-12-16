@@ -4,13 +4,13 @@
   {{ANALYTICS}}
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 Law School Medians Tracker — LSAT &amp; GPA Updates | Atlas Legis</title>
+  <title>2026 Law School Medians — Official ABA 509 LSAT &amp; GPA | Atlas Legis</title>
   <meta name="description" content="{{DESCRIPTION}}" />
   <link rel="canonical" href="https://atlaslegis.com/medians/" />
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Atlas Legis" />
-  <meta property="og:title" content="2026 Law School Medians Tracker — LSAT &amp; GPA Updates" />
+  <meta property="og:title" content="2026 Law School Medians — Official ABA 509 LSAT &amp; GPA" />
   <meta property="og:description" content="{{DESCRIPTION}}" />
   <meta property="og:url" content="https://atlaslegis.com/medians/" />
   <meta name="twitter:card" content="summary" />
@@ -312,14 +312,13 @@
     </a>
   </div>
   <div class="hero-body">
-    <div class="hero-eyebrow eyebrow"><span class="live" aria-hidden="true"></span>Fall 2026 Admissions · Updated {{LATEST_LONG}}</div>
-    <h1>The 2026 medians,<br><em>as schools post them.</em></h1>
-    <p class="hero-sub">{{REPORTED_PHRASE}} ABA-accredited law schools have published their Fall 2026 LSAT and GPA figures. Each one is listed below beside its official 2025 numbers, with a link to where it came from.</p>
+    <div class="hero-eyebrow eyebrow">Fall 2026 Entering Class · ABA 509 · Released {{RELEASED_LONG}}</div>
+    <h1>The 2026 medians,<br><em>officially reported.</em></h1>
+    <p class="hero-sub">The ABA has released its 2026 Standard 509 reports. All {{TOTAL_N}} ABA-accredited law schools are listed below with their official Fall 2026 LSAT and GPA percentiles and how their medians moved from 2025.</p>
   </div>
   <nav class="hero-toc" aria-label="Page sections">
-    <a href="#updated"><span class="idx">(01)</span><span class="leader"></span><span class="lbl">Updated for 2026</span></a>
-    <!-- IF:PENDING --><a href="#pending"><span class="idx">(02)</span><span class="leader"></span><span class="lbl">Still on 2025 figures</span></a><!-- /IF:PENDING -->
-    <a href="#sources"><span class="idx">({{SOURCES_IDX}})</span><span class="leader"></span><span class="lbl">Sources &amp; dates</span></a>
+    <a href="#updated"><span class="idx">(01)</span><span class="leader"></span><span class="lbl">All schools, 2026</span></a>
+    <a href="#sources"><span class="idx">(02)</span><span class="leader"></span><span class="lbl">Sources</span></a>
   </nav>
   <div class="hero-scroll"><div class="hero-scroll-line"></div>Scroll</div>
 </section>
@@ -327,12 +326,12 @@
 <div class="main">
 
   <div class="section fade-up" id="overview">
-    <p class="lede">Schools start announcing their entering-class numbers in the fall, months before the official ABA reports arrive. This page collects them in one place and marks what changed.</p>
+    <p class="lede">Each fall, every ABA-accredited law school reports its entering class to the ABA, which publishes the figures in its Standard 509 Information Reports. These are the 2026 numbers, with each school's change from 2025.</p>
     <div class="grid-box cols-3">
       <div class="grid-cell">
-        <div class="cell-value">{{REPORTED_N}}<small> / {{TOTAL_N}}</small></div>
-        <div class="cell-label">Schools reported</div>
-        <div class="cell-desc"><b>{{LATEST_BATCH}}</b> added in the latest update, {{LATEST_LONG}}.</div>
+        <div class="cell-value">{{TOTAL_N}}<small> schools</small></div>
+        <div class="cell-label">Official 2026 figures</div>
+        <div class="cell-desc">From the ABA's 2026 Standard 509 release, {{RELEASED_LONG}}.</div>
       </div>
       <div class="grid-cell">
         <div class="cell-value">{{L_UP}}<small> up</small></div>
@@ -349,20 +348,21 @@
 
   <!-- UPDATED -->
   <div class="section" id="updated">
-    <div class="section-title">Updated for 2026</div>
-    <div class="section-meta">Self-reported by the schools · Not yet verified against ABA 509 reports · Newest first</div>
+    <div class="section-title">All schools, 2026</div>
+    <div class="section-meta">Official ABA Standard 509 data · Fall 2026 entering class · All students (full- and part-time)</div>
     <div class="breakout">
       <div class="toolbar">
-        <input type="search" id="q-updated" placeholder="Search schools…" aria-label="Search schools with 2026 figures" />
-        <select id="sort-updated" aria-label="Sort schools with 2026 figures">
-          <option value="recent">Most recently added</option>
-          <option value="name">School name (A–Z)</option>
+        <input type="search" id="q-updated" placeholder="Search schools…" aria-label="Search schools" />
+        <select id="sort-updated" aria-label="Sort schools">
+          <option value="recent">School name (A–Z)</option>
+          <option value="lsat-high">Highest LSAT median</option>
+          <option value="gpa-high">Highest GPA median</option>
           <option value="lsat-up">Biggest LSAT median increase</option>
           <option value="lsat-down">Biggest LSAT median decrease</option>
           <option value="gpa-up">Biggest GPA median increase</option>
           <option value="gpa-down">Biggest GPA median decrease</option>
         </select>
-        <span class="count" id="count-updated">{{REPORTED_N}} schools</span>
+        <span class="count" id="count-updated">{{TOTAL_N}} schools</span>
       </div>
       <div class="table-wrap">
         <table class="data" id="t-updated">
@@ -373,15 +373,15 @@
               <th scope="col" class="num">Δ Median<span class="sub">vs. 2025</span></th>
               <th scope="col" class="num">GPA 2026<span class="sub">25th · median · 75th</span></th>
               <th scope="col" class="num">Δ Median<span class="sub">vs. 2025</span></th>
-              <th scope="col">Added</th>
+              <th scope="col" class="num">1L class</th>
               <th scope="col">Source</th>
             </tr>
           </thead>
           <tbody>
-{{REPORTED_ROWS}}
+{{ROWS}}
           </tbody>
         </table>
-        <div class="empty" id="empty-updated">No school with 2026 figures matches that search.</div>
+        <div class="empty" id="empty-updated">No school matches that search.</div>
       </div>
       <div class="legend">
         <span><span class="d d-up">+1</span>Median rose from 2025</span>
@@ -392,49 +392,18 @@
     </div>
   </div>
 
-  <!-- IF:PENDING -->
-  <!-- PENDING -->
-  <div class="section" id="pending">
-    <div class="section-title">Still on 2025 figures</div>
-    <div class="section-meta">{{PENDING_N}} schools · No Fall 2026 numbers published yet · Showing official ABA 509 percentiles</div>
-    <div class="breakout">
-      <div class="toolbar">
-        <input type="search" id="q-pending" placeholder="Search schools…" aria-label="Search schools without 2026 figures" />
-        <span class="count" id="count-pending">{{PENDING_N}} schools</span>
-      </div>
-      <div class="table-wrap">
-        <table class="data" id="t-pending">
-          <thead>
-            <tr>
-              <th scope="col">School</th>
-              <th scope="col" class="num">LSAT 2025<span class="sub">25th · median · 75th</span></th>
-              <th scope="col" class="num">GPA 2025<span class="sub">25th · median · 75th</span></th>
-              <th scope="col">Source</th>
-            </tr>
-          </thead>
-          <tbody>
-{{PENDING_ROWS}}
-          </tbody>
-        </table>
-        <div class="empty" id="empty-pending">No school without 2026 figures matches that search.</div>
-      </div>
-    </div>
-  </div>
-  <!-- /IF:PENDING -->
-
   <!-- SOURCES -->
   <div class="section fade-up" id="sources">
-    <div class="section-title">Sources &amp; dates</div>
-    <div class="section-meta">Spivey Consulting Group · <a href="https://www.spiveyconsulting.com" target="_blank" rel="noopener">spiveyconsulting.com</a> · ABA · <a href="https://www.abarequireddisclosures.org" target="_blank" rel="noopener">abarequireddisclosures.org</a></div>
+    <div class="section-title">Sources</div>
+    <div class="section-meta">American Bar Association · <a href="https://www.abarequireddisclosures.org" target="_blank" rel="noopener">abarequireddisclosures.org</a></div>
     <div class="prose">
-      <p>The <strong>2026 figures</strong> come from Spivey Consulting Group's 2026 vs. 2025 medians tracker, which collects the numbers schools publish themselves. Where the tracker lists a school's own page, it is linked as “school”; schools that sent their figures to the tracker directly are marked “Reported by school”. When a school has posted a full Fall 2026 profile that the tracker hasn't picked up yet, the figures are taken directly from that school's website and linked as “School website”. A school appears here only once all six percentiles (LSAT and GPA at the 25th, 50th and 75th) are available.</p>
-      <p>The <strong>2025 figures</strong> are the official ABA Standard 509 percentiles, the same numbers shown on each school's Atlas Legis profile. Each school's 509 report is linked as a PDF.</p>
-      <p>The <strong>“Added” date</strong> is the day the figures first appeared on Atlas Legis, not the day the school announced them. Atlas Legis started tracking on {{FIRST_DATE_LONG}}, so schools that had already reported by then share that date. A <span class="rev">rev.</span> tag means the figures changed after they were first added, and the date shows that later change.</p>
+      <p>The <strong>2026 figures</strong> are the official ABA Standard 509 percentiles for the Fall 2026 entering class, released {{RELEASED_LONG}}. They use the ABA's all-students columns (full- and part-time combined), the same numbers shown on each school's Atlas Legis profile. The 1L class column is the total first-year class.</p>
+      <p>The <strong>2025 figures</strong>, used for the change columns, are the official ABA Standard 509 percentiles for the Fall 2025 entering class. Hover a change to see the 2025 median. Each school's 509 report is linked as a PDF.</p>
     </div>
     <div class="note-card">
-      <span class="note-label eyebrow">Preliminary data</span>
-      <p>2026 figures are self-reported and haven't yet been checked against the ABA's Standard 509 reports. When the official reports are published, they replace these numbers across the site. Always confirm current figures with the school before you apply.</p>
-      <p>Tracker data last refreshed {{GENERATED_LONG}}. See <a href="/sources.html#preliminary">Sources</a> and <a href="/methodology.html">Methodology</a> for more.</p>
+      <span class="note-label eyebrow">Before you apply</span>
+      <p>Percentiles describe a past entering class, not a cutoff. Always confirm current figures with the school before you apply.</p>
+      <p>See <a href="/sources.html">Sources</a> and <a href="/methodology.html">Methodology</a> for more.</p>
     </div>
   </div>
 
@@ -460,7 +429,7 @@
       <li><a href="/sources.html">Sources</a></li>
       <li><a href="/methodology.html">Methodology</a></li>
     </ul>
-    <p class="footer-copy">© 2026 Atlas Legis. 2026 figures self-reported by schools via Spivey Consulting; 2025 figures from ABA Required Disclosures.</p>
+    <p class="footer-copy">© 2026 Atlas Legis. Figures from ABA Required Disclosures (Standard 509, 2025 and 2026).</p>
   </div>
 </footer>
 
@@ -478,7 +447,7 @@
       tocLinks.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id); });
     });
   }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
-  ['updated', 'pending', 'sources'].forEach(function (id) { var el = document.getElementById(id); if (el) tocObserver.observe(el); });
+  ['updated', 'sources'].forEach(function (id) { var el = document.getElementById(id); if (el) tocObserver.observe(el); });
 
   // Search + sort. Only the query's presence is sent to analytics, never its text.
   var searched = {};
@@ -504,7 +473,7 @@
         };
       };
       return ({
-        'name': function (a, b) { return a.dataset.name.localeCompare(b.dataset.name); },
+        'lsat-high': by('data-l', -1), 'gpa-high': by('data-g', -1),
         'lsat-up': by('data-dl', -1), 'lsat-down': by('data-dl', 1),
         'gpa-up': by('data-dg', -1), 'gpa-down': by('data-dg', 1)
       })[mode];
@@ -531,7 +500,6 @@
     if (sel) sel.addEventListener('change', function () { apply(); alTrack('medians_sort', { sort: sel.value }); });
   }
   wire('updated', true);
-  wire('pending', false);
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('td.school a');

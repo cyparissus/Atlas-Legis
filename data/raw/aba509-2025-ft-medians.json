@@ -1,0 +1,1194 @@
+{
+ "year": 2025,
+ "note": "Full-time and all-students median LSAT/GPA read from the 2025 509 PDFs (reports/*.pdf before the 2026 PDFs replaced them on 2026-12-16; see git history). The school-page trend charts plot the full-time medians.",
+ "schools": {
+  "albany-law-school": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.54,
+   "lsat50All": 158,
+   "gpa50All": 3.54
+  },
+  "american-university-washington-college-of-law": {
+   "lsat50FT": 162,
+   "gpa50FT": 3.64,
+   "lsat50All": 162,
+   "gpa50All": 3.63
+  },
+  "appalachian-school-of-law": {
+   "lsat50FT": 146,
+   "gpa50FT": 3.2,
+   "lsat50All": 146,
+   "gpa50All": 3.2
+  },
+  "arizona-state-sandra-day-oconnor-college-of-law": {
+   "lsat50FT": 165,
+   "gpa50FT": 3.91,
+   "lsat50All": 165,
+   "gpa50All": 3.91
+  },
+  "atlantas-john-marshall-law-school": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.19,
+   "lsat50All": 152,
+   "gpa50All": 3.13
+  },
+  "ave-maria-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.36,
+   "lsat50All": 155,
+   "gpa50All": 3.36
+  },
+  "barry-university-dwayne-o-andreas-school-of-law": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.2,
+   "lsat50All": 150,
+   "gpa50All": 3.23
+  },
+  "baylor-law-school": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.77,
+   "lsat50All": 164,
+   "gpa50All": 3.77
+  },
+  "belmont-university-college-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.84,
+   "lsat50All": 161,
+   "gpa50All": 3.84
+  },
+  "boston-college-law-school": {
+   "lsat50FT": 168,
+   "gpa50FT": 3.83,
+   "lsat50All": 168,
+   "gpa50All": 3.83
+  },
+  "boston-university-school-of-law": {
+   "lsat50FT": 170,
+   "gpa50FT": 3.88,
+   "lsat50All": 170,
+   "gpa50All": 3.88
+  },
+  "brooklyn-law-school": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.6,
+   "lsat50All": 161,
+   "gpa50All": 3.59
+  },
+  "byu-j-reuben-clark-law-school": {
+   "lsat50FT": 170,
+   "gpa50FT": 3.95,
+   "lsat50All": 170,
+   "gpa50All": 3.95
+  },
+  "california-western-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.51,
+   "lsat50All": 155,
+   "gpa50All": 3.5
+  },
+  "campbell-university-norman-adrian-wiggins-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.51,
+   "lsat50All": 156,
+   "gpa50All": 3.51
+  },
+  "capital-university-law-school": {
+   "lsat50FT": 151,
+   "gpa50FT": 3.46,
+   "lsat50All": 151,
+   "gpa50All": 3.44
+  },
+  "cardozo-school-of-law": {
+   "lsat50FT": 165,
+   "gpa50FT": 3.78,
+   "lsat50All": 165,
+   "gpa50All": 3.78
+  },
+  "case-western-reserve-university-school-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.76,
+   "lsat50All": 162,
+   "gpa50All": 3.76
+  },
+  "catholic-university-of-america-columbus-school-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.7,
+   "lsat50All": 161,
+   "gpa50All": 3.68
+  },
+  "chapman-university-fowler-school-of-law": {
+   "lsat50FT": 163,
+   "gpa50FT": 3.7,
+   "lsat50All": 163,
+   "gpa50All": 3.7
+  },
+  "charleston-school-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.51,
+   "lsat50All": 154,
+   "gpa50All": 3.51
+  },
+  "chicago-kent-college-of-law-iit": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.74,
+   "lsat50All": 161,
+   "gpa50All": 3.72
+  },
+  "cleveland-state-university-college-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.6,
+   "lsat50All": 155,
+   "gpa50All": 3.5
+  },
+  "columbia-law-school": {
+   "lsat50FT": 173,
+   "gpa50FT": 3.92,
+   "lsat50All": 173,
+   "gpa50All": 3.92
+  },
+  "cornell-law-school": {
+   "lsat50FT": 173,
+   "gpa50FT": 3.92,
+   "lsat50All": 173,
+   "gpa50All": 3.92
+  },
+  "creighton-university-school-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.51,
+   "lsat50All": 153,
+   "gpa50All": 3.51
+  },
+  "cuny-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.62,
+   "lsat50All": 155,
+   "gpa50All": 3.54
+  },
+  "depaul-university-college-of-law": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.65,
+   "lsat50All": 158,
+   "gpa50All": 3.61
+  },
+  "drake-university-law-school": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.67,
+   "lsat50All": 156,
+   "gpa50All": 3.67
+  },
+  "drexel-university-kline-school-of-law": {
+   "lsat50FT": 160,
+   "gpa50FT": 3.76,
+   "lsat50All": 160,
+   "gpa50All": 3.76
+  },
+  "duke-university-school-of-law": {
+   "lsat50FT": 171,
+   "gpa50FT": 3.91,
+   "lsat50All": 171,
+   "gpa50All": 3.91
+  },
+  "duquesne-university-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.67,
+   "lsat50All": 157,
+   "gpa50All": 3.62
+  },
+  "elon-university-school-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.44,
+   "lsat50All": 154,
+   "gpa50All": 3.4
+  },
+  "emory-university-school-of-law": {
+   "lsat50FT": 166,
+   "gpa50FT": 3.82,
+   "lsat50All": 166,
+   "gpa50All": 3.82
+  },
+  "faulkner-university-thomas-goode-jones-school-of-law": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.33,
+   "lsat50All": 150,
+   "gpa50All": 3.33
+  },
+  "florida-a-m-university-college-of-law": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.48,
+   "lsat50All": 152,
+   "gpa50All": 3.48
+  },
+  "florida-international-university-college-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.79,
+   "lsat50All": 161,
+   "gpa50All": 3.8
+  },
+  "florida-state-university-college-of-law": {
+   "lsat50FT": 166,
+   "gpa50FT": 3.93,
+   "lsat50All": 166,
+   "gpa50All": 3.93
+  },
+  "fordham-university-school-of-law": {
+   "lsat50FT": 168,
+   "gpa50FT": 3.81,
+   "lsat50All": 168,
+   "gpa50All": 3.79
+  },
+  "george-mason-antonin-scalia-law-school": {
+   "lsat50FT": 169,
+   "gpa50FT": 3.93,
+   "lsat50All": 169,
+   "gpa50All": 3.93
+  },
+  "george-washington-university-law-school": {
+   "lsat50FT": 168,
+   "gpa50FT": 3.86,
+   "lsat50All": 168,
+   "gpa50All": 3.86
+  },
+  "georgetown-university-law-center": {
+   "lsat50FT": 171,
+   "gpa50FT": 3.94,
+   "lsat50All": 171,
+   "gpa50All": 3.93
+  },
+  "georgia-state-university-college-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.64,
+   "lsat50All": 160,
+   "gpa50All": 3.64
+  },
+  "gonzaga-university-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.55,
+   "lsat50All": 155,
+   "gpa50All": 3.55
+  },
+  "harvard-law-school": {
+   "lsat50FT": 174,
+   "gpa50FT": 3.96,
+   "lsat50All": 174,
+   "gpa50All": 3.96
+  },
+  "hofstra-university-deane-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.65,
+   "lsat50All": 157,
+   "gpa50All": 3.65
+  },
+  "howard-university-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.63,
+   "lsat50All": 156,
+   "gpa50All": 3.63
+  },
+  "indiana-university-maurer-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.91,
+   "lsat50All": 164,
+   "gpa50All": 3.91
+  },
+  "indiana-university-mckinney-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.6,
+   "lsat50All": 155,
+   "gpa50All": 3.58
+  },
+  "inter-american-university-of-puerto-rico-school-of-law": {
+   "lsat50FT": 144,
+   "gpa50FT": 3.35,
+   "lsat50All": 144,
+   "gpa50All": 3.39
+  },
+  "jacksonville-university-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.48,
+   "lsat50All": 156,
+   "gpa50All": 3.48
+  },
+  "kenneth-f-kahn-school-of-law-at-high-point-university": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.33,
+   "lsat50All": 150,
+   "gpa50All": 3.33
+  },
+  "lewis-clark-law-school": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.6,
+   "lsat50All": 161,
+   "gpa50All": 3.59
+  },
+  "liberty-university-school-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.54,
+   "lsat50All": 154,
+   "gpa50All": 3.54
+  },
+  "lincoln-memorial-university-duncan-school-of-law": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.53,
+   "lsat50All": 153,
+   "gpa50All": 3.44
+  },
+  "loyola-law-school-los-angeles": {
+   "lsat50FT": 163,
+   "gpa50FT": 3.77,
+   "lsat50All": 163,
+   "gpa50All": 3.74
+  },
+  "loyola-university-chicago-school-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.71,
+   "lsat50All": 161,
+   "gpa50All": 3.7
+  },
+  "loyola-university-new-orleans-college-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.48,
+   "lsat50All": 154,
+   "gpa50All": 3.47
+  },
+  "lsu-paul-m-hebert-law-center": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.74,
+   "lsat50All": 157,
+   "gpa50All": 3.74
+  },
+  "marquette-university-law-school": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.7,
+   "lsat50All": 158,
+   "gpa50All": 3.7
+  },
+  "mercer-university-walter-f-george-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.62,
+   "lsat50All": 157,
+   "gpa50All": 3.62
+  },
+  "michigan-state-university-college-of-law": {
+   "lsat50FT": 162,
+   "gpa50FT": 3.73,
+   "lsat50All": 162,
+   "gpa50All": 3.73
+  },
+  "mississippi-college-school-of-law": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.37,
+   "lsat50All": 152,
+   "gpa50All": 3.37
+  },
+  "mitchell-hamline-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.42,
+   "lsat50All": 154,
+   "gpa50All": 3.29
+  },
+  "new-england-law-boston": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.41,
+   "lsat50All": 153,
+   "gpa50All": 3.37
+  },
+  "new-york-law-school": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.63,
+   "lsat50All": 157,
+   "gpa50All": 3.63
+  },
+  "north-carolina-central-university-school-of-law": {
+   "lsat50FT": 151,
+   "gpa50FT": 3.35,
+   "lsat50All": 151,
+   "gpa50All": 3.31
+  },
+  "northeastern-university-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.79,
+   "lsat50All": 164,
+   "gpa50All": 3.77
+  },
+  "northern-illinois-university-college-of-law": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.41,
+   "lsat50All": 150,
+   "gpa50All": 3.41
+  },
+  "northern-kentucky-university-chase-college-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.44,
+   "lsat50All": 154,
+   "gpa50All": 3.41
+  },
+  "northwestern-pritzker-school-of-law": {
+   "lsat50FT": 173,
+   "gpa50FT": 3.96,
+   "lsat50All": 173,
+   "gpa50All": 3.96
+  },
+  "nova-southeastern-university-shepard-broad-college-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.52,
+   "lsat50All": 155,
+   "gpa50All": 3.52
+  },
+  "nyu-school-of-law": {
+   "lsat50FT": 172,
+   "gpa50FT": 3.92,
+   "lsat50All": 172,
+   "gpa50All": 3.92
+  },
+  "ohio-northern-university-pettit-college-of-law": {
+   "lsat50FT": 148,
+   "gpa50FT": 3.36,
+   "lsat50All": 149,
+   "gpa50All": 3.34
+  },
+  "ohio-state-university-moritz-college-of-law": {
+   "lsat50FT": 168,
+   "gpa50FT": 3.91,
+   "lsat50All": 168,
+   "gpa50All": 3.91
+  },
+  "oklahoma-city-university-school-of-law": {
+   "lsat50FT": 151,
+   "gpa50FT": 3.56,
+   "lsat50All": 151,
+   "gpa50All": 3.56
+  },
+  "pace-university-elisabeth-haub-school-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.59,
+   "lsat50All": 154,
+   "gpa50All": 3.54
+  },
+  "penn-carey-law": {
+   "lsat50FT": 173,
+   "gpa50FT": 3.95,
+   "lsat50All": 173,
+   "gpa50All": 3.95
+  },
+  "penn-state-dickinson-law": {
+   "lsat50FT": 159,
+   "gpa50FT": 3.71,
+   "lsat50All": 159,
+   "gpa50All": 3.71
+  },
+  "pepperdine-caruso-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.85,
+   "lsat50All": 164,
+   "gpa50All": 3.85
+  },
+  "pontifical-catholic-university-of-puerto-rico-school-of-law": {
+   "lsat50FT": 140,
+   "gpa50FT": 3.33,
+   "lsat50All": 139,
+   "gpa50All": 3.33
+  },
+  "quinnipiac-university-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.7,
+   "lsat50All": 155,
+   "gpa50All": 3.65
+  },
+  "regent-university-school-of-law": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.68,
+   "lsat50All": 158,
+   "gpa50All": 3.68
+  },
+  "roger-williams-university-school-of-law": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.43,
+   "lsat50All": 150,
+   "gpa50All": 3.43
+  },
+  "rutgers-law-school": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.69,
+   "lsat50All": 158,
+   "gpa50All": 3.66
+  },
+  "saint-louis-university-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.63,
+   "lsat50All": 157,
+   "gpa50All": 3.61
+  },
+  "samford-university-cumberland-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.63,
+   "lsat50All": 156,
+   "gpa50All": 3.63
+  },
+  "santa-clara-university-school-of-law": {
+   "lsat50FT": 159,
+   "gpa50FT": 3.52,
+   "lsat50All": 159,
+   "gpa50All": 3.5
+  },
+  "seattle-university-school-of-law": {
+   "lsat50FT": 159,
+   "gpa50FT": 3.64,
+   "lsat50All": 159,
+   "gpa50All": 3.6
+  },
+  "seton-hall-university-school-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.72,
+   "lsat50All": 161,
+   "gpa50All": 3.71
+  },
+  "smu-dedman-school-of-law": {
+   "lsat50FT": 167,
+   "gpa50FT": 3.81,
+   "lsat50All": 167,
+   "gpa50All": 3.81
+  },
+  "south-texas-college-of-law-houston": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.41,
+   "lsat50All": 155,
+   "gpa50All": 3.41
+  },
+  "southern-illinois-university-school-of-law": {
+   "lsat50FT": 149,
+   "gpa50FT": 3.38,
+   "lsat50All": 149,
+   "gpa50All": 3.38
+  },
+  "southern-university-law-center": {
+   "lsat50FT": 147,
+   "gpa50FT": 3.19,
+   "lsat50All": 147,
+   "gpa50All": 3.15
+  },
+  "southwestern-law-school": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.51,
+   "lsat50All": 157,
+   "gpa50All": 3.51
+  },
+  "st-johns-university-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.81,
+   "lsat50All": 164,
+   "gpa50All": 3.81
+  },
+  "st-marys-university-school-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.49,
+   "lsat50All": 153,
+   "gpa50All": 3.49
+  },
+  "st-thomas-university-school-of-law": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.42,
+   "lsat50All": 152,
+   "gpa50All": 3.42
+  },
+  "stanford-law-school": {
+   "lsat50FT": 173,
+   "gpa50FT": 3.96,
+   "lsat50All": 173,
+   "gpa50All": 3.96
+  },
+  "stetson-university-college-of-law": {
+   "lsat50FT": 160,
+   "gpa50FT": 3.67,
+   "lsat50All": 159,
+   "gpa50All": 3.63
+  },
+  "suffolk-university-law-school": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.61,
+   "lsat50All": 155,
+   "gpa50All": 3.58
+  },
+  "syracuse-university-college-of-law": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.6,
+   "lsat50All": 158,
+   "gpa50All": 3.6
+  },
+  "temple-university-beasley-school-of-law": {
+   "lsat50FT": 166,
+   "gpa50FT": 3.77,
+   "lsat50All": 165,
+   "gpa50All": 3.76
+  },
+  "texas-a-m-university-school-of-law": {
+   "lsat50FT": 169,
+   "gpa50FT": 4,
+   "lsat50All": 169,
+   "gpa50All": 4
+  },
+  "texas-southern-university-thurgood-marshall-school-of-law": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.33,
+   "lsat50All": 150,
+   "gpa50All": 3.33
+  },
+  "texas-tech-university-school-of-law": {
+   "lsat50FT": 159,
+   "gpa50FT": 3.69,
+   "lsat50All": 159,
+   "gpa50All": 3.69
+  },
+  "the-judge-advocate-generals-school-us-army": {
+   "lsat50FT": 0,
+   "gpa50FT": 0,
+   "lsat50All": 0,
+   "gpa50All": 0
+  },
+  "thomas-m-cooley-law-school": {
+   "lsat50FT": 147,
+   "gpa50FT": 3.14,
+   "lsat50All": 147,
+   "gpa50All": 3.09
+  },
+  "touro-university-jacob-d-fuchsberg-law-center": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.36,
+   "lsat50All": 153,
+   "gpa50All": 3.35
+  },
+  "tulane-university-law-school": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.67,
+   "lsat50All": 161,
+   "gpa50All": 3.67
+  },
+  "ua-little-rock-bowen-school-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.4,
+   "lsat50All": 153,
+   "gpa50All": 3.41
+  },
+  "uc-berkeley-school-of-law": {
+   "lsat50FT": 170,
+   "gpa50FT": 3.92,
+   "lsat50All": 170,
+   "gpa50All": 3.92
+  },
+  "uc-college-of-the-law-san-francisco": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.71,
+   "lsat50All": 161,
+   "gpa50All": 3.71
+  },
+  "uc-davis-school-of-law": {
+   "lsat50FT": 165,
+   "gpa50FT": 3.7,
+   "lsat50All": 165,
+   "gpa50All": 3.7
+  },
+  "uc-irvine-school-of-law": {
+   "lsat50FT": 169,
+   "gpa50FT": 3.8,
+   "lsat50All": 169,
+   "gpa50All": 3.8
+  },
+  "ucla-school-of-law": {
+   "lsat50FT": 171,
+   "gpa50FT": 3.95,
+   "lsat50All": 171,
+   "gpa50All": 3.95
+  },
+  "university-at-buffalo-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.71,
+   "lsat50All": 157,
+   "gpa50All": 3.71
+  },
+  "university-of-akron-school-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.54,
+   "lsat50All": 154,
+   "gpa50All": 3.51
+  },
+  "university-of-alabama-school-of-law": {
+   "lsat50FT": 167,
+   "gpa50FT": 3.97,
+   "lsat50All": 167,
+   "gpa50All": 3.97
+  },
+  "university-of-arizona-james-e-rogers-college-of-law": {
+   "lsat50FT": 163,
+   "gpa50FT": 3.78,
+   "lsat50All": 163,
+   "gpa50All": 3.78
+  },
+  "university-of-arkansas-school-of-law": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.71,
+   "lsat50All": 158,
+   "gpa50All": 3.71
+  },
+  "university-of-baltimore-school-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.48,
+   "lsat50All": 155,
+   "gpa50All": 3.45
+  },
+  "university-of-chicago-law-school": {
+   "lsat50FT": 174,
+   "gpa50FT": 3.97,
+   "lsat50All": 174,
+   "gpa50All": 3.97
+  },
+  "university-of-cincinnati-college-of-law": {
+   "lsat50FT": 159,
+   "gpa50FT": 3.8,
+   "lsat50All": 159,
+   "gpa50All": 3.8
+  },
+  "university-of-colorado-law-school": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.81,
+   "lsat50All": 164,
+   "gpa50All": 3.81
+  },
+  "university-of-connecticut-school-of-law": {
+   "lsat50FT": 162,
+   "gpa50FT": 3.78,
+   "lsat50All": 162,
+   "gpa50All": 3.78
+  },
+  "university-of-dayton-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.69,
+   "lsat50All": 157,
+   "gpa50All": 3.6
+  },
+  "university-of-denver-sturm-college-of-law": {
+   "lsat50FT": 160,
+   "gpa50FT": 3.67,
+   "lsat50All": 160,
+   "gpa50All": 3.66
+  },
+  "university-of-detroit-mercy-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.52,
+   "lsat50All": 156,
+   "gpa50All": 3.52
+  },
+  "university-of-florida-levin-college-of-law": {
+   "lsat50FT": 169,
+   "gpa50FT": 3.91,
+   "lsat50All": 169,
+   "gpa50All": 3.91
+  },
+  "university-of-georgia-school-of-law": {
+   "lsat50FT": 169,
+   "gpa50FT": 3.92,
+   "lsat50All": 169,
+   "gpa50All": 3.92
+  },
+  "university-of-hawaii-richardson-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.6,
+   "lsat50All": 158,
+   "gpa50All": 3.62
+  },
+  "university-of-houston-law-center": {
+   "lsat50FT": 163,
+   "gpa50FT": 3.78,
+   "lsat50All": 163,
+   "gpa50All": 3.79
+  },
+  "university-of-idaho-college-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.54,
+   "lsat50All": 153,
+   "gpa50All": 3.54
+  },
+  "university-of-illinois-chicago-school-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.42,
+   "lsat50All": 153,
+   "gpa50All": 3.4
+  },
+  "university-of-illinois-college-of-law": {
+   "lsat50FT": 166,
+   "gpa50FT": 3.81,
+   "lsat50All": 166,
+   "gpa50All": 3.81
+  },
+  "university-of-iowa-college-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.78,
+   "lsat50All": 164,
+   "gpa50All": 3.78
+  },
+  "university-of-kansas-school-of-law": {
+   "lsat50FT": 162,
+   "gpa50FT": 3.85,
+   "lsat50All": 162,
+   "gpa50All": 3.85
+  },
+  "university-of-kentucky-j-david-rosenberg-college-of-law": {
+   "lsat50FT": 159,
+   "gpa50FT": 3.72,
+   "lsat50All": 159,
+   "gpa50All": 3.72
+  },
+  "university-of-louisville-brandeis-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.67,
+   "lsat50All": 157,
+   "gpa50All": 3.67
+  },
+  "university-of-maine-school-of-law": {
+   "lsat50FT": 158,
+   "gpa50FT": 3.7,
+   "lsat50All": 158,
+   "gpa50All": 3.7
+  },
+  "university-of-maryland-carey-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.73,
+   "lsat50All": 164,
+   "gpa50All": 3.72
+  },
+  "university-of-massachusetts-school-of-law": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.37,
+   "lsat50All": 152,
+   "gpa50All": 3.36
+  },
+  "university-of-memphis-humphreys-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.53,
+   "lsat50All": 155,
+   "gpa50All": 3.53
+  },
+  "university-of-miami-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.79,
+   "lsat50All": 164,
+   "gpa50All": 3.79
+  },
+  "university-of-michigan-law-school": {
+   "lsat50FT": 171,
+   "gpa50FT": 3.88,
+   "lsat50All": 171,
+   "gpa50All": 3.88
+  },
+  "university-of-minnesota-law-school": {
+   "lsat50FT": 171,
+   "gpa50FT": 3.88,
+   "lsat50All": 171,
+   "gpa50All": 3.88
+  },
+  "university-of-mississippi-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.68,
+   "lsat50All": 157,
+   "gpa50All": 3.68
+  },
+  "university-of-missouri-kansas-city-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.65,
+   "lsat50All": 156,
+   "gpa50All": 3.65
+  },
+  "university-of-missouri-school-of-law": {
+   "lsat50FT": 161,
+   "gpa50FT": 3.72,
+   "lsat50All": 161,
+   "gpa50All": 3.72
+  },
+  "university-of-montana-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.64,
+   "lsat50All": 156,
+   "gpa50All": 3.64
+  },
+  "university-of-nebraska-college-of-law": {
+   "lsat50FT": 160,
+   "gpa50FT": 3.81,
+   "lsat50All": 160,
+   "gpa50All": 3.81
+  },
+  "university-of-new-hampshire-franklin-pierce-school-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.57,
+   "lsat50All": 155,
+   "gpa50All": 3.5
+  },
+  "university-of-new-mexico-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.56,
+   "lsat50All": 157,
+   "gpa50All": 3.56
+  },
+  "university-of-north-carolina-school-of-law": {
+   "lsat50FT": 168,
+   "gpa50FT": 3.89,
+   "lsat50All": 168,
+   "gpa50All": 3.89
+  },
+  "university-of-north-dakota-school-of-law": {
+   "lsat50FT": 151,
+   "gpa50FT": 3.48,
+   "lsat50All": 151,
+   "gpa50All": 3.48
+  },
+  "university-of-north-texas-dallas-college-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.48,
+   "lsat50All": 153,
+   "gpa50All": 3.41
+  },
+  "university-of-notre-dame-law-school": {
+   "lsat50FT": 170,
+   "gpa50FT": 3.89,
+   "lsat50All": 170,
+   "gpa50All": 3.89
+  },
+  "university-of-oklahoma-college-of-law": {
+   "lsat50FT": 162,
+   "gpa50FT": 3.73,
+   "lsat50All": 162,
+   "gpa50All": 3.73
+  },
+  "university-of-oregon-school-of-law": {
+   "lsat50FT": 160,
+   "gpa50FT": 3.62,
+   "lsat50All": 160,
+   "gpa50All": 3.62
+  },
+  "university-of-pittsburgh-school-of-law": {
+   "lsat50FT": 160,
+   "gpa50FT": 3.54,
+   "lsat50All": 160,
+   "gpa50All": 3.54
+  },
+  "university-of-puerto-rico-school-of-law": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.74,
+   "lsat50All": 152,
+   "gpa50All": 3.77
+  },
+  "university-of-richmond-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.81,
+   "lsat50All": 164,
+   "gpa50All": 3.81
+  },
+  "university-of-san-diego-school-of-law": {
+   "lsat50FT": 163,
+   "gpa50FT": 3.83,
+   "lsat50All": 163,
+   "gpa50All": 3.84
+  },
+  "university-of-san-francisco-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.47,
+   "lsat50All": 155,
+   "gpa50All": 3.47
+  },
+  "university-of-south-carolina-school-of-law": {
+   "lsat50FT": 162,
+   "gpa50FT": 3.67,
+   "lsat50All": 162,
+   "gpa50All": 3.67
+  },
+  "university-of-south-dakota-school-of-law": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.47,
+   "lsat50All": 152,
+   "gpa50All": 3.47
+  },
+  "university-of-st-thomas-school-of-law": {
+   "lsat50FT": 159,
+   "gpa50FT": 3.72,
+   "lsat50All": 159,
+   "gpa50All": 3.72
+  },
+  "university-of-tennessee-college-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.89,
+   "lsat50All": 164,
+   "gpa50All": 3.89
+  },
+  "university-of-texas-school-of-law": {
+   "lsat50FT": 172,
+   "gpa50FT": 3.89,
+   "lsat50All": 172,
+   "gpa50All": 3.89
+  },
+  "university-of-the-district-of-columbia-david-a-clarke-school-of-law": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.38,
+   "lsat50All": 151,
+   "gpa50All": 3.28
+  },
+  "university-of-the-pacific-mcgeorge-school-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.57,
+   "lsat50All": 156,
+   "gpa50All": 3.52
+  },
+  "university-of-toledo-college-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.58,
+   "lsat50All": 153,
+   "gpa50All": 3.53
+  },
+  "university-of-tulsa-college-of-law": {
+   "lsat50FT": 157,
+   "gpa50FT": 3.45,
+   "lsat50All": 157,
+   "gpa50All": 3.45
+  },
+  "university-of-utah-s-j-quinney-college-of-law": {
+   "lsat50FT": 166,
+   "gpa50FT": 3.87,
+   "lsat50All": 166,
+   "gpa50All": 3.87
+  },
+  "university-of-virginia-school-of-law": {
+   "lsat50FT": 173,
+   "gpa50FT": 3.99,
+   "lsat50All": 173,
+   "gpa50All": 3.99
+  },
+  "university-of-washington-school-of-law": {
+   "lsat50FT": 165,
+   "gpa50FT": 3.76,
+   "lsat50All": 165,
+   "gpa50All": 3.76
+  },
+  "university-of-wisconsin-law-school": {
+   "lsat50FT": 167,
+   "gpa50FT": 3.81,
+   "lsat50All": 167,
+   "gpa50All": 3.81
+  },
+  "university-of-wyoming-college-of-law": {
+   "lsat50FT": 156,
+   "gpa50FT": 3.55,
+   "lsat50All": 156,
+   "gpa50All": 3.55
+  },
+  "unlv-william-s-boyd-school-of-law": {
+   "lsat50FT": 160,
+   "gpa50FT": 3.78,
+   "lsat50All": 160,
+   "gpa50All": 3.76
+  },
+  "usc-gould-school-of-law": {
+   "lsat50FT": 169,
+   "gpa50FT": 3.91,
+   "lsat50All": 169,
+   "gpa50All": 3.91
+  },
+  "vanderbilt-university-law-school": {
+   "lsat50FT": 170,
+   "gpa50FT": 3.91,
+   "lsat50All": 170,
+   "gpa50All": 3.91
+  },
+  "vermont-law-school": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.32,
+   "lsat50All": 152,
+   "gpa50All": 3.25
+  },
+  "villanova-university-widger-school-of-law": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.8,
+   "lsat50All": 164,
+   "gpa50All": 3.8
+  },
+  "wake-forest-university-school-of-law": {
+   "lsat50FT": 166,
+   "gpa50FT": 3.79,
+   "lsat50All": 166,
+   "gpa50All": 3.79
+  },
+  "washburn-university-school-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.68,
+   "lsat50All": 155,
+   "gpa50All": 3.68
+  },
+  "washington-and-lee-university-school-of-law": {
+   "lsat50FT": 167,
+   "gpa50FT": 3.75,
+   "lsat50All": 167,
+   "gpa50All": 3.75
+  },
+  "washington-university-in-st-louis-school-of-law": {
+   "lsat50FT": 175,
+   "gpa50FT": 3.96,
+   "lsat50All": 175,
+   "gpa50All": 3.96
+  },
+  "wayne-state-university-law-school": {
+   "lsat50FT": 164,
+   "gpa50FT": 3.89,
+   "lsat50All": 164,
+   "gpa50All": 3.89
+  },
+  "west-virginia-university-college-of-law": {
+   "lsat50FT": 155,
+   "gpa50FT": 3.65,
+   "lsat50All": 155,
+   "gpa50All": 3.65
+  },
+  "western-new-england-university-school-of-law": {
+   "lsat50FT": 153,
+   "gpa50FT": 3.28,
+   "lsat50All": 153,
+   "gpa50All": 3.27
+  },
+  "western-state-college-of-law-at-westcliff-university": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.35,
+   "lsat50All": 152,
+   "gpa50All": 3.36
+  },
+  "widener-university-commonwealth-law-school": {
+   "lsat50FT": 150,
+   "gpa50FT": 3.32,
+   "lsat50All": 150,
+   "gpa50All": 3.33
+  },
+  "widener-university-delaware-law-school": {
+   "lsat50FT": 152,
+   "gpa50FT": 3.34,
+   "lsat50All": 152,
+   "gpa50All": 3.33
+  },
+  "willamette-university-college-of-law": {
+   "lsat50FT": 154,
+   "gpa50FT": 3.48,
+   "lsat50All": 154,
+   "gpa50All": 3.48
+  },
+  "william-mary-law-school": {
+   "lsat50FT": 166,
+   "gpa50FT": 3.82,
+   "lsat50All": 166,
+   "gpa50All": 3.82
+  },
+  "wilmington-university-school-of-law": {
+   "lsat50FT": 149,
+   "gpa50FT": 3.27,
+   "lsat50All": 149,
+   "gpa50All": 3.13
+  },
+  "yale-law-school": {
+   "lsat50FT": 174,
+   "gpa50FT": 3.96,
+   "lsat50All": 174,
+   "gpa50All": 3.96
+  }
+ }
+}
