@@ -200,11 +200,16 @@ let changed = 0; const errors = [], notes = [];
 for (const slug of dirs) {
   const file = path.join(ROOT, 'schools', slug, 'index.html');
   if (!fs.existsSync(file)) continue;
-  const html = fs.readFileSync(file, 'utf8');
+  const raw = fs.readFileSync(file, 'utf8');
+  // Pages check out with CRLF on Windows (core.autocrlf). The strip patterns
+  // expect LF, and against CRLF they left a blank line behind on every run, so
+  // work in LF and write the file back in its own convention.
+  const crlf = raw.includes('\r\n');
+  const html = crlf ? raw.replace(/\r\n/g, '\n') : raw;
   try {
     const { out, note } = patch(slug, html);
     if (/noindex|MISMATCH/.test(note)) notes.push(`${slug}: ${note}`);
-    if (out !== html) { changed++; if (!DRY_RUN) fs.writeFileSync(file, out, 'utf8'); }
+    if (out !== html) { changed++; if (!DRY_RUN) fs.writeFileSync(file, crlf ? out.replace(/\n/g, '\r\n') : out, 'utf8'); }
   } catch (e) { errors.push(`${slug}: ${e.message}`); }
 }
 console.log(`${DRY_RUN ? '[DRY RUN] ' : ''}changed ${changed}/${dirs.length}`);

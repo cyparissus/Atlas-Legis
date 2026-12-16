@@ -94,6 +94,44 @@ const ALIASES = {
   'Mississippi College': 'mississippi-college-school-of-law',
   'University of Arkansas-Little Rock': 'ua-little-rock-bowen-school-of-law',
   'St. Thomas University (Florida)': 'st-thomas-university-school-of-law',
+  // Names as of the 2026-12-15 tracker, which renamed many rows (abbreviations
+  // in parentheses, commas in place of hyphens). Pinned to the slugs the old
+  // names resolved to, so no school silently drops out or swaps.
+  'New York University (NYU)': 'nyu-school-of-law',
+  'University of Virginia (UVA)': 'university-of-virginia-school-of-law',
+  'Washington University in Saint Louis (WashU)': 'washington-university-in-st-louis-school-of-law',
+  'University of California, Berkeley': 'uc-berkeley-school-of-law',
+  'University of California, Los Angeles (UCLA)': 'ucla-school-of-law',
+  'University of California, Irvine': 'uc-irvine-school-of-law',
+  'University of California, Davis': 'uc-davis-school-of-law',
+  'University of California, San Francisco (UC Law SF)': 'uc-college-of-the-law-san-francisco',
+  'University of Southern California (USC)': 'usc-gould-school-of-law',
+  'Southern Methodist University (SMU)': 'smu-dedman-school-of-law',
+  'Washington & Lee University': 'washington-and-lee-university-school-of-law',
+  'Indiana University Bloomington': 'indiana-university-maurer-school-of-law',
+  'Indiana University Indianapolis': 'indiana-university-mckinney-school-of-law',
+  'Chicago-Kent': 'chicago-kent-college-of-law-iit',
+  'Loyola University Chicago': 'loyola-university-chicago-school-of-law',
+  'University of Connecticut (UConn)': 'university-of-connecticut-school-of-law',
+  'University of St. Thomas (Minneapolis)': 'university-of-st-thomas-school-of-law',
+  'Louisiana State University (LSU)': 'lsu-paul-m-hebert-law-center',
+  'Penn State Dickinson': 'penn-state-dickinson-law',
+  'High Point University': 'kenneth-f-kahn-school-of-law-at-high-point-university',
+  'University of Arkansas, Fayetteville': 'university-of-arkansas-school-of-law',
+  'University of Arkansas, Little Rock': 'ua-little-rock-bowen-school-of-law',
+  'City University of New York (CUNY)': 'cuny-school-of-law',
+  'South Texas College of Law': 'south-texas-college-of-law-houston',
+  'University of North Texas at Dallas': 'university-of-north-texas-dallas-college-of-law',
+  'Jacksonville University': 'jacksonville-university-school-of-law',
+  'Loyola University New Orleans': 'loyola-university-new-orleans-college-of-law',
+  'New England Law Boston': 'new-england-law-boston',
+  'University of Illinois Chicago': 'university-of-illinois-chicago-school-of-law',
+  'Touro University': 'touro-university-jacob-d-fuchsberg-law-center',
+  'St. Thomas University (Miami)': 'st-thomas-university-school-of-law',
+  'University of Massachusetts Dartmouth': 'university-of-massachusetts-school-of-law',
+  'Lincoln Memorial University': 'lincoln-memorial-university-duncan-school-of-law',
+  'Mississippi Christian University (formerly Mississippi College)': 'mississippi-college-school-of-law',
+  'University of the District of Columbia (UDC)': 'university-of-the-district-of-columbia-david-a-clarke-school-of-law',
 };
 
 const STOPWORDS = new Set([
@@ -221,7 +259,7 @@ const payload = {
   official: false,
   source: 'Spivey Consulting Group, 2026 vs. 2025 Law School Medians and Class Size Tracker; entries with their own "source" URL were taken from the school\'s website',
   disclaimer: 'Self-reported by the schools and not yet verified against ABA 509 disclosures.',
-  generated: new Date().toISOString().slice(0, 10),
+  generated: new Date().toLocaleDateString('en-CA'), // local YYYY-MM-DD, not UTC,
   schools: out,
 };
 

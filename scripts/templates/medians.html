@@ -314,12 +314,12 @@
   <div class="hero-body">
     <div class="hero-eyebrow eyebrow"><span class="live" aria-hidden="true"></span>Fall 2026 Admissions · Updated {{LATEST_LONG}}</div>
     <h1>The 2026 medians,<br><em>as schools post them.</em></h1>
-    <p class="hero-sub">{{REPORTED_N}} of {{TOTAL_N}} ABA-accredited law schools have published their Fall 2026 LSAT and GPA figures. Each one is listed below beside its official 2025 numbers, with a link to where it came from.</p>
+    <p class="hero-sub">{{REPORTED_PHRASE}} ABA-accredited law schools have published their Fall 2026 LSAT and GPA figures. Each one is listed below beside its official 2025 numbers, with a link to where it came from.</p>
   </div>
   <nav class="hero-toc" aria-label="Page sections">
     <a href="#updated"><span class="idx">(01)</span><span class="leader"></span><span class="lbl">Updated for 2026</span></a>
-    <a href="#pending"><span class="idx">(02)</span><span class="leader"></span><span class="lbl">Still on 2025 figures</span></a>
-    <a href="#sources"><span class="idx">(03)</span><span class="leader"></span><span class="lbl">Sources &amp; dates</span></a>
+    <!-- IF:PENDING --><a href="#pending"><span class="idx">(02)</span><span class="leader"></span><span class="lbl">Still on 2025 figures</span></a><!-- /IF:PENDING -->
+    <a href="#sources"><span class="idx">({{SOURCES_IDX}})</span><span class="leader"></span><span class="lbl">Sources &amp; dates</span></a>
   </nav>
   <div class="hero-scroll"><div class="hero-scroll-line"></div>Scroll</div>
 </section>
@@ -392,6 +392,7 @@
     </div>
   </div>
 
+  <!-- IF:PENDING -->
   <!-- PENDING -->
   <div class="section" id="pending">
     <div class="section-title">Still on 2025 figures</div>
@@ -419,6 +420,7 @@
       </div>
     </div>
   </div>
+  <!-- /IF:PENDING -->
 
   <!-- SOURCES -->
   <div class="section fade-up" id="sources">
@@ -486,6 +488,7 @@
     var tbody = document.querySelector('#t-' + key + ' tbody');
     var count = document.getElementById('count-' + key);
     var empty = document.getElementById('empty-' + key);
+    if (!tbody) return; // section left out when every school has reported
     var original = Array.prototype.slice.call(tbody.children);
     var rows = original.filter(function (r) { return !r.hasAttribute('data-grp'); });
 

@@ -206,7 +206,9 @@ const pendingRows = pending.map(s => {
 </tr>`;
 }).join('\n');
 
-const description = `Fall 2026 law school LSAT and GPA medians as schools post them: ${reported.length} of ${total} so far, each compared with 2025 ABA 509 data and linked to its source.`;
+const description = pending.length
+  ? `Fall 2026 law school LSAT and GPA medians as schools post them: ${reported.length} of ${total} so far, each compared with 2025 ABA 509 data and linked to its source.`
+  : `Fall 2026 law school LSAT and GPA medians for all ${total} ABA-accredited law schools, each compared with 2025 ABA 509 data and linked to its source.`;
 
 const jsonLd = [{
   '@context': 'https://schema.org',
@@ -238,6 +240,8 @@ const vars = {
   GENERATED_LONG: fmtDate(prelim.generated, true),
   REPORTED_N: String(reported.length),
   PENDING_N: String(pending.length),
+  REPORTED_PHRASE: pending.length ? `${reported.length} of ${total}` : `All ${total}`,
+  SOURCES_IDX: pending.length ? '03' : '02',
   TOTAL_N: String(total),
   LATEST_BATCH: String(latestBatch),
   L_UP: String(tL.up), L_DOWN: String(tL.down), L_FLAT: String(tL.flat),
@@ -246,7 +250,10 @@ const vars = {
   PENDING_ROWS: pendingRows,
   FIRST_DATE_LONG: commits.length ? fmtDate(commits[0].date, true) : fmtDate(prelim.generated, true),
 };
-const out = template.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
+// Once every school has reported, drop the empty "Still on 2025 figures" section.
+const gated = template.replace(/([ \t]*)<!-- IF:PENDING -->([\s\S]*?)<!-- \/IF:PENDING -->(\r?\n)?/g,
+  (m, indent, body, eol) => (pending.length ? indent + body + (eol || '') : ''));
+const out = gated.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
   if (!(k in vars)) throw new Error(`template variable not set: ${k}`);
   return vars[k];
 });
