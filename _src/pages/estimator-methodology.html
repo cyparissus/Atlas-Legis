@@ -1,0 +1,47 @@
+<!-- page {"url": "/estimator-methodology.html", "styles": ["story"], "scripts": ["story"], "bodyClass": "p-story", "crumbs": [["Home", "/"], ["Scholarship Estimator", "/scholarship-estimator/"], ["Methodology"]], "footNote": "Data from ABA Required Disclosures. Estimates are for informational purposes only."} -->
+<header class="field open story-open">{{terrain 640 90 360 190}}<div class="wrap">{{crumbs}}
+  <h1>How the <em>math</em> works</h1>
+  <p class="lede">A plain-language explanation of how Atlas Legis estimates merit scholarship amounts, from raw ABA data to the dollar figures you see in the table.</p>
+  <div class="acts"><a class="btn line" href="/scholarship-estimator/">Back to the estimator</a></div></div></header>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><a href="#inputs">Data sources</a><a href="#year">Data year</a><a href="#steps">The six steps</a><a href="#need-based">Need-based schools</a><a href="#limits">Limitations</a></div><i class="read" aria-hidden="true"></i></nav>
+
+<section class="wrap sec split" id="inputs"><div class="side"><h2 class="sec-h">Data sources</h2><p>All figures come from <strong>ABA 509 Required Disclosure</strong> filings, which every ABA-accredited law school must submit annually. Three file types feed the estimator.</p></div>
+<dl class="defs">
+  <div><dt>First Year Class</dt><dd>LSAT and GPA percentiles (p25 / p50 / p75) for the Fall {{year}} entering class, all students.</dd></div>
+  <div><dt>Grants &amp; Scholarships</dt><dd>Percentage of full-time students receiving grants, the share in each grant tier, and full-time grant amount percentiles ({{academicYear}} academic year).</dd></div>
+  <div><dt>Tuition &amp; Living Expenses</dt><dd>Annual full-time resident and non-resident tuition for {{tuitionYear}}.</dd></div>
+</dl></section>
+
+<section class="wrap sec split" id="year"><div class="side"><h2 class="sec-h">The most recent ABA report, not an average</h2></div><div class="prose">
+  <p>Every input comes from a single year: the ABA's {{year}} Standard 509 release. LSAT and GPA percentiles describe the Fall {{year}} entering class; grant percentiles, the share of students receiving aid, and the grant tiers describe the {{academicYear}} academic year; tuition is for {{tuitionYear}}.</p>
+  <p>Using the latest report keeps every estimate tied to the numbers a school actually reported most recently, rather than a blend of older years that may no longer reflect its current class or aid budget.</p>
+  <div class="note"><p><strong>% Receiving aid</strong> is the share of full-time students receiving any grant, as reported in the {{year}} filing.</p></div></div></section>
+
+<section class="wrap sec" id="steps"><h2 class="sec-h">Step-by-step estimate</h2><p class="sec-intro">One worked example runs through all six steps: an applicant with an LSAT of 163 and a GPA of 4.00.</p>
+<ol class="work" role="list">
+  <li><div><h3>Score your LSAT against the school's distribution</h3><p>Your LSAT is placed within the school's p25 / p50 / p75 band using linear interpolation, producing a score from 0 to 1. The anchors are fixed: p25 → 0.25, p50 → 0.50, p75 → 0.75. Values outside the band extrapolate linearly and are capped at 0 and 1.0.</p></div>
+    <div>{{scoreLsat}}<p class="formula">Between p25 and p50:<br>score = 0.25 + 0.25 × (LSAT − p25) / (p50 − p25)</p><p class="formula ex">Example: LSAT 163, p25/p50/p75 = 161/165/167<br>score = 0.25 + 0.25 × (163 − 161) / (165 − 161) = <strong>0.375</strong></p></div></li>
+  <li><div><h3>Score your GPA the same way</h3><p>Identical interpolation is applied to your GPA using the school's GPA percentile band.</p></div>
+    <div>{{scoreGpa}}<p class="formula">Above p75 (extrapolates upward):<br>score = 0.75 + 0.25 × (GPA − p75) / (p75 − p50), capped at 1.0</p><p class="formula ex">Example: GPA 4.00, p25/p50/p75 = 3.49/3.74/3.87<br>score = 0.75 + 0.25 × (4.00 − 3.87) / (3.87 − 3.74) = <strong>1.00</strong></p></div></li>
+  <li><div><h3>Blend into one combined score (60 / 40)</h3><p>LSAT and GPA scores are merged with a 60 / 40 weighting, reflecting that LSAT is generally the more heavily weighted factor in admissions decisions.</p></div>
+    <div>{{blend}}<p class="formula">combined = (0.60 × LSAT score) + (0.40 × GPA score)</p><p class="formula ex">Example: combined = (0.60 × 0.375) + (0.40 × 1.00) = <strong>0.625</strong></p></div></li>
+  <li><div><h3>Map the score to a dollar estimate</h3><p>The combined score is matched against the school's grant p25 / p50 / p75 dollar amounts using the same interpolation logic. A score of 0.25 anchors to the grant p25 amount, 0.50 to p50, 0.75 to p75. Scores outside that range extrapolate linearly. Grant estimates are floored at $0.</p></div>
+    <div>{{scoreGrant}}<p class="formula">Between 0.50 and 0.75 anchors:<br>grant = p50g + (score − 0.50) / 0.25 × (p75g − p50g)</p><p class="formula ex">Example: score = 0.625, p25/p50/p75 = $21,370 / $34,867 / $45,293<br>grant = $34,867 + 0.5 × ($45,293 − $34,867) = <strong>$40,080</strong></p></div></li>
+  <li><div><h3>Assign applicant strength and confidence labels</h3><p><strong>Strength</strong> reflects where the combined score falls: 0.60 or higher is Strong, 0.38 or higher is Competitive, and below 0.38 is Reach.</p></div>
+    <div>{{zones}}<p><strong>Confidence</strong> reflects how far your stats sit from the school's observed range:</p><dl class="conf-d"><div><dt>High</dt><dd>Both LSAT and GPA fall within the p25–p75 band</dd></div><div><dt>Medium</dt><dd>One stat is within the band; the other is near it (within 5 LSAT points or 0.20 GPA points)</dd></div><div><dt>Low</dt><dd>One or both stats require significant extrapolation beyond observed data</dd></div></dl></div></li>
+  <li><div><h3>Calculate net cost</h3><p>Net cost subtracts the estimated grant from the school's annual tuition (resident or non-resident, per your selection). If the estimated grant exceeds tuition, net cost is shown as $0. Where a school reports only a price per credit, annual tuition is that price times the credits the degree requires, divided by three years, and the net cost is marked with an asterisk.</p></div>
+    <div>{{net}}<p class="formula">net cost = max(0, annual tuition − estimated grant)</p><p class="formula ex">Example: $36,500 tuition − $40,080 grant = max(0, −$3,580) = <strong>$0</strong></p></div></li>
+</ol></section>
+
+<section class="wrap sec split" id="need-based"><div class="side"><h2 class="sec-h">Need-based schools</h2></div><div class="prose"><p>Harvard, Yale, and Stanford are flagged as need-based. Grant estimates are suppressed for these schools because their financial aid is awarded primarily on demonstrated financial need rather than LSAT and GPA credentials. Contact each school's financial aid office directly for accurate aid information.</p></div></section>
+
+<section class="wrap sec split" id="limits"><div class="side"><h2 class="sec-h">Limitations</h2></div><div class="prose"><p>These estimates are statistical projections based on historical patterns, not guarantees of what any individual school will offer.</p>
+<ul>
+  <li>Actual awards depend on factors outside the ABA data: application cycle dynamics, class composition goals, competing offers, demonstrated interest, and each school's budget in a given year.</li>
+  <li>The model assumes merit aid scales linearly with applicant strength between the p25 and p75 anchors, which simplifies how schools actually structure their award tiers.</li>
+  <li>Schools that award grants to nearly all students may show high estimates even for weaker profiles, because the ABA data does not distinguish between merit and nominal aid.</li>
+  <li>Extrapolation beyond the observed p25–p75 range (flagged as Low confidence) is inherently less reliable than interpolation within it.</li>
+  <li>Tuition figures reflect the {{year}} ABA filing and do not include fees, living expenses, or bar preparation costs. At schools that report tuition only per credit, the annual figure is calculated, and the bill can be lower where a school caps full-time charges.</li>
+  <li>Only schools present in the {{year}} grants filing are included. Schools that closed or lost ABA accreditation before {{year}} are excluded.</li>
+</ul></div></section>
+<section class="field close">{{terrain 60 180 400 211}}<div class="wrap"><h2>Try it with <em>your numbers</em></h2><p>The estimator runs these six steps for all {{schools}} schools at once.</p><div class="acts"><a class="btn big" href="/scholarship-estimator/">Open the estimator{{icon arrow go}}</a></div></div></section>

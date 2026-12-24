@@ -49,10 +49,11 @@
       "ptNonResident": null
     },
     "arkansas university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 17550,
+      "ftNonResident": 45180,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "atlanta s john marshall law school": {
       "ftResident": 52536,
@@ -205,10 +206,11 @@
       "ptNonResident": null
     },
     "chicago kent illinois institute of technology": {
-      "ftResident": null,
+      "ftResident": 54665,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "cincinnati university of": {
       "ftResident": 25575,
@@ -247,10 +249,11 @@
       "ptNonResident": null
     },
     "cooley law school": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 52200,
+      "ftNonResident": 52500,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "cornell university": {
       "ftResident": 87908,
@@ -259,16 +262,18 @@
       "ptNonResident": null
     },
     "creighton university": {
-      "ftResident": null,
+      "ftResident": 48000,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "dayton university of": {
-      "ftResident": null,
+      "ftResident": 42300,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "denver university of": {
       "ftResident": 63390,
@@ -283,10 +288,11 @@
       "ptNonResident": 35964
     },
     "detroit mercy university of": {
-      "ftResident": null,
+      "ftResident": 49440,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "district of columbia university of": {
       "ftResident": 12438,
@@ -337,22 +343,25 @@
       "ptNonResident": null
     },
     "florida aandm university": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 13680,
+      "ftNonResident": 35700,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "florida international university": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 20730,
+      "ftNonResident": 38160,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "florida state university": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 20181,
+      "ftNonResident": 44939,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "florida university of": {
       "ftResident": 19139,
@@ -445,10 +454,11 @@
       "ptNonResident": null
     },
     "illinois chicago university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 37440,
+      "ftNonResident": 46800,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "indiana university bloomington": {
       "ftResident": 36950,
@@ -457,10 +467,11 @@
       "ptNonResident": null
     },
     "indiana university indianapolis": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 31470,
+      "ftNonResident": 50280,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "inter american university of puerto rico": {
       "ftResident": 16585,
@@ -475,16 +486,18 @@
       "ptNonResident": null
     },
     "jacksonville university": {
-      "ftResident": null,
+      "ftResident": 36000,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "kansas university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 26520,
+      "ftNonResident": 33990,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "kentucky university of": {
       "ftResident": 26183,
@@ -505,10 +518,11 @@
       "ptNonResident": null
     },
     "lincoln memorial university": {
-      "ftResident": null,
+      "ftResident": 45360,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "louisiana state university": {
       "ftResident": 19750,
@@ -619,10 +633,11 @@
       "ptNonResident": null
     },
     "missouri kansas city university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 23820,
+      "ftNonResident": 29820,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "mitchell hamline school of law": {
       "ftResident": 57240,
@@ -637,10 +652,11 @@
       "ptNonResident": null
     },
     "nebraska university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 14725,
+      "ftNonResident": 39711,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "nevada las vegas university of": {
       "ftResident": 33156,
@@ -691,16 +707,18 @@
       "ptNonResident": null
     },
     "north dakota university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 18780,
+      "ftNonResident": 37560,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "north texas at dallas university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 16860,
+      "ftNonResident": 30000,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "northeastern university": {
       "ftResident": 67950,
@@ -709,10 +727,11 @@
       "ptNonResident": 50952
     },
     "northern illinois university": {
-      "ftResident": null,
+      "ftResident": 22800,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "northern kentucky university": {
       "ftResident": 24882,
@@ -745,10 +764,11 @@
       "ptNonResident": null
     },
     "oklahoma city university": {
-      "ftResident": null,
+      "ftResident": 33210,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "oklahoma university of": {
       "ftResident": 19299,
@@ -799,16 +819,18 @@
       "ptNonResident": null
     },
     "pontifical catholic university of puerto rico": {
-      "ftResident": null,
+      "ftResident": 17390,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "puerto rico university of": {
-      "ftResident": null,
+      "ftResident": 9353,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "quinnipiac university": {
       "ftResident": 58300,
@@ -817,10 +839,11 @@
       "ptNonResident": null
     },
     "regent university": {
-      "ftResident": null,
+      "ftResident": 43470,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "richmond university of": {
       "ftResident": 59900,
@@ -847,8 +870,8 @@
       "ptNonResident": 42940
     },
     "samford university": {
-      "ftResident": null,
-      "ftNonResident": 47724,
+      "ftResident": 47724,
+      "ftNonResident": null,
       "ptResident": null,
       "ptNonResident": null
     },
@@ -865,16 +888,18 @@
       "ptNonResident": null
     },
     "santa clara university": {
-      "ftResident": null,
+      "ftResident": 67367,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "seattle university": {
-      "ftResident": null,
+      "ftResident": 64320,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "seton hall university": {
       "ftResident": 71920,
@@ -907,10 +932,11 @@
       "ptNonResident": null
     },
     "southern illinois university": {
-      "ftResident": null,
+      "ftResident": 16410,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "southern methodist university": {
       "ftResident": 62670,
@@ -1081,10 +1107,11 @@
       "ptNonResident": null
     },
     "washburn university": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 28950,
+      "ftNonResident": 42780,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "washington and lee university": {
       "ftResident": 60325,
@@ -1105,10 +1132,11 @@
       "ptNonResident": null
     },
     "wayne state university": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 38614,
+      "ftNonResident": 42369,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "west virginia university": {
       "ftResident": 27198,
@@ -1129,16 +1157,18 @@
       "ptNonResident": 38480
     },
     "widener university commonwealth law school": {
-      "ftResident": null,
+      "ftResident": 57900,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "widener university delaware law school": {
-      "ftResident": null,
+      "ftResident": 59970,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "willamette university": {
       "ftResident": 58800,
@@ -1153,10 +1183,11 @@
       "ptNonResident": null
     },
     "wilmington university school of law": {
-      "ftResident": null,
+      "ftResident": 24023,
       "ftNonResident": null,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "wisconsin university of": {
       "ftResident": 37439,
@@ -1165,10 +1196,11 @@
       "ptNonResident": null
     },
     "wyoming university of": {
-      "ftResident": null,
-      "ftNonResident": null,
+      "ftResident": 18660,
+      "ftNonResident": 38340,
       "ptResident": null,
-      "ptNonResident": null
+      "ptNonResident": null,
+      "byCredit": true
     },
     "yale university": {
       "ftResident": 79318,

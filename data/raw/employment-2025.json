@@ -1,0 +1,1371 @@
+{
+"classOf": 2025,
+"source": "ABA Employment Summary, class of 2025",
+"schools": {
+"Akron, The University of": {
+"graduates": 133,
+"barFTLT": 104,
+"barFundedFTLT": 0,
+"allFTLT": 118,
+"seeking": 5
+},
+"Alabama, The University of": {
+"graduates": 146,
+"barFTLT": 136,
+"barFundedFTLT": 0,
+"allFTLT": 145,
+"seeking": 1
+},
+"Albany Law School": {
+"graduates": 191,
+"barFTLT": 169,
+"barFundedFTLT": 0,
+"allFTLT": 175,
+"seeking": 9
+},
+"American University": {
+"graduates": 399,
+"barFTLT": 277,
+"barFundedFTLT": 0,
+"allFTLT": 329,
+"seeking": 40
+},
+"Appalachian School of Law": {
+"graduates": 43,
+"barFTLT": 23,
+"barFundedFTLT": 0,
+"allFTLT": 28,
+"seeking": 4
+},
+"Arizona State University": {
+"graduates": 290,
+"barFTLT": 258,
+"barFundedFTLT": 0,
+"allFTLT": 269,
+"seeking": 12
+},
+"Arizona, The University of": {
+"graduates": 130,
+"barFTLT": 117,
+"barFundedFTLT": 0,
+"allFTLT": 121,
+"seeking": 5
+},
+"Arkansas at Little Rock, University of": {
+"graduates": 132,
+"barFTLT": 99,
+"barFundedFTLT": 0,
+"allFTLT": 111,
+"seeking": 11
+},
+"Arkansas, University of": {
+"graduates": 119,
+"barFTLT": 80,
+"barFundedFTLT": 0,
+"allFTLT": 103,
+"seeking": 3
+},
+"Atlanta's John Marshall Law School": {
+"graduates": 101,
+"barFTLT": 73,
+"barFundedFTLT": 0,
+"allFTLT": 84,
+"seeking": 7
+},
+"Ave Maria School of Law": {
+"graduates": 81,
+"barFTLT": 66,
+"barFundedFTLT": 0,
+"allFTLT": 68,
+"seeking": 6
+},
+"Baltimore, University of": {
+"graduates": 204,
+"barFTLT": 150,
+"barFundedFTLT": 0,
+"allFTLT": 175,
+"seeking": 17
+},
+"Barry University": {
+"graduates": 235,
+"barFTLT": 150,
+"barFundedFTLT": 0,
+"allFTLT": 171,
+"seeking": 24
+},
+"Baylor University": {
+"graduates": 110,
+"barFTLT": 105,
+"barFundedFTLT": 0,
+"allFTLT": 108,
+"seeking": 0
+},
+"Belmont University": {
+"graduates": 118,
+"barFTLT": 100,
+"barFundedFTLT": 0,
+"allFTLT": 106,
+"seeking": 3
+},
+"Boston College": {
+"graduates": 213,
+"barFTLT": 197,
+"barFundedFTLT": 2,
+"allFTLT": 204,
+"seeking": 5
+},
+"Boston University": {
+"graduates": 214,
+"barFTLT": 197,
+"barFundedFTLT": 5,
+"allFTLT": 207,
+"seeking": 1
+},
+"Brigham Young University": {
+"graduates": 127,
+"barFTLT": 114,
+"barFundedFTLT": 3,
+"allFTLT": 120,
+"seeking": 0
+},
+"Brooklyn Law School": {
+"graduates": 356,
+"barFTLT": 301,
+"barFundedFTLT": 0,
+"allFTLT": 326,
+"seeking": 22
+},
+"Buffalo, University at": {
+"graduates": 137,
+"barFTLT": 125,
+"barFundedFTLT": 1,
+"allFTLT": 130,
+"seeking": 6
+},
+"California Western School of Law": {
+"graduates": 205,
+"barFTLT": 151,
+"barFundedFTLT": 0,
+"allFTLT": 161,
+"seeking": 30
+},
+"California-Berkeley, University of": {
+"graduates": 283,
+"barFTLT": 274,
+"barFundedFTLT": 16,
+"allFTLT": 275,
+"seeking": 2
+},
+"California-Davis, University of": {
+"graduates": 204,
+"barFTLT": 187,
+"barFundedFTLT": 3,
+"allFTLT": 193,
+"seeking": 1
+},
+"California-Irvine, University of": {
+"graduates": 155,
+"barFTLT": 144,
+"barFundedFTLT": 1,
+"allFTLT": 145,
+"seeking": 7
+},
+"California-Los Angeles, University of": {
+"graduates": 332,
+"barFTLT": 313,
+"barFundedFTLT": 11,
+"allFTLT": 322,
+"seeking": 4
+},
+"California-San Francisco, University of": {
+"graduates": 354,
+"barFTLT": 308,
+"barFundedFTLT": 15,
+"allFTLT": 323,
+"seeking": 5
+},
+"Campbell University": {
+"graduates": 181,
+"barFTLT": 157,
+"barFundedFTLT": 0,
+"allFTLT": 163,
+"seeking": 8
+},
+"Capital University Law School": {
+"graduates": 121,
+"barFTLT": 87,
+"barFundedFTLT": 0,
+"allFTLT": 102,
+"seeking": 13
+},
+"Cardozo, Yeshiva University": {
+"graduates": 303,
+"barFTLT": 270,
+"barFundedFTLT": 4,
+"allFTLT": 275,
+"seeking": 10
+},
+"Case Western Reserve University": {
+"graduates": 142,
+"barFTLT": 107,
+"barFundedFTLT": 1,
+"allFTLT": 116,
+"seeking": 5
+},
+"Catholic University of America, The": {
+"graduates": 113,
+"barFTLT": 90,
+"barFundedFTLT": 4,
+"allFTLT": 105,
+"seeking": 4
+},
+"Chapman University": {
+"graduates": 130,
+"barFTLT": 99,
+"barFundedFTLT": 0,
+"allFTLT": 111,
+"seeking": 9
+},
+"Charleston School of Law": {
+"graduates": 210,
+"barFTLT": 160,
+"barFundedFTLT": 0,
+"allFTLT": 171,
+"seeking": 20
+},
+"Chicago, The University of": {
+"graduates": 216,
+"barFTLT": 209,
+"barFundedFTLT": 5,
+"allFTLT": 212,
+"seeking": 2
+},
+"Chicago-Kent, Illinois Institute of Technology": {
+"graduates": 232,
+"barFTLT": 175,
+"barFundedFTLT": 0,
+"allFTLT": 196,
+"seeking": 33
+},
+"Cincinnati, University of": {
+"graduates": 127,
+"barFTLT": 105,
+"barFundedFTLT": 0,
+"allFTLT": 116,
+"seeking": 10
+},
+"City University of New York, University of": {
+"graduates": 192,
+"barFTLT": 141,
+"barFundedFTLT": 0,
+"allFTLT": 156,
+"seeking": 19
+},
+"Cleveland State University": {
+"graduates": 132,
+"barFTLT": 97,
+"barFundedFTLT": 0,
+"allFTLT": 107,
+"seeking": 14
+},
+"Colorado, University of": {
+"graduates": 157,
+"barFTLT": 146,
+"barFundedFTLT": 4,
+"allFTLT": 151,
+"seeking": 2
+},
+"Columbia University": {
+"graduates": 458,
+"barFTLT": 442,
+"barFundedFTLT": 8,
+"allFTLT": 446,
+"seeking": 6
+},
+"Connecticut, University of": {
+"graduates": 142,
+"barFTLT": 116,
+"barFundedFTLT": 0,
+"allFTLT": 128,
+"seeking": 8
+},
+"Cooley Law School": {
+"graduates": 143,
+"barFTLT": 84,
+"barFundedFTLT": 0,
+"allFTLT": 106,
+"seeking": 12
+},
+"Cornell University": {
+"graduates": 197,
+"barFTLT": 196,
+"barFundedFTLT": 6,
+"allFTLT": 196,
+"seeking": 0
+},
+"Creighton University": {
+"graduates": 113,
+"barFTLT": 95,
+"barFundedFTLT": 0,
+"allFTLT": 102,
+"seeking": 4
+},
+"Dayton, University of": {
+"graduates": 92,
+"barFTLT": 68,
+"barFundedFTLT": 0,
+"allFTLT": 81,
+"seeking": 2
+},
+"Denver, University of": {
+"graduates": 285,
+"barFTLT": 220,
+"barFundedFTLT": 2,
+"allFTLT": 241,
+"seeking": 24
+},
+"DePaul University": {
+"graduates": 155,
+"barFTLT": 126,
+"barFundedFTLT": 0,
+"allFTLT": 137,
+"seeking": 7
+},
+"Detroit Mercy, University of": {
+"graduates": 190,
+"barFTLT": 168,
+"barFundedFTLT": 0,
+"allFTLT": 174,
+"seeking": 11
+},
+"District of Columbia, University of": {
+"graduates": 80,
+"barFTLT": 42,
+"barFundedFTLT": 5,
+"allFTLT": 57,
+"seeking": 16
+},
+"Drake University": {
+"graduates": 114,
+"barFTLT": 98,
+"barFundedFTLT": 0,
+"allFTLT": 102,
+"seeking": 9
+},
+"Drexel University": {
+"graduates": 133,
+"barFTLT": 114,
+"barFundedFTLT": 0,
+"allFTLT": 119,
+"seeking": 7
+},
+"Duke University": {
+"graduates": 230,
+"barFTLT": 227,
+"barFundedFTLT": 3,
+"allFTLT": 227,
+"seeking": 0
+},
+"Duquesne University": {
+"graduates": 152,
+"barFTLT": 132,
+"barFundedFTLT": 0,
+"allFTLT": 137,
+"seeking": 11
+},
+"Elon University": {
+"graduates": 135,
+"barFTLT": 111,
+"barFundedFTLT": 0,
+"allFTLT": 120,
+"seeking": 11
+},
+"Emory University": {
+"graduates": 224,
+"barFTLT": 197,
+"barFundedFTLT": 0,
+"allFTLT": 204,
+"seeking": 10
+},
+"Faulkner University": {
+"graduates": 88,
+"barFTLT": 58,
+"barFundedFTLT": 0,
+"allFTLT": 69,
+"seeking": 8
+},
+"Florida A&M University": {
+"graduates": 108,
+"barFTLT": 77,
+"barFundedFTLT": 0,
+"allFTLT": 86,
+"seeking": 9
+},
+"Florida International University": {
+"graduates": 157,
+"barFTLT": 132,
+"barFundedFTLT": 2,
+"allFTLT": 146,
+"seeking": 5
+},
+"Florida State University": {
+"graduates": 132,
+"barFTLT": 115,
+"barFundedFTLT": 0,
+"allFTLT": 122,
+"seeking": 0
+},
+"Florida, University of": {
+"graduates": 215,
+"barFTLT": 191,
+"barFundedFTLT": 0,
+"allFTLT": 203,
+"seeking": 2
+},
+"Fordham University": {
+"graduates": 420,
+"barFTLT": 359,
+"barFundedFTLT": 0,
+"allFTLT": 383,
+"seeking": 20
+},
+"George Mason University": {
+"graduates": 167,
+"barFTLT": 136,
+"barFundedFTLT": 2,
+"allFTLT": 163,
+"seeking": 1
+},
+"George Washington University, The": {
+"graduates": 569,
+"barFTLT": 511,
+"barFundedFTLT": 3,
+"allFTLT": 551,
+"seeking": 0
+},
+"Georgetown University": {
+"graduates": 703,
+"barFTLT": 644,
+"barFundedFTLT": 27,
+"allFTLT": 674,
+"seeking": 10
+},
+"Georgia State University": {
+"graduates": 195,
+"barFTLT": 173,
+"barFundedFTLT": 0,
+"allFTLT": 181,
+"seeking": 7
+},
+"Georgia, University of": {
+"graduates": 170,
+"barFTLT": 159,
+"barFundedFTLT": 0,
+"allFTLT": 163,
+"seeking": 3
+},
+"Gonzaga University": {
+"graduates": 198,
+"barFTLT": 155,
+"barFundedFTLT": 0,
+"allFTLT": 162,
+"seeking": 16
+},
+"Harvard University": {
+"graduates": 602,
+"barFTLT": 562,
+"barFundedFTLT": 15,
+"allFTLT": 586,
+"seeking": 1
+},
+"Hawaii, University of": {
+"graduates": 98,
+"barFTLT": 74,
+"barFundedFTLT": 0,
+"allFTLT": 90,
+"seeking": 5
+},
+"Hofstra University": {
+"graduates": 263,
+"barFTLT": 227,
+"barFundedFTLT": 0,
+"allFTLT": 237,
+"seeking": 12
+},
+"Houston, University of": {
+"graduates": 238,
+"barFTLT": 202,
+"barFundedFTLT": 1,
+"allFTLT": 220,
+"seeking": 8
+},
+"Howard University": {
+"graduates": 155,
+"barFTLT": 106,
+"barFundedFTLT": 0,
+"allFTLT": 109,
+"seeking": 33
+},
+"Idaho, University of": {
+"graduates": 137,
+"barFTLT": 114,
+"barFundedFTLT": 0,
+"allFTLT": 117,
+"seeking": 12
+},
+"Illinois, University of": {
+"graduates": 153,
+"barFTLT": 141,
+"barFundedFTLT": 4,
+"allFTLT": 146,
+"seeking": 0
+},
+"Illinois-Chicago, University of": {
+"graduates": 274,
+"barFTLT": 195,
+"barFundedFTLT": 0,
+"allFTLT": 220,
+"seeking": 39
+},
+"Indiana University-Bloomington": {
+"graduates": 164,
+"barFTLT": 139,
+"barFundedFTLT": 4,
+"allFTLT": 149,
+"seeking": 10
+},
+"Indiana University-Indianapolis": {
+"graduates": 212,
+"barFTLT": 161,
+"barFundedFTLT": 0,
+"allFTLT": 180,
+"seeking": 14
+},
+"Inter American University of Puerto Rico": {
+"graduates": 197,
+"barFTLT": 51,
+"barFundedFTLT": 0,
+"allFTLT": 122,
+"seeking": 25
+},
+"Iowa, University of": {
+"graduates": 158,
+"barFTLT": 144,
+"barFundedFTLT": 0,
+"allFTLT": 155,
+"seeking": 0
+},
+"Jacksonville University": {
+"graduates": 13,
+"barFTLT": 12,
+"barFundedFTLT": 0,
+"allFTLT": 12,
+"seeking": 0
+},
+"Kansas, The University of": {
+"graduates": 126,
+"barFTLT": 115,
+"barFundedFTLT": 0,
+"allFTLT": 121,
+"seeking": 3
+},
+"Kentucky, University of": {
+"graduates": 115,
+"barFTLT": 103,
+"barFundedFTLT": 0,
+"allFTLT": 107,
+"seeking": 2
+},
+"Lewis & Clark Law School": {
+"graduates": 153,
+"barFTLT": 122,
+"barFundedFTLT": 3,
+"allFTLT": 135,
+"seeking": 10
+},
+"Liberty University": {
+"graduates": 100,
+"barFTLT": 88,
+"barFundedFTLT": 0,
+"allFTLT": 92,
+"seeking": 3
+},
+"Lincoln Memorial University": {
+"graduates": 110,
+"barFTLT": 82,
+"barFundedFTLT": 0,
+"allFTLT": 92,
+"seeking": 9
+},
+"Louisiana State University": {
+"graduates": 198,
+"barFTLT": 166,
+"barFundedFTLT": 0,
+"allFTLT": 176,
+"seeking": 14
+},
+"Louisville, University of": {
+"graduates": 119,
+"barFTLT": 106,
+"barFundedFTLT": 0,
+"allFTLT": 111,
+"seeking": 4
+},
+"Loyola Marymount University-Los Angeles": {
+"graduates": 300,
+"barFTLT": 257,
+"barFundedFTLT": 5,
+"allFTLT": 273,
+"seeking": 14
+},
+"Loyola University-Chicago": {
+"graduates": 261,
+"barFTLT": 208,
+"barFundedFTLT": 0,
+"allFTLT": 240,
+"seeking": 7
+},
+"Loyola University-New Orleans": {
+"graduates": 177,
+"barFTLT": 143,
+"barFundedFTLT": 0,
+"allFTLT": 153,
+"seeking": 9
+},
+"Maine, University of": {
+"graduates": 88,
+"barFTLT": 63,
+"barFundedFTLT": 0,
+"allFTLT": 73,
+"seeking": 6
+},
+"Marquette University": {
+"graduates": 175,
+"barFTLT": 155,
+"barFundedFTLT": 0,
+"allFTLT": 167,
+"seeking": 5
+},
+"Maryland, University of": {
+"graduates": 208,
+"barFTLT": 166,
+"barFundedFTLT": 0,
+"allFTLT": 190,
+"seeking": 4
+},
+"Massachusetts/Dartmouth, University of": {
+"graduates": 98,
+"barFTLT": 67,
+"barFundedFTLT": 0,
+"allFTLT": 77,
+"seeking": 10
+},
+"Memphis, The University of": {
+"graduates": 94,
+"barFTLT": 75,
+"barFundedFTLT": 0,
+"allFTLT": 86,
+"seeking": 4
+},
+"Mercer University": {
+"graduates": 142,
+"barFTLT": 128,
+"barFundedFTLT": 0,
+"allFTLT": 132,
+"seeking": 6
+},
+"Miami, University of": {
+"graduates": 383,
+"barFTLT": 319,
+"barFundedFTLT": 0,
+"allFTLT": 336,
+"seeking": 4
+},
+"Michigan State University": {
+"graduates": 197,
+"barFTLT": 160,
+"barFundedFTLT": 0,
+"allFTLT": 174,
+"seeking": 8
+},
+"Michigan, University of": {
+"graduates": 343,
+"barFTLT": 329,
+"barFundedFTLT": 12,
+"allFTLT": 335,
+"seeking": 3
+},
+"Minnesota, University of": {
+"graduates": 222,
+"barFTLT": 202,
+"barFundedFTLT": 3,
+"allFTLT": 212,
+"seeking": 4
+},
+"Mississippi College": {
+"graduates": 103,
+"barFTLT": 93,
+"barFundedFTLT": 0,
+"allFTLT": 95,
+"seeking": 6
+},
+"Mississippi, The University of": {
+"graduates": 176,
+"barFTLT": 143,
+"barFundedFTLT": 0,
+"allFTLT": 154,
+"seeking": 14
+},
+"Missouri, University of": {
+"graduates": 125,
+"barFTLT": 108,
+"barFundedFTLT": 3,
+"allFTLT": 120,
+"seeking": 4
+},
+"Missouri-Kansas City, University of": {
+"graduates": 128,
+"barFTLT": 104,
+"barFundedFTLT": 0,
+"allFTLT": 112,
+"seeking": 5
+},
+"Mitchell/Hamline School of Law": {
+"graduates": 326,
+"barFTLT": 196,
+"barFundedFTLT": 0,
+"allFTLT": 273,
+"seeking": 25
+},
+"Montana, University of": {
+"graduates": 85,
+"barFTLT": 68,
+"barFundedFTLT": 0,
+"allFTLT": 73,
+"seeking": 3
+},
+"Nebraska, University of": {
+"graduates": 143,
+"barFTLT": 123,
+"barFundedFTLT": 0,
+"allFTLT": 130,
+"seeking": 8
+},
+"Nevada-Las Vegas, University of": {
+"graduates": 117,
+"barFTLT": 104,
+"barFundedFTLT": 1,
+"allFTLT": 110,
+"seeking": 5
+},
+"New England Law/Boston": {
+"graduates": 327,
+"barFTLT": 168,
+"barFundedFTLT": 0,
+"allFTLT": 221,
+"seeking": 66
+},
+"New Hampshire, University of": {
+"graduates": 192,
+"barFTLT": 111,
+"barFundedFTLT": 0,
+"allFTLT": 156,
+"seeking": 18
+},
+"New Mexico, The University of": {
+"graduates": 100,
+"barFTLT": 74,
+"barFundedFTLT": 0,
+"allFTLT": 78,
+"seeking": 1
+},
+"New York Law School": {
+"graduates": 313,
+"barFTLT": 234,
+"barFundedFTLT": 1,
+"allFTLT": 269,
+"seeking": 21
+},
+"New York University": {
+"graduates": 417,
+"barFTLT": 409,
+"barFundedFTLT": 22,
+"allFTLT": 414,
+"seeking": 3
+},
+"North Carolina Central University": {
+"graduates": 137,
+"barFTLT": 85,
+"barFundedFTLT": 0,
+"allFTLT": 107,
+"seeking": 10
+},
+"North Carolina, University of": {
+"graduates": 183,
+"barFTLT": 165,
+"barFundedFTLT": 0,
+"allFTLT": 178,
+"seeking": 0
+},
+"North Dakota, University of": {
+"graduates": 73,
+"barFTLT": 59,
+"barFundedFTLT": 0,
+"allFTLT": 61,
+"seeking": 3
+},
+"North Texas at Dallas, University of": {
+"graduates": 120,
+"barFTLT": 86,
+"barFundedFTLT": 0,
+"allFTLT": 101,
+"seeking": 11
+},
+"Northeastern University": {
+"graduates": 213,
+"barFTLT": 175,
+"barFundedFTLT": 1,
+"allFTLT": 185,
+"seeking": 19
+},
+"Northern Illinois University": {
+"graduates": 107,
+"barFTLT": 75,
+"barFundedFTLT": 0,
+"allFTLT": 83,
+"seeking": 11
+},
+"Northern Kentucky University": {
+"graduates": 96,
+"barFTLT": 65,
+"barFundedFTLT": 0,
+"allFTLT": 80,
+"seeking": 6
+},
+"Northwestern University": {
+"graduates": 264,
+"barFTLT": 243,
+"barFundedFTLT": 6,
+"allFTLT": 257,
+"seeking": 4
+},
+"Notre Dame, University of": {
+"graduates": 164,
+"barFTLT": 153,
+"barFundedFTLT": 5,
+"allFTLT": 154,
+"seeking": 1
+},
+"Nova Southeastern University": {
+"graduates": 202,
+"barFTLT": 141,
+"barFundedFTLT": 0,
+"allFTLT": 157,
+"seeking": 25
+},
+"Ohio Northern University": {
+"graduates": 49,
+"barFTLT": 41,
+"barFundedFTLT": 0,
+"allFTLT": 43,
+"seeking": 0
+},
+"Oklahoma City University": {
+"graduates": 138,
+"barFTLT": 109,
+"barFundedFTLT": 0,
+"allFTLT": 114,
+"seeking": 14
+},
+"Oklahoma, University of": {
+"graduates": 158,
+"barFTLT": 144,
+"barFundedFTLT": 0,
+"allFTLT": 150,
+"seeking": 5
+},
+"Oregon, University of": {
+"graduates": 142,
+"barFTLT": 117,
+"barFundedFTLT": 0,
+"allFTLT": 121,
+"seeking": 13
+},
+"Pace University": {
+"graduates": 261,
+"barFTLT": 213,
+"barFundedFTLT": 0,
+"allFTLT": 234,
+"seeking": 13
+},
+"Pacific, University of the": {
+"graduates": 148,
+"barFTLT": 102,
+"barFundedFTLT": 0,
+"allFTLT": 118,
+"seeking": 12
+},
+"Penn State Dickinson Law": {
+"graduates": 223,
+"barFTLT": 186,
+"barFundedFTLT": 0,
+"allFTLT": 194,
+"seeking": 13
+},
+"Pennsylvania, University of": {
+"graduates": 252,
+"barFTLT": 245,
+"barFundedFTLT": 12,
+"allFTLT": 251,
+"seeking": 0
+},
+"Pepperdine University": {
+"graduates": 183,
+"barFTLT": 168,
+"barFundedFTLT": 3,
+"allFTLT": 171,
+"seeking": 0
+},
+"Pittsburgh, University of": {
+"graduates": 122,
+"barFTLT": 100,
+"barFundedFTLT": 0,
+"allFTLT": 109,
+"seeking": 7
+},
+"Pontifical Catholic University of Puerto Rico": {
+"graduates": 147,
+"barFTLT": 25,
+"barFundedFTLT": 0,
+"allFTLT": 57,
+"seeking": 43
+},
+"Puerto Rico, University of": {
+"graduates": 124,
+"barFTLT": 60,
+"barFundedFTLT": 0,
+"allFTLT": 85,
+"seeking": 22
+},
+"Quinnipiac University": {
+"graduates": 123,
+"barFTLT": 94,
+"barFundedFTLT": 0,
+"allFTLT": 109,
+"seeking": 6
+},
+"Regent University": {
+"graduates": 103,
+"barFTLT": 96,
+"barFundedFTLT": 0,
+"allFTLT": 99,
+"seeking": 3
+},
+"Richmond, University of": {
+"graduates": 117,
+"barFTLT": 103,
+"barFundedFTLT": 0,
+"allFTLT": 108,
+"seeking": 5
+},
+"Roger Williams University": {
+"graduates": 169,
+"barFTLT": 117,
+"barFundedFTLT": 0,
+"allFTLT": 140,
+"seeking": 14
+},
+"Rutgers University": {
+"graduates": 368,
+"barFTLT": 314,
+"barFundedFTLT": 1,
+"allFTLT": 342,
+"seeking": 9
+},
+"Saint Louis University": {
+"graduates": 169,
+"barFTLT": 148,
+"barFundedFTLT": 0,
+"allFTLT": 158,
+"seeking": 5
+},
+"Samford University": {
+"graduates": 139,
+"barFTLT": 112,
+"barFundedFTLT": 0,
+"allFTLT": 122,
+"seeking": 7
+},
+"San Diego, University of": {
+"graduates": 236,
+"barFTLT": 209,
+"barFundedFTLT": 7,
+"allFTLT": 232,
+"seeking": 0
+},
+"San Francisco, University of": {
+"graduates": 114,
+"barFTLT": 87,
+"barFundedFTLT": 5,
+"allFTLT": 96,
+"seeking": 13
+},
+"Santa Clara University": {
+"graduates": 198,
+"barFTLT": 149,
+"barFundedFTLT": 0,
+"allFTLT": 158,
+"seeking": 20
+},
+"Seattle University": {
+"graduates": 204,
+"barFTLT": 154,
+"barFundedFTLT": 0,
+"allFTLT": 169,
+"seeking": 8
+},
+"Seton Hall University": {
+"graduates": 207,
+"barFTLT": 180,
+"barFundedFTLT": 0,
+"allFTLT": 198,
+"seeking": 4
+},
+"South Carolina, University of": {
+"graduates": 190,
+"barFTLT": 169,
+"barFundedFTLT": 0,
+"allFTLT": 178,
+"seeking": 5
+},
+"South Dakota, University of": {
+"graduates": 82,
+"barFTLT": 64,
+"barFundedFTLT": 0,
+"allFTLT": 71,
+"seeking": 6
+},
+"South Texas College of Law Houston": {
+"graduates": 299,
+"barFTLT": 245,
+"barFundedFTLT": 0,
+"allFTLT": 261,
+"seeking": 12
+},
+"Southern California, University of": {
+"graduates": 227,
+"barFTLT": 214,
+"barFundedFTLT": 1,
+"allFTLT": 219,
+"seeking": 0
+},
+"Southern Illinois University": {
+"graduates": 74,
+"barFTLT": 54,
+"barFundedFTLT": 0,
+"allFTLT": 60,
+"seeking": 4
+},
+"Southern Methodist University": {
+"graduates": 225,
+"barFTLT": 213,
+"barFundedFTLT": 0,
+"allFTLT": 221,
+"seeking": 0
+},
+"Southern University": {
+"graduates": 231,
+"barFTLT": 92,
+"barFundedFTLT": 0,
+"allFTLT": 125,
+"seeking": 65
+},
+"Southwestern Law School": {
+"graduates": 290,
+"barFTLT": 228,
+"barFundedFTLT": 0,
+"allFTLT": 242,
+"seeking": 22
+},
+"St. John's University": {
+"graduates": 249,
+"barFTLT": 225,
+"barFundedFTLT": 0,
+"allFTLT": 231,
+"seeking": 10
+},
+"St. Mary's University": {
+"graduates": 232,
+"barFTLT": 187,
+"barFundedFTLT": 0,
+"allFTLT": 200,
+"seeking": 17
+},
+"St. Thomas University (Miami)": {
+"graduates": 194,
+"barFTLT": 151,
+"barFundedFTLT": 0,
+"allFTLT": 154,
+"seeking": 16
+},
+"St. Thomas, (Minneapolis) University of": {
+"graduates": 149,
+"barFTLT": 123,
+"barFundedFTLT": 4,
+"allFTLT": 137,
+"seeking": 10
+},
+"Stanford University": {
+"graduates": 190,
+"barFTLT": 165,
+"barFundedFTLT": 15,
+"allFTLT": 174,
+"seeking": 1
+},
+"Stetson University": {
+"graduates": 287,
+"barFTLT": 232,
+"barFundedFTLT": 0,
+"allFTLT": 250,
+"seeking": 10
+},
+"Suffolk University": {
+"graduates": 358,
+"barFTLT": 273,
+"barFundedFTLT": 0,
+"allFTLT": 320,
+"seeking": 17
+},
+"Syracuse University": {
+"graduates": 208,
+"barFTLT": 148,
+"barFundedFTLT": 0,
+"allFTLT": 189,
+"seeking": 5
+},
+"Temple University": {
+"graduates": 195,
+"barFTLT": 172,
+"barFundedFTLT": 0,
+"allFTLT": 186,
+"seeking": 3
+},
+"Tennessee, University of": {
+"graduates": 124,
+"barFTLT": 110,
+"barFundedFTLT": 0,
+"allFTLT": 115,
+"seeking": 2
+},
+"Texas A&M University": {
+"graduates": 124,
+"barFTLT": 119,
+"barFundedFTLT": 0,
+"allFTLT": 124,
+"seeking": 0
+},
+"Texas Southern University": {
+"graduates": 164,
+"barFTLT": 88,
+"barFundedFTLT": 0,
+"allFTLT": 94,
+"seeking": 31
+},
+"Texas Tech University": {
+"graduates": 136,
+"barFTLT": 125,
+"barFundedFTLT": 1,
+"allFTLT": 126,
+"seeking": 4
+},
+"Texas, University of": {
+"graduates": 308,
+"barFTLT": 295,
+"barFundedFTLT": 15,
+"allFTLT": 306,
+"seeking": 1
+},
+"The Ohio State University": {
+"graduates": 157,
+"barFTLT": 139,
+"barFundedFTLT": 2,
+"allFTLT": 147,
+"seeking": 4
+},
+"Toledo, The University of": {
+"graduates": 94,
+"barFTLT": 59,
+"barFundedFTLT": 0,
+"allFTLT": 70,
+"seeking": 16
+},
+"Touro University": {
+"graduates": 145,
+"barFTLT": 109,
+"barFundedFTLT": 0,
+"allFTLT": 123,
+"seeking": 11
+},
+"Tulane University": {
+"graduates": 214,
+"barFTLT": 180,
+"barFundedFTLT": 2,
+"allFTLT": 192,
+"seeking": 8
+},
+"Tulsa, The University of": {
+"graduates": 113,
+"barFTLT": 90,
+"barFundedFTLT": 0,
+"allFTLT": 104,
+"seeking": 4
+},
+"Utah, The University of": {
+"graduates": 93,
+"barFTLT": 86,
+"barFundedFTLT": 0,
+"allFTLT": 90,
+"seeking": 0
+},
+"Vanderbilt University": {
+"graduates": 168,
+"barFTLT": 165,
+"barFundedFTLT": 4,
+"allFTLT": 166,
+"seeking": 0
+},
+"Vermont Law School": {
+"graduates": 130,
+"barFTLT": 90,
+"barFundedFTLT": 1,
+"allFTLT": 101,
+"seeking": 8
+},
+"Villanova University": {
+"graduates": 184,
+"barFTLT": 167,
+"barFundedFTLT": 0,
+"allFTLT": 177,
+"seeking": 3
+},
+"Virginia, University of": {
+"graduates": 308,
+"barFTLT": 302,
+"barFundedFTLT": 9,
+"allFTLT": 304,
+"seeking": 3
+},
+"Wake Forest University": {
+"graduates": 158,
+"barFTLT": 141,
+"barFundedFTLT": 0,
+"allFTLT": 156,
+"seeking": 0
+},
+"Washburn University": {
+"graduates": 99,
+"barFTLT": 86,
+"barFundedFTLT": 0,
+"allFTLT": 92,
+"seeking": 4
+},
+"Washington and Lee University": {
+"graduates": 110,
+"barFTLT": 101,
+"barFundedFTLT": 0,
+"allFTLT": 102,
+"seeking": 3
+},
+"Washington University (St. Louis)": {
+"graduates": 273,
+"barFTLT": 257,
+"barFundedFTLT": 0,
+"allFTLT": 267,
+"seeking": 0
+},
+"Washington, University of": {
+"graduates": 177,
+"barFTLT": 147,
+"barFundedFTLT": 0,
+"allFTLT": 157,
+"seeking": 8
+},
+"Wayne State University": {
+"graduates": 124,
+"barFTLT": 105,
+"barFundedFTLT": 0,
+"allFTLT": 120,
+"seeking": 1
+},
+"West Virginia University": {
+"graduates": 91,
+"barFTLT": 70,
+"barFundedFTLT": 0,
+"allFTLT": 73,
+"seeking": 9
+},
+"Western New England University": {
+"graduates": 84,
+"barFTLT": 46,
+"barFundedFTLT": 0,
+"allFTLT": 57,
+"seeking": 12
+},
+"Western State, Westcliff University": {
+"graduates": 93,
+"barFTLT": 74,
+"barFundedFTLT": 1,
+"allFTLT": 85,
+"seeking": 1
+},
+"Widener University Commonwealth Law School": {
+"graduates": 105,
+"barFTLT": 81,
+"barFundedFTLT": 0,
+"allFTLT": 89,
+"seeking": 13
+},
+"Widener University Delaware Law School": {
+"graduates": 206,
+"barFTLT": 171,
+"barFundedFTLT": 0,
+"allFTLT": 187,
+"seeking": 13
+},
+"Willamette University": {
+"graduates": 105,
+"barFTLT": 77,
+"barFundedFTLT": 0,
+"allFTLT": 80,
+"seeking": 18
+},
+"William & Mary": {
+"graduates": 199,
+"barFTLT": 180,
+"barFundedFTLT": 0,
+"allFTLT": 186,
+"seeking": 6
+},
+"Wisconsin, University of": {
+"graduates": 255,
+"barFTLT": 230,
+"barFundedFTLT": 5,
+"allFTLT": 243,
+"seeking": 5
+},
+"Wyoming, University of": {
+"graduates": 64,
+"barFTLT": 55,
+"barFundedFTLT": 0,
+"allFTLT": 56,
+"seeking": 3
+},
+"Yale University": {
+"graduates": 210,
+"barFTLT": 184,
+"barFundedFTLT": 18,
+"allFTLT": 200,
+"seeking": 1
+}
+}
+}

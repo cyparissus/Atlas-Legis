@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build-site.js. Edit the source in _src/ or scripts/lib/render/, not this file. -->
 <html lang="en">
 <head>
   <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
@@ -31,1133 +32,143 @@
     }, true);
   </script>
   <!-- AL-ANALYTICS-END -->
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Law School Debt Planner — Loan Repayment &amp; PSLF Scenarios | Atlas Legis</title>
-  <meta name="description" content="Model your law school debt across three scenarios: Standard, High Risk (scholarship loss), and Public Interest (PSLF). Built on 2026 federal loan rates."/>
-  <link rel="canonical" href="https://atlaslegis.com/debt-planner/"/>
+  <meta name="description" content="Model your law school debt across three scenarios: Standard, High Risk (scholarship loss), and Public Interest (PSLF). Built on the federal loan rules in force since July 2026." />
+  <link rel="canonical" href="https://atlaslegis.com/debt-planner/" />
+  <!-- AL-SEO:HEAD -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Atlas Legis" />
   <meta property="og:title" content="Law School Debt Planner — Loan Repayment &amp; PSLF Scenarios | Atlas Legis" />
-  <meta property="og:description" content="Model your law school debt across three scenarios: Standard, High Risk (scholarship loss), and Public Interest (PSLF). Built on 2026 federal loan rates." />
+  <meta property="og:description" content="Model your law school debt across three scenarios: Standard, High Risk (scholarship loss), and Public Interest (PSLF). Built on the federal loan rules in force since July 2026." />
   <meta property="og:url" content="https://atlaslegis.com/debt-planner/" />
   <meta name="twitter:card" content="summary" />
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <style>
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-    :root{
-      --em:#1a7a50;--em-deep:#0f5132;--em-mid:#22a86a;--em-pale:#d1ece0;
-      --ink:#0e2018;--ink-soft:#2d4a38;--muted:#6b8c78;--subtle:#94a3b8;
-      --soft:#f0f7f3;--surface:#ffffff;--bg:#f6f8fb;
-      --border:rgba(26,122,80,0.12);--border-2:#f1f5f9;
-      --shadow:rgba(14,32,24,0.08);
-      --r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:20px;
-      --sh-sm:0 1px 4px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
-      --red:#dc2626;--blue:#2563eb;--amber:#d97706;
-    }
-    html{scroll-behavior:smooth;}
-    body{font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 15% 10%,rgba(34,197,94,.13) 0%,transparent 45%),radial-gradient(ellipse at 85% 80%,rgba(16,120,70,.10) 0%,transparent 45%),linear-gradient(160deg,#eef5f1 0%,#ddeee5 50%,#e8f2ed 100%);min-height:100vh;color:var(--ink);-webkit-font-smoothing:antialiased;}
-    a{color:inherit;text-decoration:none;}
 
-    /* ── Global sidebar (site-wide) ── */
-    .al-mobile-topbar{display:none;position:sticky;top:0;z-index:250;background:#ffffff;border-bottom:1px solid #e2e8f0;align-items:center;gap:10px;padding:10px 14px;}
-    .al-mobile-topbar-word{font-family:'Instrument Serif','Playfair Display',Georgia,serif;font-size:1.05rem;color:#047857;letter-spacing:-.01em;}
-    .al-mt-toggle{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:34px;height:34px;border-radius:7px;background:#ffffff;border:1px solid #e2e8f0;cursor:pointer;}
-    .al-mt-toggle svg{width:17px;height:17px;color:#0d1117;}
-    .al-sb-scrim{display:none;position:fixed;inset:0;background:rgba(13,17,23,.35);z-index:255;}
-    .al-sb-scrim.open{display:block;}
-    .al-sidebar{position:fixed;top:0;left:0;bottom:0;width:252px;background:#ffffff;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;padding:22px 16px 18px;overflow-y:auto;z-index:260;transition:transform .22s ease;font-family:'DM Sans',system-ui,sans-serif;}
-    .al-sb-brand{padding:2px 8px 4px;text-decoration:none;display:block;}
-    .al-sb-wordmark{font-family:'Instrument Serif','Playfair Display',Georgia,serif;font-size:1.32rem;color:#047857;letter-spacing:-.01em;line-height:1;}
-    .al-sb-tagline{font-size:.68rem;font-weight:500;color:#94a3b8;letter-spacing:.03em;margin-top:4px;}
-    .al-sb-map-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#059669;color:#fff;font-size:.82rem;font-weight:600;padding:9px 14px;border-radius:7px;margin:12px 8px 4px;transition:background .14s;text-decoration:none;}
-    .al-sb-map-btn:hover{background:#047857;}
-    .al-sb-map-btn svg{width:15px;height:15px;color:#fff;flex-shrink:0;}
-    .al-sb-group-lbl{font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8;padding:4px 8px;margin-top:14px;}
-    .al-sb-nav{display:flex;flex-direction:column;gap:1px;margin-bottom:6px;}
-    .al-sb-link{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:7px;font-size:.84rem;font-weight:500;color:#64748b;transition:background .12s,color .12s;position:relative;text-decoration:none;}
-    .al-sb-link svg{width:17px;height:17px;flex-shrink:0;color:#94a3b8;transition:color .12s;}
-    .al-sb-link:hover{background:#ecfdf5;color:#0d1117;}
-    .al-sb-link:hover svg{color:#059669;}
-    .al-sb-link.active{background:#ecfdf5;color:#0d1117;font-weight:600;}
-    .al-sb-link.active svg{color:#059669;}
-    .al-sb-link.active::before{content:'';position:absolute;left:-16px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#059669;}
-    .al-sb-spacer{flex:1;}
-    .al-sb-foot{display:flex;flex-direction:column;gap:1px;padding-top:6px;border-top:1px solid #f1f5f9;}
-    .al-sb-foot .al-sb-link{color:#94a3b8;font-size:.8rem;}
-    .al-sb-foot .al-sb-link svg{width:16px;height:16px;}
-    .al-sb-foot button.al-sb-link { border: none; background: none; font: inherit; cursor: pointer; width: 100%; text-align: left; }
-    .al-shell{margin-left:252px;}
-    @media(max-width:900px){
-      .al-sidebar{transform:translateX(-100%);}
-      .al-sidebar.open{transform:translateX(0);}
-      .al-mobile-topbar{display:flex;}
-      .al-shell{margin-left:0;}
-    }
-
-    /* PAGE WRAP */
-    .page{max-width:1100px;margin:0 auto;padding:48px 20px 80px;}
-
-    /* HERO — full-width */
-    .hero{background:radial-gradient(ellipse at 18% 50%,rgba(34,168,106,.15) 0%,transparent 55%),radial-gradient(ellipse at 82% 15%,rgba(15,81,50,.10) 0%,transparent 50%),linear-gradient(155deg,#e8f3ed 0%,#daeae2 60%,#e4efe9 100%);padding:72px 24px 80px;border-bottom:1px solid var(--border);}
-    .hero-inner{max-width:740px;margin:0 auto;}
-    .hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--em);font-weight:600;margin-bottom:22px;}
-    .hero-eyebrow::before{content:'';display:block;width:22px;height:1.5px;background:var(--em);border-radius:2px;}
-    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;color:var(--em-deep);line-height:1.12;letter-spacing:-.02em;margin-bottom:24px;}
-    .hero h1 em{font-style:italic;color:var(--em);}
-    .hero-lead{font-size:1.08rem;color:var(--ink-soft);line-height:1.75;font-weight:300;max-width:580px;}
-    /* STAT STRIP */
-    .stat-strip{background:var(--em-deep);}
-    .stat-strip-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:38px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;gap:0;}
-    .stat-strip-inner::-webkit-scrollbar{display:none;}
-    .stat-item{font-size:.72rem;font-weight:400;color:rgba(255,255,255,.6);white-space:nowrap;}
-    .stat-item strong{color:rgba(255,255,255,.92);font-weight:700;}
-    .stat-div{width:1px;height:13px;background:rgba(255,255,255,.18);margin:0 16px;flex-shrink:0;}
-
-    /* CARD */
-    .card{background:rgba(255,255,255,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh-sm);}
-    .card-head{padding:18px 22px 14px;border-bottom:1px solid var(--border-2);display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
-    .card-head h2{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;color:var(--ink);letter-spacing:-.01em;}
-    .card-note{font-size:.73rem;color:var(--muted);white-space:nowrap;}
-    .card-body{padding:20px 22px 22px;}
-
-    /* INPUT SECTION */
-    .input-card{margin-bottom:28px;}
-    .input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;}
-    @media(max-width:640px){.input-grid{grid-template-columns:1fr;}}
-    .input-group{display:flex;flex-direction:column;gap:6px;}
-    .input-group.full{grid-column:1/-1;}
-    label{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
-    .field-note{font-size:.7rem;color:var(--subtle);margin-top:2px;}
-    input[type=number],input[type=text],select{width:100%;height:46px;padding:0 14px;border:1px solid rgba(26,122,80,.22);border-radius:var(--r-md);font-family:'DM Sans',sans-serif;font-size:.95rem;color:var(--ink);background:var(--surface);transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none;}
-    input[type=number]:focus,input[type=text]:focus,select:focus{outline:none;border-color:var(--em);box-shadow:0 0 0 3px rgba(26,122,80,.12);}
-    input.warn{border-color:var(--amber);}
-    select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b8c78' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;}
-    .radio-group{display:flex;gap:8px;flex-wrap:wrap;}
-    .radio-pill{position:relative;}
-    .radio-pill input{position:absolute;opacity:0;width:0;height:0;}
-    .radio-pill label{display:inline-flex;align-items:center;height:44px;padding:0 16px;border:1px solid rgba(26,122,80,.22);border-radius:100px;font-size:.82rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .14s;text-transform:none;letter-spacing:0;}
-    .radio-pill input:checked+label{background:var(--em);border-color:var(--em);color:#fff;}
-    .radio-pill label:hover{border-color:var(--em);color:var(--em);}
-    .tuition-flag{font-size:.72rem;color:var(--amber);font-weight:500;margin-top:3px;display:none;}
-    .tuition-flag.visible{display:block;}
-
-    /* RESULTS */
-    .results-section{display:flex;flex-direction:column;gap:20px;}
-    .scenario-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-    .scenario-grid.two-col{grid-template-columns:repeat(2,1fr);}
-    @media(max-width:860px){.scenario-grid,.scenario-grid.two-col{grid-template-columns:1fr;}}
-
-    /* SCENARIO CARDS */
-    .sc-card{border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-sm);background:var(--surface);}
-    .sc-head{padding:14px 20px 12px;display:flex;align-items:center;justify-content:space-between;}
-    .sc-head-standard{background:linear-gradient(135deg,var(--em-deep) 0%,var(--em) 100%);}
-    .sc-head-highrisk{background:linear-gradient(135deg,#7f1d1d 0%,var(--red) 100%);}
-    .sc-head-pslf{background:linear-gradient(135deg,#1e3a8a 0%,var(--blue) 100%);}
-    .sc-title{font-family:'Playfair Display',serif;font-size:.95rem;font-weight:600;color:#fff;}
-    .sc-badge{font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.9);padding:3px 9px;border-radius:100px;}
-    .sc-hero{padding:16px 20px 14px;border-bottom:1px solid var(--border-2);}
-    .sc-hero-lbl{font-size:.68rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
-    .sc-hero-val{font-family:'Playfair Display',serif;font-size:2rem;line-height:1;letter-spacing:-.02em;color:var(--ink);}
-    .sc-hero-sub{font-size:.72rem;color:var(--muted);margin-top:3px;}
-    .sc-rows{padding:6px 20px 16px;}
-    .sc-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--border-2);}
-    .sc-row:last-child{border-bottom:none;}
-    .sc-lbl{font-size:.78rem;color:var(--muted);}
-    .sc-val{font-family:'Playfair Display',serif;font-size:.98rem;color:var(--ink);letter-spacing:-.01em;text-align:right;}
-    .sc-val.positive{color:#059669;}
-    .sc-val.negative{color:var(--red);}
-    .sc-note{font-size:.7rem;color:var(--subtle);padding:0 20px 14px;line-height:1.5;}
-
-    /* CHART */
-    .chart-card .card-body{padding:20px 16px 16px;}
-    .chart-wrap{position:relative;height:320px;}
-    @media(max-width:640px){.chart-wrap{height:240px;}}
-    .chart-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding:0 6px;}
-    .legend-item{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--muted);}
-    .legend-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-
-    /* SHARE */
-    .share-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
-    .disclaimer{font-size:.74rem;color:var(--muted);line-height:1.65;max-width:780px;}
-    .disclaimer a{color:var(--em);border-bottom:1px solid rgba(26,122,80,.25);}
-
-    /* BUTTONS */
-    .btn-copy{display:inline-flex;align-items:center;gap:7px;background:var(--em);color:#fff;padding:11px 22px;border-radius:var(--r-md);font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;border:none;cursor:pointer;transition:background .14s,transform .12s;white-space:nowrap;}
-    .btn-copy:hover{background:var(--em-deep);transform:translateY(-1px);}
-    .btn-copy svg{flex-shrink:0;}
-
-    /* TOAST */
-    .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 22px;border-radius:100px;font-size:.83rem;font-weight:500;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:999;white-space:nowrap;}
-    .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-    /* FOOTER */
-    .footer{background:#0d1117;padding:36px 20px;}
-    .footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;}
-    .footer-brand{font-family:'Playfair Display',serif;font-size:1.05rem;color:rgba(255,255,255,.75);}
-    .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;list-style:none;}
-    .footer-links a{font-size:.78rem;color:rgba(255,255,255,.35);transition:color .14s;}
-    .footer-links a:hover{color:rgba(255,255,255,.7);}
-    .footer-copy{font-size:.72rem;color:rgba(255,255,255,.22);}
-
-    /* EMPTY STATE */
-    .empty-state{text-align:center;padding:48px 20px;color:var(--muted);}
-    .empty-state p{font-size:.9rem;line-height:1.7;}
-  </style>
-<link rel="stylesheet" href="/theme.css">
-<script src="/theme.js"></script>
+  <!-- /AL-SEO:HEAD -->
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="theme-color" content="#f4f7f4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)" />
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('atlas-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.classList.add('js');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.from.index>a.entry.index)e.viewTransition.types.add('back');var k=sessionStorage.getItem('al-vt'),h=document.querySelector('[data-vt-name]');sessionStorage.removeItem('al-vt');if(k===location.pathname&&h){h.style.viewTransitionName='school-name';e.viewTransition.finished.finally(function(){h.style.viewTransitionName=''})}}catch(x){}});
+addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var p=new URL(e.activation.entry.url).pathname;if(!/^\/schools\/[^/]+\/$/.test(p))return;var c=window.__alClicked;if(!c||c.getAttribute('href')!==p)return;(c.querySelector('[data-vt]')||c).style.viewTransitionName='school-name';sessionStorage.setItem('al-vt',p)}catch(x){}});})();</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/al.css?v=74a4be91" />
+  <link rel="stylesheet" href="/assets/css/tools.css?v=0048f55f" />
+  <script src="/assets/js/al.js?v=60601a41" defer></script>
+  <script src="/assets/js/debt-core.js?v=d84c4ca2" defer></script>
+  <script src="/assets/js/debt-planner.js?v=3a8544a4" defer></script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/reports/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
-
-<div class="al-mobile-topbar">
-  <button class="al-mt-toggle" id="alSbToggle" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <span class="al-mobile-topbar-word">Atlas Legis</span>
-</div>
-<div class="al-sb-scrim" id="alSbScrim"></div>
-
-<aside class="al-sidebar" id="alSidebar" aria-label="Site navigation">
-  <a href="/" class="al-sb-brand">
-    <div class="al-sb-wordmark">Atlas Legis</div>
-    <div class="al-sb-tagline">Law School Analytics</div>
-  </a>
-  <a class="al-sb-map-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
-
-  <div class="al-sb-group-lbl">Explore</div>
-  <div class="al-sb-nav">
-    <a class="al-sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
-    <a class="al-sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
-    <a class="al-sb-link" href="/medians/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
-    <a class="al-sb-link" href="/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Guides</a>
-    <a class="al-sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
-    <a class="al-sb-link" href="/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
-    <a class="al-sb-link active" href="/debt-planner/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
-    <a class="al-sb-link" href="/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
+<body class="p-debt">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="wm" href="/" aria-label="Atlas Legis, home"><span aria-hidden="true" class="keep" style="--i:0">A</span><span aria-hidden="true" class="fold" style="--i:1">t</span><span aria-hidden="true" class="fold" style="--i:2">l</span><span aria-hidden="true" class="fold" style="--i:3">a</span><span aria-hidden="true" class="fold" style="--i:4">s</span><span aria-hidden="true" class="fold" style="--i:5"> </span><span aria-hidden="true" class="slide" style="--i:6">L</span><span aria-hidden="true" class="fold" style="--i:7">e</span><span aria-hidden="true" class="fold" style="--i:8">g</span><span aria-hidden="true" class="fold" style="--i:9">i</span><span aria-hidden="true" class="fold" style="--i:10">s</span></a>
+  <nav class="bar-nav" aria-label="Main"><a href="/schools/">Schools</a><a href="/rankings/">Rankings</a><a href="/medians/">Medians</a><a href="/finder/">Finder</a><a href="/scholarship-estimator/">Scholarships</a><a href="/debt-planner/" aria-current="page">Debt planner</a><a href="/guides/">Guides</a></nav>
+  <div class="bar-act">
+    <button class="icon-btn theme-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark"><svg class="ic t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="ic t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></svg></button>
+    <a class="btn" href="/map/"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5zM9 4v13M15 6.5v13"/></svg>View map</a>
+    <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog"><i></i><span>Menu</span></button>
   </div>
+</div></header>
+<main id="main" tabindex="-1">
+<header class="field open"><svg class="terrain" viewBox="60 180 400 211" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M359.7 314L374 306.4L382.9 298L390.3 286L394.8 270L394.9 254L391.6 238L384.8 222L374 207.5L366 200.8L354 194.9L342 192.8L334 193.3L326 195.2L318 198.9L310 204.4L294 218.7L290 220.3L286 219.3L269.1 202L258 193.8L246 188.9L230 187.5L222 188.9L214 191.8L204.3 198L193.7 210L188.3 222L186.2 234L187.6 250L191.8 262L200.2 274L210 281.1L218 284.3L230 286.5L238 286.4L250 284L258 280.7L278 267.5L282 266.1L286 267.3L290 272L300 290L308.8 302L314 307.5L322 313.6L330 317L338 317.8L350 316.8L359.7 314ZM228.7 462L238 458.1L243.8 454L251 446L255.6 438L259.5 426L261.2 414L261.6 398L260.2 390L248.5 378L234.2 366L207.4 350L202.8 346L199 338L196.1 318L193.8 310L189.8 302L182 293.5L174 289L162 286.2L150 286.5L126 291.5L118 290.9L114 289L111.4 286L110.3 282L113.2 254L112.8 242L111.3 234L104.6 218L98 209.1L90 201.7L82 196.3L74 192.6L58 189.1L50 189.1L38 191L22 196.9L10 204.4L0 214L0 302L2.8 306L23.3 322L26.4 326L28.2 334L26.5 358L27.9 374L35 394L45.1 410L58 423.8L70 432.6L86 439.8L98 442L110 441.9L122 439.3L130 436L150 424.1L158 422.3L162 424L166 427.8L180.7 446L194 456.9L202 460.8L210 463L218 463.7L228.7 462ZM840.3 618L850 613.2L858 607.3L869.2 594L876.2 578L877.7 570L878.2 558L876.3 546L871.1 534L849.9 506L842 492.1L830.5 462L829.2 454L829.7 446L839.1 422L846 395.1L849.9 386L858 373.5L888.2 334L896 318L902 297.2L908.8 282L956.8 218L963.9 206L969.2 194L971.8 186L973.9 174L974.3 162L973.1 150L967.5 130L963.8 122L956.2 110L944.5 98L930 89.1L914 84.4L894 83.7L878 86.5L866 90.5L854 96.5L826.9 114L818.2 118L786 128.6L750 143L734 144.2L698 140.7L654 145L614 143.4L608 142L602 138.8L582 118.2L574 112L558 104.5L535 98L530 94.7L526 89.4L515.5 70L506 60.7L494 55.1L482 53.9L470 56.6L458 64.4L453.2 70L448.9 78L446.5 90L447.8 102L453.7 114L462 122.9L478 134L481.5 138L483.1 142L483.6 146L482 154.6L477.4 162L458.6 178L451.8 186L445.6 198L441.9 214L440.9 230L442.1 250L445 266L454.3 302L455 310L454 317.2L449.4 326L433.1 346L418 369.2L410 373.6L386 374.7L362 380.8L358 381.5L354 380.7L350 375L341.7 354L333.3 342L326 335.6L322 333.6L314 331.6L306 331.9L290 337.1L282 342.6L275.2 350L270.6 358L266.5 370L264.6 382L264.7 386L266.3 390L269.5 394L280.9 402L298 408.4L314 409L338 402.9L342 402.8L346 405.7L356.4 430L366.6 442L378 448.7L386 451L406 453.8L410 456.2L413 462L413.5 466L408.5 498L408.3 506L410.4 518L415.8 530L422 537.6L430 544L438 548L454 551.9L510 557.9L522 556.9L530 554.8L538 551.7L558 540.9L566 539.3L602 547.1L614 547.3L622 546.1L634 542.1L646.8 534L657.5 522L670.2 498L674.1 494L678 492.8L682 493.2L694 501L709.7 518L717.1 530L730.8 558L741.2 574L757.4 594L770 605.3L782 613L793.4 618L794 620L838 620L840.3 618Z" stroke-opacity="0.12"/><path d="M248.3 270L254 267L260.1 262L268 250L270.4 238L268.3 226L261.4 214L250 204.8L238 201.1L225.7 202L218 205L211 210L206 215.8L202.5 222L199.6 234L199.8 242L202 250L206 257.8L210 262.6L222 270.6L234 273L242 272.2L248.3 270ZM353 302L358 300.5L366 296.2L372.7 290L378.1 282L381.2 274L382.6 266L381.8 250L379.8 242L374.5 230L369.1 222L362 214.9L350 208.3L342 206.9L334 207.6L326 210.6L318 216.4L313 222L308.1 230L303.2 246L303 258L304.2 266L310.5 282L316.3 290L322 295.3L330 300.1L338 302.5L346 303.1L353 302ZM317.5 390L322.9 386L327.7 378L328.6 370L326.4 362L322 356L314 350.9L306 349.8L298 351.7L290.1 358L286.1 366L285.5 374L288.2 382L294 388.4L302 392.1L310 392.5L317.5 390ZM114.5 430L126 425.6L134 420.3L144.6 410L153 398L159.6 382L162 368.6L165.4 358L175.7 342L179 334L179.8 322L177 314L174 309.9L169.5 306L162 302.8L154 302.2L134 306.5L126 306.6L106 302.4L96.8 298L94.2 294L94.1 290L101.2 266L102.9 254L102.7 246L100.3 234L94.4 222L87.8 214L78 206.6L67.1 202L58 200.1L50 199.8L34 202.8L18 210.7L5.7 222L0 230L0 286L5.3 294L10 298.9L18 305.1L34.6 314L39.7 318L41.7 322L41.1 330L36.5 350L36.1 366L39.7 382L43.2 390L50.6 402L58 410.6L66 417.8L82 427.4L98 431.4L106 431.5L114.5 430ZM228.1 446L234 442.3L238.2 438L243.7 426L244.2 414L239.6 398L230 383.4L218 373.4L210 370L202 368.6L190 370.4L183.5 374L179.3 378L176.5 382L173.8 390L174.1 402L179.6 418L189.8 434L202 444.5L214 448.4L222 448.1L228.1 446ZM830.8 610L838 607.6L846 603.1L852.3 598L859.1 590L863.4 582L865.9 574L867.2 566L867 558L864.2 546L860.5 538L855.3 530L838.7 510L833.8 502L814.7 458L812.4 450L812.3 442L815.6 434L825 418L832.1 394L836 386L877.6 330L884.1 318L894 290.2L898.1 282L943.5 222L951.5 210L959.9 194L964.4 178L965.1 158L960.5 138L954.9 126L949.6 118L942.5 110L930 100.9L914 95.2L894 94.3L882 96.3L870 100.4L858 106.8L836.3 122L826 127.7L790 141.1L762 153.6L754 156.1L742 156.7L714 151.8L698 150.7L658 155.2L606 155.7L598.1 154L594 151.3L580.9 134L574 126.6L566 120.7L558 117L546 114.3L530 114.5L518 117L510 122L507.1 126L503.9 134L497.2 162L494 170.6L490 175.3L474 184.6L467.3 190L461.2 198L457.7 206L454.2 226L454.6 250L456.6 262L467.9 306L469.1 318L466.7 326L464.1 330L448.8 346L440.5 358L435.6 370L432.9 382L426.5 418L429.9 446L430 458L428.2 470L423.3 490L422 502L423.6 514L427.2 522L434.4 530L446 536.4L506 546.4L518 545.9L530 542.5L538.6 538L554 527L562 524.2L570 525.5L586 531.8L598 535.2L606 536.1L618 535.3L626 533L634 529L645.8 518L652.3 506L658 482L662 474.3L670 471.1L678 471.6L686.2 474L694 478.7L718 505.3L726 517.6L736.7 542L748.1 562L762.2 582L773.6 594L786 603L802 609.7L818 611.9L830.8 610Z" stroke-opacity="0.16"/><path d="M247.1 258L254.7 250L257.6 242L257.8 234L254 223.6L246 215.5L238 212.3L230 212.4L222 215.6L215.4 222L211.8 230L211.5 242L214.7 250L222 257.8L230 261.3L238 261.5L247.1 258ZM355.2 290L361.7 286L365.6 282L370 274L372.2 262L370.6 250L363.9 234L358.1 226L354 222.2L346 218.2L342 217.5L334 218.6L328 222L323.9 226L317.7 238L314.7 254L315 262L316.9 270L323.7 282L334 289.8L346 292.2L355.2 290ZM310 378L313.8 374L314.2 370L311.9 366L306 364L301.7 366L299.8 370L300.2 374L304.5 378L310 378ZM111.5 422L118 420L128 414L136 406L141.2 398L144.8 390L148 378L151.8 346L154 342L162 335.3L165.9 330L166.9 326L166.4 322L163.8 318L158 315L150 316.1L142 320L134 320.4L106 311.7L75.3 306L74.2 302L86 282.3L91.5 270L94.3 258L94.4 246L91.4 234L83.8 222L74 214.1L62 209.2L50 208L38 209.9L26 214.9L16.4 222L9.3 230L4.6 238L2 245.2L0 246L0 270L2 271.5L4.3 278L10 287.1L22 297.8L34 303.6L60.4 310L60.5 314L47.6 338L44.1 350L43.2 358L43.9 370L46 378L51.3 390L56.6 398L70 411.5L82 418.7L98 423L111.5 422ZM225.9 434L229.6 430L231.4 426L232 418L229.5 410L223.3 398L218.5 390L214 385.4L206 381.6L198 382L192 386L188.1 394L188.4 402L191.5 410L200.3 426L207.9 434L214 436.6L218 436.9L225.9 434ZM827.2 602L834 599.9L842 595.3L851.2 586L855.6 578L857.8 570L858.4 562L857.4 554L854.8 546L850.3 538L826.9 510L808 470L800.8 458L788.7 442L786.7 438L787.3 434L793.2 430L806 424L812.1 418L816.1 410L819.3 394L823.3 386L843.7 362L867.3 330L876.7 314L890 282L898 270.4L924.4 238L948.5 202L956.5 182L958.5 166L955.7 146L948.7 130L938 116.4L930 110.2L922 106L914 103.4L906 102.3L886 103.8L874 107.6L866 111.5L838 132L830 136.7L778 158.3L762 166.2L754 167.9L742 166.5L714 159.8L698 158.7L662 163.2L626 163.4L598 168L590 167.9L586 165.6L576.6 146L567.5 134L558 127.7L546 124.6L534 125.8L524.7 130L516.8 138L511.5 150L509.9 162L511.4 186L510 189.9L506 191.7L490 191.5L482 193.3L474.8 198L469.5 206L467.4 214L465.6 230L465.1 250L468.1 266L482.6 318L482.8 326L478.5 334L455.7 354L450.3 362L447.1 370L445.5 382L445.9 406L442.4 430L440.8 462L432.8 502L435 514L441.3 522L450 526.4L474 529.8L506 536.9L518 536.2L530 531.7L541.9 522L554 507.6L558 506.1L562 506.8L582 519.4L594 524.6L606 526.7L618 525.6L626 522.6L632.7 518L638 512.3L641.7 506L645.2 494L645.6 466L646.6 462L649.8 458L654 456.3L662 455.9L690 460.7L698 463L702.9 466L714 482.8L730 500.3L737.1 514L747.9 542L767.8 574L778 585.9L790 595.3L802 600.8L814 603.1L827.2 602Z" stroke-opacity="0.21"/><path d="M239.6 250L244.5 246L246.6 242L246.9 234L245.5 230L242 225.6L238 223.3L234 222.6L230 223.4L226 225.8L223 230L221.7 234L222.5 242L224.7 246L230 250.2L234 251.2L239.6 250ZM349 282L354 279.9L359.4 274L361.9 266L361.4 258L358 248.7L350 234L346 230.3L342 228.9L336.4 230L332.2 234L329 242L325.7 258L326.3 266L329.8 274L334 278.6L342 282.3L349 282ZM62.1 294L68.5 290L74 284.9L79.2 278L83.4 270L87.2 254L86.8 246L84.8 238L80.5 230L77.1 226L66 218.5L58 216.2L50 215.6L42 216.6L34 219.2L26 223.7L18.8 230L10.9 242L8.3 250L7.5 258L8.2 266L10.8 274L19.1 286L26 291.4L34 295.2L42 297L50 297.3L62.1 294ZM112.5 414L122 409.2L129.4 402L134.5 394L137.8 386L140.4 374L141 362L139.6 350L137 342L131.8 334L127.4 330L118 324.1L110 320.7L94 317.4L86 317.4L78 318.9L70 322.5L65.3 326L58.2 334L53.8 342L51.1 350L50 358L50.8 370L53 378L56.6 386L62 394L70 402.5L78 408.5L86 412.6L94 415L102 415.8L112.5 414ZM520.8 526L528.1 522L535.2 514L538.3 506L538.6 498L535.9 490L533.3 486L518.4 470L514 462L512.2 454L510.3 430L502.3 406L501.4 398L503.6 390L510 381L518 374.7L534 370L538 367.4L540.9 362L540.7 358L538 352.7L534 348.9L514 339.1L506 338.1L498 340L466 357.6L461.5 362L456.9 370L455.7 382L459.2 398L459.2 406L452.6 430L451.4 442L451.3 470L444.4 498L443.8 506L446 511.5L450 514.9L454 516.3L474 517.5L498 525.9L506 527.7L514 527.8L520.8 526Z" stroke-opacity="0.25"/><path d="M347.9 270L350.5 266L350 261.3L346 256.6L342 256.2L339.8 258L337.7 262L338 266.1L342 270.6L346 271L347.9 270ZM60.2 286L69.9 278L77.1 266L79.5 258L80.2 250L77.3 238L71.3 230L62 224.4L50 222.8L36.7 226L24.8 234L16.8 246L14.6 258L16.8 270L21.5 278L25.3 282L34 287.5L46 289.8L54 288.7L60.2 286ZM114.7 406L124 398L128.8 390L131.7 382L133.3 374L133.5 362L132.2 354L129.2 346L123.7 338L119.4 334L106 326.6L98 324.7L90 324.2L82 325.5L74 328.8L63.7 338L59.2 346L56.8 354L56.5 366L58.3 374L61.7 382L70.4 394L78 400.5L86 405.3L94 408.3L102 409.3L110 408.1L114.7 406Z" stroke-opacity="0.29"/><path d="M50.5 282L59 278L66.4 270L71.8 258L72.5 246L69.1 238L62 232.1L58 230.7L50 230.1L38 233.5L30 239L24.6 246L21.9 254L22.9 266L27.3 274L34 279.7L42 282.5L50.5 282ZM107 402L114.9 398L118.7 394L123 386L126.5 370L126.2 362L124.3 354L117.1 342L106 334.1L94 331.1L82 332.7L74 337.1L70 340.9L64.6 350L62.7 362L65.2 374L72.4 386L82 395L94 401.3L102 402.7L107 402Z" stroke-opacity="0.34"/><path d="M52.3 274L58 269.4L62.5 262L65 254L64.6 246L62 241.5L56 238L50 237.4L42 239.4L34 244.6L30 250L28.5 254L28.4 262L32.4 270L38 274.4L46 276L52.3 274ZM108.6 394L114 388.8L118.5 378L119.9 366L117.1 354L111.8 346L102 339.1L90 337.1L82 339.1L74 345.3L69.5 354L68.7 362L72 374L78 382.5L90 392.1L98 395.5L102 395.9L108.6 394Z" stroke-opacity="0.38"/><path d="M107.4 382L111.4 374L112.6 366L111.3 358L109.4 354L106 349.7L98 344.5L90 343.5L82 346.5L78 350.7L75.3 358L76 366L80.2 374L86 379.9L94 384.6L102 385.7L107.4 382Z" stroke-opacity="0.42"/><path d="M95.3 374L98 374L102 371.4L104.3 366L104.2 362L102.9 358L99.7 354L94 351.1L90 351.2L85.1 354L83 358L82.8 362L84.1 366L87.1 370L90 372.3L95.3 374Z" stroke-opacity="0.46"/></svg><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Debt Planner</span></nav>
+  <h1>Model your <em>law school debt</em></h1>
+  <p class="lede">Project your total borrowing across three scenarios using the federal loan rules and rates in force since July 1, 2026. Adjust tuition, scholarship, and cost of living to model your own situation.</p>
+  <p class="stamp">Rules as of December 24, 2026. 2026–27 rates: 8.07% unsubsidized, 9.07% Grad PLUS.</p>
+</div></header>
 
-  <div class="al-sb-spacer"></div>
-  <div class="al-sb-foot">
-    <button class="al-sb-link al-theme-toggle" id="alThemeToggle" type="button" aria-label="Toggle dark mode">
-      <svg id="alThemeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg id="alThemeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
-    <a class="al-sb-link" href="/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
-    <a class="al-sb-link" href="/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
-    <a class="al-sb-link" href="/about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a>
-    <a class="al-sb-link" href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
-  </div>
-</aside>
-
-<div class="al-shell">
-
-<div class="stat-strip" role="complementary" aria-label="Loan rate overview">
-  <div class="stat-strip-inner">
-    <span class="stat-item"><strong>7.94%</strong> Unsubsidized</span>
-    <span class="stat-div"></span>
-    <span class="stat-item"><strong>8.94%</strong> PLUS Loans</span>
-    <span class="stat-div"></span>
-    <span class="stat-item"><strong>3 Scenarios</strong> Modeled</span>
-    <span class="stat-div"></span>
-    <span class="stat-item">Standard · High Risk · <strong>PSLF</strong></span>
-    <span class="stat-div"></span>
-    <span class="stat-item">2026 Federal Rates</span>
-  </div>
-</div>
-
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Financial Planning Tool</div>
-    <h1>Model your <em>law school debt</em></h1>
-    <p class="hero-lead">Project your total borrowing across three scenarios using 2026 federal loan rates. Adjust tuition, scholarship, and cost of living to model your specific situation — Standard, High Risk, and Public Interest tracks included.</p>
-  </div>
-</section>
-
-<div class="page">
-
-  <!-- INPUTS -->
-  <section class="card input-card" aria-labelledby="inputs-h">
-    <div class="card-head">
-      <h2 id="inputs-h">Your Numbers</h2>
-      <span class="card-note">2026 federal rates: 7.94% Unsub &middot; 8.94% PLUS</span>
-    </div>
-    <div class="card-body">
-      <div class="input-grid">
-
-        <div class="input-group full">
-          <label for="schoolSelect">School</label>
-          <select id="schoolSelect">
-            <option value="">— Select a school or enter manually below —</option>
-          </select>
-        </div>
-
-        <div class="input-group full" id="residencyGroup" style="display:none">
-          <label>Residency</label>
-          <div class="radio-group">
-            <div class="radio-pill">
-              <input type="radio" name="residency" id="res-in" value="in" checked/>
-              <label for="res-in">In-State</label>
-            </div>
-            <div class="radio-pill">
-              <input type="radio" name="residency" id="res-out" value="out"/>
-              <label for="res-out">Out-of-State</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label for="tuitionInput">Annual Tuition ($)</label>
-          <input type="number" id="tuitionInput" min="0" max="200000" placeholder="e.g. 63994"/>
-          <span class="tuition-flag" id="tuitionFlag">&#9888; Annual tuition data unavailable for this school — please enter manually.</span>
-        </div>
-
-        <div class="input-group">
-          <label for="scholarshipInput">Annual Scholarship ($)</label>
-          <input type="number" id="scholarshipInput" min="0" max="200000" placeholder="0" value="0"/>
-        </div>
-
-        <div class="input-group">
-          <label for="colInput">Annual Cost of Living ($)</label>
-          <input type="number" id="colInput" min="0" max="100000" placeholder="e.g. 22000" value="20000"/>
-          <span class="field-note">Housing, food, transport — excluding tuition.</span>
-        </div>
-
-        <div class="input-group">
-          <label>Loan Type</label>
-          <div class="radio-group">
-            <div class="radio-pill">
-              <input type="radio" name="loanType" id="lt-mixed" value="mixed" checked/>
-              <label for="lt-mixed">Mixed <small style="opacity:.7">(default)</small></label>
-            </div>
-            <div class="radio-pill">
-              <input type="radio" name="loanType" id="lt-unsub" value="unsub"/>
-              <label for="lt-unsub">Unsub 7.94%</label>
-            </div>
-            <div class="radio-pill">
-              <input type="radio" name="loanType" id="lt-plus" value="plus"/>
-              <label for="lt-plus">PLUS 8.94%</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label for="pubSalaryInput">Public Interest Starting Salary ($)</label>
-          <input type="number" id="pubSalaryInput" min="20000" max="500000" value="55000"/>
-          <span class="field-note">Used for PSLF / IBR monthly payment estimate.</span>
-        </div>
-
-        <div class="input-group">
-          <label for="privSalaryInput">Private Sector Starting Salary ($)</label>
-          <input type="number" id="privSalaryInput" min="20000" max="1000000" value="85000"/>
-          <span class="field-note">Used for debt-to-income calculation.</span>
-        </div>
-
-      </div>
+<div class="wrap planner">
+  <section class="input-card" aria-labelledby="inputs-h">
+    <h2 id="inputs-h">Your numbers</h2>
+    <div class="input-grid">
+      <div class="input-group full"><label class="lbl" for="schoolSelect">School</label><select class="sel" id="schoolSelect"><option value="">Select a school, or enter tuition below</option><option value="albany-law-school">Albany Law School</option><option value="american-university-washington-college-of-law">American University</option><option value="appalachian-school-of-law">Appalachian School of Law</option><option value="arizona-state-sandra-day-oconnor-college-of-law">Arizona State University</option><option value="atlantas-john-marshall-law-school">Atlanta's John Marshall Law School</option><option value="ave-maria-school-of-law">Ave Maria School of Law</option><option value="barry-university-dwayne-o-andreas-school-of-law">Barry University</option><option value="baylor-law-school">Baylor Law School</option><option value="belmont-university-college-of-law">Belmont University</option><option value="boston-college-law-school">Boston College</option><option value="boston-university-school-of-law">Boston University</option><option value="byu-j-reuben-clark-law-school">Brigham Young University</option><option value="brooklyn-law-school">Brooklyn Law School</option><option value="california-western-school-of-law">California Western School of Law</option><option value="campbell-university-norman-adrian-wiggins-school-of-law">Campbell University</option><option value="capital-university-law-school">Capital University</option><option value="cardozo-school-of-law">Cardozo / Yeshiva University</option><option value="case-western-reserve-university-school-of-law">Case Western Reserve University</option><option value="catholic-university-of-america-columbus-school-of-law">Catholic University of America</option><option value="chapman-university-fowler-school-of-law">Chapman University</option><option value="charleston-school-of-law">Charleston School of Law</option><option value="chicago-kent-college-of-law-iit">Chicago-Kent / IIT</option><option value="cleveland-state-university-college-of-law">Cleveland State University</option><option value="columbia-law-school">Columbia University</option><option value="cornell-law-school">Cornell University</option><option value="creighton-university-school-of-law">Creighton University</option><option value="cuny-school-of-law">CUNY School of Law</option><option value="depaul-university-college-of-law">DePaul University</option><option value="drake-university-law-school">Drake University</option><option value="drexel-university-kline-school-of-law">Drexel University</option><option value="duke-university-school-of-law">Duke University</option><option value="duquesne-university-school-of-law">Duquesne University</option><option value="elon-university-school-of-law">Elon University</option><option value="emory-university-school-of-law">Emory University</option><option value="faulkner-university-thomas-goode-jones-school-of-law">Faulkner University</option><option value="florida-a-m-university-college-of-law">Florida A&amp;M University</option><option value="florida-international-university-college-of-law">Florida International University</option><option value="florida-state-university-college-of-law">Florida State University</option><option value="fordham-university-school-of-law">Fordham University</option><option value="george-mason-antonin-scalia-law-school">George Mason University</option><option value="george-washington-university-law-school">George Washington University</option><option value="georgetown-university-law-center">Georgetown University</option><option value="georgia-state-university-college-of-law">Georgia State University</option><option value="gonzaga-university-school-of-law">Gonzaga University</option><option value="harvard-law-school">Harvard University</option><option value="kenneth-f-kahn-school-of-law-at-high-point-university">High Point University</option><option value="hofstra-university-deane-school-of-law">Hofstra University</option><option value="howard-university-school-of-law">Howard University</option><option value="indiana-university-maurer-school-of-law">Indiana University – Bloomington</option><option value="indiana-university-mckinney-school-of-law">Indiana University – Indianapolis</option><option value="inter-american-university-of-puerto-rico-school-of-law">Inter American University of PR</option><option value="jacksonville-university-school-of-law">Jacksonville University</option><option value="lewis-clark-law-school">Lewis &amp; Clark</option><option value="liberty-university-school-of-law">Liberty University</option><option value="lincoln-memorial-university-duncan-school-of-law">Lincoln Memorial University</option><option value="lsu-paul-m-hebert-law-center">Louisiana State University</option><option value="loyola-university-chicago-school-of-law">Loyola – Chicago</option><option value="loyola-law-school-los-angeles">Loyola – Los Angeles</option><option value="loyola-university-new-orleans-college-of-law">Loyola – New Orleans</option><option value="marquette-university-law-school">Marquette University</option><option value="mercer-university-walter-f-george-school-of-law">Mercer University</option><option value="michigan-state-university-college-of-law">Michigan State University</option><option value="mississippi-college-school-of-law">Mississippi Christian University</option><option value="mitchell-hamline-school-of-law">Mitchell Hamline</option><option value="new-england-law-boston">New England Law | Boston</option><option value="new-york-law-school">New York Law School</option><option value="nyu-school-of-law">New York University</option><option value="north-carolina-central-university-school-of-law">North Carolina Central University</option><option value="northeastern-university-school-of-law">Northeastern University</option><option value="northern-illinois-university-college-of-law">Northern Illinois University</option><option value="northern-kentucky-university-chase-college-of-law">Northern Kentucky University</option><option value="northwestern-pritzker-school-of-law">Northwestern University</option><option value="university-of-notre-dame-law-school">Notre Dame</option><option value="nova-southeastern-university-shepard-broad-college-of-law">Nova Southeastern University</option><option value="ohio-northern-university-pettit-college-of-law">Ohio Northern University</option><option value="ohio-state-university-moritz-college-of-law">Ohio State University</option><option value="oklahoma-city-university-school-of-law">Oklahoma City University</option><option value="pace-university-elisabeth-haub-school-of-law">Pace University</option><option value="penn-state-dickinson-law">Penn State Dickinson Law</option><option value="pepperdine-caruso-school-of-law">Pepperdine University</option><option value="pontifical-catholic-university-of-puerto-rico-school-of-law">Pontifical Catholic Univ. of PR</option><option value="quinnipiac-university-school-of-law">Quinnipiac University</option><option value="regent-university-school-of-law">Regent University</option><option value="roger-williams-university-school-of-law">Roger Williams University</option><option value="rutgers-law-school">Rutgers University</option><option value="saint-louis-university-school-of-law">Saint Louis University</option><option value="samford-university-cumberland-school-of-law">Samford University</option><option value="santa-clara-university-school-of-law">Santa Clara University</option><option value="seattle-university-school-of-law">Seattle University</option><option value="seton-hall-university-school-of-law">Seton Hall University</option><option value="south-texas-college-of-law-houston">South Texas College of Law Houston</option><option value="southern-illinois-university-school-of-law">Southern Illinois University</option><option value="smu-dedman-school-of-law">Southern Methodist University</option><option value="southern-university-law-center">Southern University</option><option value="southwestern-law-school">Southwestern Law School</option><option value="st-johns-university-school-of-law">St. John's University</option><option value="st-marys-university-school-of-law">St. Mary's University</option><option value="st-thomas-university-school-of-law">St. Thomas University (Miami)</option><option value="stanford-law-school">Stanford University</option><option value="stetson-university-college-of-law">Stetson University</option><option value="suffolk-university-law-school">Suffolk University</option><option value="syracuse-university-college-of-law">Syracuse University</option><option value="temple-university-beasley-school-of-law">Temple University</option><option value="texas-a-m-university-school-of-law">Texas A&amp;M University</option><option value="texas-southern-university-thurgood-marshall-school-of-law">Texas Southern University</option><option value="texas-tech-university-school-of-law">Texas Tech University</option><option value="thomas-m-cooley-law-school">Thomas M. Cooley Law School</option><option value="touro-university-jacob-d-fuchsberg-law-center">Touro University</option><option value="tulane-university-law-school">Tulane University</option><option value="uc-berkeley-school-of-law">UC Berkeley</option><option value="uc-college-of-the-law-san-francisco">UC College of Law San Francisco</option><option value="uc-davis-school-of-law">UC Davis</option><option value="uc-irvine-school-of-law">UC Irvine</option><option value="ucla-school-of-law">UCLA</option><option value="ua-little-rock-bowen-school-of-law">Univ. of Arkansas – Little Rock</option><option value="university-at-buffalo-school-of-law">University at Buffalo</option><option value="university-of-akron-school-of-law">University of Akron</option><option value="university-of-alabama-school-of-law">University of Alabama</option><option value="university-of-arizona-james-e-rogers-college-of-law">University of Arizona</option><option value="university-of-arkansas-school-of-law">University of Arkansas</option><option value="university-of-baltimore-school-of-law">University of Baltimore</option><option value="university-of-chicago-law-school">University of Chicago</option><option value="university-of-cincinnati-college-of-law">University of Cincinnati</option><option value="university-of-colorado-law-school">University of Colorado</option><option value="university-of-connecticut-school-of-law">University of Connecticut</option><option value="university-of-dayton-school-of-law">University of Dayton</option><option value="university-of-denver-sturm-college-of-law">University of Denver</option><option value="university-of-detroit-mercy-school-of-law">University of Detroit Mercy</option><option value="university-of-florida-levin-college-of-law">University of Florida</option><option value="university-of-georgia-school-of-law">University of Georgia</option><option value="university-of-hawaii-richardson-school-of-law">University of Hawaii</option><option value="university-of-houston-law-center">University of Houston</option><option value="university-of-idaho-college-of-law">University of Idaho</option><option value="university-of-illinois-chicago-school-of-law">University of Illinois – Chicago</option><option value="university-of-illinois-college-of-law">University of Illinois – Urbana</option><option value="university-of-iowa-college-of-law">University of Iowa</option><option value="university-of-kansas-school-of-law">University of Kansas</option><option value="university-of-kentucky-college-of-law">University of Kentucky</option><option value="university-of-louisville-brandeis-school-of-law">University of Louisville</option><option value="university-of-maine-school-of-law">University of Maine</option><option value="university-of-maryland-carey-school-of-law">University of Maryland</option><option value="university-of-massachusetts-school-of-law">University of Massachusetts</option><option value="university-of-memphis-humphreys-school-of-law">University of Memphis</option><option value="university-of-miami-school-of-law">University of Miami</option><option value="university-of-michigan-law-school">University of Michigan</option><option value="university-of-minnesota-law-school">University of Minnesota</option><option value="university-of-mississippi-school-of-law">University of Mississippi</option><option value="university-of-missouri-school-of-law">University of Missouri</option><option value="university-of-missouri-kansas-city-school-of-law">University of Missouri – Kansas City</option><option value="university-of-montana-school-of-law">University of Montana</option><option value="university-of-nebraska-college-of-law">University of Nebraska</option><option value="university-of-new-hampshire-franklin-pierce-school-of-law">University of New Hampshire</option><option value="university-of-new-mexico-school-of-law">University of New Mexico</option><option value="university-of-north-carolina-school-of-law">University of North Carolina</option><option value="university-of-north-dakota-school-of-law">University of North Dakota</option><option value="university-of-north-texas-dallas-college-of-law">University of North Texas – Dallas</option><option value="university-of-oklahoma-college-of-law">University of Oklahoma</option><option value="university-of-oregon-school-of-law">University of Oregon</option><option value="penn-carey-law">University of Pennsylvania</option><option value="university-of-pittsburgh-school-of-law">University of Pittsburgh</option><option value="university-of-puerto-rico-school-of-law">University of Puerto Rico</option><option value="university-of-richmond-school-of-law">University of Richmond</option><option value="university-of-san-diego-school-of-law">University of San Diego</option><option value="university-of-san-francisco-school-of-law">University of San Francisco</option><option value="university-of-south-carolina-school-of-law">University of South Carolina</option><option value="university-of-south-dakota-school-of-law">University of South Dakota</option><option value="usc-gould-school-of-law">University of Southern California</option><option value="university-of-st-thomas-school-of-law">University of St. Thomas (MN)</option><option value="university-of-tennessee-college-of-law">University of Tennessee</option><option value="university-of-texas-school-of-law">University of Texas</option><option value="university-of-the-district-of-columbia-david-a-clarke-school-of-law">University of the District of Columbia</option><option value="university-of-the-pacific-mcgeorge-school-of-law">University of the Pacific (McGeorge)</option><option value="university-of-toledo-college-of-law">University of Toledo</option><option value="university-of-tulsa-college-of-law">University of Tulsa</option><option value="university-of-utah-s-j-quinney-college-of-law">University of Utah</option><option value="university-of-virginia-school-of-law">University of Virginia</option><option value="university-of-washington-school-of-law">University of Washington</option><option value="university-of-wisconsin-law-school">University of Wisconsin</option><option value="university-of-wyoming-college-of-law">University of Wyoming</option><option value="unlv-william-s-boyd-school-of-law">UNLV Boyd School of Law</option><option value="vanderbilt-university-law-school">Vanderbilt University</option><option value="vermont-law-school">Vermont Law School</option><option value="villanova-university-widger-school-of-law">Villanova University</option><option value="wake-forest-university-school-of-law">Wake Forest University</option><option value="washburn-university-school-of-law">Washburn University</option><option value="washington-and-lee-university-school-of-law">Washington and Lee University</option><option value="washington-university-in-st-louis-school-of-law">Washington University in St. Louis</option><option value="wayne-state-university-law-school">Wayne State University</option><option value="west-virginia-university-college-of-law">West Virginia University</option><option value="western-new-england-university-school-of-law">Western New England University</option><option value="western-state-college-of-law-at-westcliff-university">Western State College of Law</option><option value="widener-university-commonwealth-law-school">Widener – Commonwealth</option><option value="widener-university-delaware-law-school">Widener – Delaware</option><option value="willamette-university-college-of-law">Willamette University</option><option value="william-mary-law-school">William &amp; Mary</option><option value="wilmington-university-school-of-law">Wilmington University</option><option value="yale-law-school">Yale University</option></select></div>
+      <fieldset class="input-group full" id="residencyGroup" style="display:none"><legend class="lbl">Residency</legend><div class="radio-group"><div class="radio-pill"><input type="radio" name="residency" id="res-in" value="in" checked/><label for="res-in">In-state</label></div><div class="radio-pill"><input type="radio" name="residency" id="res-out" value="out"/><label for="res-out">Out-of-state</label></div></div></fieldset>
+      <div class="input-group"><label class="lbl" for="tuitionInput">Annual tuition</label><div class="usd"><input class="inp" type="number" id="tuitionInput" min="0" max="200000" placeholder="63994" inputmode="numeric" aria-describedby="tuitionFlag"/></div><p class="tuition-flag" id="tuitionFlag"></p></div>
+      <div class="input-group"><label class="lbl" for="scholarshipInput">Annual scholarship</label><div class="usd"><input class="inp" type="number" id="scholarshipInput" min="0" max="200000" placeholder="0" value="0" inputmode="numeric"/></div></div>
+      <div class="input-group full"><label class="lbl" for="colInput">Annual cost of living</label><div class="usd"><input class="inp" type="number" id="colInput" min="0" max="100000" placeholder="22000" value="20000" inputmode="numeric" aria-describedby="col-n"/></div><p class="field-note" id="col-n">Housing, food, transport. Excludes tuition.</p></div>
+      <fieldset class="input-group full"><legend class="lbl">Where you are now</legend><div class="radio-group"><div class="radio-pill"><input type="radio" name="status" id="st-new" value="new" checked aria-describedby="status-n"/><label for="st-new">New student</label></div><div class="radio-pill"><input type="radio" name="status" id="st-cont" value="continuing" aria-describedby="status-n"/><label for="st-cont">Already borrowing</label></div></div><p class="field-note" id="status-n"></p></fieldset>
+      <fieldset class="input-group cont-only" hidden><legend class="lbl">Years finished</legend><div class="radio-group"><div class="radio-pill"><input type="radio" name="done" id="dn-1" value="1" checked/><label for="dn-1">One</label></div><div class="radio-pill"><input type="radio" name="done" id="dn-2" value="2"/><label for="dn-2">Two</label></div></div></fieldset>
+      <div class="input-group cont-only" hidden><label class="lbl" for="balanceInput">Federal balance today</label><div class="usd"><input class="inp" type="number" id="balanceInput" min="0" max="1000000" placeholder="Estimate it" inputmode="numeric" aria-describedby="bal-n"/></div></div>
+      <p class="field-note full cont-only" id="bal-n" hidden>Leave the balance empty and the planner estimates it from the costs above.</p>
+      <div class="input-group"><label class="lbl" for="pubSalaryInput">Public interest starting salary</label><div class="usd"><input class="inp" type="number" id="pubSalaryInput" min="20000" max="500000" value="55000" inputmode="numeric" aria-describedby="pub-n"/></div><p class="field-note" id="pub-n">For the income-based payment.</p></div>
+      <div class="input-group"><label class="lbl" for="privSalaryInput">Private sector starting salary</label><div class="usd"><input class="inp" type="number" id="privSalaryInput" min="20000" max="1000000" value="85000" inputmode="numeric" aria-describedby="priv-n"/></div><p class="field-note" id="priv-n">For the debt-to-income calculation.</p></div>
+      <div class="input-group full"><label class="lbl" for="depInput">Dependents you will claim</label><input class="inp" type="number" id="depInput" min="0" max="10" value="0" inputmode="numeric" aria-describedby="dep-n"/><p class="field-note" id="dep-n">Each one lowers the income-based payment by $50 a month.</p></div>
+      <div class="input-group new-only"><label class="lbl" for="privRateInput">Private loan rate</label><div class="pctf"><input class="inp" type="number" id="privRateInput" min="0" max="30" step="0.01" placeholder="None" inputmode="decimal" aria-describedby="pr-n"/></div></div>
+      <div class="input-group new-only"><label class="lbl" for="privYearsInput">Private loan years</label><input class="inp" type="number" id="privYearsInput" min="1" max="30" value="10" inputmode="numeric" aria-describedby="pr-n"/></div>
+      <p class="field-note full new-only" id="pr-n">Optional, and your own assumption. Use it to see what borrowing the uncovered amount privately would cost. Atlas Legis does not supply a rate, because lenders set one for each borrower.</p>
     </div>
   </section>
 
-  <!-- RESULTS -->
-  <div class="results-section" id="resultsSection">
-    <div class="empty-state" id="emptyState">
-      <p>Select a school or enter your tuition above to see projections.</p>
-    </div>
+  <section class="results-section" id="resultsSection" aria-label="Projections">
+    <div class="empty-state" id="emptyState"><h2>Three ways the same degree can cost you</h2><p>Select a school or enter your tuition to see projections.</p>
+      <dl class="defs"><div><dt>Standard</dt><dd>Your scholarship holds to graduation, then you repay on the federal Tiered Standard Plan: fixed payments for 10 to 25 years, depending on the balance.</dd></div><div><dt>High Risk</dt><dd>A conditional scholarship is lost after Year 1, and Years 2 and 3 borrow at full tuition.</dd></div><div><dt>Public Interest</dt><dd>Income-based payments under the Repayment Assistance Plan for ten years at a government or nonprofit employer, then forgiveness.</dd></div></dl></div>
+    <p class="note old-link" id="oldLink" hidden><strong>This link was made before the July 2026 loan rules.</strong> Your school, costs and salaries carried over. The loan type did not, because new students can no longer take Grad PLUS loans, so the results differ from when it was shared.</p>
+    <div id="gapCard" class="gap-card" hidden></div>
     <div id="scenarioGrid" class="scenario-grid" style="display:none"></div>
-    <div id="chartCard" class="card chart-card" style="display:none">
-      <div class="card-head">
-        <h2>Loan Balance Over Time</h2>
-        <span class="card-note">School years 0 – 3 &middot; Repayment years 3 – 13</span>
-      </div>
-      <div class="card-body">
-        <div class="chart-wrap"><canvas id="balanceChart"></canvas></div>
-        <div class="chart-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:#059669"></div>Standard</div>
-          <div class="legend-item" id="legend-hr"><div class="legend-dot" style="background:#dc2626"></div>High Risk</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#2563eb"></div>Public Interest (PSLF)</div>
-        </div>
-      </div>
+    <div id="chartCard" class="chart-card" style="display:none">
+      <div class="chart-h"><h2>Loan balance over time</h2><p class="fine" id="chart-note"></p></div>
+      <div class="chart-k"><span id="chart-read" aria-live="polite"></span><span class="k k-s"><i></i>Standard <b id="cv-s"></b></span><span class="k k-h" id="legend-hr"><i></i>High Risk <b id="cv-h"></b></span><span class="k k-p"><i></i>Public Interest (PSLF) <b id="cv-p"></b></span></div>
+      <div id="balanceChart" tabindex="0" role="img" aria-label="Loan balance by year for each scenario. Use the left and right arrow keys to read each year, or open the table below."></div>
+      <details class="more"><summary>Show the balances as a table</summary><table class="tbl" id="chart-table"></table></details>
     </div>
     <div id="shareRow" class="share-row" style="display:none">
-      <p class="disclaimer">
-        Projections are estimates for planning purposes only. Interest accrual uses daily compounding on the effective annual rate. High Risk assumes scholarship loss after Year 1. PSLF assumes 120 qualifying payments at a government or nonprofit employer; forgiveness is tax-free under current law. Loan limits, eligibility, and repayment plan rules subject to change. Verify details with your financial aid office and <a href="https://studentaid.gov" target="_blank" rel="noopener">StudentAid.gov</a>.
-      </p>
-      <button class="btn-copy" onclick="copyLink()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        Copy Link
-      </button>
+      <button class="btn line" type="button" id="copy-link"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg>Copy link to this plan</button>
+      <p class="disclaimer fine">Projections are estimates for planning purposes only. They assume full-time study, loans paid out at the start of each school year, 2026–27 rates for every year still to come, simple interest until repayment begins six months after graduation, and a salary that does not change. High Risk assumes the scholarship is lost after the first year. Public Interest assumes 120 qualifying payments at a government or nonprofit employer. Verify details with your financial aid office and <a href="https://studentaid.gov" target="_blank" rel="noopener">StudentAid.gov</a>.</p>
     </div>
-  </div>
-
+    <noscript><p class="empty">The planner needs JavaScript to run.</p></noscript>
+  </section>
 </div>
+<section class="wrap rules" aria-labelledby="rules-h">
+<div class="sec split"><div class="side"><h2 class="sec-h" id="rules-h">The rules behind the numbers</h2><p class="fine">Checked against the statute, the current regulations and Federal Student Aid notices on December 24, 2026.</p></div><div>
+<table class="tbl rules-t"><caption class="vh">Federal borrowing rules for new and continuing law students</caption><thead><tr><th scope="col"></th><th scope="col">New student</th><th scope="col">Already borrowing</th></tr></thead><tbody>
+<tr><th scope="row">Who this is</th><td>Your first federal loan for this J.D. was or will be made on or after July 1, 2026.</td><td>You were enrolled in this J.D. on June 30, 2026 and already had a federal loan for it.</td></tr>
+<tr><th scope="row">Unsubsidized loans</th><td>$50,000 a year, $200,000 in total</td><td>$20,500 a year</td></tr>
+<tr><th scope="row">Grad PLUS loans</th><td>None</td><td>Up to the school's cost of attendance, less other aid</td></tr>
+<tr><th scope="row">How long that lasts</th><td>The whole degree</td><td>The shorter of three academic years or the time left in your program. Withdrawing ends it.</td></tr>
+<tr><th scope="row">2026–27 rate</th><td>8.07%</td><td>8.07% unsubsidized, 9.07% Grad PLUS</td></tr>
+<tr><th scope="row">Fee taken from each loan</th><td>1.057%</td><td>1.057% unsubsidized, 4.228% Grad PLUS</td></tr>
+</tbody></table>
+<p class="fine">Limits are for full-time study and are reduced for part-time students. A separate lifetime limit of $257,500 covers a new student's undergraduate and graduate federal loans together, and the planner does not track it.</p>
+<div class="prose rules-p">
+<h3>Repayment</h3>
+<p><strong>Tiered Standard Plan.</strong> Fixed payments. The balance entering repayment sets the length: under $25,000, 10 years; under $50,000, 15; under $100,000, 20; $100,000 or more, 25. The Standard and High Risk scenarios use it.</p>
+<p><strong>Repayment Assistance Plan (RAP).</strong> The payment is a share of adjusted gross income, from 1% above $10,000 to 10% above $100,000, less $50 a month for each dependent and never under $10. Interest the payment does not cover is not charged, and the government adds up to $50 a month toward principal when the payment lowers it by less than that. The Public Interest scenario uses it.</p>
+<p><strong>Public Service Loan Forgiveness (PSLF).</strong> The remaining federal balance is forgiven after 120 qualifying payments while working full time for a government or 501(c)(3) employer. The regulation names RAP as a qualifying plan. Tiered Standard payments count only if they are at least as large as a 10-year standard payment. Private loans are never forgiven under PSLF. Since July 1, 2026, an employer the Department finds to have a substantial illegal purpose stops qualifying.</p>
+<p>Loans made before July 1, 2026 may still have access to older repayment plans. The planner does not model those, so a continuing student should compare them with their loan servicer.</p>
+<h3>One example, worked through</h3>
+<p>A new student pays $60,000 tuition with a $10,000 scholarship and $20,000 living costs, so needs $70,000 a year. A $50,000 loan pays out $49,472 after the fee, which leaves <strong>$20,529 a year, $61,586 in all, that federal loans do not cover</strong>. Simple interest at 8.07% brings the balance to $174,210 at graduation and $180,263 when repayment starts six months later. Over 25 years that is $1,400 a month. On RAP with a $55,000 public interest salary, the payment is 5% of income, $229 a month, or $27,500 over ten years, and $174,263 is forgiven.</p>
+<h3>Open court cases</h3>
+<p>Several lawsuits challenge parts of the Department's rule. On June 24, 2026 a federal court in Washington, D.C. paused part of the rule's definition of a professional degree, and declined to block the loan limits themselves. The statute sets the $50,000 limit and the definition it relies on lists law, so the planner's figures for law students are not affected. That decision was not final, and later rulings could change the rules.</p>
+</div>
+<details class="more"><summary>Sources</summary><ul class="src-l">
+<li>Borrowing limits and who keeps the earlier ones: <a href="https://www.law.cornell.edu/uscode/text/20/1087e" target="_blank" rel="noopener">20 U.S.C. 1087e(a)</a>, <a href="https://www.ecfr.gov/current/title-34/section-685.200" target="_blank" rel="noopener">34 CFR 685.200</a>, <a href="https://www.ecfr.gov/current/title-34/section-685.203" target="_blank" rel="noopener">34 CFR 685.203</a></li>
+<li>Rates: <a href="https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-06-04/interest-rates-federal-direct-loans-first-disbursed-between-july-1-2026-and-june-30-2027" target="_blank" rel="noopener">Federal Student Aid, June 4, 2026</a></li>
+<li>Loan fees: <a href="https://fsapartners.ed.gov/knowledge-center/library/electronic-announcements/2026-05-13/fy27-sequester-required-changes-title-iv-student-aid-programs" target="_blank" rel="noopener">Federal Student Aid, May 13, 2026</a></li>
+<li>Interest and the six-month grace period: <a href="https://www.ecfr.gov/current/title-34/section-685.202" target="_blank" rel="noopener">34 CFR 685.202</a>, <a href="https://www.ecfr.gov/current/title-34/section-685.207" target="_blank" rel="noopener">34 CFR 685.207</a></li>
+<li>Repayment plans: <a href="https://www.ecfr.gov/current/title-34/section-685.208" target="_blank" rel="noopener">34 CFR 685.208 (Tiered Standard)</a>, <a href="https://www.ecfr.gov/current/title-34/section-685.209" target="_blank" rel="noopener">34 CFR 685.209 (RAP)</a></li>
+<li>Public Service Loan Forgiveness: <a href="https://www.ecfr.gov/current/title-34/section-685.219" target="_blank" rel="noopener">34 CFR 685.219</a></li>
+<li>The final rule: <a href="https://www.federalregister.gov/documents/2026/05/01/2026-08556/reimagining-and-improving-student-education-federal-student-loan-program-final-regulations" target="_blank" rel="noopener">Federal Register, May 1, 2026</a></li>
+<li>The June 24, 2026 decision: <a href="https://www.govinfo.gov/content/pkg/USCOURTS-dcd-1_26-cv-01941/pdf/USCOURTS-dcd-1_26-cv-01941-0.pdf" target="_blank" rel="noopener">U.S. District Court for the District of Columbia (PDF)</a></li>
+</ul></details>
+</div></div></section>
+<div class="toast" id="toast" role="status">Link copied to clipboard</div>
+<section class="field close"><svg class="terrain" viewBox="640 90 360 190" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M840.3 618L850 613.2L858 607.3L869.2 594L876.2 578L877.7 570L878.2 558L876.3 546L871.1 534L849.9 506L842 492.1L830.5 462L829.2 454L829.7 446L839.1 422L846 395.1L849.9 386L858 373.5L888.2 334L896 318L902 297.2L908.8 282L956.8 218L963.9 206L969.2 194L971.8 186L973.9 174L974.3 162L973.1 150L967.5 130L963.8 122L956.2 110L944.5 98L930 89.1L914 84.4L894 83.7L878 86.5L866 90.5L854 96.5L826.9 114L818.2 118L786 128.6L750 143L734 144.2L698 140.7L654 145L614 143.4L608 142L602 138.8L582 118.2L574 112L558 104.5L535 98L530 94.7L526 89.4L515.5 70L506 60.7L494 55.1L482 53.9L470 56.6L458 64.4L453.2 70L448.9 78L446.5 90L447.8 102L453.7 114L462 122.9L478 134L481.5 138L483.1 142L483.6 146L482 154.6L477.4 162L458.6 178L451.8 186L445.6 198L441.9 214L440.9 230L442.1 250L445 266L454.3 302L455 310L454 317.2L449.4 326L433.1 346L418 369.2L410 373.6L386 374.7L362 380.8L358 381.5L354 380.7L350 375L341.7 354L333.3 342L326 335.6L322 333.6L314 331.6L306 331.9L290 337.1L282 342.6L275.2 350L270.6 358L266.5 370L264.6 382L264.7 386L266.3 390L269.5 394L280.9 402L298 408.4L314 409L338 402.9L342 402.8L346 405.7L356.4 430L366.6 442L378 448.7L386 451L406 453.8L410 456.2L413 462L413.5 466L408.5 498L408.3 506L410.4 518L415.8 530L422 537.6L430 544L438 548L454 551.9L510 557.9L522 556.9L530 554.8L538 551.7L558 540.9L566 539.3L602 547.1L614 547.3L622 546.1L634 542.1L646.8 534L657.5 522L670.2 498L674.1 494L678 492.8L682 493.2L694 501L709.7 518L717.1 530L730.8 558L741.2 574L757.4 594L770 605.3L782 613L793.4 618L794 620L838 620L840.3 618Z" stroke-opacity="0.12"/><path d="M830.8 610L838 607.6L846 603.1L852.3 598L859.1 590L863.4 582L865.9 574L867.2 566L867 558L864.2 546L860.5 538L855.3 530L838.7 510L833.8 502L814.7 458L812.4 450L812.3 442L815.6 434L825 418L832.1 394L836 386L877.6 330L884.1 318L894 290.2L898.1 282L943.5 222L951.5 210L959.9 194L964.4 178L965.1 158L960.5 138L954.9 126L949.6 118L942.5 110L930 100.9L914 95.2L894 94.3L882 96.3L870 100.4L858 106.8L836.3 122L826 127.7L790 141.1L762 153.6L754 156.1L742 156.7L714 151.8L698 150.7L658 155.2L606 155.7L598.1 154L594 151.3L580.9 134L574 126.6L566 120.7L558 117L546 114.3L530 114.5L518 117L510 122L507.1 126L503.9 134L497.2 162L494 170.6L490 175.3L474 184.6L467.3 190L461.2 198L457.7 206L454.2 226L454.6 250L456.6 262L467.9 306L469.1 318L466.7 326L464.1 330L448.8 346L440.5 358L435.6 370L432.9 382L426.5 418L429.9 446L430 458L428.2 470L423.3 490L422 502L423.6 514L427.2 522L434.4 530L446 536.4L506 546.4L518 545.9L530 542.5L538.6 538L554 527L562 524.2L570 525.5L586 531.8L598 535.2L606 536.1L618 535.3L626 533L634 529L645.8 518L652.3 506L658 482L662 474.3L670 471.1L678 471.6L686.2 474L694 478.7L718 505.3L726 517.6L736.7 542L748.1 562L762.2 582L773.6 594L786 603L802 609.7L818 611.9L830.8 610Z" stroke-opacity="0.16"/><path d="M827.2 602L834 599.9L842 595.3L851.2 586L855.6 578L857.8 570L858.4 562L857.4 554L854.8 546L850.3 538L826.9 510L808 470L800.8 458L788.7 442L786.7 438L787.3 434L793.2 430L806 424L812.1 418L816.1 410L819.3 394L823.3 386L843.7 362L867.3 330L876.7 314L890 282L898 270.4L924.4 238L948.5 202L956.5 182L958.5 166L955.7 146L948.7 130L938 116.4L930 110.2L922 106L914 103.4L906 102.3L886 103.8L874 107.6L866 111.5L838 132L830 136.7L778 158.3L762 166.2L754 167.9L742 166.5L714 159.8L698 158.7L662 163.2L626 163.4L598 168L590 167.9L586 165.6L576.6 146L567.5 134L558 127.7L546 124.6L534 125.8L524.7 130L516.8 138L511.5 150L509.9 162L511.4 186L510 189.9L506 191.7L490 191.5L482 193.3L474.8 198L469.5 206L467.4 214L465.6 230L465.1 250L468.1 266L482.6 318L482.8 326L478.5 334L455.7 354L450.3 362L447.1 370L445.5 382L445.9 406L442.4 430L440.8 462L432.8 502L435 514L441.3 522L450 526.4L474 529.8L506 536.9L518 536.2L530 531.7L541.9 522L554 507.6L558 506.1L562 506.8L582 519.4L594 524.6L606 526.7L618 525.6L626 522.6L632.7 518L638 512.3L641.7 506L645.2 494L645.6 466L646.6 462L649.8 458L654 456.3L662 455.9L690 460.7L698 463L702.9 466L714 482.8L730 500.3L737.1 514L747.9 542L767.8 574L778 585.9L790 595.3L802 600.8L814 603.1L827.2 602Z" stroke-opacity="0.21"/><path d="M623.5 514L632 506L636.2 494L635.5 482L626.4 454L626.9 434L629.9 430L634 430.7L654 439.6L678 447.8L686 449.1L706 448.8L726 450.4L734 448.6L742 443.6L750 435.8L766 415.7L773.5 410L782 408.2L794 411.1L800.2 410L803.2 406L804 394L808 386L834 361.9L863.7 322L868.6 314L878.5 290L885.2 278L920.5 234L939.1 206L947.4 190L951.7 174L952.1 162L950 150L945.5 138L937.6 126L929.2 118L918 111.8L906 109.5L890 110.5L874 115.4L862 122.6L844.1 138L834 144.7L814 153.2L794 165.3L778 170.2L766 178.5L762 179.7L754 179.3L722 169.1L706 166.3L690 166.7L662 170.9L626 170.9L606 175.8L594.7 182L586.6 190L574 210.9L558 223.7L554 224.2L538 220.9L526 221.8L518 220.9L506 216.2L490 205.8L486 206L481.7 210L479.8 226L475.4 242L475.2 254L481.6 274L485.5 294L488.2 302L494 312L502 321.1L510 327L514 328.1L518 327.7L526 324.6L546 313.2L554 311.5L562 312.2L574 315.7L610 335.4L630 341.2L633.7 346L634 356.2L630 361.5L614 361.4L606 363.1L595.4 370L586 380.7L582 381.9L570 381.9L566.2 386L567.7 390L570 391.7L574 392.8L586 391.9L590 394.6L612.2 418L614 422L611.5 426L602 434.9L593.3 450L575.7 470L571 482L571.9 494L576.4 502L580.2 506L586 510.5L594 514.8L602 517.2L610 517.8L618 516.5L623.5 514Z" stroke-opacity="0.25"/><path d="M693.7 438L706 435.3L726 434.1L738 429.9L742.9 426L749 418L762 390.8L766 388.9L774 389.3L782 386.8L795 378L814 369L828.1 358L835 350L848.2 330L860.9 314L871.6 290L878.3 278L911.4 238L932.7 206L941.3 190L945.1 178L946.3 166L944.9 154L940.6 142L932.8 130L924.2 122L914 117.2L902 115.8L886 118.2L874 122.5L866 127.6L842 149.2L834 154L816.1 162L811.4 166L805.2 174L794 194.9L790 198.7L786 200.5L778 200.7L770 198.1L738 182.8L722 176.5L710 173.8L698 173.1L686 174.3L666 178.2L634 177L622 178.5L610 182.4L603.5 186L598 191.1L593.8 198L587.2 222L587.4 230L605.5 258L608.9 266L609.5 274L604.5 278L594 281.9L587.3 286L580.1 294L580.1 298L584.9 306L590 310.9L598 315.7L614 321.2L618 321.5L622 320.3L625.2 318L627.8 314L630 302L634 297.1L638 297.5L646 301.9L658.2 314L663.7 322L664.7 326L663.3 330L654.6 342L653.2 350L653.8 354L658 361L662 364.1L678 369L679.4 370L680.7 374L678.2 382L675.4 386L658 399.3L651.6 406L649 414L649.6 418L654 424.7L662 429.7L682 438.2L693.7 438Z" stroke-opacity="0.29"/><path d="M809 362L822 354.3L829.4 346L841 326L855.2 310L866 286.8L871.3 278L880.4 266L908.2 234L928.7 202L936.8 186L939.9 174L940.1 162L937.2 150L933.4 142L927.8 134L918 125.7L906 122.5L890 124L882 126.2L873.8 130L842 159L821.8 170L815.4 178L809.8 194L805.3 202L798 210.2L790 215.6L782 217.1L770.7 214L742 194.3L722 184.1L706 180.5L690 180.7L666 186.5L658 186.5L638 183.9L626 184.8L612.1 190L606.7 194L603.7 198L600.6 206L599.5 214L599.7 222L601.6 230L608 242L626 265.6L630 268.9L646 277.1L671 306L678 311.1L686 313.9L698 314.9L706 312.8L714 306.2L730 282.8L742 271.2L750 266.8L754 266.2L762 268.9L767.2 274L770.2 282L770 290L768.2 298L759.7 322L760.5 334L764.5 346L774 357.8L782 363L794 365.2L802 364.2L809 362Z" stroke-opacity="0.34"/><path d="M810.1 354L817.2 350L822 345.4L826.6 338L834 320.8L850 304.8L864.4 278L873.7 266L902.3 234L925 198L931.1 186L934.4 174L934.5 162L931 150L922 136.9L918 133.4L910 129.6L902 128.9L894 129.8L886 131.6L878 135L842 168.4L829.7 178L823.4 186L817.5 198L809.2 210L794 225.8L786 229.8L778 228.9L766 225.1L762 222.6L750.8 210L746 206.1L722 191.6L710 187.9L698 187L690 187.6L670 195.4L666 195.9L642 191.3L630 191.3L618 196.2L614 199.5L610 206L607.9 218L610.4 230L618 241.3L630 252.5L638 256.6L650 258.4L656.6 262L662 274.2L666 280.5L682 295.7L690 299.4L698 299.7L706 295.6L722 275.5L746 251.8L754 249.2L762 251.9L774.8 262L778 266.2L780.8 274L781.1 282L778 299.5L770.8 326L770.4 334L772.5 342L778.8 350L790 355.6L802 356.2L810.1 354Z" stroke-opacity="0.38"/><path d="M650.5 242L659.5 238L668.8 230L672.5 222L672.1 218L669.3 214L664.3 210L654 204.2L642 200L634 199.8L626 203L619.6 210L617.1 218L618 226L622.8 234L630 239.9L638 243L642 243.4L650.5 242ZM704.4 274L711 266L722 257.9L726 251.3L730 240.4L732.3 238L742 232.4L744.4 230L746.1 226L745.7 222L742 216.4L730 209.4L718 199.6L710 196.5L698 196.3L690 198.8L686.4 202L684.6 206L685.1 214L694 230.3L699.1 246L699.5 254L694.8 270L694.9 274L698 277.8L702 276.6L704.4 274ZM810 346L815.3 342L818.2 338L820.4 330L821.3 318L823.1 314L827.1 310L842 299.4L862.5 270L895.8 234L906.6 218L926.5 182L928.6 174L928.5 162L925.9 154L922 147.5L916.7 142L910 137.9L902 136.5L894 137.2L886 139.8L878 144.9L858 162.9L839.7 182L805.4 226L793.4 246L791.5 254L792.3 278L787.8 310L781.2 326L779.9 334L780.8 338L783.4 342L790 346.5L802 348.1L810 346Z" stroke-opacity="0.42"/><path d="M650.3 230L653.3 226L654.2 222L653.3 218L650.4 214L642 209.5L634 210.2L629.1 214L627.1 218L626.7 222L630 229L634 232.1L638 233.4L646 232.6L650.3 230ZM824.7 294L830 292.3L838 286.8L890 232.3L900 218L918 185.8L921.4 178L923 170L920.9 158L914 149L910 146.6L902 144.7L894 145.9L890 147.6L862 169.6L839.9 194L828.1 210L814.5 226L809.4 234L804.5 246L802.3 258L802.9 270L805.1 282L806.2 286L810 291.7L818 294.5L824.7 294Z" stroke-opacity="0.46"/><path d="M832.9 278L842 271.9L854.7 258L882 232.5L890 223.2L895.5 214L904.1 194L914 178L916.3 170L915.3 162L910 155.4L906 153.6L898 154L891.2 158L870 173.9L854 188.9L818 235L813.2 246L811 254L810.6 262L812.6 270L818 276.9L822 279L826 279.6L832.9 278Z" stroke-opacity="0.51"/><path d="M837 266L846.9 254L862 242.9L880.2 226L888.9 214L892.8 202L896.4 178L894 175.6L882 178.4L866 188.1L854.9 198L822 247.2L818.5 258L820.6 266L826 269.8L830 269.9L837 266Z" stroke-opacity="0.55"/></svg><div class="wrap"><h2>A smaller loan starts with <em>a larger grant</em></h2><p>Estimate the merit scholarship each school might offer you, then bring the number back here.</p><div class="acts"><a class="btn big" href="/scholarship-estimator/">Scholarship Estimator<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><a class="btn big line" href="/rankings/scholarships/">Most generous schools</a></div></div></section>
+<script type="application/json" id="debt-schools">{"albany-law-school":{"name":"Albany Law School","tuition":66554,"tuitionNR":null,"city":"Albany","state":"NY"},"american-university-washington-college-of-law":{"name":"American University","tuition":69670,"tuitionNR":null,"city":"Washington","state":"DC"},"appalachian-school-of-law":{"name":"Appalachian School of Law","tuition":41850,"tuitionNR":null,"city":"Grundy","state":"VA"},"arizona-state-sandra-day-oconnor-college-of-law":{"name":"Arizona State University","tuition":28389,"tuitionNR":52099,"city":"Phoenix","state":"AZ"},"atlantas-john-marshall-law-school":{"name":"Atlanta's John Marshall Law School","tuition":52536,"tuitionNR":null,"city":"Atlanta","state":"GA","cond":true},"ave-maria-school-of-law":{"name":"Ave Maria School of Law","tuition":50900,"tuitionNR":null,"city":"Naples","state":"FL","cond":true},"barry-university-dwayne-o-andreas-school-of-law":{"name":"Barry University","tuition":42000,"tuitionNR":null,"city":"Orlando","state":"FL","cond":true},"baylor-law-school":{"name":"Baylor Law School","tuition":69510,"tuitionNR":null,"city":"Waco","state":"TX"},"belmont-university-college-of-law":{"name":"Belmont University","tuition":57700,"tuitionNR":null,"city":"Nashville","state":"TN","cond":true},"boston-college-law-school":{"name":"Boston College","tuition":75280,"tuitionNR":null,"city":"Newton","state":"MA"},"boston-university-school-of-law":{"name":"Boston University","tuition":73024,"tuitionNR":null,"city":"Boston","state":"MA"},"brooklyn-law-school":{"name":"Brooklyn Law School","tuition":77762,"tuitionNR":null,"city":"Brooklyn","state":"NY","cond":true},"byu-j-reuben-clark-law-school":{"name":"Brigham Young University","tuition":16472,"tuitionNR":32944,"city":"Provo","state":"UT","cond":true},"california-western-school-of-law":{"name":"California Western School of Law","tuition":66760,"tuitionNR":null,"city":"San Diego","state":"CA","cond":true},"campbell-university-norman-adrian-wiggins-school-of-law":{"name":"Campbell University","tuition":51840,"tuitionNR":null,"city":"Raleigh","state":"NC"},"capital-university-law-school":{"name":"Capital University","tuition":46400,"tuitionNR":null,"city":"Columbus","state":"OH"},"cardozo-school-of-law":{"name":"Cardozo / Yeshiva University","tuition":77602,"tuitionNR":null,"city":"New York","state":"NY"},"case-western-reserve-university-school-of-law":{"name":"Case Western Reserve University","tuition":66600,"tuitionNR":null,"city":"Cleveland","state":"OH"},"catholic-university-of-america-columbus-school-of-law":{"name":"Catholic University of America","tuition":64350,"tuitionNR":null,"city":"Washington","state":"DC","cond":true},"chapman-university-fowler-school-of-law":{"name":"Chapman University","tuition":66972,"tuitionNR":null,"city":"Orange","state":"CA","cond":true},"charleston-school-of-law":{"name":"Charleston School of Law","tuition":50100,"tuitionNR":null,"city":"Charleston","state":"SC"},"chicago-kent-college-of-law-iit":{"name":"Chicago-Kent / IIT","tuition":54665,"tuitionNR":null,"city":"Chicago","state":"IL","credit":{"price":1885,"priceNR":null,"hours":87}},"cleveland-state-university-college-of-law":{"name":"Cleveland State University","tuition":30715,"tuitionNR":30815,"city":"Cleveland","state":"OH"},"columbia-law-school":{"name":"Columbia University","tuition":88996,"tuitionNR":null,"city":"New York","state":"NY"},"cornell-law-school":{"name":"Cornell University","tuition":87908,"tuitionNR":null,"city":"Ithaca","state":"NY"},"creighton-university-school-of-law":{"name":"Creighton University","tuition":48000,"tuitionNR":null,"city":"Omaha","state":"NE","credit":{"price":1600,"priceNR":null,"hours":90}},"cuny-school-of-law":{"name":"CUNY School of Law","tuition":15450,"tuitionNR":25640,"city":"New York","state":"NY"},"depaul-university-college-of-law":{"name":"DePaul University","tuition":56436,"tuitionNR":null,"city":"Chicago","state":"IL"},"drake-university-law-school":{"name":"Drake University","tuition":52448,"tuitionNR":null,"city":"Des Moines","state":"IA"},"drexel-university-kline-school-of-law":{"name":"Drexel University","tuition":58710,"tuitionNR":null,"city":"Philadelphia","state":"PA","cond":true},"duke-university-school-of-law":{"name":"Duke University","tuition":83400,"tuitionNR":null,"city":"Durham","state":"NC"},"duquesne-university-school-of-law":{"name":"Duquesne University","tuition":61402,"tuitionNR":null,"city":"Pittsburgh","state":"PA"},"elon-university-school-of-law":{"name":"Elon University","tuition":47167,"tuitionNR":null,"city":"Greensboro","state":"NC","cond":true},"emory-university-school-of-law":{"name":"Emory University","tuition":71940,"tuitionNR":null,"city":"Atlanta","state":"GA"},"faulkner-university-thomas-goode-jones-school-of-law":{"name":"Faulkner University","tuition":39900,"tuitionNR":null,"city":"Montgomery","state":"AL"},"florida-a-m-university-college-of-law":{"name":"Florida A&M University","tuition":13680,"tuitionNR":35700,"city":"Orlando","state":"FL","credit":{"price":456,"priceNR":1190,"hours":90}},"florida-international-university-college-of-law":{"name":"Florida International University","tuition":20730,"tuitionNR":38160,"city":"Miami","state":"FL","credit":{"price":691,"priceNR":1272,"hours":90},"cond":true},"florida-state-university-college-of-law":{"name":"Florida State University","tuition":20181,"tuitionNR":44939,"city":"Tallahassee","state":"FL","credit":{"price":688,"priceNR":1532,"hours":88}},"fordham-university-school-of-law":{"name":"Fordham University","tuition":81592,"tuitionNR":null,"city":"New York","state":"NY"},"george-mason-antonin-scalia-law-school":{"name":"George Mason University","tuition":24864,"tuitionNR":40978,"city":"Arlington","state":"VA"},"george-washington-university-law-school":{"name":"George Washington University","tuition":78060,"tuitionNR":null,"city":"Washington","state":"DC"},"georgetown-university-law-center":{"name":"Georgetown University","tuition":87588,"tuitionNR":null,"city":"Washington","state":"DC"},"georgia-state-university-college-of-law":{"name":"Georgia State University","tuition":16152,"tuitionNR":37896,"city":"Atlanta","state":"GA","cond":true},"gonzaga-university-school-of-law":{"name":"Gonzaga University","tuition":60858,"tuitionNR":null,"city":"Spokane","state":"WA"},"harvard-law-school":{"name":"Harvard University","tuition":84400,"tuitionNR":null,"city":"Cambridge","state":"MA"},"hofstra-university-deane-school-of-law":{"name":"Hofstra University","tuition":75180,"tuitionNR":null,"city":"Hempstead","state":"NY","cond":true},"howard-university-school-of-law":{"name":"Howard University","tuition":39780,"tuitionNR":null,"city":"Washington","state":"DC","cond":true},"indiana-university-maurer-school-of-law":{"name":"Indiana University – Bloomington","tuition":36950,"tuitionNR":58000,"city":"Bloomington","state":"IN"},"indiana-university-mckinney-school-of-law":{"name":"Indiana University – Indianapolis","tuition":31470,"tuitionNR":50280,"city":"Indianapolis","state":"IN","credit":{"price":1049,"priceNR":1676,"hours":90},"cond":true},"inter-american-university-of-puerto-rico-school-of-law":{"name":"Inter American University of PR","tuition":16585,"tuitionNR":null,"city":"San Juan","state":"PR","cond":true},"jacksonville-university-school-of-law":{"name":"Jacksonville University","tuition":36000,"tuitionNR":null,"city":"Jacksonville","state":"FL","credit":{"price":1200,"priceNR":null,"hours":90}},"kenneth-f-kahn-school-of-law-at-high-point-university":{"name":"High Point University","tuition":47742,"tuitionNR":null,"city":"High Point","state":"NC"},"lewis-clark-law-school":{"name":"Lewis & Clark","tuition":63890,"tuitionNR":null,"city":"Portland","state":"OR"},"liberty-university-school-of-law":{"name":"Liberty University","tuition":44450,"tuitionNR":null,"city":"Lynchburg","state":"VA"},"lincoln-memorial-university-duncan-school-of-law":{"name":"Lincoln Memorial University","tuition":45360,"tuitionNR":null,"city":"Knoxville","state":"TN","credit":{"price":1512,"priceNR":null,"hours":90}},"loyola-law-school-los-angeles":{"name":"Loyola – Los Angeles","tuition":73000,"tuitionNR":null,"city":"Los Angeles","state":"CA","cond":true},"loyola-university-chicago-school-of-law":{"name":"Loyola – Chicago","tuition":61250,"tuitionNR":null,"city":"Chicago","state":"IL"},"loyola-university-new-orleans-college-of-law":{"name":"Loyola – New Orleans","tuition":56124,"tuitionNR":null,"city":"New Orleans","state":"LA","cond":true},"lsu-paul-m-hebert-law-center":{"name":"Louisiana State University","tuition":19750,"tuitionNR":null,"city":"Baton Rouge","state":"LA","cond":true},"marquette-university-law-school":{"name":"Marquette University","tuition":53010,"tuitionNR":null,"city":"Milwaukee","state":"WI"},"mercer-university-walter-f-george-school-of-law":{"name":"Mercer University","tuition":45902,"tuitionNR":null,"city":"Macon","state":"GA"},"michigan-state-university-college-of-law":{"name":"Michigan State University","tuition":44220,"tuitionNR":48962,"city":"East Lansing","state":"MI"},"mississippi-college-school-of-law":{"name":"Mississippi Christian University","tuition":39480,"tuitionNR":null,"city":"Jackson","state":"MS","cond":true},"mitchell-hamline-school-of-law":{"name":"Mitchell Hamline","tuition":57240,"tuitionNR":null,"city":"St. Paul","state":"MN"},"new-england-law-boston":{"name":"New England Law | Boston","tuition":66040,"tuitionNR":null,"city":"Boston","state":"MA","cond":true},"new-york-law-school":{"name":"New York Law School","tuition":75670,"tuitionNR":null,"city":"New York","state":"NY","cond":true},"north-carolina-central-university-school-of-law":{"name":"North Carolina Central University","tuition":13586,"tuitionNR":37012,"city":"Durham","state":"NC"},"northeastern-university-school-of-law":{"name":"Northeastern University","tuition":67950,"tuitionNR":null,"city":"Boston","state":"MA"},"northern-illinois-university-college-of-law":{"name":"Northern Illinois University","tuition":22800,"tuitionNR":null,"city":"DeKalb","state":"IL","credit":{"price":760,"priceNR":null,"hours":90}},"northern-kentucky-university-chase-college-of-law":{"name":"Northern Kentucky University","tuition":24882,"tuitionNR":39234,"city":"Highland Heights","state":"KY"},"northwestern-pritzker-school-of-law":{"name":"Northwestern University","tuition":83044,"tuitionNR":null,"city":"Chicago","state":"IL"},"nova-southeastern-university-shepard-broad-college-of-law":{"name":"Nova Southeastern University","tuition":50831,"tuitionNR":null,"city":"Davie","state":"FL","cond":true},"nyu-school-of-law":{"name":"New York University","tuition":87312,"tuitionNR":null,"city":"New York","state":"NY"},"ohio-northern-university-pettit-college-of-law":{"name":"Ohio Northern University","tuition":36700,"tuitionNR":null,"city":"Ada","state":"OH"},"ohio-state-university-moritz-college-of-law":{"name":"Ohio State University","tuition":36338,"tuitionNR":51590,"city":"Columbus","state":"OH"},"oklahoma-city-university-school-of-law":{"name":"Oklahoma City University","tuition":33210,"tuitionNR":null,"city":"Oklahoma City","state":"OK","credit":{"price":1107,"priceNR":null,"hours":90},"cond":true},"pace-university-elisabeth-haub-school-of-law":{"name":"Pace University","tuition":58700,"tuitionNR":null,"city":"White Plains","state":"NY","cond":true},"penn-carey-law":{"name":"University of Pennsylvania","tuition":81796,"tuitionNR":null,"city":"Philadelphia","state":"PA"},"penn-state-dickinson-law":{"name":"Penn State Dickinson Law","tuition":61248,"tuitionNR":null,"city":"Carlisle","state":"PA"},"pepperdine-caruso-school-of-law":{"name":"Pepperdine University","tuition":75470,"tuitionNR":null,"city":"Malibu","state":"CA","cond":true},"pontifical-catholic-university-of-puerto-rico-school-of-law":{"name":"Pontifical Catholic Univ. of PR","tuition":17390,"tuitionNR":null,"city":"Ponce","state":"PR","credit":{"price":555,"priceNR":null,"hours":94},"cond":true},"quinnipiac-university-school-of-law":{"name":"Quinnipiac University","tuition":58300,"tuitionNR":null,"city":"Hamden","state":"CT"},"regent-university-school-of-law":{"name":"Regent University","tuition":43470,"tuitionNR":null,"city":"Virginia Beach","state":"VA","credit":{"price":1449,"priceNR":null,"hours":90}},"roger-williams-university-school-of-law":{"name":"Roger Williams University","tuition":48584,"tuitionNR":null,"city":"Bristol","state":"RI","cond":true},"rutgers-law-school":{"name":"Rutgers University","tuition":33472,"tuitionNR":50736,"city":"Newark","state":"NJ"},"saint-louis-university-school-of-law":{"name":"Saint Louis University","tuition":58860,"tuitionNR":null,"city":"St. Louis","state":"MO"},"samford-university-cumberland-school-of-law":{"name":"Samford University","tuition":47724,"tuitionNR":null,"city":"Birmingham","state":"AL","cond":true},"santa-clara-university-school-of-law":{"name":"Santa Clara University","tuition":67367,"tuitionNR":null,"city":"Santa Clara","state":"CA","credit":{"price":2350,"priceNR":null,"hours":86},"cond":true},"seattle-university-school-of-law":{"name":"Seattle University","tuition":64320,"tuitionNR":null,"city":"Seattle","state":"WA","credit":{"price":2144,"priceNR":null,"hours":90},"cond":true},"seton-hall-university-school-of-law":{"name":"Seton Hall University","tuition":71920,"tuitionNR":null,"city":"Newark","state":"NJ"},"smu-dedman-school-of-law":{"name":"Southern Methodist University","tuition":62670,"tuitionNR":null,"city":"Dallas","state":"TX","cond":true},"south-texas-college-of-law-houston":{"name":"South Texas College of Law Houston","tuition":44460,"tuitionNR":null,"city":"Houston","state":"TX","cond":true},"southern-illinois-university-school-of-law":{"name":"Southern Illinois University","tuition":16410,"tuitionNR":null,"city":"Carbondale","state":"IL","credit":{"price":547,"priceNR":null,"hours":90}},"southern-university-law-center":{"name":"Southern University","tuition":5669,"tuitionNR":null,"city":"Baton Rouge","state":"LA","cond":true},"southwestern-law-school":{"name":"Southwestern Law School","tuition":65686,"tuitionNR":null,"city":"Los Angeles","state":"CA","cond":true},"st-johns-university-school-of-law":{"name":"St. John's University","tuition":77800,"tuitionNR":null,"city":"Queens","state":"NY"},"st-marys-university-school-of-law":{"name":"St. Mary's University","tuition":45808,"tuitionNR":null,"city":"San Antonio","state":"TX"},"st-thomas-university-school-of-law":{"name":"St. Thomas University (Miami)","tuition":44730,"tuitionNR":null,"city":"Miami Gardens","state":"FL","cond":true},"stanford-law-school":{"name":"Stanford University","tuition":79779,"tuitionNR":null,"city":"Stanford","state":"CA"},"stetson-university-college-of-law":{"name":"Stetson University","tuition":58217,"tuitionNR":null,"city":"Gulfport","state":"FL"},"suffolk-university-law-school":{"name":"Suffolk University","tuition":65640,"tuitionNR":null,"city":"Boston","state":"MA"},"syracuse-university-college-of-law":{"name":"Syracuse University","tuition":67180,"tuitionNR":null,"city":"Syracuse","state":"NY"},"temple-university-beasley-school-of-law":{"name":"Temple University","tuition":34216,"tuitionNR":50710,"city":"Philadelphia","state":"PA"},"texas-a-m-university-school-of-law":{"name":"Texas A&M University","tuition":33600,"tuitionNR":50145,"city":"Fort Worth","state":"TX"},"texas-southern-university-thurgood-marshall-school-of-law":{"name":"Texas Southern University","tuition":18582,"tuitionNR":26172,"city":"Houston","state":"TX","cond":true},"texas-tech-university-school-of-law":{"name":"Texas Tech University","tuition":22590,"tuitionNR":39530,"city":"Lubbock","state":"TX"},"thomas-m-cooley-law-school":{"name":"Thomas M. Cooley Law School","tuition":52200,"tuitionNR":52500,"city":"Lansing","state":"MI","credit":{"price":1740,"priceNR":1750,"hours":90}},"touro-university-jacob-d-fuchsberg-law-center":{"name":"Touro University","tuition":63440,"tuitionNR":null,"city":"Central Islip","state":"NY","cond":true},"tulane-university-law-school":{"name":"Tulane University","tuition":72362,"tuitionNR":null,"city":"New Orleans","state":"LA"},"ua-little-rock-bowen-school-of-law":{"name":"Univ. of Arkansas – Little Rock","tuition":13770,"tuitionNR":null,"city":"Little Rock","state":"AR","cond":true},"uc-berkeley-school-of-law":{"name":"UC Berkeley","tuition":65584,"tuitionNR":80538,"city":"Berkeley","state":"CA"},"uc-college-of-the-law-san-francisco":{"name":"UC College of Law San Francisco","tuition":54680,"tuitionNR":64235,"city":"San Francisco","state":"CA","cond":true},"uc-davis-school-of-law":{"name":"UC Davis","tuition":60146,"tuitionNR":72391,"city":"Davis","state":"CA"},"uc-irvine-school-of-law":{"name":"UC Irvine","tuition":61962,"tuitionNR":74207,"city":"Irvine","state":"CA"},"ucla-school-of-law":{"name":"UCLA","tuition":61962,"tuitionNR":74207,"city":"Los Angeles","state":"CA"},"university-at-buffalo-school-of-law":{"name":"University at Buffalo","tuition":26430,"tuitionNR":32740,"city":"Buffalo","state":"NY"},"university-of-akron-school-of-law":{"name":"University of Akron","tuition":25200,"tuitionNR":null,"city":"Akron","state":"OH"},"university-of-alabama-school-of-law":{"name":"University of Alabama","tuition":25320,"tuitionNR":49710,"city":"Tuscaloosa","state":"AL"},"university-of-arizona-james-e-rogers-college-of-law":{"name":"University of Arizona","tuition":27800,"tuitionNR":32900,"city":"Tucson","state":"AZ"},"university-of-arkansas-school-of-law":{"name":"University of Arkansas","tuition":17550,"tuitionNR":45180,"city":"Fayetteville","state":"AR","credit":{"price":585,"priceNR":1506,"hours":90}},"university-of-baltimore-school-of-law":{"name":"University of Baltimore","tuition":34622,"tuitionNR":51636,"city":"Baltimore","state":"MD","cond":true},"university-of-chicago-law-school":{"name":"University of Chicago","tuition":86856,"tuitionNR":null,"city":"Chicago","state":"IL"},"university-of-cincinnati-college-of-law":{"name":"University of Cincinnati","tuition":25575,"tuitionNR":31525,"city":"Cincinnati","state":"OH"},"university-of-colorado-law-school":{"name":"University of Colorado","tuition":37410,"tuitionNR":45744,"city":"Boulder","state":"CO"},"university-of-connecticut-school-of-law":{"name":"University of Connecticut","tuition":30354,"tuitionNR":61396,"city":"Hartford","state":"CT"},"university-of-dayton-school-of-law":{"name":"University of Dayton","tuition":42300,"tuitionNR":null,"city":"Dayton","state":"OH","credit":{"price":1410,"priceNR":null,"hours":90}},"university-of-denver-sturm-college-of-law":{"name":"University of Denver","tuition":63390,"tuitionNR":null,"city":"Denver","state":"CO","cond":true},"university-of-detroit-mercy-school-of-law":{"name":"University of Detroit Mercy","tuition":49440,"tuitionNR":null,"city":"Detroit","state":"MI","credit":{"price":1648,"priceNR":null,"hours":90}},"university-of-florida-levin-college-of-law":{"name":"University of Florida","tuition":19139,"tuitionNR":38700,"city":"Gainesville","state":"FL"},"university-of-georgia-school-of-law":{"name":"University of Georgia","tuition":18240,"tuitionNR":40152,"city":"Athens","state":"GA"},"university-of-hawaii-richardson-school-of-law":{"name":"University of Hawaii","tuition":23760,"tuitionNR":47184,"city":"Honolulu","state":"HI"},"university-of-houston-law-center":{"name":"University of Houston","tuition":31326,"tuitionNR":46764,"city":"Houston","state":"TX"},"university-of-idaho-college-of-law":{"name":"University of Idaho","tuition":11796,"tuitionNR":31272,"city":"Moscow","state":"ID"},"university-of-illinois-chicago-school-of-law":{"name":"University of Illinois – Chicago","tuition":37440,"tuitionNR":46800,"city":"Chicago","state":"IL","credit":{"price":1248,"priceNR":1560,"hours":90},"cond":true},"university-of-illinois-college-of-law":{"name":"University of Illinois – Urbana","tuition":36500,"tuitionNR":46500,"city":"Champaign","state":"IL"},"university-of-iowa-college-of-law":{"name":"University of Iowa","tuition":31872,"tuitionNR":52974,"city":"Iowa City","state":"IA"},"university-of-kansas-school-of-law":{"name":"University of Kansas","tuition":26520,"tuitionNR":33990,"city":"Lawrence","state":"KS","credit":{"price":884,"priceNR":1133,"hours":90},"cond":true},"university-of-kentucky-college-of-law":{"name":"University of Kentucky","tuition":26183,"tuitionNR":49836,"city":"Lexington","state":"KY"},"university-of-louisville-brandeis-school-of-law":{"name":"University of Louisville","tuition":27900,"tuitionNR":32900,"city":"Louisville","state":"KY"},"university-of-maine-school-of-law":{"name":"University of Maine","tuition":27150,"tuitionNR":39600,"city":"Portland","state":"ME"},"university-of-maryland-carey-school-of-law":{"name":"University of Maryland","tuition":38965,"tuitionNR":57519,"city":"Baltimore","state":"MD"},"university-of-massachusetts-school-of-law":{"name":"University of Massachusetts","tuition":32878,"tuitionNR":43020,"city":"North Dartmouth","state":"MA"},"university-of-memphis-humphreys-school-of-law":{"name":"University of Memphis","tuition":19140,"tuitionNR":25124,"city":"Memphis","state":"TN","cond":true},"university-of-miami-school-of-law":{"name":"University of Miami","tuition":69720,"tuitionNR":null,"city":"Coral Gables","state":"FL"},"university-of-michigan-law-school":{"name":"University of Michigan","tuition":79838,"tuitionNR":82838,"city":"Ann Arbor","state":"MI"},"university-of-minnesota-law-school":{"name":"University of Minnesota","tuition":54024,"tuitionNR":64944,"city":"Minneapolis","state":"MN"},"university-of-mississippi-school-of-law":{"name":"University of Mississippi","tuition":20970,"tuitionNR":28100,"city":"Oxford","state":"MS"},"university-of-missouri-kansas-city-school-of-law":{"name":"University of Missouri – Kansas City","tuition":23820,"tuitionNR":29820,"city":"Kansas City","state":"MO","credit":{"price":794,"priceNR":994,"hours":90},"cond":true},"university-of-missouri-school-of-law":{"name":"University of Missouri","tuition":24855,"tuitionNR":31476,"city":"Columbia","state":"MO","cond":true},"university-of-montana-school-of-law":{"name":"University of Montana","tuition":25014,"tuitionNR":52014,"city":"Missoula","state":"MT","cond":true},"university-of-nebraska-college-of-law":{"name":"University of Nebraska","tuition":14725,"tuitionNR":39711,"city":"Lincoln","state":"NE","credit":{"price":475,"priceNR":1281,"hours":93}},"university-of-new-hampshire-franklin-pierce-school-of-law":{"name":"University of New Hampshire","tuition":43000,"tuitionNR":51000,"city":"Concord","state":"NH"},"university-of-new-mexico-school-of-law":{"name":"University of New Mexico","tuition":19474,"tuitionNR":43192,"city":"Albuquerque","state":"NM","cond":true},"university-of-north-carolina-school-of-law":{"name":"University of North Carolina","tuition":29582,"tuitionNR":54320,"city":"Chapel Hill","state":"NC"},"university-of-north-dakota-school-of-law":{"name":"University of North Dakota","tuition":18780,"tuitionNR":37560,"city":"Grand Forks","state":"ND","credit":{"price":626,"priceNR":1252,"hours":90},"cond":true},"university-of-north-texas-dallas-college-of-law":{"name":"University of North Texas – Dallas","tuition":16860,"tuitionNR":30000,"city":"Dallas","state":"TX","credit":{"price":562,"priceNR":1000,"hours":90}},"university-of-notre-dame-law-school":{"name":"Notre Dame","tuition":75816,"tuitionNR":null,"city":"Notre Dame","state":"IN"},"university-of-oklahoma-college-of-law":{"name":"University of Oklahoma","tuition":19299,"tuitionNR":35025,"city":"Norman","state":"OK"},"university-of-oregon-school-of-law":{"name":"University of Oregon","tuition":47240,"tuitionNR":59495,"city":"Eugene","state":"OR"},"university-of-pittsburgh-school-of-law":{"name":"University of Pittsburgh","tuition":40734,"tuitionNR":55570,"city":"Pittsburgh","state":"PA"},"university-of-puerto-rico-school-of-law":{"name":"University of Puerto Rico","tuition":9353,"tuitionNR":null,"city":"San Juan","state":"PR","credit":{"price":305,"priceNR":null,"hours":92}},"university-of-richmond-school-of-law":{"name":"University of Richmond","tuition":59900,"tuitionNR":null,"city":"Richmond","state":"VA"},"university-of-san-diego-school-of-law":{"name":"University of San Diego","tuition":66290,"tuitionNR":null,"city":"San Diego","state":"CA","cond":true},"university-of-san-francisco-school-of-law":{"name":"University of San Francisco","tuition":61530,"tuitionNR":null,"city":"San Francisco","state":"CA","cond":true},"university-of-south-carolina-school-of-law":{"name":"University of South Carolina","tuition":20322,"tuitionNR":38100,"city":"Columbia","state":"SC"},"university-of-south-dakota-school-of-law":{"name":"University of South Dakota","tuition":12680,"tuitionNR":33794,"city":"Vermillion","state":"SD","cond":true},"university-of-st-thomas-school-of-law":{"name":"University of St. Thomas (MN)","tuition":52910,"tuitionNR":null,"city":"Minneapolis","state":"MN"},"university-of-tennessee-college-of-law":{"name":"University of Tennessee","tuition":16696,"tuitionNR":35140,"city":"Knoxville","state":"TN"},"university-of-texas-school-of-law":{"name":"University of Texas","tuition":38236,"tuitionNR":56822,"city":"Austin","state":"TX"},"university-of-the-district-of-columbia-david-a-clarke-school-of-law":{"name":"University of the District of Columbia","tuition":12438,"tuitionNR":24874,"city":"Washington","state":"DC"},"university-of-the-pacific-mcgeorge-school-of-law":{"name":"University of the Pacific (McGeorge)","tuition":64558,"tuitionNR":null,"city":"Sacramento","state":"CA","cond":true},"university-of-toledo-college-of-law":{"name":"University of Toledo","tuition":26975,"tuitionNR":27975,"city":"Toledo","state":"OH"},"university-of-tulsa-college-of-law":{"name":"University of Tulsa","tuition":32074,"tuitionNR":null,"city":"Tulsa","state":"OK"},"university-of-utah-s-j-quinney-college-of-law":{"name":"University of Utah","tuition":35936,"tuitionNR":46970,"city":"Salt Lake City","state":"UT"},"university-of-virginia-school-of-law":{"name":"University of Virginia","tuition":77926,"tuitionNR":80244,"city":"Charlottesville","state":"VA"},"university-of-washington-school-of-law":{"name":"University of Washington","tuition":47304,"tuitionNR":58965,"city":"Seattle","state":"WA"},"university-of-wisconsin-law-school":{"name":"University of Wisconsin","tuition":37439,"tuitionNR":54981,"city":"Madison","state":"WI"},"university-of-wyoming-college-of-law":{"name":"University of Wyoming","tuition":18660,"tuitionNR":38340,"city":"Laramie","state":"WY","credit":{"price":622,"priceNR":1278,"hours":90},"cond":true},"unlv-william-s-boyd-school-of-law":{"name":"UNLV Boyd School of Law","tuition":33156,"tuitionNR":48432,"city":"Las Vegas","state":"NV"},"usc-gould-school-of-law":{"name":"University of Southern California","tuition":86472,"tuitionNR":null,"city":"Los Angeles","state":"CA"},"vanderbilt-university-law-school":{"name":"Vanderbilt University","tuition":79116,"tuitionNR":null,"city":"Nashville","state":"TN"},"vermont-law-school":{"name":"Vermont Law School","tuition":57320,"tuitionNR":null,"city":"South Royalton","state":"VT"},"villanova-university-widger-school-of-law":{"name":"Villanova University","tuition":62200,"tuitionNR":null,"city":"Villanova","state":"PA"},"wake-forest-university-school-of-law":{"name":"Wake Forest University","tuition":60820,"tuitionNR":null,"city":"Winston-Salem","state":"NC"},"washburn-university-school-of-law":{"name":"Washburn University","tuition":28950,"tuitionNR":42780,"city":"Topeka","state":"KS","credit":{"price":965,"priceNR":1426,"hours":90},"cond":true},"washington-and-lee-university-school-of-law":{"name":"Washington and Lee University","tuition":60325,"tuitionNR":null,"city":"Lexington","state":"VA"},"washington-university-in-st-louis-school-of-law":{"name":"Washington University in St. Louis","tuition":75600,"tuitionNR":null,"city":"St. Louis","state":"MO"},"wayne-state-university-law-school":{"name":"Wayne State University","tuition":38614,"tuitionNR":42369,"city":"Detroit","state":"MI","credit":{"price":1347,"priceNR":1478,"hours":86}},"west-virginia-university-college-of-law":{"name":"West Virginia University","tuition":27198,"tuitionNR":47556,"city":"Morgantown","state":"WV","cond":true},"western-new-england-university-school-of-law":{"name":"Western New England University","tuition":51920,"tuitionNR":null,"city":"Springfield","state":"MA"},"western-state-college-of-law-at-westcliff-university":{"name":"Western State College of Law","tuition":57580,"tuitionNR":null,"city":"Irvine","state":"CA","cond":true},"widener-university-commonwealth-law-school":{"name":"Widener – Commonwealth","tuition":57900,"tuitionNR":null,"city":"Harrisburg","state":"PA","credit":{"price":1930,"priceNR":null,"hours":90}},"widener-university-delaware-law-school":{"name":"Widener – Delaware","tuition":59970,"tuitionNR":null,"city":"Wilmington","state":"DE","credit":{"price":1999,"priceNR":null,"hours":90}},"willamette-university-college-of-law":{"name":"Willamette University","tuition":58800,"tuitionNR":null,"city":"Salem","state":"OR"},"william-mary-law-school":{"name":"William & Mary","tuition":39754,"tuitionNR":66046,"city":"Williamsburg","state":"VA"},"wilmington-university-school-of-law":{"name":"Wilmington University","tuition":24023,"tuitionNR":null,"city":"Wilmington","state":"DE","credit":{"price":838,"priceNR":null,"hours":86}},"yale-law-school":{"name":"Yale University","tuition":79318,"tuitionNR":null,"city":"New Haven","state":"CT"}}</script>
 
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">Atlas Legis</div>
-    <ul class="footer-links" role="list">
-      <li><a href="/about.html">About</a></li>
-      <li><a href="/contact.html">Contact</a></li>
-      <li><a href="/sources.html">Sources</a></li>
-      <li><a href="/methodology.html">Methodology</a></li>
-    </ul>
-    <p class="footer-copy">&copy; 2026 Atlas Legis. Data from ABA Required Disclosures.</p>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-g">
+    <div><div class="foot-wm">Atlas Legis</div><p>Law school data from the schools' own ABA disclosures. Free, independent, and without composite scores.</p></div>
+    <div><h2>The atlas</h2><ul role="list"><li><a href="/map/">Map</a></li><li><a href="/schools/">Schools</a></li><li><a href="/rankings/">Rankings</a></li><li><a href="/medians/">2026 medians</a></li><li><a href="/guides/">Guides</a></li></ul></div><div><h2>The tools</h2><ul role="list"><li><a href="/finder/">School Finder</a></li><li><a href="/scholarship-estimator/">Scholarship Estimator</a></li><li><a href="/debt-planner/" aria-current="page">Debt Planner</a></li><li><a href="/docket/">Docket</a></li></ul></div><div><h2>The record</h2><ul role="list"><li><a href="/methodology.html">Methodology</a></li><li><a href="/estimator-methodology.html">Estimator methodology</a></li><li><a href="/sources.html">Sources</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
   </div>
-</footer>
-
-<div class="toast" id="toast">Link copied to clipboard</div>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-<script>
-// ─────────────────────────────────────────────────────────────
-// DATA LAYER
-// ─────────────────────────────────────────────────────────────
-// [slug, displayName, annualTuition|null, city, stateAbbr]
-const _SD = [
-  ['albany-law-school','Albany Law School',66554,'Albany','NY'],
-  ['american-university-washington-college-of-law','American University',69670,'Washington','DC'],
-  ['appalachian-school-of-law','Appalachian School of Law',41850,'Grundy','VA'],
-  ['arizona-state-sandra-day-oconnor-college-of-law','Arizona State University',28389,'Phoenix','AZ',52099],
-  ['atlantas-john-marshall-law-school',"Atlanta's John Marshall Law School",52536,'Atlanta','GA'],
-  ['ave-maria-school-of-law','Ave Maria School of Law',50900,'Naples','FL'],
-  ['barry-university-dwayne-o-andreas-school-of-law','Barry University',42000,'Orlando','FL'],
-  ['baylor-law-school','Baylor Law School',69510,'Waco','TX'],
-  ['belmont-university-college-of-law','Belmont University',57700,'Nashville','TN'],
-  ['boston-college-law-school','Boston College',75280,'Newton','MA'],
-  ['boston-university-school-of-law','Boston University',73024,'Boston','MA'],
-  ['brooklyn-law-school','Brooklyn Law School',77762,'Brooklyn','NY'],
-  ['byu-j-reuben-clark-law-school','Brigham Young University',16472,'Provo','UT',32944],
-  ['california-western-school-of-law','California Western School of Law',66760,'San Diego','CA'],
-  ['campbell-university-norman-adrian-wiggins-school-of-law','Campbell University',51840,'Raleigh','NC'],
-  ['capital-university-law-school','Capital University',46400,'Columbus','OH'],
-  ['cardozo-school-of-law','Cardozo / Yeshiva University',77602,'New York','NY'],
-  ['case-western-reserve-university-school-of-law','Case Western Reserve University',66600,'Cleveland','OH'],
-  ['catholic-university-of-america-columbus-school-of-law','Catholic University of America',64350,'Washington','DC'],
-  ['chapman-university-fowler-school-of-law','Chapman University',66972,'Orange','CA'],
-  ['charleston-school-of-law','Charleston School of Law',50100,'Charleston','SC'],
-  ['chicago-kent-college-of-law-iit','Chicago-Kent / IIT',null,'Chicago','IL'],
-  ['cleveland-state-university-college-of-law','Cleveland State University',30715,'Cleveland','OH',30815],
-  ['columbia-law-school','Columbia University',88996,'New York','NY'],
-  ['cornell-law-school','Cornell University',87908,'Ithaca','NY'],
-  ['creighton-university-school-of-law','Creighton University',null,'Omaha','NE'],
-  ['cuny-school-of-law','CUNY School of Law',15450,'New York','NY',25640],
-  ['depaul-university-college-of-law','DePaul University',56436,'Chicago','IL'],
-  ['drake-university-law-school','Drake University',52448,'Des Moines','IA'],
-  ['drexel-university-kline-school-of-law','Drexel University',58710,'Philadelphia','PA'],
-  ['duke-university-school-of-law','Duke University',83400,'Durham','NC'],
-  ['duquesne-university-school-of-law','Duquesne University',61402,'Pittsburgh','PA'],
-  ['elon-university-school-of-law','Elon University',47167,'Greensboro','NC'],
-  ['emory-university-school-of-law','Emory University',71940,'Atlanta','GA'],
-  ['faulkner-university-thomas-goode-jones-school-of-law','Faulkner University',39900,'Montgomery','AL'],
-  ['florida-a-m-university-college-of-law','Florida A&M University',null,'Orlando','FL'],
-  ['florida-international-university-college-of-law','Florida International University',null,'Miami','FL'],
-  ['florida-state-university-college-of-law','Florida State University',null,'Tallahassee','FL'],
-  ['fordham-university-school-of-law','Fordham University',81592,'New York','NY'],
-  ['george-mason-antonin-scalia-law-school','George Mason University',24864,'Arlington','VA',40978],
-  ['george-washington-university-law-school','George Washington University',78060,'Washington','DC'],
-  ['georgetown-university-law-center','Georgetown University',87588,'Washington','DC'],
-  ['georgia-state-university-college-of-law','Georgia State University',16152,'Atlanta','GA',37896],
-  ['gonzaga-university-school-of-law','Gonzaga University',60858,'Spokane','WA'],
-  ['harvard-law-school','Harvard University',84400,'Cambridge','MA'],
-  ['hofstra-university-deane-school-of-law','Hofstra University',75180,'Hempstead','NY'],
-  ['howard-university-school-of-law','Howard University',39780,'Washington','DC'],
-  ['indiana-university-maurer-school-of-law','Indiana University – Bloomington',36950,'Bloomington','IN',58000],
-  ['indiana-university-mckinney-school-of-law','Indiana University – Indianapolis',null,'Indianapolis','IN'],
-  ['inter-american-university-of-puerto-rico-school-of-law','Inter American University of PR',16585,'San Juan','PR'],
-  ['jacksonville-university-school-of-law','Jacksonville University',null,'Jacksonville','FL'],
-  ['kenneth-f-kahn-school-of-law-at-high-point-university','High Point University',47742,'High Point','NC'],
-  ['lewis-clark-law-school','Lewis & Clark',63890,'Portland','OR'],
-  ['liberty-university-school-of-law','Liberty University',44450,'Lynchburg','VA'],
-  ['lincoln-memorial-university-duncan-school-of-law','Lincoln Memorial University',null,'Knoxville','TN'],
-  ['loyola-law-school-los-angeles','Loyola – Los Angeles',73000,'Los Angeles','CA'],
-  ['loyola-university-chicago-school-of-law','Loyola – Chicago',61250,'Chicago','IL'],
-  ['loyola-university-new-orleans-college-of-law','Loyola – New Orleans',56124,'New Orleans','LA'],
-  ['lsu-paul-m-hebert-law-center','Louisiana State University',19750,'Baton Rouge','LA'],
-  ['marquette-university-law-school','Marquette University',53010,'Milwaukee','WI'],
-  ['mercer-university-walter-f-george-school-of-law','Mercer University',45902,'Macon','GA'],
-  ['michigan-state-university-college-of-law','Michigan State University',44220,'East Lansing','MI',48962],
-  ['mississippi-college-school-of-law','Mississippi Christian University',39480,'Jackson','MS'],
-  ['mitchell-hamline-school-of-law','Mitchell Hamline',57240,'St. Paul','MN'],
-  ['new-england-law-boston','New England Law | Boston',66040,'Boston','MA'],
-  ['new-york-law-school','New York Law School',75670,'New York','NY'],
-  ['north-carolina-central-university-school-of-law','North Carolina Central University',13586,'Durham','NC',37012],
-  ['northeastern-university-school-of-law','Northeastern University',67950,'Boston','MA'],
-  ['northern-illinois-university-college-of-law','Northern Illinois University',null,'DeKalb','IL'],
-  ['northern-kentucky-university-chase-college-of-law','Northern Kentucky University',24882,'Highland Heights','KY',39234],
-  ['northwestern-pritzker-school-of-law','Northwestern University',83044,'Chicago','IL'],
-  ['nova-southeastern-university-shepard-broad-college-of-law','Nova Southeastern University',50831,'Davie','FL'],
-  ['nyu-school-of-law','New York University',87312,'New York','NY'],
-  ['ohio-northern-university-pettit-college-of-law','Ohio Northern University',36700,'Ada','OH'],
-  ['ohio-state-university-moritz-college-of-law','Ohio State University',36338,'Columbus','OH',51590],
-  ['oklahoma-city-university-school-of-law','Oklahoma City University',null,'Oklahoma City','OK'],
-  ['pace-university-elisabeth-haub-school-of-law','Pace University',58700,'White Plains','NY'],
-  ['penn-carey-law','University of Pennsylvania',81796,'Philadelphia','PA'],
-  ['penn-state-dickinson-law','Penn State Dickinson Law',61248,'Carlisle','PA'],
-  ['pepperdine-caruso-school-of-law','Pepperdine University',75470,'Malibu','CA'],
-  ['pontifical-catholic-university-of-puerto-rico-school-of-law','Pontifical Catholic Univ. of PR',null,'Ponce','PR'],
-  ['quinnipiac-university-school-of-law','Quinnipiac University',58300,'Hamden','CT'],
-  ['regent-university-school-of-law','Regent University',null,'Virginia Beach','VA'],
-  ['roger-williams-university-school-of-law','Roger Williams University',48584,'Bristol','RI'],
-  ['rutgers-law-school','Rutgers University',33472,'Newark','NJ',50736],
-  ['saint-louis-university-school-of-law','Saint Louis University',58860,'St. Louis','MO'],
-  ['samford-university-cumberland-school-of-law','Samford University',null,'Birmingham','AL'],
-  ['santa-clara-university-school-of-law','Santa Clara University',null,'Santa Clara','CA'],
-  ['seattle-university-school-of-law','Seattle University',null,'Seattle','WA'],
-  ['seton-hall-university-school-of-law','Seton Hall University',71920,'Newark','NJ'],
-  ['smu-dedman-school-of-law','Southern Methodist University',62670,'Dallas','TX'],
-  ['south-texas-college-of-law-houston','South Texas College of Law Houston',44460,'Houston','TX'],
-  ['southern-illinois-university-school-of-law','Southern Illinois University',null,'Carbondale','IL'],
-  ['southern-university-law-center','Southern University',5669,'Baton Rouge','LA'],
-  ['southwestern-law-school','Southwestern Law School',65686,'Los Angeles','CA'],
-  ['st-johns-university-school-of-law',"St. John's University",77800,'Queens','NY'],
-  ['st-marys-university-school-of-law',"St. Mary's University",45808,'San Antonio','TX'],
-  ['st-thomas-university-school-of-law','St. Thomas University (Miami)',44730,'Miami Gardens','FL'],
-  ['stanford-law-school','Stanford University',79779,'Stanford','CA'],
-  ['stetson-university-college-of-law','Stetson University',58217,'Gulfport','FL'],
-  ['suffolk-university-law-school','Suffolk University',65640,'Boston','MA'],
-  ['syracuse-university-college-of-law','Syracuse University',67180,'Syracuse','NY'],
-  ['temple-university-beasley-school-of-law','Temple University',34216,'Philadelphia','PA',50710],
-  ['texas-a-m-university-school-of-law','Texas A&M University',33600,'Fort Worth','TX',50145],
-  ['texas-southern-university-thurgood-marshall-school-of-law','Texas Southern University',18582,'Houston','TX',26172],
-  ['texas-tech-university-school-of-law','Texas Tech University',22590,'Lubbock','TX',39530],
-  ['thomas-m-cooley-law-school','Thomas M. Cooley Law School',null,'Lansing','MI'],
-  ['touro-university-jacob-d-fuchsberg-law-center','Touro University',63440,'Central Islip','NY'],
-  ['tulane-university-law-school','Tulane University',72362,'New Orleans','LA'],
-  ['ua-little-rock-bowen-school-of-law','Univ. of Arkansas – Little Rock',13770,'Little Rock','AR'],
-  ['uc-berkeley-school-of-law','UC Berkeley',65584,'Berkeley','CA',80538],
-  ['uc-college-of-the-law-san-francisco','UC College of Law San Francisco',54680,'San Francisco','CA',64235],
-  ['uc-davis-school-of-law','UC Davis',60146,'Davis','CA',72391],
-  ['uc-irvine-school-of-law','UC Irvine',61962,'Irvine','CA',74207],
-  ['ucla-school-of-law','UCLA',61962,'Los Angeles','CA',74207],
-  ['university-at-buffalo-school-of-law','University at Buffalo',26430,'Buffalo','NY',32740],
-  ['university-of-akron-school-of-law','University of Akron',25200,'Akron','OH'],
-  ['university-of-alabama-school-of-law','University of Alabama',25320,'Tuscaloosa','AL',49710],
-  ['university-of-arizona-james-e-rogers-college-of-law','University of Arizona',27800,'Tucson','AZ',32900],
-  ['university-of-arkansas-school-of-law','University of Arkansas',null,'Fayetteville','AR'],
-  ['university-of-baltimore-school-of-law','University of Baltimore',34622,'Baltimore','MD',51636],
-  ['university-of-chicago-law-school','University of Chicago',86856,'Chicago','IL'],
-  ['university-of-cincinnati-college-of-law','University of Cincinnati',25575,'Cincinnati','OH',31525],
-  ['university-of-colorado-law-school','University of Colorado',37410,'Boulder','CO',45744],
-  ['university-of-connecticut-school-of-law','University of Connecticut',30354,'Hartford','CT',61396],
-  ['university-of-dayton-school-of-law','University of Dayton',null,'Dayton','OH'],
-  ['university-of-denver-sturm-college-of-law','University of Denver',63390,'Denver','CO'],
-  ['university-of-detroit-mercy-school-of-law','University of Detroit Mercy',null,'Detroit','MI'],
-  ['university-of-florida-levin-college-of-law','University of Florida',19139,'Gainesville','FL',38700],
-  ['university-of-georgia-school-of-law','University of Georgia',18240,'Athens','GA',40152],
-  ['university-of-hawaii-richardson-school-of-law','University of Hawaii',23760,'Honolulu','HI',47184],
-  ['university-of-houston-law-center','University of Houston',31326,'Houston','TX',46764],
-  ['university-of-idaho-college-of-law','University of Idaho',11796,'Moscow','ID',31272],
-  ['university-of-illinois-chicago-school-of-law','University of Illinois – Chicago',null,'Chicago','IL'],
-  ['university-of-illinois-college-of-law','University of Illinois – Urbana',36500,'Champaign','IL',46500],
-  ['university-of-iowa-college-of-law','University of Iowa',31872,'Iowa City','IA',52974],
-  ['university-of-kansas-school-of-law','University of Kansas',null,'Lawrence','KS'],
-  ['university-of-kentucky-college-of-law','University of Kentucky',26183,'Lexington','KY',49836],
-  ['university-of-louisville-brandeis-school-of-law','University of Louisville',27900,'Louisville','KY',32900],
-  ['university-of-maine-school-of-law','University of Maine',27150,'Portland','ME',39600],
-  ['university-of-maryland-carey-school-of-law','University of Maryland',38965,'Baltimore','MD',57519],
-  ['university-of-massachusetts-school-of-law','University of Massachusetts',32878,'North Dartmouth','MA',43020],
-  ['university-of-memphis-humphreys-school-of-law','University of Memphis',19140,'Memphis','TN',25124],
-  ['university-of-miami-school-of-law','University of Miami',69720,'Coral Gables','FL'],
-  ['university-of-michigan-law-school','University of Michigan',79838,'Ann Arbor','MI',82838],
-  ['university-of-minnesota-law-school','University of Minnesota',54024,'Minneapolis','MN',64944],
-  ['university-of-mississippi-school-of-law','University of Mississippi',20970,'Oxford','MS',28100],
-  ['university-of-missouri-kansas-city-school-of-law','University of Missouri – Kansas City',null,'Kansas City','MO'],
-  ['university-of-missouri-school-of-law','University of Missouri',24855,'Columbia','MO',31476],
-  ['university-of-montana-school-of-law','University of Montana',25014,'Missoula','MT',52014],
-  ['university-of-nebraska-college-of-law','University of Nebraska',null,'Lincoln','NE'],
-  ['university-of-new-hampshire-franklin-pierce-school-of-law','University of New Hampshire',43000,'Concord','NH',51000],
-  ['university-of-new-mexico-school-of-law','University of New Mexico',19474,'Albuquerque','NM',43192],
-  ['university-of-north-carolina-school-of-law','University of North Carolina',29582,'Chapel Hill','NC',54320],
-  ['university-of-north-dakota-school-of-law','University of North Dakota',null,'Grand Forks','ND'],
-  ['university-of-north-texas-dallas-college-of-law','University of North Texas – Dallas',null,'Dallas','TX'],
-  ['university-of-notre-dame-law-school','Notre Dame',75816,'Notre Dame','IN'],
-  ['university-of-oklahoma-college-of-law','University of Oklahoma',19299,'Norman','OK',35025],
-  ['university-of-oregon-school-of-law','University of Oregon',47240,'Eugene','OR',59495],
-  ['university-of-pittsburgh-school-of-law','University of Pittsburgh',40734,'Pittsburgh','PA',55570],
-  ['university-of-puerto-rico-school-of-law','University of Puerto Rico',null,'San Juan','PR'],
-  ['university-of-richmond-school-of-law','University of Richmond',59900,'Richmond','VA'],
-  ['university-of-san-diego-school-of-law','University of San Diego',66290,'San Diego','CA'],
-  ['university-of-san-francisco-school-of-law','University of San Francisco',61530,'San Francisco','CA'],
-  ['university-of-south-carolina-school-of-law','University of South Carolina',20322,'Columbia','SC',38100],
-  ['university-of-south-dakota-school-of-law','University of South Dakota',12680,'Vermillion','SD',33794],
-  ['university-of-st-thomas-school-of-law','University of St. Thomas (MN)',52910,'Minneapolis','MN'],
-  ['university-of-tennessee-college-of-law','University of Tennessee',16696,'Knoxville','TN',35140],
-  ['university-of-texas-school-of-law','University of Texas',38236,'Austin','TX',56822],
-  ['university-of-the-district-of-columbia-david-a-clarke-school-of-law','University of the District of Columbia',12438,'Washington','DC',24874],
-  ['university-of-the-pacific-mcgeorge-school-of-law','University of the Pacific (McGeorge)',64558,'Sacramento','CA'],
-  ['university-of-toledo-college-of-law','University of Toledo',26975,'Toledo','OH',27975],
-  ['university-of-tulsa-college-of-law','University of Tulsa',32074,'Tulsa','OK'],
-  ['university-of-utah-s-j-quinney-college-of-law','University of Utah',35936,'Salt Lake City','UT',46970],
-  ['university-of-virginia-school-of-law','University of Virginia',77926,'Charlottesville','VA',80244],
-  ['university-of-washington-school-of-law','University of Washington',47304,'Seattle','WA',58965],
-  ['university-of-wisconsin-law-school','University of Wisconsin',37439,'Madison','WI',54981],
-  ['university-of-wyoming-college-of-law','University of Wyoming',null,'Laramie','WY'],
-  ['unlv-william-s-boyd-school-of-law','UNLV Boyd School of Law',33156,'Las Vegas','NV',48432],
-  ['usc-gould-school-of-law','University of Southern California',86472,'Los Angeles','CA'],
-  ['vanderbilt-university-law-school','Vanderbilt University',79116,'Nashville','TN'],
-  ['vermont-law-school','Vermont Law School',57320,'South Royalton','VT'],
-  ['villanova-university-widger-school-of-law','Villanova University',62200,'Villanova','PA'],
-  ['wake-forest-university-school-of-law','Wake Forest University',60820,'Winston-Salem','NC'],
-  ['washburn-university-school-of-law','Washburn University',null,'Topeka','KS'],
-  ['washington-and-lee-university-school-of-law','Washington and Lee University',60325,'Lexington','VA'],
-  ['washington-university-in-st-louis-school-of-law','Washington University in St. Louis',75600,'St. Louis','MO'],
-  ['wayne-state-university-law-school','Wayne State University',null,'Detroit','MI'],
-  ['west-virginia-university-college-of-law','West Virginia University',27198,'Morgantown','WV',47556],
-  ['western-new-england-university-school-of-law','Western New England University',51920,'Springfield','MA'],
-  ['western-state-college-of-law-at-westcliff-university','Western State College of Law',57580,'Irvine','CA'],
-  ['widener-university-commonwealth-law-school','Widener – Commonwealth',null,'Harrisburg','PA'],
-  ['widener-university-delaware-law-school','Widener – Delaware',null,'Wilmington','DE'],
-  ['willamette-university-college-of-law','Willamette University',58800,'Salem','OR'],
-  ['william-mary-law-school','William & Mary',39754,'Williamsburg','VA',66046],
-  ['wilmington-university-school-of-law','Wilmington University',null,'Wilmington','DE'],
-  ['yale-law-school','Yale University',79318,'New Haven','CT'],
-];
-
-// Build lookup object
-const tuitionData = {};
-_SD.forEach(([slug, name, tuition, city, state, tuitionNR]) => {
-  tuitionData[slug] = { name, tuition, tuitionNR: tuitionNR || null, city, state };
-});
-
-// Schools with conditional scholarships (condIn is numeric in school data)
-const COND_SCHOOLS = new Set([
-  'atlantas-john-marshall-law-school','ave-maria-school-of-law','barry-university-dwayne-o-andreas-school-of-law',
-  'belmont-university-college-of-law','brooklyn-law-school','byu-j-reuben-clark-law-school',
-  'california-western-school-of-law','capital-university-law-school','catholic-university-of-america-columbus-school-of-law',
-  'chapman-university-fowler-school-of-law','drexel-university-kline-school-of-law','elon-university-school-of-law',
-  'florida-international-university-college-of-law','georgia-state-university-college-of-law','hofstra-university-deane-school-of-law',
-  'howard-university-school-of-law','indiana-university-mckinney-school-of-law','inter-american-university-of-puerto-rico-school-of-law',
-  'liberty-university-school-of-law','loyola-law-school-los-angeles','loyola-university-new-orleans-college-of-law',
-  'lsu-paul-m-hebert-law-center','mississippi-college-school-of-law','new-england-law-boston',
-  'new-york-law-school','oklahoma-city-university-school-of-law','pace-university-elisabeth-haub-school-of-law',
-  'pepperdine-caruso-school-of-law','pontifical-catholic-university-of-puerto-rico-school-of-law','roger-williams-university-school-of-law',
-  'samford-university-cumberland-school-of-law','santa-clara-university-school-of-law','seattle-university-school-of-law',
-  'smu-dedman-school-of-law','south-texas-college-of-law-houston','southern-university-law-center',
-  'southwestern-law-school','st-thomas-university-school-of-law','texas-southern-university-thurgood-marshall-school-of-law',
-  'touro-university-jacob-d-fuchsberg-law-center','ua-little-rock-bowen-school-of-law','uc-college-of-the-law-san-francisco',
-  'university-of-baltimore-school-of-law','university-of-denver-sturm-college-of-law','university-of-illinois-chicago-school-of-law',
-  'university-of-kansas-school-of-law','university-of-memphis-humphreys-school-of-law','university-of-missouri-kansas-city-school-of-law',
-  'university-of-missouri-school-of-law','university-of-montana-school-of-law','university-of-new-mexico-school-of-law',
-  'university-of-north-dakota-school-of-law','university-of-san-diego-school-of-law','university-of-san-francisco-school-of-law',
-  'university-of-south-dakota-school-of-law','university-of-st-thomas-school-of-law','university-of-the-pacific-mcgeorge-school-of-law',
-  'university-of-wyoming-college-of-law','washburn-university-school-of-law','west-virginia-university-college-of-law',
-]);
-
-// COL defaults by city (annual, excluding tuition)
-const colDefaults = {
-  'New York':28000,'Brooklyn':27000,'Queens':26000,'Hempstead':24000,'White Plains':23000,'Central Islip':22000,'Ithaca':19000,
-  'Los Angeles':25000,'Malibu':24000,'Orange':23000,'San Diego':23000,'Santa Clara':26000,'San Francisco':28000,'Berkeley':27000,'Davis':20000,'Irvine':23000,'Sacramento':20000,'Stanford':26000,
-  'Chicago':22000,'DeKalb':16000,'Carbondale':14000,
-  'Washington':25000,'Arlington':24000,
-  'Boston':25000,'Newton':24000,'Cambridge':25000,'North Dartmouth':20000,
-  'Philadelphia':22000,'Villanova':22000,'Carlisle':17000,
-  'Pittsburgh':19000,'Harrisburg':18000,
-  'Atlanta':21000,'Athens':17000,'Macon':16000,
-  'Miami':23000,'Coral Gables':23000,'Miami Gardens':22000,'Davie':21000,'Gulfport':19000,'Naples':20000,'Orlando':20000,'Tallahassee':17000,'Jacksonville':17000,'Gainesville':17000,
-  'Houston':20000,'Dallas':20000,'Austin':21000,'Fort Worth':19000,'San Antonio':17000,'Waco':15000,'Lubbock':14000,
-  'Seattle':25000,'Spokane':19000,'Tacoma':21000,
-  'Denver':22000,'Boulder':22000,
-  'Nashville':21000,'Memphis':16000,'Knoxville':16000,
-  'Minneapolis':21000,'St. Paul':20000,
-  'St. Louis':18000,'Kansas City':18000,'Columbia':16000,
-  'New Orleans':20000,'Baton Rouge':17000,
-  'Baltimore':21000,
-  'Newark':22000,
-  'Phoenix':19000,'Tucson':17000,
-  'Portland':23000,'Eugene':19000,'Salem':18000,'South Royalton':15000,
-  'Detroit':18000,'Lansing':16000,'East Lansing':17000,'Ann Arbor':20000,
-  'Cleveland':17000,'Columbus':18000,'Cincinnati':18000,'Akron':16000,'Dayton':16000,'Toledo':15000,'Ada':13000,
-  'Indianapolis':18000,'Bloomington':16000,
-  'Milwaukee':19000,
-  'Charlotte':20000,'Durham':19000,'Chapel Hill':19000,'Raleigh':19000,'Greensboro':17000,'High Point':17000,'Winston-Salem':17000,
-  'Columbia':17000,'Charleston':19000,
-  'Charlottesville':18000,'Richmond':18000,'Williamsburg':17000,'Lexington':16000,'Arlington':24000,'Virginia Beach':18000,'Lynchburg':15000,
-  'Salt Lake City':20000,'Provo':16000,
-  'Las Vegas':19000,
-  'Honolulu':29000,
-  'Omaha':17000,'Lincoln':15000,'Fayetteville':15000,'Little Rock':16000,'Grand Forks':13000,'Vermillion':12000,'Laramie':13000,'Moscow':13000,'Missoula':17000,
-  'Iowa City':16000,'Des Moines':17000,
-  'Lawrence':15000,'Topeka':14000,'Oklahoma City':16000,'Norman':15000,'Tulsa':16000,
-  'Concord':20000,'Hartford':20000,'Hamden':21000,'New Haven':21000,'Springfield':17000,'Bristol':19000,
-  'Syracuse':17000,'Buffalo':17000,
-  'Wilmington':19000,'Morgantown':15000,'Albuquerque':17000,'Oxford':15000,'Jackson':16000,
-  'San Juan':15000,'Ponce':12000,'Madison':19000,'Tuscaloosa':15000,'Birmingham':17000,'Montgomery':15000,'Grundy':12000,'Morgantown':15000,'Harrisburg':18000,
-};
-function getCol(city) { return colDefaults[city] || 18000; }
-
-// ─────────────────────────────────────────────────────────────
-// CALCULATIONS
-// ─────────────────────────────────────────────────────────────
-const UNSUB = 0.0794, PLUS = 0.0894;
-
-function effectiveRate(loanType, annualAmt) {
-  if (loanType === 'unsub') return UNSUB;
-  if (loanType === 'plus')  return PLUS;
-  // mixed: first $20,500 at unsub, rest at plus
-  if (annualAmt <= 0) return UNSUB;
-  const u = Math.min(20500, annualAmt);
-  const p = Math.max(0, annualAmt - u);
-  return (u * UNSUB + p * PLUS) / annualAmt;
-}
-
-function ear(rate) { return Math.pow(1 + rate / 365.25, 365.25) - 1; }
-
-function buildBalanceTimeline(yearAmounts, loanType) {
-  // Returns balance at end of each school year [y1, y2, y3]
-  const points = [0];
-  let bal = 0;
-  yearAmounts.forEach(amt => {
-    const r = ear(effectiveRate(loanType, amt));
-    bal = (bal + amt) * (1 + r);
-    points.push(Math.round(bal));
-  });
-  return points; // length 4: [0, endY1, endY2, endY3=gradBalance]
-}
-
-function stdMonthlyPayment(P, annualRate) {
-  const r = annualRate / 12, n = 120;
-  if (r === 0) return P / n;
-  return P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
-}
-
-function ibrMonthly(salary) {
-  const fpl = 15860; // 2026 approx
-  return Math.max(0, (salary - 1.5 * fpl) * 0.10 / 12);
-}
-
-function repaySchedule(gradBal, loanType, annualBorrow, scenario, pubSalary) {
-  const avgRate = effectiveRate(loanType, annualBorrow);
-  const mr = avgRate / 12;
-  const yearBalances = [];
-
-  if (scenario === 'standard' || scenario === 'highrisk') {
-    const pmt = stdMonthlyPayment(gradBal, avgRate);
-    let bal = gradBal;
-    for (let yr = 1; yr <= 10; yr++) {
-      for (let m = 0; m < 12; m++) {
-        bal = Math.max(0, bal * (1 + mr) - pmt);
-      }
-      yearBalances.push(Math.round(bal));
-    }
-    const totalPaid = pmt * 120;
-    return { monthlyPayment: pmt, totalPaid, totalInterest: totalPaid - gradBal, amountForgiven: 0, yearBalances };
-  } else {
-    // PSLF / IBR
-    const pmt = ibrMonthly(pubSalary);
-    let bal = gradBal, totalPaid = 0;
-    for (let yr = 1; yr <= 10; yr++) {
-      for (let m = 0; m < 12; m++) {
-        const balWithInterest = bal * (1 + mr);
-        const actualPmt = Math.min(pmt, Math.max(0, balWithInterest));
-        bal = Math.max(0, balWithInterest - pmt);
-        totalPaid += actualPmt;
-      }
-      if (yr < 10) yearBalances.push(Math.round(bal));
-      else {
-        const forgiven = Math.round(bal);
-        yearBalances.push(0); // PSLF forgiveness at year 10
-        return { monthlyPayment: pmt, totalPaid, amountForgiven: forgiven, effectiveCost: totalPaid, yearBalances };
-      }
-    }
-  }
-}
-
-function calcScenario(inputs, scenario) {
-  const { tuition, scholarship, col, loanType, pubSalary, privSalary } = inputs;
-  const netTuition = Math.max(0, tuition - scholarship);
-
-  let yearAmounts;
-  if (scenario === 'highrisk') {
-    yearAmounts = [netTuition + col, tuition + col, tuition + col]; // scholarship lost Y2+
-  } else {
-    yearAmounts = [netTuition + col, netTuition + col, netTuition + col];
-  }
-
-  const avgBorrow = (yearAmounts[0] + yearAmounts[1] + yearAmounts[2]) / 3;
-  const schoolTimeline = buildBalanceTimeline(yearAmounts, loanType);
-  const gradBal = schoolTimeline[3];
-  const repay = repaySchedule(gradBal, loanType, avgBorrow, scenario, pubSalary);
-
-  const fullTimeline = [...schoolTimeline, ...repay.yearBalances]; // 14 points: year 0-13
-
-  const annualPayment = (repay.monthlyPayment || 0) * 12;
-  const dti = privSalary > 0 ? (annualPayment / privSalary) * 100 : null;
-
-  return { ...repay, gradBal, totalBorrowed: yearAmounts.reduce((a,b)=>a+b,0), annualPayment, dti, fullTimeline, yearAmounts };
-}
-
-// ─────────────────────────────────────────────────────────────
-// STATE & URL HASH
-// ─────────────────────────────────────────────────────────────
-function getResidency() {
-  const el = document.querySelector('input[name="residency"]:checked');
-  return el ? el.value : 'in';
-}
-
-function getInputs() {
-  return {
-    schoolSlug: document.getElementById('schoolSelect').value,
-    tuition:    parseFloat(document.getElementById('tuitionInput').value) || 0,
-    scholarship:parseFloat(document.getElementById('scholarshipInput').value) || 0,
-    col:        parseFloat(document.getElementById('colInput').value) || 0,
-    loanType:   document.querySelector('input[name="loanType"]:checked').value,
-    pubSalary:  (s => s === '' ? 55000 : (parseFloat(s) || 0))(document.getElementById('pubSalaryInput').value.trim()),
-    privSalary: (s => s === '' ? 85000 : (parseFloat(s) || 0))(document.getElementById('privSalaryInput').value.trim()),
-    residency:  getResidency(),
-  };
-}
-
-function encodeHash(inputs) {
-  try {
-    const s = { sl:inputs.schoolSlug,t:inputs.tuition,sc:inputs.scholarship,cl:inputs.col,lt:inputs.loanType,ps:inputs.pubSalary,pr:inputs.privSalary,rs:inputs.residency };
-    return btoa(encodeURIComponent(JSON.stringify(s)));
-  } catch(e) { return ''; }
-}
-
-function decodeHash(h) {
-  try { return JSON.parse(decodeURIComponent(atob(h))); }
-  catch(e) { return null; }
-}
-
-function applyState(s) {
-  if (!s) return;
-  if (s.sl) document.getElementById('schoolSelect').value = s.sl;
-  if (s.t  != null) document.getElementById('tuitionInput').value = s.t;
-  if (s.sc != null) document.getElementById('scholarshipInput').value = s.sc;
-  if (s.cl != null) document.getElementById('colInput').value = s.cl;
-  if (s.lt) {
-    const el = document.querySelector(`input[name="loanType"][value="${s.lt}"]`);
-    if (el) el.checked = true;
-  }
-  if (s.ps) document.getElementById('pubSalaryInput').value = s.ps;
-  if (s.pr) document.getElementById('privSalaryInput').value = s.pr;
-  if (s.rs) {
-    const el = document.querySelector(`input[name="residency"][value="${s.rs}"]`);
-    if (el) el.checked = true;
-  }
-}
-
-// ─────────────────────────────────────────────────────────────
-// FORMATTING
-// ─────────────────────────────────────────────────────────────
-function fmt(n) {
-  if (n == null || isNaN(n)) return '—';
-  return '$' + Math.round(n).toLocaleString();
-}
-function fmtK(n) {
-  if (n == null || isNaN(n)) return '—';
-  return '$' + (Math.round(n / 1000)).toLocaleString() + 'k';
-}
-function fmtPct(n) {
-  if (n == null || isNaN(n)) return '—';
-  return n.toFixed(1) + '%';
-}
-
-// ─────────────────────────────────────────────────────────────
-// CHART
-// ─────────────────────────────────────────────────────────────
-let chart = null;
-function updateChart(std, hr, pslf) {
-  const labels = Array.from({length:14},(_,i)=>`Yr ${i}`);
-  const datasets = [
-    { label:'Standard',        data:std.fullTimeline,  borderColor:'#059669',backgroundColor:'rgba(5,150,105,.06)',tension:.35,fill:true,pointRadius:3,pointHoverRadius:5,borderWidth:2 },
-  ];
-  if (hr) {
-    datasets.push({ label:'High Risk', data:hr.fullTimeline, borderColor:'#dc2626',backgroundColor:'rgba(220,38,38,.06)',tension:.35,fill:true,pointRadius:3,pointHoverRadius:5,borderWidth:2 });
-  }
-  datasets.push({ label:'Public Interest', data:pslf.fullTimeline, borderColor:'#2563eb',backgroundColor:'rgba(37,99,235,.06)',tension:.35,fill:true,pointRadius:3,pointHoverRadius:5,borderWidth:2 });
-
-  const legendHr = document.getElementById('legend-hr');
-  if (legendHr) legendHr.style.display = hr ? '' : 'none';
-
-  const cfg = {
-    type:'line',
-    data:{ labels, datasets },
-    options:{
-      responsive:true,maintainAspectRatio:false,
-      interaction:{mode:'index',intersect:false},
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          backgroundColor:'rgba(14,32,24,.92)',titleFont:{family:"'DM Sans',sans-serif",size:12},bodyFont:{family:"'DM Sans',sans-serif",size:12},padding:10,
-          callbacks:{ label: ctx => ` ${ctx.dataset.label}: ${fmt(ctx.parsed.y)}` }
-        }
-      },
-      scales:{
-        x:{ grid:{color:'rgba(0,0,0,.04)'}, ticks:{font:{family:"'DM Sans',sans-serif",size:11},color:'#6b8c78'} },
-        y:{ grid:{color:'rgba(0,0,0,.04)'}, ticks:{font:{family:"'DM Sans',sans-serif",size:11},color:'#6b8c78', callback:v=>'$'+(v/1000).toFixed(0)+'k'}, beginAtZero:true }
-      }
-    }
-  };
-  if (chart) { chart.destroy(); chart = null; }
-  chart = new Chart(document.getElementById('balanceChart'), cfg);
-}
-
-// ─────────────────────────────────────────────────────────────
-// RENDER SCENARIO CARD
-// ─────────────────────────────────────────────────────────────
-function scenarioCard(title, headClass, badge, result, scenario) {
-  const isHR   = scenario === 'highrisk';
-  const isPSLF = scenario === 'pslf';
-
-  const heroLbl   = isPSLF ? 'Effective Career Cost' : 'Balance at Graduation';
-  const heroVal   = isPSLF ? fmt(result.effectiveCost) : fmt(result.gradBal);
-  const heroSub   = isPSLF ? 'What you actually pay out of pocket' : 'Capitalized balance entering repayment';
-
-  let rows = '';
-  if (!isPSLF) {
-    rows += row('Monthly Payment',   fmt(result.monthlyPayment));
-    rows += row('Annual Payment',    fmt(result.annualPayment));
-    rows += row('Total Paid (10yr)', fmt(result.totalPaid));
-    rows += row('Total Interest',    fmt(result.totalInterest), result.totalInterest > 0 ? 'negative' : '');
-    rows += row('Total Borrowed',    fmt(result.totalBorrowed));
-    if (result.dti != null) rows += row('Annual Pmt / Salary', fmtPct(result.dti), result.dti > 20 ? 'negative' : 'positive');
-    if (isHR) rows += row('Extra vs. Standard', '', '');
-  } else {
-    rows += row('Monthly IBR Payment', fmt(result.monthlyPayment));
-    rows += row('Total Paid (10yr)',    fmt(result.totalPaid));
-    rows += row('Amount Forgiven',      fmt(result.amountForgiven), result.amountForgiven > 0 ? 'positive' : '');
-    rows += row('Balance at Graduation',fmt(result.gradBal));
-    rows += row('Total Borrowed',       fmt(result.totalBorrowed));
-  }
-
-  return `<div class="sc-card">
-    <div class="sc-head ${headClass}">
-      <span class="sc-title">${title}</span>
-      <span class="sc-badge">${badge}</span>
-    </div>
-    <div class="sc-hero">
-      <div class="sc-hero-lbl">${heroLbl}</div>
-      <div class="sc-hero-val">${heroVal}</div>
-      <div class="sc-hero-sub">${heroSub}</div>
-    </div>
-    <div class="sc-rows">${rows}</div>
-    ${isPSLF ? `<div class="sc-note">Requires 120 qualifying payments at a government or 501(c)(3) employer. Forgiveness is tax-free under current law.</div>` : ''}
-    ${isHR   ? `<div class="sc-note">Assumes conditional scholarship is lost after Year 1. Years 2 &amp; 3 borrow at full tuition.</div>` : ''}
-  </div>`;
-}
-function row(lbl, val, cls='') {
-  return `<div class="sc-row"><span class="sc-lbl">${lbl}</span><span class="sc-val ${cls}">${val}</span></div>`;
-}
-
-// ─────────────────────────────────────────────────────────────
-// MAIN UPDATE
-// ─────────────────────────────────────────────────────────────
-function updateResults() {
-  const inputs = getInputs();
-  const tuition = inputs.tuition;
-
-  const empty = document.getElementById('emptyState');
-  const grid  = document.getElementById('scenarioGrid');
-  const chartCard = document.getElementById('chartCard');
-  const shareRow  = document.getElementById('shareRow');
-
-  if (!tuition || tuition <= 0) {
-    empty.style.display = '';
-    grid.style.display  = 'none';
-    chartCard.style.display = 'none';
-    shareRow.style.display  = 'none';
-    return;
-  }
-
-  empty.style.display = 'none';
-  grid.style.display  = 'grid';
-  chartCard.style.display = '';
-  shareRow.style.display  = 'flex';
-
-  const showHR = !inputs.schoolSlug || COND_SCHOOLS.has(inputs.schoolSlug);
-  grid.className = showHR ? 'scenario-grid' : 'scenario-grid two-col';
-
-  const std  = calcScenario(inputs, 'standard');
-  const pslf = calcScenario(inputs, 'pslf');
-
-  let html = scenarioCard('Standard', 'sc-head-standard', '10-yr Repayment', std, 'standard');
-
-  let hr = null;
-  if (showHR) {
-    hr = calcScenario(inputs, 'highrisk');
-    html += scenarioCard('High Risk', 'sc-head-highrisk', 'Scholarship Loss', hr, 'highrisk');
-  }
-
-  html += scenarioCard('Public Interest', 'sc-head-pslf', 'PSLF / IBR', pslf, 'pslf');
-  grid.innerHTML = html;
-
-  // Patch High Risk delta row
-  if (showHR && hr) {
-    const hrDelta = hr.gradBal - std.gradBal;
-    if (hrDelta !== 0) {
-      const hrDeltaStr = hrDelta > 0 ? `+${fmt(hrDelta)}` : fmt(hrDelta);
-      const hrCard = grid.children[1];
-      const hrRows = hrCard.querySelector('.sc-rows');
-      if (hrRows) {
-        const deltaRow = document.createElement('div');
-        deltaRow.className = 'sc-row';
-        deltaRow.innerHTML = `<span class="sc-lbl">Extra vs. Standard</span><span class="sc-val ${hrDelta > 0 ? 'negative' : 'positive'}">${hrDeltaStr}</span>`;
-        hrRows.appendChild(deltaRow);
-      }
-    }
-  }
-
-  updateChart(std, hr, pslf);
-
-  // Inputs (tuition, scholarship, salaries) are no longer written to the address bar
-  // as you type, so they can't leak into analytics page URLs. "Copy link" still
-  // builds a shareable #hash link on demand.
-  noteDebtPlan();
-}
-
-// ── Analytics: one "debt_plan_complete" per visit, after the visitor changes an
-// input and results are showing. Sends no amounts.
-let debtUserActed = false, debtPlanSent = false, debtPlanTimer = null;
-const debtFrom = { school_link: false, shared_link: false };
-document.addEventListener('input',  e => { if (e.isTrusted) debtUserActed = true; }, true);
-document.addEventListener('change', e => { if (e.isTrusted) debtUserActed = true; }, true);
-function noteDebtPlan() {
-  if (debtPlanSent || !debtUserActed) return;
-  const tuition = parseFloat(document.getElementById('tuitionInput').value) || 0;
-  if (tuition <= 0) return;
-  clearTimeout(debtPlanTimer);
-  debtPlanTimer = setTimeout(() => {
-    debtPlanSent = true;
-    if (typeof alTrack === 'function') alTrack('debt_plan_complete', {
-      has_school: !!document.getElementById('schoolSelect').value,
-      from_school_link: debtFrom.school_link,
-      from_shared_link: debtFrom.shared_link,
-    });
-  }, 1500);
-}
-
-// ─────────────────────────────────────────────────────────────
-// COPY LINK
-// ─────────────────────────────────────────────────────────────
-function copyLink() {
-  const inputs = getInputs();
-  const url = location.origin + location.pathname + '#' + encodeHash(inputs);
-  if (typeof alTrack === 'function') alTrack('debt_plan_share', { has_school: !!inputs.schoolSlug });
-  navigator.clipboard.writeText(url).then(() => {
-    const t = document.getElementById('toast');
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2400);
-  });
-}
-
-// ─────────────────────────────────────────────────────────────
-// INIT
-// ─────────────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
-  // Populate dropdown
-  const sel = document.getElementById('schoolSelect');
-  _SD.sort((a,b) => a[1].localeCompare(b[1])).forEach(([slug, name]) => {
-    const opt = document.createElement('option');
-    opt.value = slug; opt.textContent = name;
-    sel.appendChild(opt);
-  });
-
-  // Apply tuition from selected school + current residency
-  function applySchoolTuition() {
-    const d = tuitionData[sel.value];
-    if (!d) return;
-    const tInput      = document.getElementById('tuitionInput');
-    const flag        = document.getElementById('tuitionFlag');
-    const resGroup    = document.getElementById('residencyGroup');
-    const hasOOS      = d.tuitionNR && d.tuitionNR !== d.tuition;
-    resGroup.style.display = hasOOS ? '' : 'none';
-    const tuition = hasOOS && getResidency() === 'out' ? d.tuitionNR : d.tuition;
-    if (tuition) {
-      tInput.value = tuition;
-      tInput.classList.remove('warn');
-      flag.classList.remove('visible');
-    } else {
-      tInput.value = '';
-      tInput.classList.add('warn');
-      flag.classList.add('visible');
-    }
-  }
-
-  // School selector → auto-fill tuition + COL
-  sel.addEventListener('change', () => {
-    const d = tuitionData[sel.value];
-    if (!d) {
-      document.getElementById('residencyGroup').style.display = 'none';
-      return;
-    }
-    applySchoolTuition();
-    document.getElementById('colInput').value = getCol(d.city);
-    updateResults();
-  });
-
-  // Residency toggle → update tuition field
-  document.querySelectorAll('input[name="residency"]').forEach(el => {
-    el.addEventListener('change', () => { applySchoolTuition(); updateResults(); });
-  });
-
-  // Wire all other inputs
-  ['tuitionInput','scholarshipInput','colInput','pubSalaryInput','privSalaryInput'].forEach(id => {
-    document.getElementById(id).addEventListener('input', updateResults);
-  });
-  document.querySelectorAll('input[name="loanType"]').forEach(el => {
-    el.addEventListener('change', updateResults);
-  });
-
-  // Load from hash
-  const hash = window.location.hash.replace('#','');
-  if (hash) {
-    const s = decodeHash(hash);
-    if (s) {
-      debtFrom.shared_link = true;
-      applyState(s);
-      // Trigger school-select side effects manually
-      const slug = s.sl;
-      if (slug && tuitionData[slug]) {
-        const d = tuitionData[slug];
-        const hasOOS = d.tuitionNR && d.tuitionNR !== d.tuition;
-        document.getElementById('residencyGroup').style.display = hasOOS ? '' : 'none';
-        const flag = document.getElementById('tuitionFlag');
-        if (!d.tuition) { document.getElementById('tuitionInput').classList.add('warn'); flag.classList.add('visible'); }
-      }
-    }
-  } else {
-    // ?school=<slug> from a school profile: preselect it (fills tuition + cost of living).
-    const qSlug = new URLSearchParams(location.search).get('school');
-    if (qSlug && tuitionData[qSlug]) {
-      debtFrom.school_link = true;
-      sel.value = qSlug;
-      sel.dispatchEvent(new Event('change'));
-    }
-  }
-  updateResults();
-});
-</script>
-
-</div><!-- /al-shell -->
-
-<script>
-(function () {
-  var sidebar = document.getElementById('alSidebar');
-  var toggle = document.getElementById('alSbToggle');
-  var scrim = document.getElementById('alSbScrim');
-  var themeBtn = document.getElementById('alThemeToggle');
-  var iconMoon = document.getElementById('alThemeIconMoon');
-  var iconSun = document.getElementById('alThemeIconSun');
-  function syncTheme() {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    iconMoon.style.display = isDark ? 'none' : 'block';
-    iconSun.style.display = isDark ? 'block' : 'none';
-  }
-  syncTheme();
-  themeBtn.addEventListener('click', function () {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    localStorage.setItem('atlas-theme', isDark ? 'light' : 'dark');
-    syncTheme();
-  });
-  function closeNav() { sidebar.classList.remove('open'); scrim.classList.remove('open'); }
-  function openNav() { sidebar.classList.add('open'); scrim.classList.add('open'); }
-  toggle.addEventListener('click', function () {
-    sidebar.classList.contains('open') ? closeNav() : openNav();
-  });
-  scrim.addEventListener('click', closeNav);
-  sidebar.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { if (window.innerWidth <= 900) closeNav(); });
-  });
-})();
-</script>
-
+  <p class="foot-c">© 2026 Atlas Legis. Data from ABA Required Disclosures.</p>
+</div></footer>
+<dialog class="index" id="index" aria-label="Site index">
+  <div class="index-top"><span class="wm" aria-hidden="true">Atlas Legis</span><button class="menu-btn" type="button" id="menu-close"><i></i><span>Close</span></button></div>
+  <nav class="wrap index-g" aria-label="Site index"><div class=""><h2>The atlas</h2><ul role="list"><li style="--n:0"><a href="/map/"><b>Map</b><span>Every school, plotted</span></a></li><li style="--n:1"><a href="/schools/"><b>Schools</b><span>197 profiles, A to Y</span></a></li><li style="--n:2"><a href="/rankings/"><b>Rankings</b><span>Sorted by outcome</span></a></li><li style="--n:3"><a href="/medians/"><b>2026 medians</b><span>LSAT and GPA, year over year</span></a></li><li style="--n:4"><a href="/guides/"><b>Guides</b><span>Answers for applicants</span></a></li></ul></div><div class=""><h2>The tools</h2><ul role="list"><li style="--n:5"><a href="/finder/"><b>School Finder</b><span>Match schools to your priorities</span></a></li><li style="--n:6"><a href="/scholarship-estimator/"><b>Scholarship Estimator</b><span>Merit aid, school by school</span></a></li><li style="--n:7"><a href="/debt-planner/" aria-current="page"><b>Debt Planner</b><span>What a degree costs to repay</span></a></li><li style="--n:8"><a href="/docket/"><b>Docket</b><span>The daily guess-the-school game</span></a></li></ul></div><div class="rec"><h2>The record</h2><ul role="list"><li style="--n:9"><a href="/methodology.html"><b>Methodology</b></a></li><li style="--n:10"><a href="/estimator-methodology.html"><b>Estimator methodology</b></a></li><li style="--n:11"><a href="/sources.html"><b>Sources</b></a></li><li style="--n:12"><a href="/about.html"><b>About</b></a></li><li style="--n:13"><a href="/contact.html"><b>Contact</b></a></li></ul></div></nav>
+</dialog>
 </body>
 </html>

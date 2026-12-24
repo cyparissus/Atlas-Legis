@@ -1,14 +1,20 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build-site.js. Edit scripts/lib/render/pages.js, not this file. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta http-equiv="refresh" content="0; url=/scholarship-estimator/"/>
-  <link rel="canonical" href="https://atlaslegis.com/scholarship-estimator/"/>
-  <meta name="robots" content="noindex, follow"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="refresh" content="0; url=/scholarship-estimator/" />
+  <link rel="canonical" href="https://atlaslegis.com/scholarship-estimator/" />
+  <meta name="robots" content="noindex, follow" />
   <title>Redirecting — Atlas Legis</title>
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('atlas-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.classList.add('js');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.from.index>a.entry.index)e.viewTransition.types.add('back');var k=sessionStorage.getItem('al-vt'),h=document.querySelector('[data-vt-name]');sessionStorage.removeItem('al-vt');if(k===location.pathname&&h){h.style.viewTransitionName='school-name';e.viewTransition.finished.finally(function(){h.style.viewTransitionName=''})}}catch(x){}});
+addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var p=new URL(e.activation.entry.url).pathname;if(!/^\/schools\/[^/]+\/$/.test(p))return;var c=window.__alClicked;if(!c||c.getAttribute('href')!==p)return;(c.querySelector('[data-vt]')||c).style.viewTransitionName='school-name';sessionStorage.setItem('al-vt',p)}catch(x){}});})();</script>
   <script>location.replace('/scholarship-estimator/' + location.search + location.hash);</script>
+  <link rel="stylesheet" href="/assets/al.css?v=74a4be91" />
 </head>
 <body>
-  <p>This page has moved. <a href="/scholarship-estimator/">Go to the Scholarship Estimator</a>.</p>
+<main class="wrap moved"><p class="figure">Atlas Legis</p><p>This page has moved. <a class="link" href="/scholarship-estimator/">Go to the Scholarship Estimator</a>.</p></main>
 </body>
 </html>

@@ -1,0 +1,47 @@
+<!-- page {"url": "/sources.html", "styles": ["story"], "scripts": ["story"], "bodyClass": "p-story", "crumbs": [["Home", "/"], ["Sources"]]} -->
+<header class="field open story-open">{{terrain 300 60 460 243}}<div class="wrap">{{crumbs}}
+  <h1>Every number, <em>and where it comes from.</em></h1>
+  <p class="lede">Almost every figure on Atlas Legis comes from an official public disclosure, with no scraped rankings sites and no synthesized averages. The few that do not are named below. Here is exactly where each data point originates.</p></div></header>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><a href="#aba-509">ABA 509 reports</a><a href="#aba-employment">ABA employment data</a><a href="#rankings">US News rankings</a><a href="#disclaimer">Disclaimer</a></div><i class="read" aria-hidden="true"></i></nav>
+
+<section class="wrap sec split" id="aba-509"><div class="side"><h2 class="sec-h">ABA Standard 509 Disclosure Reports</h2><p class="fine">American Bar Association, <a href="https://abarequireddisclosures.org" target="_blank" rel="noopener">abarequireddisclosures.org</a>. Published annually each December.</p></div><div>
+  <div class="prose"><p>The ABA requires every accredited law school to publish a <strong>Standard 509 Information Report</strong> each year. These are the official disclosures schools file with the ABA, not marketing copy. Atlas Legis takes the following fields for all {{schools}} ABA-accredited schools from the ABA's own data files, and links each school's report from its profile.</p></div>
+  <dl class="defs src-d" data-rv>
+    <div><dt>LSAT 25th / 50th / 75th percentile</dt><dd>Reported for the entering 1L class. Median LSAT is the figure most commonly referenced in admissions discussions.</dd></div>
+    <div><dt>GPA 25th / 50th / 75th percentile</dt><dd>Undergraduate GPA percentiles for the entering 1L class, as reported by the school.</dd></div>
+    <div><dt>Full-time annual tuition</dt><dd>First-year full-time tuition for one academic year, before fees. {{perCredit}} schools report only a price per credit. For them the figure is calculated: the price per credit times the credits the degree requires, divided by three years. It is marked wherever it appears, and the bill can be lower at a school that caps full-time charges.</dd></div>
+    <div><dt>Acceptance rate</dt><dd>Offers of admission divided by completed applications for the most recent application cycle.</dd></div>
+    <div><dt>1L class size</dt><dd>Total students enrolled in the first-year class, full-time and part-time combined.</dd></div>
+    <div><dt>Grant / scholarship percentiles</dt><dd>25th, 50th, and 75th percentile grant amounts awarded to full-time students who received any grant aid.</dd></div>
+    <div><dt>Conditional scholarship risk</dt><dd>Number of students who entered with conditional scholarships and the number whose scholarships were reduced or eliminated for failing to meet the GPA condition. Shown in the map's school panel and comparison.</dd></div>
+  </dl>
+  <div class="note"><p><strong>Data vintage.</strong> Atlas Legis uses the {{year}} cycle 509 reports, released in December {{year}} and reflecting the entering class of fall {{year}}. The ABA publishes updated reports each December; this site is refreshed after each annual release.</p></div></div></section>
+
+<section class="wrap sec split" id="aba-employment"><div class="side"><h2 class="sec-h">ABA Employment Summary Reports</h2><p class="fine">American Bar Association, <a href="https://www.abarequireddisclosures.org/employ509.aspx" target="_blank" rel="noopener">ABA Required Disclosures, Employment</a>. Class of {{employmentClass}} graduates.</p></div><div>
+  <div class="prose"><p>Separate from the 509 reports, the ABA collects and publishes <strong>Employment Summary Reports</strong> for each graduating class, typically released in the spring following graduation. These reports track employment outcomes at ten months post-graduation, the standard measurement point used across all law schools.</p>
+  <p>Atlas Legis pulls this data directly from the ABA's downloadable Excel summary file, which covers the {{employmentSchools}} accredited schools with a Class of {{employmentClass}} to report. The other {{noEmployment}} are too new to have graduates in it. All percentages displayed on the site are computed from raw counts using <strong>total graduates</strong> as the denominator, not just graduates whose employment status is known, to ensure honest, apples-to-apples comparisons.</p></div>
+  <dl class="defs src-d" data-rv>
+    <div><dt>Employed full-time, long-term</dt><dd>The ABA's count of graduates in full-time jobs expected to last a year or more, of any kind, as a share of total graduates. Shown in the map's school panel and comparison.</dd></div>
+    <div><dt>Bar-required jobs</dt><dd>The ABA's count of full-time, long-term jobs that require bar admission, including judicial clerkships and qualifying school-funded jobs, as a share of total graduates.</dd></div>
+    <div><dt>BigLaw (251+ attorneys)</dt><dd>Placement at large private law firms with 251 or more attorneys.</dd></div>
+    <div><dt>Federal clerkships</dt><dd>Article III courts, federal circuit courts, and other federal judicial clerkships.</dd></div>
+    <div><dt>All judicial clerkships</dt><dd>Federal, state, tribal, and international clerkships combined.</dd></div>
+    <div><dt>Government</dt><dd>Federal, state, and local government positions.</dd></div>
+    <div><dt>Public interest</dt><dd>Nonprofit organizations, legal aid, public defenders, and similar positions.</dd></div>
+    <div><dt>Business / industry</dt><dd>In-house counsel, compliance, and non-legal business roles.</dd></div>
+    <div><dt>JD-Advantage</dt><dd>Positions where a law degree is preferred but bar passage is not required.</dd></div>
+    <div><dt>Unemployed (seeking)</dt><dd>Graduates actively seeking employment at ten months post-graduation.</dd></div>
+    <div><dt>Firm size distribution</dt><dd>Breakdown of law firm placements by firm size tier: Solo, 2–10, 11–25, 26–50, 51–100, 101–250, 251–500, and 501+ attorneys. The map groups these into five.</dd></div>
+    <div><dt>Top employer states</dt><dd>The three states where the most graduates are employed, with graduate counts. Shown in the map's school panel.</dd></div>
+  </dl>
+  <div class="note"><p><strong>Denominator note.</strong> Many law school ranking sites compute employment rates using only graduates with known employment status, which inflates the figures. Atlas Legis uses <strong>total graduates</strong> as the denominator so that schools with large proportions of unknown-status graduates do not appear artificially better than peers. This is the more conservative, more honest calculation. <a href="/methodology.html#the-calculation">See the calculation</a></p></div></div></section>
+
+<section class="wrap sec split" id="rankings"><div class="side"><h2 class="sec-h">US News &amp; World Report rankings</h2><p class="fine">US News &amp; World Report, Best Law Schools, {{usnews}} edition.</p></div><div class="prose">
+  <p>Numerical rankings and the three-tier classification used on Atlas Legis (T14, Tier 2, Tier 3) are derived from the <strong>US News Best Law Schools rankings</strong>. T14 is the usual name for the top fourteen places. Here it follows the {{usnews}} rankings, where a tie puts {{t14}} schools in the group. Tier 2 is ranks 15 to 50 and Tier 3 is everything after.</p>
+  <p>Tier and rank data is used to give context and as a filter. It is never part of a match score or an estimate. Atlas Legis does not endorse any particular ranking methodology and encourages users to weigh multiple factors when evaluating schools.</p></div></section>
+
+<section class="wrap sec split" id="disclaimer"><div class="side"><h2 class="sec-h">Important disclaimer</h2></div><div class="prose">
+  <p>Atlas Legis is an independent research tool and is not affiliated with the American Bar Association, US News &amp; World Report, or any law school. All data displayed is sourced from public disclosures and is provided for informational purposes only.</p>
+  <p>Data is refreshed annually following ABA publication cycles. Individual school figures may change between releases. Always verify current information directly with each school before making application decisions.</p></div></section>
+
+<section class="field close">{{terrain 640 90 360 190}}<div class="wrap"><h2>Explore the map with <em>sourced data</em></h2><p>Every pin on the map carries the figures described above.</p><div class="acts"><a class="btn big" href="/map/">{{icon map}}Open the map</a><a class="btn big line" href="/methodology.html">Methodology</a></div></div></section>

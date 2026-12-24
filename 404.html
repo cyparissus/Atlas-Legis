@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build-site.js. Edit the source in _src/ or scripts/lib/render/, not this file. -->
 <html lang="en">
 <head>
   <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
@@ -32,341 +33,54 @@
   </script>
   <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>404 — These Are Not the Schools You're Looking For | Atlas Legis</title>
+
   <meta name="robots" content="noindex" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  <!-- AL-SEO:HEAD -->
 
-    :root {
-      --em:       #1a7a50;
-      --em-deep:  #0f5132;
-      --em-mid:   #22a86a;
-      --em-pale:  #d1ece0;
-      --ink:      #0e2018;
-      --ink-soft: #2d4a38;
-      --muted:    #6b8c78;
-      --soft:     #f0f7f3;
-      --border:   rgba(26,122,80,0.12);
-      --shadow:   rgba(14,32,24,0.08);
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background:
-        radial-gradient(ellipse at 15% 10%, rgba(34,197,94,0.13) 0%, transparent 45%),
-        radial-gradient(ellipse at 85% 80%, rgba(16,120,70,0.10) 0%, transparent 45%),
-        linear-gradient(160deg, #eef5f1 0%, #ddeee5 50%, #e8f2ed 100%);
-      min-height: 100vh;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* ── Global sidebar (site-wide) ── */
-    .al-mobile-topbar { display: none; position: sticky; top: 0; z-index: 250; background: #ffffff; border-bottom: 1px solid #e2e8f0; align-items: center; gap: 10px; padding: 10px 14px; }
-    .al-mobile-topbar-word { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-size: 1.05rem; color: #047857; letter-spacing: -.01em; }
-    .al-mt-toggle { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 7px; background: #ffffff; border: 1px solid #e2e8f0; cursor: pointer; }
-    .al-mt-toggle svg { width: 17px; height: 17px; color: #0d1117; }
-    .al-sb-scrim { display: none; position: fixed; inset: 0; background: rgba(13,17,23,.35); z-index: 255; }
-    .al-sb-scrim.open { display: block; }
-    .al-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 252px; background: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 22px 16px 18px; overflow-y: auto; z-index: 260; transition: transform .22s ease; font-family: 'DM Sans', system-ui, sans-serif; }
-    .al-sb-brand { padding: 2px 8px 4px; text-decoration: none; display: block; }
-    .al-sb-wordmark { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-size: 1.32rem; color: #047857; letter-spacing: -.01em; line-height: 1; }
-    .al-sb-tagline { font-size: .68rem; font-weight: 500; color: #94a3b8; letter-spacing: .03em; margin-top: 4px; }
-    .al-sb-map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #059669; color: #fff; font-size: .82rem; font-weight: 600; padding: 9px 14px; border-radius: 7px; margin: 12px 8px 4px; transition: background .14s; text-decoration: none; }
-    .al-sb-map-btn:hover { background: #047857; }
-    .al-sb-map-btn svg { width: 15px; height: 15px; color: #fff; flex-shrink: 0; }
-    .al-sb-group-lbl { font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #94a3b8; padding: 4px 8px; margin-top: 14px; }
-    .al-sb-nav { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
-    .al-sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: 7px; font-size: .84rem; font-weight: 500; color: #64748b; transition: background .12s, color .12s; position: relative; text-decoration: none; }
-    .al-sb-link svg { width: 17px; height: 17px; flex-shrink: 0; color: #94a3b8; transition: color .12s; }
-    .al-sb-link:hover { background: #ecfdf5; color: #0d1117; }
-    .al-sb-link:hover svg { color: #059669; }
-    .al-sb-link.active { background: #ecfdf5; color: #0d1117; font-weight: 600; }
-    .al-sb-link.active svg { color: #059669; }
-    .al-sb-link.active::before { content: ''; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: #059669; }
-    .al-sb-spacer { flex: 1; }
-    .al-sb-foot { display: flex; flex-direction: column; gap: 1px; padding-top: 6px; border-top: 1px solid #f1f5f9; }
-    .al-sb-foot .al-sb-link { color: #94a3b8; font-size: .8rem; }
-    .al-sb-foot .al-sb-link svg { width: 16px; height: 16px; }
-    .al-sb-foot button.al-sb-link { border: none; background: none; font: inherit; cursor: pointer; width: 100%; text-align: left; }
-    .al-shell { margin-left: 252px; flex: 1; display: flex; flex-direction: column; min-width: 0; }
-    @media (max-width: 900px) {
-      .al-sidebar { transform: translateX(-100%); }
-      .al-sidebar.open { transform: translateX(0); }
-      .al-mobile-topbar { display: flex; }
-      .al-shell { margin-left: 0; }
-    }
-
-    /* ── Main ── */
-    .wrap {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 60px 24px 80px;
-    }
-    @media (max-width: 560px) {
-      .wrap { align-items: flex-start; padding: 36px 16px 60px; }
-    }
-
-    .card-404 {
-      background: rgba(255,255,255,0.72);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 4px 32px var(--shadow);
-      max-width: 600px;
-      width: 100%;
-      padding: 56px 52px 52px;
-      text-align: center;
-    }
-    @media (max-width: 560px) {
-      .card-404 { padding: 40px 28px 36px; }
-      .error-code { font-size: 5rem; margin-bottom: -18px; }
-      .actions { flex-direction: column; }
-      .btn-primary, .btn-secondary { justify-content: center; width: 100%; }
-    }
-
-    .error-code {
-      font-family: 'Playfair Display', serif;
-      font-size: 7rem;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--em-deep);
-      opacity: 0.12;
-      letter-spacing: -0.04em;
-      margin-bottom: -24px;
-      user-select: none;
-    }
-
-    .eyebrow {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--em);
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .headline {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.6rem, 5vw, 2.2rem);
-      font-weight: 700;
-      font-style: italic;
-      color: var(--em-deep);
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-      margin-bottom: 20px;
-    }
-
-    .subhead {
-      font-size: 0.97rem;
-      color: var(--ink-soft);
-      line-height: 1.72;
-      font-weight: 300;
-      margin-bottom: 10px;
-    }
-
-    .subhead-small {
-      font-size: 0.82rem;
-      color: var(--muted);
-      line-height: 1.6;
-      font-weight: 400;
-      margin-bottom: 36px;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 32px 0;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .btn-primary {
-      background: var(--em);
-      color: #fff;
-      padding: 11px 24px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background .15s, transform .12s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-primary:hover { background: var(--em-deep); transform: translateY(-1px); }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--em-deep);
-      border: 1px solid rgba(26,122,80,0.3);
-      padding: 11px 24px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: border-color .15s, background .15s, transform .12s;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-secondary:hover { border-color: var(--em); background: var(--soft); transform: translateY(-1px); }
-
-    /* ── Footer ── */
-    .footer { background: #0d1117; padding: 28px 20px; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex;
-                    flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1rem; color: rgba(255,255,255,.65); }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; list-style: none; }
-    .footer-links a { font-size: .78rem; color: rgba(255,255,255,.35); text-decoration: none; transition: color .14s; }
-    .footer-links a:hover { color: rgba(255,255,255,.7); }
-    .footer-copy { font-size: .72rem; color: rgba(255,255,255,.22); }
-  </style>
-<link rel="stylesheet" href="/theme.css">
-<script src="/theme.js"></script>
+  <!-- /AL-SEO:HEAD -->
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="theme-color" content="#f4f7f4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)" />
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('atlas-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.classList.add('js');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.from.index>a.entry.index)e.viewTransition.types.add('back');var k=sessionStorage.getItem('al-vt'),h=document.querySelector('[data-vt-name]');sessionStorage.removeItem('al-vt');if(k===location.pathname&&h){h.style.viewTransitionName='school-name';e.viewTransition.finished.finally(function(){h.style.viewTransitionName=''})}}catch(x){}});
+addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var p=new URL(e.activation.entry.url).pathname;if(!/^\/schools\/[^/]+\/$/.test(p))return;var c=window.__alClicked;if(!c||c.getAttribute('href')!==p)return;(c.querySelector('[data-vt]')||c).style.viewTransitionName='school-name';sessionStorage.setItem('al-vt',p)}catch(x){}});})();</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/al.css?v=74a4be91" />
+  <link rel="stylesheet" href="/assets/css/story.css?v=9ae13e6a" />
+  <script src="/assets/js/al.js?v=60601a41" defer></script>
+  <script>if(location.pathname.indexOf('/school/')===0){document.documentElement.style.visibility='hidden';try{sessionStorage.setItem('pendingSchool',location.pathname)}catch(e){}location.replace('/map/'+(function(){try{return sessionStorage.getItem('pendingSchool')?'':'?school='+encodeURIComponent(location.pathname.split('/')[2])}catch(e){return '?school='+encodeURIComponent(location.pathname.split('/')[2])}})())}</script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/reports/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
-
-  <div class="al-mobile-topbar">
-    <button class="al-mt-toggle" id="alSbToggle" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <span class="al-mobile-topbar-word">Atlas Legis</span>
+<body class="p-404">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="wm" href="/" aria-label="Atlas Legis, home"><span aria-hidden="true" class="keep" style="--i:0">A</span><span aria-hidden="true" class="fold" style="--i:1">t</span><span aria-hidden="true" class="fold" style="--i:2">l</span><span aria-hidden="true" class="fold" style="--i:3">a</span><span aria-hidden="true" class="fold" style="--i:4">s</span><span aria-hidden="true" class="fold" style="--i:5"> </span><span aria-hidden="true" class="slide" style="--i:6">L</span><span aria-hidden="true" class="fold" style="--i:7">e</span><span aria-hidden="true" class="fold" style="--i:8">g</span><span aria-hidden="true" class="fold" style="--i:9">i</span><span aria-hidden="true" class="fold" style="--i:10">s</span></a>
+  <nav class="bar-nav" aria-label="Main"><a href="/schools/">Schools</a><a href="/rankings/">Rankings</a><a href="/medians/">Medians</a><a href="/finder/">Finder</a><a href="/scholarship-estimator/">Scholarships</a><a href="/debt-planner/">Debt planner</a><a href="/guides/">Guides</a></nav>
+  <div class="bar-act">
+    <button class="icon-btn theme-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark"><svg class="ic t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="ic t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></svg></button>
+    <a class="btn" href="/map/"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5zM9 4v13M15 6.5v13"/></svg>View map</a>
+    <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog"><i></i><span>Menu</span></button>
   </div>
-  <div class="al-sb-scrim" id="alSbScrim"></div>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="field lost"><svg class="edge" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><clipPath id="surveyed"><path d="M1080 0H1440V900H950Z"/></clipPath></defs>
+<g clip-path="url(#surveyed)"><path d="M1080 0H1440V900H950Z" fill="#fff" fill-opacity=".04"/><g transform="translate(-1580 -260) scale(3.1)" fill="none" stroke="#7be0b0" stroke-width=".42"><path d="M840.3 618Q840.3 618 845.1 615.6Q850 613.2 854 610.3Q858 607.3 863.6 600.6Q869.2 594 872.7 586Q876.2 578 877 574Q877.7 570 878 564Q878.2 558 877.3 552Q876.3 546 873.7 540Q871.1 534 860.5 520Q849.9 506 846 499.1Q842 492.1 836.3 477.1Q830.5 462 829.9 458Q829.2 454 829.5 450Q829.7 446 834.4 434Q839.1 422 842.5 408.6Q846 395.1 848 390.6Q849.9 386 854 379.8Q858 373.5 873.1 353.8Q888.2 334 892.1 326Q896 318 899 307.6Q902 297.2 905.4 289.6Q908.8 282 932.8 250Q956.8 218 960.3 212Q963.9 206 966.5 200Q969.2 194 970.5 190Q971.8 186 972.8 180Q973.9 174 974.1 168Q974.3 162 973.7 156Q973.1 150 970.3 140Q967.5 130 965.6 126Q963.8 122 960 116Q956.2 110 950.4 104Q944.5 98 937.3 93.5Q930 89.1 922 86.8Q914 84.4 904 84.1Q894 83.7 886 85.1Q878 86.5 872 88.5Q866 90.5 860 93.5Q854 96.5 840.5 105.3Q826.9 114 822.5 116Q818.2 118 802.1 123.3Q786 128.6 768 135.8Q750 143 742 143.6Q734 144.2 716 142.4Q698 140.7 676 142.8Q654 145 634 144.2Q614 143.4 611 142.7Q608 142 605 140.4Q602 138.8 592 128.5Q582 118.2 578 115.1Q574 112 566 108.3Q558 104.5 546.5 101.3Q535 98 532.5 96.3Q530 94.7 528 92.1Q526 89.4 520.8 79.7Q515.5 70 510.8 65.3Q506 60.7 500 57.9Q494 55.1 488 54.5Q482 53.9 476 55.3Q470 56.6 464 60.5Q458 64.4 455.6 67.2Q453.2 70 451 74Q448.9 78 447.7 84Q446.5 90 447.1 96Q447.8 102 450.8 108Q453.7 114 457.9 118.5Q462 122.9 470 128.4Q478 134 479.8 136Q481.5 138 482.3 140Q483.1 142 483.4 144Q483.6 146 482.8 150.3Q482 154.6 479.7 158.3Q477.4 162 468 170Q458.6 178 455.2 182Q451.8 186 448.7 192Q445.6 198 443.8 206Q441.9 214 441.4 222Q440.9 230 441.5 240Q442.1 250 443.6 258Q445 266 449.6 284Q454.3 302 454.6 306Q455 310 454.5 313.6Q454 317.2 451.7 321.6Q449.4 326 441.3 336Q433.1 346 425.6 357.6Q418 369.2 414 371.4Q410 373.6 398 374.1Q386 374.7 374 377.8Q362 380.8 360 381.1Q358 381.5 356 381.1Q354 380.7 352 377.9Q350 375 345.9 364.5Q341.7 354 337.5 348Q333.3 342 329.6 338.8Q326 335.6 324 334.6Q322 333.6 318 332.6Q314 331.6 310 331.8Q306 331.9 298 334.5Q290 337.1 286 339.9Q282 342.6 278.6 346.3Q275.2 350 272.9 354Q270.6 358 268.6 364Q266.5 370 265.6 376Q264.6 382 264.6 384Q264.7 386 265.5 388Q266.3 390 267.9 392Q269.5 394 275.2 398Q280.9 402 289.4 405.2Q298 408.4 306 408.7Q314 409 326 405.9Q338 402.9 340 402.9Q342 402.8 344 404.3Q346 405.7 351.2 417.9Q356.4 430 361.5 436Q366.6 442 372.3 445.4Q378 448.7 382 449.9Q386 451 396 452.4Q406 453.8 408 455Q410 456.2 411.5 459.1Q413 462 413.3 464Q413.5 466 411 482Q408.5 498 408.4 502Q408.3 506 409.4 512Q410.4 518 413.1 524Q415.8 530 418.9 533.8Q422 537.6 426 540.8Q430 544 434 546Q438 548 446 550Q454 551.9 482 554.9Q510 557.9 516 557.4Q522 556.9 526 555.8Q530 554.8 534 553.3Q538 551.7 548 546.3Q558 540.9 562 540.1Q566 539.3 584 543.2Q602 547.1 608 547.2Q614 547.3 618 546.7Q622 546.1 628 544.1Q634 542.1 640.4 538Q646.8 534 652.1 528Q657.5 522 663.9 510Q670.2 498 672.2 496Q674.1 494 676 493.4Q678 492.8 680 493Q682 493.2 688 497.1Q694 501 701.9 509.5Q709.7 518 713.4 524Q717.1 530 724 544Q730.8 558 736 566Q741.2 574 749.3 584Q757.4 594 763.7 599.6Q770 605.3 776 609.1Q782 613 787.7 615.5Q793.4 618 793.7 619Q794 620 816 620Q838 620 839.1 619Q840.3 618 840.3 618Z" stroke-opacity="0.2"/><path d="M830.8 610Q830.8 610 834.4 608.8Q838 607.6 842 605.4Q846 603.1 849.1 600.5Q852.3 598 855.7 594Q859.1 590 861.3 586Q863.4 582 864.6 578Q865.9 574 866.5 570Q867.2 566 867.1 562Q867 558 865.6 552Q864.2 546 862.4 542Q860.5 538 857.9 534Q855.3 530 847 520Q838.7 510 836.3 506Q833.8 502 824.3 480Q814.7 458 813.5 454Q812.4 450 812.3 446Q812.3 442 814 438Q815.6 434 820.3 426Q825 418 828.5 406Q832.1 394 834 390Q836 386 856.8 358Q877.6 330 880.9 324Q884.1 318 889 304.1Q894 290.2 896 286.1Q898.1 282 920.8 252Q943.5 222 947.5 216Q951.5 210 955.7 202Q959.9 194 962.1 186Q964.4 178 964.8 168Q965.1 158 962.8 148Q960.5 138 957.7 132Q954.9 126 952.3 122Q949.6 118 946 114Q942.5 110 936.3 105.5Q930 100.9 922 98.1Q914 95.2 904 94.8Q894 94.3 888 95.3Q882 96.3 876 98.3Q870 100.4 864 103.6Q858 106.8 847.1 114.4Q836.3 122 831.1 124.8Q826 127.7 808 134.4Q790 141.1 776 147.3Q762 153.6 758 154.8Q754 156.1 748 156.4Q742 156.7 728 154.3Q714 151.8 706 151.3Q698 150.7 678 152.9Q658 155.2 632 155.4Q606 155.7 602 154.8Q598.1 154 596 152.7Q594 151.3 587.5 142.7Q580.9 134 577.5 130.3Q574 126.6 570 123.7Q566 120.7 562 118.8Q558 117 552 115.7Q546 114.3 538 114.4Q530 114.5 524 115.8Q518 117 514 119.5Q510 122 508.6 124Q507.1 126 505.5 130Q503.9 134 500.5 148Q497.2 162 495.6 166.3Q494 170.6 492 172.9Q490 175.3 482 179.9Q474 184.6 470.6 187.3Q467.3 190 464.3 194Q461.2 198 459.4 202Q457.7 206 455.9 216Q454.2 226 454.4 238Q454.6 250 455.6 256Q456.6 262 462.3 284Q467.9 306 468.5 312Q469.1 318 467.9 322Q466.7 326 465.4 328Q464.1 330 456.5 338Q448.8 346 444.6 352Q440.5 358 438.1 364Q435.6 370 434.3 376Q432.9 382 429.7 400Q426.5 418 428.2 432Q429.9 446 429.9 452Q430 458 429.1 464Q428.2 470 425.8 480Q423.3 490 422.6 496Q422 502 422.8 508Q423.6 514 425.4 518Q427.2 522 430.8 526Q434.4 530 440.2 533.2Q446 536.4 476 541.4Q506 546.4 512 546.1Q518 545.9 524 544.2Q530 542.5 534.3 540.3Q538.6 538 546.3 532.5Q554 527 558 525.6Q562 524.2 566 524.9Q570 525.5 578 528.6Q586 531.8 592 533.5Q598 535.2 602 535.7Q606 536.1 612 535.7Q618 535.3 622 534.1Q626 533 630 531Q634 529 639.9 523.5Q645.8 518 649 512Q652.3 506 655.1 494Q658 482 660 478.1Q662 474.3 666 472.7Q670 471.1 674 471.4Q678 471.6 682.1 472.8Q686.2 474 690.1 476.4Q694 478.7 706 492Q718 505.3 722 511.5Q726 517.6 731.4 529.8Q736.7 542 742.4 552Q748.1 562 755.2 572Q762.2 582 767.9 588Q773.6 594 779.8 598.5Q786 603 794 606.4Q802 609.7 810 610.8Q818 611.9 824.4 611Q830.8 610 830.8 610Z" stroke-opacity="0.3"/><path d="M827.2 602Q827.2 602 830.6 601Q834 599.9 838 597.6Q842 595.3 846.6 590.6Q851.2 586 853.4 582Q855.6 578 856.7 574Q857.8 570 858.1 566Q858.4 562 857.9 558Q857.4 554 856.1 550Q854.8 546 852.5 542Q850.3 538 838.6 524Q826.9 510 817.5 490Q808 470 804.4 464Q800.8 458 794.8 450Q788.7 442 787.7 440Q786.7 438 787 436Q787.3 434 790.3 432Q793.2 430 799.6 427Q806 424 809 421Q812.1 418 814.1 414Q816.1 410 817.7 402Q819.3 394 821.3 390Q823.3 386 833.5 374Q843.7 362 855.5 346Q867.3 330 872 322Q876.7 314 883.4 298Q890 282 894 276.2Q898 270.4 911.2 254.2Q924.4 238 936.5 220Q948.5 202 952.5 192Q956.5 182 957.5 174Q958.5 166 957.1 156Q955.7 146 952.2 138Q948.7 130 943.4 123.2Q938 116.4 934 113.3Q930 110.2 926 108.1Q922 106 918 104.7Q914 103.4 910 102.8Q906 102.3 896 103Q886 103.8 880 105.7Q874 107.6 870 109.5Q866 111.5 852 121.8Q838 132 834 134.3Q830 136.7 804 147.5Q778 158.3 770 162.3Q762 166.2 758 167.1Q754 167.9 748 167.2Q742 166.5 728 163.2Q714 159.8 706 159.3Q698 158.7 680 160.9Q662 163.2 644 163.3Q626 163.4 612 165.7Q598 168 594 167.9Q590 167.9 588 166.8Q586 165.6 581.3 155.8Q576.6 146 572 140Q567.5 134 562.8 130.8Q558 127.7 552 126.2Q546 124.6 540 125.2Q534 125.8 529.4 127.9Q524.7 130 520.8 134Q516.8 138 514.1 144Q511.5 150 510.7 156Q509.9 162 510.6 174Q511.4 186 510.7 187.9Q510 189.9 508 190.8Q506 191.7 498 191.6Q490 191.5 486 192.4Q482 193.3 478.4 195.7Q474.8 198 472.1 202Q469.5 206 468.4 210Q467.4 214 466.5 222Q465.6 230 465.4 240Q465.1 250 466.6 258Q468.1 266 475.4 292Q482.6 318 482.7 322Q482.8 326 480.6 330Q478.5 334 467.1 344Q455.7 354 453 358Q450.3 362 448.7 366Q447.1 370 446.3 376Q445.5 382 445.7 394Q445.9 406 444.1 418Q442.4 430 441.6 446Q440.8 462 436.8 482Q432.8 502 433.9 508Q435 514 438.1 518Q441.3 522 445.6 524.2Q450 526.4 462 528.1Q474 529.8 490 533.3Q506 536.9 512 536.5Q518 536.2 524 534Q530 531.7 536 526.9Q541.9 522 548 514.8Q554 507.6 556 506.9Q558 506.1 560 506.5Q562 506.8 572 513.1Q582 519.4 588 522Q594 524.6 600 525.7Q606 526.7 612 526.2Q618 525.6 622 524.1Q626 522.6 629.4 520.3Q632.7 518 635.4 515.1Q638 512.3 639.9 509.1Q641.7 506 643.5 500Q645.2 494 645.4 480Q645.6 466 646.1 464Q646.6 462 648.2 460Q649.8 458 651.9 457.1Q654 456.3 658 456.1Q662 455.9 676 458.3Q690 460.7 694 461.9Q698 463 700.5 464.5Q702.9 466 708.5 474.4Q714 482.8 722 491.6Q730 500.3 733.5 507.1Q737.1 514 742.5 528Q747.9 542 757.8 558Q767.8 574 772.9 580Q778 585.9 784 590.6Q790 595.3 796 598Q802 600.8 808 602Q814 603.1 820.6 602.5Q827.2 602 827.2 602Z" stroke-opacity="0.3"/><path d="M623.5 514Q623.5 514 627.8 510Q632 506 634.1 500Q636.2 494 635.9 488Q635.5 482 631 468Q626.4 454 626.6 444Q626.9 434 628.4 432Q629.9 430 632 430.4Q634 430.7 644 435.1Q654 439.6 666 443.7Q678 447.8 682 448.5Q686 449.1 696 449Q706 448.8 716 449.6Q726 450.4 730 449.5Q734 448.6 738 446.1Q742 443.6 746 439.7Q750 435.8 758 425.8Q766 415.7 769.8 412.9Q773.5 410 777.8 409.1Q782 408.2 788 409.6Q794 411.1 797.1 410.6Q800.2 410 801.7 408Q803.2 406 803.6 400Q804 394 806 390Q808 386 821 373.9Q834 361.9 848.9 341.9Q863.7 322 866.2 318Q868.6 314 873.5 302Q878.5 290 881.9 284Q885.2 278 902.9 256Q920.5 234 929.8 220Q939.1 206 943.3 198Q947.4 190 949.5 182Q951.7 174 951.9 168Q952.1 162 951 156Q950 150 947.8 144Q945.5 138 941.5 132Q937.6 126 933.4 122Q929.2 118 923.6 114.9Q918 111.8 912 110.7Q906 109.5 898 110Q890 110.5 882 113Q874 115.4 868 119Q862 122.6 853 130.3Q844.1 138 839 141.3Q834 144.7 824 148.9Q814 153.2 804 159.3Q794 165.3 786 167.8Q778 170.2 772 174.3Q766 178.5 764 179.1Q762 179.7 758 179.5Q754 179.3 738 174.2Q722 169.1 714 167.7Q706 166.3 698 166.5Q690 166.7 676 168.8Q662 170.9 644 170.9Q626 170.9 616 173.4Q606 175.8 600.4 178.9Q594.7 182 590.7 186Q586.6 190 580.3 200.4Q574 210.9 566 217.3Q558 223.7 556 223.9Q554 224.2 546 222.6Q538 220.9 532 221.4Q526 221.8 522 221.4Q518 220.9 512 218.6Q506 216.2 498 211Q490 205.8 488 205.9Q486 206 483.9 208Q481.7 210 480.8 218Q479.8 226 477.6 234Q475.4 242 475.3 248Q475.2 254 478.4 264Q481.6 274 483.6 284Q485.5 294 486.9 298Q488.2 302 491.1 307Q494 312 498 316.6Q502 321.1 506 324.1Q510 327 512 327.6Q514 328.1 516 327.9Q518 327.7 522 326.1Q526 324.6 536 318.9Q546 313.2 550 312.4Q554 311.5 558 311.9Q562 312.2 568 313.9Q574 315.7 592 325.5Q610 335.4 620 338.3Q630 341.2 631.9 343.6Q633.7 346 633.9 351.1Q634 356.2 632 358.9Q630 361.5 622 361.4Q614 361.4 610 362.3Q606 363.1 600.7 366.6Q595.4 370 590.7 375.4Q586 380.7 584 381.3Q582 381.9 576 381.9Q570 381.9 568.1 383.9Q566.2 386 567 388Q567.7 390 568.9 390.9Q570 391.7 572 392.3Q574 392.8 580 392.4Q586 391.9 588 393.3Q590 394.6 601.1 406.3Q612.2 418 613.1 420Q614 422 612.8 424Q611.5 426 606.8 430.4Q602 434.9 597.6 442.4Q593.3 450 584.5 460Q575.7 470 573.4 476Q571 482 571.5 488Q571.9 494 574.1 498Q576.4 502 578.3 504Q580.2 506 583.1 508.3Q586 510.5 590 512.6Q594 514.8 598 516Q602 517.2 606 517.5Q610 517.8 614 517.1Q618 516.5 620.8 515.3Q623.5 514 623.5 514Z" stroke-opacity="0.3"/><path d="M693.7 438Q693.7 438 699.9 436.6Q706 435.3 716 434.7Q726 434.1 732 432Q738 429.9 740.5 427.9Q742.9 426 746 422Q749 418 755.5 404.4Q762 390.8 764 389.9Q766 388.9 770 389.1Q774 389.3 778 388.1Q782 386.8 788.5 382.4Q795 378 804.5 373.5Q814 369 821 363.5Q828.1 358 831.5 354Q835 350 841.6 340Q848.2 330 854.5 322Q860.9 314 866.3 302Q871.6 290 875 284Q878.3 278 894.8 258Q911.4 238 922 222Q932.7 206 937 198Q941.3 190 943.2 184Q945.1 178 945.7 172Q946.3 166 945.6 160Q944.9 154 942.8 148Q940.6 142 936.7 136Q932.8 130 928.5 126Q924.2 122 919.1 119.6Q914 117.2 908 116.5Q902 115.8 894 117Q886 118.2 880 120.3Q874 122.5 870 125Q866 127.6 854 138.4Q842 149.2 838 151.6Q834 154 825 158Q816.1 162 813.8 164Q811.4 166 808.3 170Q805.2 174 799.6 184.4Q794 194.9 792 196.8Q790 198.7 788 199.6Q786 200.5 782 200.6Q778 200.7 774 199.4Q770 198.1 754 190.4Q738 182.8 730 179.7Q722 176.5 716 175.2Q710 173.8 704 173.4Q698 173.1 692 173.7Q686 174.3 676 176.3Q666 178.2 650 177.6Q634 177 628 177.8Q622 178.5 616 180.4Q610 182.4 606.8 184.2Q603.5 186 600.8 188.6Q598 191.1 595.9 194.6Q593.8 198 590.5 210Q587.2 222 587.3 226Q587.4 230 596.5 244Q605.5 258 607.2 262Q608.9 266 609.2 270Q609.5 274 607 276Q604.5 278 599.3 279.9Q594 281.9 590.6 283.9Q587.3 286 583.7 290Q580.1 294 580.1 296Q580.1 298 582.5 302Q584.9 306 587.5 308.4Q590 310.9 594 313.3Q598 315.7 606 318.4Q614 321.2 616 321.4Q618 321.5 620 320.9Q622 320.3 623.6 319.1Q625.2 318 626.5 316Q627.8 314 628.9 308Q630 302 632 299.6Q634 297.1 636 297.3Q638 297.5 642 299.7Q646 301.9 652.1 307.9Q658.2 314 661 318Q663.7 322 664.2 324Q664.7 326 664 328Q663.3 330 659 336Q654.6 342 653.9 346Q653.2 350 653.5 352Q653.8 354 655.9 357.5Q658 361 660 362.6Q662 364.1 670 366.6Q678 369 678.7 369.5Q679.4 370 680 372Q680.7 374 679.5 378Q678.2 382 676.8 384Q675.4 386 666.7 392.6Q658 399.3 654.8 402.6Q651.6 406 650.3 410Q649 414 649.3 416Q649.6 418 651.8 421.4Q654 424.7 658 427.2Q662 429.7 672 433.9Q682 438.2 687.9 438.1Q693.7 438 693.7 438Z" stroke-opacity="0.4"/><path d="M809 362Q809 362 815.5 358.1Q822 354.3 825.7 350.1Q829.4 346 835.2 336Q841 326 848.1 318Q855.2 310 860.6 298.4Q866 286.8 868.6 282.4Q871.3 278 875.8 272Q880.4 266 894.3 250Q908.2 234 918.5 218Q928.7 202 932.8 194Q936.8 186 938.3 180Q939.9 174 940 168Q940.1 162 938.7 156Q937.2 150 935.3 146Q933.4 142 930.6 138Q927.8 134 922.9 129.8Q918 125.7 912 124.1Q906 122.5 898 123.3Q890 124 886 125.1Q882 126.2 877.9 128.1Q873.8 130 857.9 144.5Q842 159 831.9 164.5Q821.8 170 818.6 174Q815.4 178 812.6 186Q809.8 194 807.5 198Q805.3 202 801.6 206.1Q798 210.2 794 212.9Q790 215.6 786 216.3Q782 217.1 776.4 215.6Q770.7 214 756.4 204.2Q742 194.3 732 189.2Q722 184.1 714 182.3Q706 180.5 698 180.6Q690 180.7 678 183.6Q666 186.5 662 186.5Q658 186.5 648 185.2Q638 183.9 632 184.4Q626 184.8 619 187.4Q612.1 190 609.4 192Q606.7 194 605.2 196Q603.7 198 602.2 202Q600.6 206 600 210Q599.5 214 599.6 218Q599.7 222 600.7 226Q601.6 230 604.8 236Q608 242 617 253.8Q626 265.6 628 267.3Q630 268.9 638 273Q646 277.1 658.5 291.6Q671 306 674.5 308.6Q678 311.1 682 312.5Q686 313.9 692 314.4Q698 314.9 702 313.9Q706 312.8 710 309.5Q714 306.2 722 294.5Q730 282.8 736 277Q742 271.2 746 269Q750 266.8 752 266.5Q754 266.2 758 267.5Q762 268.9 764.6 271.4Q767.2 274 768.7 278Q770.2 282 770.1 286Q770 290 769.1 294Q768.2 298 764 310Q759.7 322 760.1 328Q760.5 334 762.5 340Q764.5 346 769.3 351.9Q774 357.8 778 360.4Q782 363 788 364.1Q794 365.2 798 364.7Q802 364.2 805.5 363.1Q809 362 809 362Z" stroke-opacity="0.5"/><path d="M810.1 354Q810.1 354 813.7 352Q817.2 350 819.6 347.7Q822 345.4 824.3 341.7Q826.6 338 830.3 329.4Q834 320.8 842 312.8Q850 304.8 857.2 291.4Q864.4 278 869 272Q873.7 266 888 250Q902.3 234 913.6 216Q925 198 928 192Q931.1 186 932.8 180Q934.4 174 934.5 168Q934.5 162 932.8 156Q931 150 926.5 143.4Q922 136.9 920 135.2Q918 133.4 914 131.5Q910 129.6 906 129.3Q902 128.9 898 129.4Q894 129.8 890 130.7Q886 131.6 882 133.3Q878 135 860 151.7Q842 168.4 835.9 173.2Q829.7 178 826.5 182Q823.4 186 820.5 192Q817.5 198 813.4 204Q809.2 210 801.6 217.9Q794 225.8 790 227.8Q786 229.8 782 229.4Q778 228.9 772 227Q766 225.1 764 223.8Q762 222.6 756.4 216.3Q750.8 210 748.4 208.1Q746 206.1 734 198.8Q722 191.6 716 189.8Q710 187.9 704 187.4Q698 187 694 187.3Q690 187.6 680 191.5Q670 195.4 668 195.7Q666 195.9 654 193.6Q642 191.3 636 191.3Q630 191.3 624 193.8Q618 196.2 616 197.8Q614 199.5 612 202.8Q610 206 609 212Q607.9 218 609.1 224Q610.4 230 614.2 235.7Q618 241.3 624 246.9Q630 252.5 634 254.6Q638 256.6 644 257.5Q650 258.4 653.3 260.2Q656.6 262 659.3 268.1Q662 274.2 664 277.4Q666 280.5 674 288.1Q682 295.7 686 297.5Q690 299.4 694 299.5Q698 299.7 702 297.6Q706 295.6 714 285.6Q722 275.5 734 263.6Q746 251.8 750 250.5Q754 249.2 758 250.6Q762 251.9 768.4 256.9Q774.8 262 776.4 264.1Q778 266.2 779.4 270.1Q780.8 274 781 278Q781.1 282 779.5 290.8Q778 299.5 774.4 312.8Q770.8 326 770.6 330Q770.4 334 771.5 338Q772.5 342 775.6 346Q778.8 350 784.4 352.8Q790 355.6 796 355.9Q802 356.2 806 355.1Q810.1 354 810.1 354Z" stroke-opacity="0.5"/><path d="M810 346Q810 346 812.6 344Q815.3 342 816.8 340Q818.2 338 819.3 334Q820.4 330 820.8 324Q821.3 318 822.2 316Q823.1 314 825.1 312Q827.1 310 834.5 304.7Q842 299.4 852.3 284.7Q862.5 270 879.1 252Q895.8 234 901.2 226Q906.6 218 916.5 200Q926.5 182 927.5 178Q928.6 174 928.5 168Q928.5 162 927.2 158Q925.9 154 924 150.8Q922 147.5 919.4 144.8Q916.7 142 913.4 139.9Q910 137.9 906 137.2Q902 136.5 898 136.8Q894 137.2 890 138.5Q886 139.8 882 142.4Q878 144.9 868 153.9Q858 162.9 848.9 172.4Q839.7 182 822.5 204Q805.4 226 799.4 236Q793.4 246 792.5 250Q791.5 254 791.9 266Q792.3 278 790 294Q787.8 310 784.5 318Q781.2 326 780.5 330Q779.9 334 780.3 336Q780.8 338 782.1 340Q783.4 342 786.7 344.3Q790 346.5 796 347.3Q802 348.1 806 347.1Q810 346 810 346Z" stroke-opacity="0.6"/><path d="M824.7 294Q824.7 294 827.4 293.1Q830 292.3 834 289.6Q838 286.8 864 259.6Q890 232.3 895 225.2Q900 218 909 201.9Q918 185.8 919.7 181.9Q921.4 178 922.2 174Q923 170 922 164Q920.9 158 917.5 153.5Q914 149 912 147.8Q910 146.6 906 145.6Q902 144.7 898 145.3Q894 145.9 892 146.8Q890 147.6 876 158.6Q862 169.6 851 181.8Q839.9 194 834 202Q828.1 210 821.3 218Q814.5 226 812 230Q809.4 234 807 240Q804.5 246 803.4 252Q802.3 258 802.6 264Q802.9 270 804 276Q805.1 282 805.7 284Q806.2 286 808.1 288.9Q810 291.7 814 293.1Q818 294.5 821.4 294.3Q824.7 294 824.7 294ZM805.4 334Q805.4 334 805.3 332Q805.1 330 803.5 329.3Q802 328.6 800 329.5Q798 330.3 798 332.4Q798 334.5 800 335Q802 335.5 803.7 334.8Q805.4 334 805.4 334Z" stroke-opacity="0.6"/><path d="M832.9 278Q832.9 278 837.5 274.9Q842 271.9 848.4 264.9Q854.7 258 868.4 245.3Q882 232.5 886 227.8Q890 223.2 892.8 218.6Q895.5 214 899.8 204Q904.1 194 909 186Q914 178 915.1 174Q916.3 170 915.8 166Q915.3 162 912.6 158.7Q910 155.4 908 154.5Q906 153.6 902 153.8Q898 154 894.6 156Q891.2 158 880.6 165.9Q870 173.9 862 181.4Q854 188.9 836 211.9Q818 235 815.6 240.5Q813.2 246 812.1 250Q811 254 810.8 258Q810.6 262 811.6 266Q812.6 270 815.3 273.4Q818 276.9 820 277.9Q822 279 824 279.3Q826 279.6 829.5 278.8Q832.9 278 832.9 278Z" stroke-opacity="0.7"/><path d="M837 266Q837 266 842 260Q846.9 254 854.5 248.4Q862 242.9 871.1 234.4Q880.2 226 884.5 220Q888.9 214 890.8 208Q892.8 202 894.6 190Q896.4 178 895.2 176.8Q894 175.6 888 177Q882 178.4 874 183.3Q866 188.1 860.5 193.1Q854.9 198 838.5 222.6Q822 247.2 820.3 252.6Q818.5 258 819.5 262Q820.6 266 823.3 267.9Q826 269.8 828 269.9Q830 269.9 833.5 267.9Q837 266 837 266Z" stroke-opacity="0.7"/></g></g>
+<g fill="none" stroke="#d1ece0" stroke-width="1.2"><path d="M1080 0L950 900" stroke-opacity=".7"/><path d="M1080 0l16 2.3M1075.7 30l7 1M1071.3 60l7 1M1067 90l7 1M1062.7 120l7 1M1058.3 150l16 2.3M1054 180l7 1M1049.7 210l7 1M1045.3 240l7 1M1041 270l7 1M1036.7 300l16 2.3M1032.3 330l7 1M1028 360l7 1M1023.7 390l7 1M1019.3 420l7 1M1015 450l16 2.3M1010.7 480l7 1M1006.3 510l7 1M1002 540l7 1M997.7 570l7 1M993.3 600l16 2.3M989 630l7 1M984.7 660l7 1M980.3 690l7 1M976 720l7 1M971.7 750l16 2.3M967.3 780l7 1M963 810l7 1M958.7 840l7 1M954.3 870l7 1M950 900l16 2.3" stroke-opacity=".7"/></g>
+<g class="here"><circle cx="905" cy="742" r="9" fill="none" stroke="#eef7f1" stroke-width="2" stroke-dasharray="4 4"/><circle cx="905" cy="742" r="2.5" fill="#eef7f1"/><text x="884" y="747" text-anchor="end">You are here, roughly</text></g></svg><div class="wrap">
+  <p class="lost-n">Error 404. Page not found.</p>
+  <h1>"These are not the schools <em>you're looking for."</em></h1>
+  <p class="lede">You've wandered into uncharted jurisdiction. The page you requested doesn't exist, was moved, or perhaps never passed the bar exam to begin with.</p>
+  <p class="lost-s">(You can go about your business. Move along.)</p>
+  <div class="acts"><a class="btn big" href="/map/"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5zM9 4v13M15 6.5v13"/></svg>Back to the map</a><a class="btn big line" href="/schools/">Browse all schools</a></div></div></section>
 
-  <aside class="al-sidebar" id="alSidebar" aria-label="Site navigation">
-    <a href="/" class="al-sb-brand">
-      <div class="al-sb-wordmark">Atlas Legis</div>
-      <div class="al-sb-tagline">Law School Analytics</div>
-    </a>
-    <a class="al-sb-map-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
+</main>
 
-    <div class="al-sb-group-lbl">Explore</div>
-    <div class="al-sb-nav">
-      <a class="al-sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
-      <a class="al-sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
-      <a class="al-sb-link" href="/medians/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
-      <a class="al-sb-link" href="/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Guides</a>
-      <a class="al-sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
-      <a class="al-sb-link" href="/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
-      <a class="al-sb-link" href="/debt-planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
-      <a class="al-sb-link" href="/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
-    </div>
-
-    <div class="al-sb-spacer"></div>
-    <div class="al-sb-foot">
-      <button class="al-sb-link al-theme-toggle" id="alThemeToggle" type="button" aria-label="Toggle dark mode">
-        <svg id="alThemeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg id="alThemeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
-      <a class="al-sb-link" href="/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
-      <a class="al-sb-link" href="/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
-      <a class="al-sb-link" href="/about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a>
-      <a class="al-sb-link" href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
-    </div>
-  </aside>
-
-  <div class="al-shell">
-
-  <div class="wrap">
-    <div class="card-404" role="main">
-
-      <div class="error-code" aria-hidden="true">404</div>
-
-      <p class="eyebrow">Error 404 &mdash; Page Not Found</p>
-
-      <h1 class="headline">"These are not the schools<br>you're looking for."</h1>
-
-      <p class="subhead">
-        You've wandered into uncharted jurisdiction. The page you requested doesn't exist,
-        was moved, or perhaps never passed the bar exam to begin with.
-      </p>
-      <p class="subhead-small">
-        (You can go about your business. Move along.)
-      </p>
-
-      <hr class="divider" aria-hidden="true" />
-
-      <div class="actions">
-        <a href="/" class="btn-primary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          Back to the Map
-        </a>
-        <a href="/schools/" class="btn-secondary">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          Browse All Schools
-        </a>
-      </div>
-
-    </div>
-  </div>
-
-  <footer class="footer" aria-label="Site footer">
-    <div class="footer-inner">
-      <div class="footer-brand">Atlas Legis</div>
-      <ul class="footer-links" role="list">
-        <li><a href="/about.html">About</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-        <li><a href="/sources.html">Sources</a></li>
-        <li><a href="/methodology.html">Methodology</a></li>
-      </ul>
-      <p class="footer-copy">&copy; 2026 Atlas Legis. Data from ABA Required Disclosures.</p>
-    </div>
-  </footer>
-
-  <script>
-    // If this is a school map URL (e.g. /school/mitchell-hamline-school-of-law),
-    // save it and bounce back to the homepage so the SPA can open the panel.
-    var path = window.location.pathname;
-    if (path.startsWith('/school/')) {
-      sessionStorage.setItem('pendingSchool', path);
-      window.location.replace('/');
-    }
-  </script>
-
-  </div><!-- /al-shell -->
-
-  <script>
-  (function () {
-    var sidebar = document.getElementById('alSidebar');
-    var toggle = document.getElementById('alSbToggle');
-    var scrim = document.getElementById('alSbScrim');
-    var themeBtn = document.getElementById('alThemeToggle');
-    var iconMoon = document.getElementById('alThemeIconMoon');
-    var iconSun = document.getElementById('alThemeIconSun');
-    function syncTheme() {
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      iconMoon.style.display = isDark ? 'none' : 'block';
-      iconSun.style.display = isDark ? 'block' : 'none';
-    }
-    syncTheme();
-    themeBtn.addEventListener('click', function () {
-      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      localStorage.setItem('atlas-theme', isDark ? 'light' : 'dark');
-      syncTheme();
-    });
-    function closeNav() { sidebar.classList.remove('open'); scrim.classList.remove('open'); }
-    function openNav() { sidebar.classList.add('open'); scrim.classList.add('open'); }
-    toggle.addEventListener('click', function () {
-      sidebar.classList.contains('open') ? closeNav() : openNav();
-    });
-    scrim.addEventListener('click', closeNav);
-    sidebar.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { if (window.innerWidth <= 900) closeNav(); });
-    });
-  })();
-  </script>
+<dialog class="index" id="index" aria-label="Site index">
+  <div class="index-top"><span class="wm" aria-hidden="true">Atlas Legis</span><button class="menu-btn" type="button" id="menu-close"><i></i><span>Close</span></button></div>
+  <nav class="wrap index-g" aria-label="Site index"><div class=""><h2>The atlas</h2><ul role="list"><li style="--n:0"><a href="/map/"><b>Map</b><span>Every school, plotted</span></a></li><li style="--n:1"><a href="/schools/"><b>Schools</b><span>197 profiles, A to Y</span></a></li><li style="--n:2"><a href="/rankings/"><b>Rankings</b><span>Sorted by outcome</span></a></li><li style="--n:3"><a href="/medians/"><b>2026 medians</b><span>LSAT and GPA, year over year</span></a></li><li style="--n:4"><a href="/guides/"><b>Guides</b><span>Answers for applicants</span></a></li></ul></div><div class=""><h2>The tools</h2><ul role="list"><li style="--n:5"><a href="/finder/"><b>School Finder</b><span>Match schools to your priorities</span></a></li><li style="--n:6"><a href="/scholarship-estimator/"><b>Scholarship Estimator</b><span>Merit aid, school by school</span></a></li><li style="--n:7"><a href="/debt-planner/"><b>Debt Planner</b><span>What a degree costs to repay</span></a></li><li style="--n:8"><a href="/docket/"><b>Docket</b><span>The daily guess-the-school game</span></a></li></ul></div><div class="rec"><h2>The record</h2><ul role="list"><li style="--n:9"><a href="/methodology.html"><b>Methodology</b></a></li><li style="--n:10"><a href="/estimator-methodology.html"><b>Estimator methodology</b></a></li><li style="--n:11"><a href="/sources.html"><b>Sources</b></a></li><li style="--n:12"><a href="/about.html"><b>About</b></a></li><li style="--n:13"><a href="/contact.html"><b>Contact</b></a></li></ul></div></nav>
+</dialog>
 </body>
 </html>

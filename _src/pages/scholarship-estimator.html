@@ -1,0 +1,68 @@
+<!-- page {"url": "/scholarship-estimator/", "styles": ["tools"], "scripts": ["estimator-core", "estimator"], "bodyClass": "p-est", "crumbs": [["Home", "/"], ["Scholarship Estimator"]], "footNote": "Data from ABA Required Disclosures. Estimates are for informational purposes only."} -->
+<section class="field open console" id="band">{{terrain 640 90 360 220}}<div class="wrap">
+  {{crumbs}}
+  <h1>Estimate your scholarship at <em>every law school</em></h1>
+  <div class="inputs" role="group" aria-label="Your stats">
+    <div class="in-cell"><label class="in-label" for="lsat-input">LSAT <span>120–180</span></label>
+      <div class="stepper"><button type="button" class="stepper-btn" id="lsat-dec" aria-label="Decrease LSAT by 1">−</button><input type="number" class="stepper-input" id="lsat-input" inputmode="numeric" value="160" min="120" max="180" step="1" aria-label="LSAT score"><button type="button" class="stepper-btn" id="lsat-inc" aria-label="Increase LSAT by 1">+</button></div></div>
+    <div class="in-cell"><label class="in-label" for="gpa-input">GPA <span>2.00–4.33</span></label>
+      <div class="stepper"><button type="button" class="stepper-btn" id="gpa-dec" aria-label="Decrease GPA by 0.01">−</button><input type="number" class="stepper-input" id="gpa-input" inputmode="decimal" value="3.60" min="2.00" max="4.33" step="0.01" aria-label="GPA"><button type="button" class="stepper-btn" id="gpa-inc" aria-label="Increase GPA by 0.01">+</button></div></div>
+    <div class="in-cell in-tuition"><div class="in-label" id="tuition-lbl">Tuition</div>
+      <div class="seg" id="tuition-type" role="group" aria-labelledby="tuition-lbl"><button type="button" data-tuition="resident" aria-pressed="true">In-state</button><button type="button" data-tuition="nonresident" aria-pressed="false">Out-of-state</button></div>
+      <p class="in-note">Sets the sticker price used for net cost. Hold − or + to step quickly.</p></div>
+  </div>
+  <div class="focus-note" id="focus-note" role="status"><span>Estimating for <strong id="focus-name"></strong>. It stays pinned at the top of your results.</span><button type="button" id="focus-clear">Show all schools equally</button></div>
+  <div class="flow" id="flow" aria-hidden="true"></div>
+  <div class="summary" id="summary" role="group" aria-label="Schools by applicant strength. Each count filters the list.">
+    <button type="button" class="sum-cell s-strong" data-filter="strong" aria-pressed="false"><span class="sum-val figure" id="n-strong">–</span><span class="sum-lbl">Strong</span><span class="sum-desc">Your stats are above most of the class</span></button>
+    <button type="button" class="sum-cell s-competitive" data-filter="competitive" aria-pressed="false"><span class="sum-val figure" id="n-competitive">–</span><span class="sum-lbl">Competitive</span><span class="sum-desc">Your stats sit near the middle</span></button>
+    <button type="button" class="sum-cell s-reach" data-filter="reach" aria-pressed="false"><span class="sum-val figure" id="n-reach">–</span><span class="sum-lbl">Reach</span><span class="sum-desc">Your stats are below most of the class</span></button>
+  </div>
+</div></section>
+
+<div class="mini" id="mini" aria-hidden="true"><div class="mini-inner">
+  <div class="mini-field"><span class="mini-lbl">LSAT</span><div class="stepper"><button type="button" class="stepper-btn" id="mlsat-dec" aria-label="Decrease LSAT by 1" tabindex="-1">−</button><input type="number" class="stepper-input" id="mlsat-input" inputmode="numeric" value="160" min="120" max="180" step="1" aria-label="LSAT score" tabindex="-1"><button type="button" class="stepper-btn" id="mlsat-inc" aria-label="Increase LSAT by 1" tabindex="-1">+</button></div></div>
+  <div class="mini-field"><span class="mini-lbl">GPA</span><div class="stepper"><button type="button" class="stepper-btn" id="mgpa-dec" aria-label="Decrease GPA by 0.01" tabindex="-1">−</button><input type="number" class="stepper-input" id="mgpa-input" inputmode="decimal" value="3.60" min="2.00" max="4.33" step="0.01" aria-label="GPA" tabindex="-1"><button type="button" class="stepper-btn" id="mgpa-inc" aria-label="Increase GPA by 0.01" tabindex="-1">+</button></div></div>
+  <button type="button" class="mini-top" id="mini-top" tabindex="-1">Back to top</button>
+</div></div>
+
+<section class="wrap results" aria-label="Results">
+  <div class="tools"><div class="search">{{icon search}}<input class="inp" type="search" id="school-search" placeholder="Search schools" autocomplete="off" aria-label="Search schools"></div>
+    <div class="ctl"><select id="region-select" class="sel" aria-label="Filter by region"><option value="">All regions</option></select></div>
+    <div class="ctl sort-ctl"><select id="sort-select" class="sel" aria-label="Sort schools"><option value="grant">Sort: Highest grant</option><option value="rank">Sort: U.S. News rank</option><option value="net">Sort: Lowest net cost</option><option value="pct">Sort: Most students aided</option><option value="strength">Sort: Strongest fit</option><option value="conf">Sort: Highest confidence</option><option value="name">Sort: School name</option></select></div>
+    <label class="check"><input type="checkbox" id="hide-need-based"> Hide need-based schools</label>
+    <p class="count"><span role="status"><b id="result-count">–</b> schools</span><span class="stamp-s" id="data-year-note" style="display:none;"></span></p></div>
+  <div class="region-note" id="region-note" role="status"></div>
+  <table class="tbl est"><caption class="vh">Scholarship estimates by school</caption>
+    <thead><tr>
+      <th scope="col" data-col="rank" data-default-dir="asc" class="c-rank" title="U.S. News &amp; World Report, 2026 Best Law Schools"><button type="button" class="sort">U.S. News</button></th>
+      <th scope="col" data-col="name" data-default-dir="asc" class="c-school"><button type="button" class="sort">School</button></th>
+      <th scope="col" data-col="grant" data-default-dir="desc"><button type="button" class="sort">Est. grant a year</button></th>
+      <th scope="col" data-col="grant3" data-default-dir="desc" class="r"><button type="button" class="sort">3-year total</button></th>
+      <th scope="col" data-col="net" data-default-dir="asc" class="r"><button type="button" class="sort">Net cost a year</button></th>
+      <th scope="col" data-col="pct" data-default-dir="desc" class="r"><button type="button" class="sort">Receiving aid</button></th>
+      <th scope="col" data-col="strength" data-default-dir="desc" class="c-tag"><button type="button" class="sort">Strength</button></th>
+      <th scope="col" data-col="conf" data-default-dir="desc" class="c-tag"><button type="button" class="sort">Confidence</button></th>
+    </tr></thead>
+    <tbody id="results-body"><tr><td colspan="8" class="state-cell">Loading scholarship data</td></tr></tbody></table>
+  <noscript><p class="empty">The estimator needs JavaScript to run. Every school's grant percentiles are on its <a class="link" href="/schools/">profile</a>.</p></noscript>
+</section>
+
+<section class="wrap sec" id="how"><h2 class="sec-h">How estimates work</h2>
+  <p class="sec-intro">From each school's ABA Standard 509 disclosure. <a class="link" href="/estimator-methodology.html">Full methodology</a></p>
+  <ol class="steps" role="list">
+    <li data-rv><h3>Where your stats fall</h3><p>Your LSAT and GPA are placed within the school's 25th, 50th and 75th percentiles by linear interpolation, weighted 60% LSAT and 40% GPA. That position is your applicant strength.</p></li>
+    <li data-rv style="--n:1"><h3>What that position pays</h3><p>Your position is mapped onto the school's reported full-time grant percentiles. Near the 65th percentile, the estimate sits between the school's median and 75th-percentile grant.</p></li>
+    <li data-rv style="--n:2"><h3>How far to trust it</h3><p>High confidence means both your LSAT and GPA fall inside the school's 25th–75th band. Low means one or both fall well outside it, where the estimate is less reliable.</p></li>
+  </ol>
+  <div class="notes">
+    <div class="note"><p><strong>These are statistical estimates, not guarantees.</strong> Actual awards depend on the cycle, class composition, competing offers and each school's priorities. Use them as a budgeting starting point; real offers can differ significantly.</p></div>
+    <div class="note"><p><strong>Need-based schools</strong>, including Harvard, Yale and Stanford, award aid mainly on financial need, so no merit estimate is shown. Contact their financial aid offices directly.</p></div>
+    <div class="note"><p><strong>Receiving aid</strong> is the share of full-time students receiving grants. A school's reported count can exceed its full-time enrollment (students who change status during the year are counted); those figures are shown as 100%.</p></div>
+    <div class="note"><p><strong>Net cost with an asterisk</strong> uses tuition calculated from a price per credit, because that is all the school reports to the ABA: the price times the credits the degree requires, divided by three years. The bill can be lower at a school that caps full-time charges.</p></div>
+    <div class="note"><p><strong>Rank</strong> is from U.S. News &amp; World Report's 2026 Best Law Schools. Schools U.S. News places in its bottom tier are shown as the published range (175–194); schools it does not rank are marked “NR.” <strong>Regions</strong> follow each school's state: <span id="region-defs"></span>.</p></div>
+  </div></section>
+
+<section class="field close">{{terrain 0 60 460 243}}<div class="wrap"><h2>Turn an estimate into <em>a plan</em></h2><p>See what three years would cost after your scholarship, or find the schools where your numbers stand out most.</p>
+  <div class="acts"><a class="btn big" href="/debt-planner/" data-al-event="debt_planner_cta_click" data-al-params='{"cta_location":"estimator_bottom"}'>Plan your debt{{icon arrow go}}</a><a class="btn big line" href="/finder/">Open the School Finder</a></div></div></section>
+{{schoolKeys}}

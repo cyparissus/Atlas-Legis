@@ -1,0 +1,40 @@
+<!-- page {"url": "/about.html", "styles": ["story"], "scripts": ["story"], "bodyClass": "p-story", "crumbs": [["Home", "/"], ["About"]]} -->
+<header class="field open story-open">{{map}}<div class="wrap">{{crumbs}}
+  <h1>Every law school. <em>All the numbers.</em> One map.</h1></div></header>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><a href="#map-data">On the map</a><a href="#how-to-use">How to use it</a><a href="#the-data">The data</a><a href="#why-built">Why I built it</a><a href="#limits">Limitations</a></div><i class="read" aria-hidden="true"></i></nav>
+
+<section class="wrap sec lede-sec"><p class="big">Atlas Legis puts {{schools}} ABA-accredited law schools on a single interactive map: admissions stats, employment outcomes, tuition, and scholarship data taken from official ABA disclosures.</p><p>Free. No account. No paywall.</p></section>
+
+<section class="wrap sec split" id="map-data"><div class="side"><h2 class="sec-h">Four data categories, every school</h2><p>Click any pin on the map and you get the full picture for that school in one place.</p></div>
+<dl class="defs" data-rv>
+  <div><dt>Admissions statistics</dt><dd>LSAT and GPA at the 25th, median, and 75th percentile for each school's most recent entering class.</dd></div>
+  <div><dt>Employment outcomes</dt><dd>Where graduates actually land: BigLaw, federal clerkships, government, public interest, education, and more.</dd></div>
+  <div><dt>Tuition and scholarships</dt><dd>Annual tuition plus scholarship grant ranges at the 25th, median, and 75th percentile. What students actually receive, not just sticker price.</dd></div>
+  <div><dt>Conditional scholarship risk</dt><dd>How many students entered on conditional aid, and how many had it reduced or taken away. A number most schools don't put front and center.</dd></div>
+</dl></section>
+
+<section class="wrap sec" id="how-to-use"><h2 class="sec-h">Three things to try first</h2>
+<ol class="tries" role="list">
+  <li data-rv><h3><a href="/map/">Click any pin on the map</a></h3><p>Each pin is a law school. Tap it to open a data card with that school's full profile: admissions stats, employment breakdown, tuition, and scholarship ranges at a glance.</p></li>
+  <li data-rv style="--n:1"><h3><a href="/map/">Use "Where Do I Stand?"</a></h3><p>Enter your GPA and LSAT, and every pin on the map color-codes by how your numbers compare to that school's entering class. Safety, Target, Reach, across all {{schools}} schools at once.</p></li>
+  <li data-rv style="--n:2"><h3><a href="/schools/">Browse the schools directory</a></h3><p>Prefer a list? Every school has its own dedicated page with expanded data. Use the directory to search and compare.</p></li>
+</ol></section>
+
+<section class="field story-field" id="the-data">{{terrain 0 100 460 243}}<div class="wrap split"><div class="side"><h2 class="sec-h">Straight from the ABA. <em>Exceptions noted.</em></h2></div><div class="prose">
+  <p>Admissions, tuition, scholarship, employment and bar passage figures come from official ABA Required Disclosures: the Standard 509 reports each school files annually, and the ABA's employment and bar passage data. If one of those numbers appears here, there's a public ABA document behind it.</p>
+  <p>Three things are different. Ranks are from U.S. News. The scholarship estimator, School Finder and debt planner make projections from the ABA figures and say so. And {{perCredit}} schools report tuition only per credit, so their yearly figure is calculated and marked.</p>
+  <p>Admissions, tuition and scholarship stats come from the {{year}} 509 reports, covering the fall {{year}} entering class. Employment figures are from the Class of {{employmentClass}} at ten months post-graduation. The site is updated after each annual ABA release.</p>
+  <dl class="trio"><div><dt>ABA-accredited schools</dt><dd class="figure">{{schools}}</dd></div><div><dt>Current ABA 509 reports</dt><dd class="figure">{{year}}</dd></div><div><dt>No account or paywall</dt><dd class="figure">Free</dd></div></dl></div></div></section>
+
+<section class="wrap sec split"><div class="side"><h2 class="sec-h">On employment rates</h2></div><div><div class="prose"><p>Atlas Legis calculates employment using total graduates as the denominator, not just those whose status is known. This produces a more conservative, more honest number. A school with many "employment status unknown" graduates shouldn't look artificially better than one that tracked everyone down.</p></div>{{denominator}}</div></section>
+
+<section class="wrap sec split" id="why-built"><div class="side"><h2 class="sec-h">The information existed. The access didn't.</h2></div><div class="prose large">
+  <p>When I started researching law schools, the same frustration kept surfacing: information was everywhere and nowhere at once. Admissions stats on one page, employment outcomes buried three PDFs deep, scholarship data scattered across 509 reports that were often hard to even find on a school's own website. Comparing two schools meant six open tabs and fifteen minutes of digging.</p>
+  <p>I built Atlas Legis because I wanted one place where you could just <em>see</em> it all. No subscriptions, no paywalls, no manufactured rankings. The data is the same for every school, presented the same way.</p></div></section>
+
+<section class="wrap sec split" id="limits"><div class="side"><h2 class="sec-h">What Atlas Legis is not</h2></div><div class="prose">
+  <p>Atlas Legis is not affiliated with the ABA, US News, or any law school. It takes no advertising, sponsored placements, or affiliate fees. No school has paid to appear on this map or to have its numbers presented favorably.</p>
+  <p>It is also not a substitute for doing your homework. Stats can tell you a lot, but not everything. A school's culture, location, professor quality, and alumni network don't appear in an ABA disclosure. Use Atlas Legis to understand the numbers and narrow your list. Then go deeper.</p>
+  <p>On "Where Do I Stand?": the band thresholds are a <strong>subjective judgment call</strong>. There's no universal standard for what makes a school a "reach" versus a "target." My system compares your scores to a school's 25th, median, and 75th percentiles, and a reasonable person could draw the lines differently. Use it as a starting point, not a verdict. And as always, apply with the highest LSAT and GPA you can.</p></div></section>
+
+<section class="field close">{{terrain 640 90 360 190}}<div class="wrap"><h2>{{schools}} schools. Your numbers. <em>One map.</em></h2><p>Enter your GPA and LSAT to see where you stand across every ABA-accredited school at once.</p><div class="acts"><a class="btn big" href="/map/">{{icon map}}Open the map</a><a class="btn big line" href="/schools/">Browse all schools</a></div></div></section>

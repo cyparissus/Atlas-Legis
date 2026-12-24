@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generatedAt": "2026-12-16",
+    "generatedAt": "2026-12-24",
     "yearsIncluded": [
       2026
     ],
@@ -300,10 +300,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 17550,
+        "ftNonResident": 45180,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Atlanta's John Marshall Law School": {
@@ -1125,10 +1126,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 54665,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Chicago, The University of": {
@@ -1389,10 +1391,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 52200,
+        "ftNonResident": 52500,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Cornell University": {
@@ -1455,10 +1458,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 48000,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Dayton, University of": {
@@ -1488,10 +1492,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 42300,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Denver, University of": {
@@ -1587,10 +1592,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 49440,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "District of Columbia, University of": {
@@ -1884,10 +1890,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 13680,
+        "ftNonResident": 35700,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Florida International University": {
@@ -1917,10 +1924,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 20730,
+        "ftNonResident": 38160,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Florida State University": {
@@ -1950,10 +1958,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 20181,
+        "ftNonResident": 44939,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Florida, University of": {
@@ -2445,10 +2454,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 37440,
+        "ftNonResident": 46800,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Illinois, University of": {
@@ -2544,10 +2554,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 31470,
+        "ftNonResident": 50280,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Inter American University of Puerto Rico": {
@@ -2643,10 +2654,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 36000,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Kansas, The University of": {
@@ -2676,10 +2688,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 26520,
+        "ftNonResident": 33990,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Kenneth F. Kahn School of Law at High Point University": {
@@ -2841,10 +2854,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 45360,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Louisiana State University": {
@@ -3435,10 +3449,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 23820,
+        "ftNonResident": 29820,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Missouri, University of": {
@@ -3567,10 +3582,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 14725,
+        "ftNonResident": 39711,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Nevada-Las Vegas, University of": {
@@ -3864,10 +3880,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 18780,
+        "ftNonResident": 37560,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "North Texas at Dallas, University of": {
@@ -3897,10 +3914,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 16860,
+        "ftNonResident": 30000,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Northeastern University": {
@@ -3963,10 +3981,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 22800,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Northern Kentucky University": {
@@ -4194,10 +4213,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 33210,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Oklahoma, University of": {
@@ -4491,10 +4511,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 17390,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Puerto Rico, University of": {
@@ -4524,10 +4545,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 9353,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Quinnipiac University": {
@@ -4590,10 +4612,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 43470,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Richmond, University of": {
@@ -4755,8 +4778,8 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": 47724,
+        "ftResident": 47724,
+        "ftNonResident": null,
         "ptResident": null,
         "ptNonResident": null
       }
@@ -4854,10 +4877,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 67367,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Seattle University": {
@@ -4887,10 +4911,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 64320,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Seton Hall University": {
@@ -5085,10 +5110,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 16410,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Southern Methodist University": {
@@ -6009,10 +6035,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 28950,
+        "ftNonResident": 42780,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Washington and Lee University": {
@@ -6141,10 +6168,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 38614,
+        "ftNonResident": 42369,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "West Virginia University": {
@@ -6273,10 +6301,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 57900,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Widener University Delaware Law School": {
@@ -6306,10 +6335,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 59970,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Willamette University": {
@@ -6405,10 +6435,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
+        "ftResident": 24023,
         "ftNonResident": null,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Wisconsin, University of": {
@@ -6471,10 +6502,11 @@
       },
       "needBased": false,
       "tuition": {
-        "ftResident": null,
-        "ftNonResident": null,
+        "ftResident": 18660,
+        "ftNonResident": 38340,
         "ptResident": null,
-        "ptNonResident": null
+        "ptNonResident": null,
+        "byCredit": true
       }
     },
     "Yale University": {

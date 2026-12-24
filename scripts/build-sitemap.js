@@ -17,7 +17,7 @@ const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://atlaslegis.com';
 const DRY_RUN = process.argv.includes('--dry-run');
-const SKIP_DIRS = new Set(['.git', '.claude', 'node_modules', 'reports', 'data', 'scripts', 'workers', 'tmp']);
+const SKIP_DIRS = new Set(['.git', '.claude', 'node_modules', 'reports', 'data', 'scripts', 'workers', 'tmp', '_src', '_docs', 'assets']);
 
 function walk(dir, out = []) {
   for (const f of fs.readdirSync(dir)) {

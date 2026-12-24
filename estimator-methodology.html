@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build-site.js. Edit the source in _src/ or scripts/lib/render/, not this file. -->
 <html lang="en">
 <head>
   <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
@@ -33,567 +34,105 @@
   <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
   <title>Scholarship Estimator Methodology — Atlas Legis</title>
+  <meta name="description" content="How Atlas Legis calculates merit scholarship estimates using ABA 509 disclosure data — data sources, weighting, interpolation, and limitations." />
   <link rel="canonical" href="https://atlaslegis.com/estimator-methodology.html" />
+  <!-- AL-SEO:HEAD -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Atlas Legis" />
   <meta property="og:title" content="Scholarship Estimator Methodology — Atlas Legis" />
   <meta property="og:description" content="How Atlas Legis calculates merit scholarship estimates using ABA 509 disclosure data — data sources, weighting, interpolation, and limitations." />
   <meta property="og:url" content="https://atlaslegis.com/estimator-methodology.html" />
   <meta name="twitter:card" content="summary" />
-  <meta name="description" content="How Atlas Legis calculates merit scholarship estimates using ABA 509 disclosure data — data sources, weighting, interpolation, and limitations.">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-    :root {
-      --em:       #1a7a50;
-      --em-deep:  #0f5132;
-      --em-mid:   #22a86a;
-      --em-pale:  #d1ece0;
-      --ink:      #0e2018;
-      --ink-soft: #2d4a38;
-      --muted:    #6b8c78;
-      --soft:     #f0f7f3;
-      --border:   rgba(26,122,80,0.12);
-      --shadow:   rgba(14,32,24,0.08);
-    }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: #f5f8f6;
-      min-height: 100vh;
-      color: var(--ink);
-    }
-
-    /* ── Global sidebar (site-wide) ── */
-    .al-mobile-topbar { display: none; position: sticky; top: 0; z-index: 250; background: #ffffff; border-bottom: 1px solid #e2e8f0; align-items: center; gap: 10px; padding: 10px 14px; }
-    .al-mobile-topbar-word { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-size: 1.05rem; color: #047857; letter-spacing: -.01em; }
-    .al-mt-toggle { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 7px; background: #ffffff; border: 1px solid #e2e8f0; cursor: pointer; }
-    .al-mt-toggle svg { width: 17px; height: 17px; color: #0d1117; }
-    .al-sb-scrim { display: none; position: fixed; inset: 0; background: rgba(13,17,23,.35); z-index: 255; }
-    .al-sb-scrim.open { display: block; }
-    .al-sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 252px; background: #ffffff; border-right: 1px solid #e2e8f0; display: flex; flex-direction: column; padding: 22px 16px 18px; overflow-y: auto; z-index: 260; transition: transform .22s ease; font-family: 'DM Sans', system-ui, sans-serif; }
-    .al-sb-brand { padding: 2px 8px 4px; text-decoration: none; display: block; }
-    .al-sb-wordmark { font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif; font-size: 1.32rem; color: #047857; letter-spacing: -.01em; line-height: 1; }
-    .al-sb-tagline { font-size: .68rem; font-weight: 500; color: #94a3b8; letter-spacing: .03em; margin-top: 4px; }
-    .al-sb-map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #059669; color: #fff; font-size: .82rem; font-weight: 600; padding: 9px 14px; border-radius: 7px; margin: 12px 8px 4px; transition: background .14s; text-decoration: none; }
-    .al-sb-map-btn:hover { background: #047857; }
-    .al-sb-map-btn svg { width: 15px; height: 15px; color: #fff; flex-shrink: 0; }
-    .al-sb-group-lbl { font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #94a3b8; padding: 4px 8px; margin-top: 14px; }
-    .al-sb-nav { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
-    .al-sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: 7px; font-size: .84rem; font-weight: 500; color: #64748b; transition: background .12s, color .12s; position: relative; text-decoration: none; }
-    .al-sb-link svg { width: 17px; height: 17px; flex-shrink: 0; color: #94a3b8; transition: color .12s; }
-    .al-sb-link:hover { background: #ecfdf5; color: #0d1117; }
-    .al-sb-link:hover svg { color: #059669; }
-    .al-sb-link.active { background: #ecfdf5; color: #0d1117; font-weight: 600; }
-    .al-sb-link.active svg { color: #059669; }
-    .al-sb-link.active::before { content: ''; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: #059669; }
-    .al-sb-spacer { flex: 1; }
-    .al-sb-foot { display: flex; flex-direction: column; gap: 1px; padding-top: 6px; border-top: 1px solid #f1f5f9; }
-    .al-sb-foot .al-sb-link { color: #94a3b8; font-size: .8rem; }
-    .al-sb-foot .al-sb-link svg { width: 16px; height: 16px; }
-    .al-sb-foot button.al-sb-link { border: none; background: none; font: inherit; cursor: pointer; width: 100%; text-align: left; }
-    .al-shell { margin-left: 252px; }
-    @media (max-width: 900px) {
-      .al-sidebar { transform: translateX(-100%); }
-      .al-sidebar.open { transform: translateX(0); }
-      .al-mobile-topbar { display: flex; }
-      .al-shell { margin-left: 0; }
-    }
-
-    /* ── Hero ── */
-    .hero {
-      background:
-        radial-gradient(ellipse at 18% 50%, rgba(34,168,106,0.15) 0%, transparent 55%),
-        radial-gradient(ellipse at 82% 15%, rgba(15,81,50,0.1) 0%, transparent 50%),
-        linear-gradient(155deg, #e8f3ed 0%, #daeae2 60%, #e4efe9 100%);
-      padding: 72px 24px 80px;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-inner { max-width: 740px; margin: 0 auto; }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--em); font-weight: 600; margin-bottom: 22px;
-    }
-    .hero-eyebrow::before {
-      content: ''; display: block; width: 22px; height: 1.5px;
-      background: var(--em); border-radius: 2px;
-    }
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 700; color: var(--em-deep);
-      line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 24px;
-    }
-    .hero h1 em { font-style: italic; color: var(--em); }
-    .hero-lead {
-      font-size: 1.08rem; color: var(--ink-soft); line-height: 1.75;
-      font-weight: 300; max-width: 580px; margin-bottom: 36px;
-    }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--em-deep); color: #fff;
-      padding: 11px 22px; border-radius: 8px;
-      font-size: 0.87rem; font-weight: 500; text-decoration: none;
-      transition: background 0.15s, transform 0.15s; letter-spacing: 0.01em;
-      border: none; cursor: pointer; font-family: inherit;
-    }
-    .btn-primary:hover { background: var(--em); transform: translateY(-1px); }
-    .btn-primary svg { width: 14px; height: 14px; flex-shrink: 0; }
-    .btn-secondary {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: transparent; color: var(--em-deep);
-      padding: 11px 22px; border-radius: 8px;
-      font-size: 0.87rem; font-weight: 500; text-decoration: none;
-      border: 1.5px solid rgba(15,81,50,0.25);
-      transition: background 0.15s, border-color 0.15s; letter-spacing: 0.01em;
-    }
-    .btn-secondary:hover { background: var(--soft); border-color: var(--em); }
-    .btn-secondary svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-    /* ── Main ── */
-    .main { max-width: 780px; margin: 0 auto; padding: 0 24px 100px; }
-
-    /* ── Section ── */
-    .section { padding: 60px 0 0; }
-    .section-label {
-      font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
-      color: var(--em); font-weight: 600; margin-bottom: 10px;
-    }
-    .section-title {
-      font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700;
-      color: var(--ink); line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 18px;
-    }
-
-    /* ── Prose ── */
-    .prose { font-size: 0.96rem; color: var(--ink-soft); line-height: 1.82; font-weight: 300; }
-    .prose p { margin-bottom: 18px; }
-    .prose p:last-child { margin-bottom: 0; }
-    .prose strong { font-weight: 600; color: var(--ink); }
-    .prose em { font-style: italic; }
-
-    /* ── Divider ── */
-    .divider { border: none; border-top: 1px solid var(--border); margin: 60px 0 0; }
-
-    /* ── Steps ── */
-    .steps { margin-top: 28px; display: flex; flex-direction: column; }
-    .step { display: grid; grid-template-columns: 48px 1fr; gap: 0 20px; padding-bottom: 36px; }
-    .step:last-child { padding-bottom: 0; }
-    .step-number-col { display: flex; flex-direction: column; align-items: center; }
-    .step-number {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: var(--em-deep); color: #fff;
-      font-size: 0.85rem; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      font-family: 'Playfair Display', serif; letter-spacing: -0.02em;
-    }
-    .step-line { width: 1px; flex: 1; background: var(--border); margin-top: 8px; min-height: 24px; }
-    .step:last-child .step-line { display: none; }
-    .step-body { padding-top: 8px; }
-    .step-title { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
-    .step-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.72; }
-    .step-desc strong { color: var(--ink-soft); font-weight: 600; }
-
-    /* ── Formula block ── */
-    .formula {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--em);
-      border-radius: 0 10px 10px 0;
-      padding: 14px 18px;
-      margin: 12px 0 4px;
-      font-family: 'DM Mono', 'Courier New', monospace;
-      font-size: 0.82rem;
-      color: var(--em-deep);
-      line-height: 1.7;
-    }
-    .formula .comment { color: var(--muted); font-style: italic; font-family: 'DM Sans', sans-serif; }
-
-    /* ── Callout ── */
-    .callout {
-      background: rgba(26,122,80,0.04); border: 1px solid rgba(26,122,80,0.15);
-      border-left: 3px solid var(--em); border-radius: 0 12px 12px 0;
-      padding: 18px 22px; margin-top: 28px;
-    }
-    .callout p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.72; font-weight: 300; margin: 0; }
-    .callout p + p { margin-top: 10px; }
-    .callout p strong { font-weight: 600; color: var(--ink); }
-
-    /* ── Data source chips ── */
-    .source-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
-    .source-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px 18px 16px;
-      box-shadow: 0 2px 8px rgba(14,32,24,0.04);
-    }
-    .source-tag {
-      display: inline-block; font-size: 0.62rem; font-weight: 700;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      background: var(--em-pale); color: var(--em-deep);
-      padding: 3px 8px; border-radius: 4px; margin-bottom: 10px;
-    }
-    .source-name { font-size: 0.83rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; line-height: 1.3; }
-    .source-desc { font-size: 0.75rem; color: var(--muted); line-height: 1.55; }
-    @media (max-width: 600px) { .source-grid { grid-template-columns: 1fr; } }
-
-    /* ── Limitations list ── */
-    .limit-list { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
-    .limit-item {
-      display: flex; gap: 12px; align-items: flex-start;
-      font-size: 0.86rem; color: var(--ink-soft); line-height: 1.65;
-    }
-    .limit-dot {
-      flex-shrink: 0; margin-top: 6px;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--em);
-    }
-
-    /* ── Footer ── */
-    .footer { background: #0d1117; padding: 36px 20px; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex;
-                    flex-direction: column; align-items: center; gap: 14px; text-align: center; }
-    .footer-brand { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.05rem; font-weight: 400; color: rgba(255,255,255,.75); }
-    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; list-style: none; }
-    .footer-links a { font-size: .78rem; color: rgba(255,255,255,.35); transition: color .14s; text-decoration: none; }
-    .footer-links a:hover { color: rgba(255,255,255,.7); }
-    .footer-copy { font-size: .72rem; color: rgba(255,255,255,.25); }
-
-    /* ── Fade-up ── */
-    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .fade-up.visible { opacity: 1; transform: none; }
-
-    /* ── Print / PDF ── */
-    @media print {
-      .nav, .hero-actions, .footer { display: none !important; }
-      body { background: #fff; }
-      .hero { background: #fff; border: none; padding: 32px 0 24px; }
-      .hero h1 { font-size: 2rem; }
-      .main { padding: 0 0 40px; }
-      .section { padding: 32px 0 0; }
-      .divider { margin: 32px 0 0; }
-      .fade-up { opacity: 1; transform: none; }
-      .formula { background: #f8faf9; }
-      .source-card { box-shadow: none; border: 1px solid #ccc; }
-      a { color: inherit; text-decoration: none; }
-    }
-  </style>
-  <link rel="stylesheet" href="/theme.css">
-  <script src="/theme.js"></script>
+  <!-- /AL-SEO:HEAD -->
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="theme-color" content="#f4f7f4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)" />
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('atlas-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.classList.add('js');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.from.index>a.entry.index)e.viewTransition.types.add('back');var k=sessionStorage.getItem('al-vt'),h=document.querySelector('[data-vt-name]');sessionStorage.removeItem('al-vt');if(k===location.pathname&&h){h.style.viewTransitionName='school-name';e.viewTransition.finished.finally(function(){h.style.viewTransitionName=''})}}catch(x){}});
+addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var p=new URL(e.activation.entry.url).pathname;if(!/^\/schools\/[^/]+\/$/.test(p))return;var c=window.__alClicked;if(!c||c.getAttribute('href')!==p)return;(c.querySelector('[data-vt]')||c).style.viewTransitionName='school-name';sessionStorage.setItem('al-vt',p)}catch(x){}});})();</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/al.css?v=74a4be91" />
+  <link rel="stylesheet" href="/assets/css/story.css?v=9ae13e6a" />
+  <script src="/assets/js/al.js?v=60601a41" defer></script>
+  <script src="/assets/js/story.js?v=ce357724" defer></script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/reports/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
-
-<div class="al-mobile-topbar">
-  <button class="al-mt-toggle" id="alSbToggle" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <span class="al-mobile-topbar-word">Atlas Legis</span>
-</div>
-<div class="al-sb-scrim" id="alSbScrim"></div>
-
-<aside class="al-sidebar" id="alSidebar" aria-label="Site navigation">
-  <a href="/" class="al-sb-brand">
-    <div class="al-sb-wordmark">Atlas Legis</div>
-    <div class="al-sb-tagline">Law School Analytics</div>
-  </a>
-  <a class="al-sb-map-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
-
-  <div class="al-sb-group-lbl">Explore</div>
-  <div class="al-sb-nav">
-    <a class="al-sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
-    <a class="al-sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
-    <a class="al-sb-link" href="/medians/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
-    <a class="al-sb-link" href="/guides/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Guides</a>
-    <a class="al-sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
-    <a class="al-sb-link" href="/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
-    <a class="al-sb-link" href="/debt-planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
-    <a class="al-sb-link" href="/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
+<body class="p-story">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="wm" href="/" aria-label="Atlas Legis, home"><span aria-hidden="true" class="keep" style="--i:0">A</span><span aria-hidden="true" class="fold" style="--i:1">t</span><span aria-hidden="true" class="fold" style="--i:2">l</span><span aria-hidden="true" class="fold" style="--i:3">a</span><span aria-hidden="true" class="fold" style="--i:4">s</span><span aria-hidden="true" class="fold" style="--i:5"> </span><span aria-hidden="true" class="slide" style="--i:6">L</span><span aria-hidden="true" class="fold" style="--i:7">e</span><span aria-hidden="true" class="fold" style="--i:8">g</span><span aria-hidden="true" class="fold" style="--i:9">i</span><span aria-hidden="true" class="fold" style="--i:10">s</span></a>
+  <nav class="bar-nav" aria-label="Main"><a href="/schools/">Schools</a><a href="/rankings/">Rankings</a><a href="/medians/">Medians</a><a href="/finder/">Finder</a><a href="/scholarship-estimator/">Scholarships</a><a href="/debt-planner/">Debt planner</a><a href="/guides/">Guides</a></nav>
+  <div class="bar-act">
+    <button class="icon-btn theme-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark"><svg class="ic t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="ic t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></svg></button>
+    <a class="btn" href="/map/"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5zM9 4v13M15 6.5v13"/></svg>View map</a>
+    <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog"><i></i><span>Menu</span></button>
   </div>
+</div></header>
+<main id="main" tabindex="-1">
+<header class="field open story-open"><svg class="terrain" viewBox="640 90 360 190" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M840.3 618L850 613.2L858 607.3L869.2 594L876.2 578L877.7 570L878.2 558L876.3 546L871.1 534L849.9 506L842 492.1L830.5 462L829.2 454L829.7 446L839.1 422L846 395.1L849.9 386L858 373.5L888.2 334L896 318L902 297.2L908.8 282L956.8 218L963.9 206L969.2 194L971.8 186L973.9 174L974.3 162L973.1 150L967.5 130L963.8 122L956.2 110L944.5 98L930 89.1L914 84.4L894 83.7L878 86.5L866 90.5L854 96.5L826.9 114L818.2 118L786 128.6L750 143L734 144.2L698 140.7L654 145L614 143.4L608 142L602 138.8L582 118.2L574 112L558 104.5L535 98L530 94.7L526 89.4L515.5 70L506 60.7L494 55.1L482 53.9L470 56.6L458 64.4L453.2 70L448.9 78L446.5 90L447.8 102L453.7 114L462 122.9L478 134L481.5 138L483.1 142L483.6 146L482 154.6L477.4 162L458.6 178L451.8 186L445.6 198L441.9 214L440.9 230L442.1 250L445 266L454.3 302L455 310L454 317.2L449.4 326L433.1 346L418 369.2L410 373.6L386 374.7L362 380.8L358 381.5L354 380.7L350 375L341.7 354L333.3 342L326 335.6L322 333.6L314 331.6L306 331.9L290 337.1L282 342.6L275.2 350L270.6 358L266.5 370L264.6 382L264.7 386L266.3 390L269.5 394L280.9 402L298 408.4L314 409L338 402.9L342 402.8L346 405.7L356.4 430L366.6 442L378 448.7L386 451L406 453.8L410 456.2L413 462L413.5 466L408.5 498L408.3 506L410.4 518L415.8 530L422 537.6L430 544L438 548L454 551.9L510 557.9L522 556.9L530 554.8L538 551.7L558 540.9L566 539.3L602 547.1L614 547.3L622 546.1L634 542.1L646.8 534L657.5 522L670.2 498L674.1 494L678 492.8L682 493.2L694 501L709.7 518L717.1 530L730.8 558L741.2 574L757.4 594L770 605.3L782 613L793.4 618L794 620L838 620L840.3 618Z" stroke-opacity="0.12"/><path d="M830.8 610L838 607.6L846 603.1L852.3 598L859.1 590L863.4 582L865.9 574L867.2 566L867 558L864.2 546L860.5 538L855.3 530L838.7 510L833.8 502L814.7 458L812.4 450L812.3 442L815.6 434L825 418L832.1 394L836 386L877.6 330L884.1 318L894 290.2L898.1 282L943.5 222L951.5 210L959.9 194L964.4 178L965.1 158L960.5 138L954.9 126L949.6 118L942.5 110L930 100.9L914 95.2L894 94.3L882 96.3L870 100.4L858 106.8L836.3 122L826 127.7L790 141.1L762 153.6L754 156.1L742 156.7L714 151.8L698 150.7L658 155.2L606 155.7L598.1 154L594 151.3L580.9 134L574 126.6L566 120.7L558 117L546 114.3L530 114.5L518 117L510 122L507.1 126L503.9 134L497.2 162L494 170.6L490 175.3L474 184.6L467.3 190L461.2 198L457.7 206L454.2 226L454.6 250L456.6 262L467.9 306L469.1 318L466.7 326L464.1 330L448.8 346L440.5 358L435.6 370L432.9 382L426.5 418L429.9 446L430 458L428.2 470L423.3 490L422 502L423.6 514L427.2 522L434.4 530L446 536.4L506 546.4L518 545.9L530 542.5L538.6 538L554 527L562 524.2L570 525.5L586 531.8L598 535.2L606 536.1L618 535.3L626 533L634 529L645.8 518L652.3 506L658 482L662 474.3L670 471.1L678 471.6L686.2 474L694 478.7L718 505.3L726 517.6L736.7 542L748.1 562L762.2 582L773.6 594L786 603L802 609.7L818 611.9L830.8 610Z" stroke-opacity="0.16"/><path d="M827.2 602L834 599.9L842 595.3L851.2 586L855.6 578L857.8 570L858.4 562L857.4 554L854.8 546L850.3 538L826.9 510L808 470L800.8 458L788.7 442L786.7 438L787.3 434L793.2 430L806 424L812.1 418L816.1 410L819.3 394L823.3 386L843.7 362L867.3 330L876.7 314L890 282L898 270.4L924.4 238L948.5 202L956.5 182L958.5 166L955.7 146L948.7 130L938 116.4L930 110.2L922 106L914 103.4L906 102.3L886 103.8L874 107.6L866 111.5L838 132L830 136.7L778 158.3L762 166.2L754 167.9L742 166.5L714 159.8L698 158.7L662 163.2L626 163.4L598 168L590 167.9L586 165.6L576.6 146L567.5 134L558 127.7L546 124.6L534 125.8L524.7 130L516.8 138L511.5 150L509.9 162L511.4 186L510 189.9L506 191.7L490 191.5L482 193.3L474.8 198L469.5 206L467.4 214L465.6 230L465.1 250L468.1 266L482.6 318L482.8 326L478.5 334L455.7 354L450.3 362L447.1 370L445.5 382L445.9 406L442.4 430L440.8 462L432.8 502L435 514L441.3 522L450 526.4L474 529.8L506 536.9L518 536.2L530 531.7L541.9 522L554 507.6L558 506.1L562 506.8L582 519.4L594 524.6L606 526.7L618 525.6L626 522.6L632.7 518L638 512.3L641.7 506L645.2 494L645.6 466L646.6 462L649.8 458L654 456.3L662 455.9L690 460.7L698 463L702.9 466L714 482.8L730 500.3L737.1 514L747.9 542L767.8 574L778 585.9L790 595.3L802 600.8L814 603.1L827.2 602Z" stroke-opacity="0.21"/><path d="M623.5 514L632 506L636.2 494L635.5 482L626.4 454L626.9 434L629.9 430L634 430.7L654 439.6L678 447.8L686 449.1L706 448.8L726 450.4L734 448.6L742 443.6L750 435.8L766 415.7L773.5 410L782 408.2L794 411.1L800.2 410L803.2 406L804 394L808 386L834 361.9L863.7 322L868.6 314L878.5 290L885.2 278L920.5 234L939.1 206L947.4 190L951.7 174L952.1 162L950 150L945.5 138L937.6 126L929.2 118L918 111.8L906 109.5L890 110.5L874 115.4L862 122.6L844.1 138L834 144.7L814 153.2L794 165.3L778 170.2L766 178.5L762 179.7L754 179.3L722 169.1L706 166.3L690 166.7L662 170.9L626 170.9L606 175.8L594.7 182L586.6 190L574 210.9L558 223.7L554 224.2L538 220.9L526 221.8L518 220.9L506 216.2L490 205.8L486 206L481.7 210L479.8 226L475.4 242L475.2 254L481.6 274L485.5 294L488.2 302L494 312L502 321.1L510 327L514 328.1L518 327.7L526 324.6L546 313.2L554 311.5L562 312.2L574 315.7L610 335.4L630 341.2L633.7 346L634 356.2L630 361.5L614 361.4L606 363.1L595.4 370L586 380.7L582 381.9L570 381.9L566.2 386L567.7 390L570 391.7L574 392.8L586 391.9L590 394.6L612.2 418L614 422L611.5 426L602 434.9L593.3 450L575.7 470L571 482L571.9 494L576.4 502L580.2 506L586 510.5L594 514.8L602 517.2L610 517.8L618 516.5L623.5 514Z" stroke-opacity="0.25"/><path d="M693.7 438L706 435.3L726 434.1L738 429.9L742.9 426L749 418L762 390.8L766 388.9L774 389.3L782 386.8L795 378L814 369L828.1 358L835 350L848.2 330L860.9 314L871.6 290L878.3 278L911.4 238L932.7 206L941.3 190L945.1 178L946.3 166L944.9 154L940.6 142L932.8 130L924.2 122L914 117.2L902 115.8L886 118.2L874 122.5L866 127.6L842 149.2L834 154L816.1 162L811.4 166L805.2 174L794 194.9L790 198.7L786 200.5L778 200.7L770 198.1L738 182.8L722 176.5L710 173.8L698 173.1L686 174.3L666 178.2L634 177L622 178.5L610 182.4L603.5 186L598 191.1L593.8 198L587.2 222L587.4 230L605.5 258L608.9 266L609.5 274L604.5 278L594 281.9L587.3 286L580.1 294L580.1 298L584.9 306L590 310.9L598 315.7L614 321.2L618 321.5L622 320.3L625.2 318L627.8 314L630 302L634 297.1L638 297.5L646 301.9L658.2 314L663.7 322L664.7 326L663.3 330L654.6 342L653.2 350L653.8 354L658 361L662 364.1L678 369L679.4 370L680.7 374L678.2 382L675.4 386L658 399.3L651.6 406L649 414L649.6 418L654 424.7L662 429.7L682 438.2L693.7 438Z" stroke-opacity="0.29"/><path d="M809 362L822 354.3L829.4 346L841 326L855.2 310L866 286.8L871.3 278L880.4 266L908.2 234L928.7 202L936.8 186L939.9 174L940.1 162L937.2 150L933.4 142L927.8 134L918 125.7L906 122.5L890 124L882 126.2L873.8 130L842 159L821.8 170L815.4 178L809.8 194L805.3 202L798 210.2L790 215.6L782 217.1L770.7 214L742 194.3L722 184.1L706 180.5L690 180.7L666 186.5L658 186.5L638 183.9L626 184.8L612.1 190L606.7 194L603.7 198L600.6 206L599.5 214L599.7 222L601.6 230L608 242L626 265.6L630 268.9L646 277.1L671 306L678 311.1L686 313.9L698 314.9L706 312.8L714 306.2L730 282.8L742 271.2L750 266.8L754 266.2L762 268.9L767.2 274L770.2 282L770 290L768.2 298L759.7 322L760.5 334L764.5 346L774 357.8L782 363L794 365.2L802 364.2L809 362Z" stroke-opacity="0.34"/><path d="M810.1 354L817.2 350L822 345.4L826.6 338L834 320.8L850 304.8L864.4 278L873.7 266L902.3 234L925 198L931.1 186L934.4 174L934.5 162L931 150L922 136.9L918 133.4L910 129.6L902 128.9L894 129.8L886 131.6L878 135L842 168.4L829.7 178L823.4 186L817.5 198L809.2 210L794 225.8L786 229.8L778 228.9L766 225.1L762 222.6L750.8 210L746 206.1L722 191.6L710 187.9L698 187L690 187.6L670 195.4L666 195.9L642 191.3L630 191.3L618 196.2L614 199.5L610 206L607.9 218L610.4 230L618 241.3L630 252.5L638 256.6L650 258.4L656.6 262L662 274.2L666 280.5L682 295.7L690 299.4L698 299.7L706 295.6L722 275.5L746 251.8L754 249.2L762 251.9L774.8 262L778 266.2L780.8 274L781.1 282L778 299.5L770.8 326L770.4 334L772.5 342L778.8 350L790 355.6L802 356.2L810.1 354Z" stroke-opacity="0.38"/><path d="M650.5 242L659.5 238L668.8 230L672.5 222L672.1 218L669.3 214L664.3 210L654 204.2L642 200L634 199.8L626 203L619.6 210L617.1 218L618 226L622.8 234L630 239.9L638 243L642 243.4L650.5 242ZM704.4 274L711 266L722 257.9L726 251.3L730 240.4L732.3 238L742 232.4L744.4 230L746.1 226L745.7 222L742 216.4L730 209.4L718 199.6L710 196.5L698 196.3L690 198.8L686.4 202L684.6 206L685.1 214L694 230.3L699.1 246L699.5 254L694.8 270L694.9 274L698 277.8L702 276.6L704.4 274ZM810 346L815.3 342L818.2 338L820.4 330L821.3 318L823.1 314L827.1 310L842 299.4L862.5 270L895.8 234L906.6 218L926.5 182L928.6 174L928.5 162L925.9 154L922 147.5L916.7 142L910 137.9L902 136.5L894 137.2L886 139.8L878 144.9L858 162.9L839.7 182L805.4 226L793.4 246L791.5 254L792.3 278L787.8 310L781.2 326L779.9 334L780.8 338L783.4 342L790 346.5L802 348.1L810 346Z" stroke-opacity="0.42"/><path d="M650.3 230L653.3 226L654.2 222L653.3 218L650.4 214L642 209.5L634 210.2L629.1 214L627.1 218L626.7 222L630 229L634 232.1L638 233.4L646 232.6L650.3 230ZM824.7 294L830 292.3L838 286.8L890 232.3L900 218L918 185.8L921.4 178L923 170L920.9 158L914 149L910 146.6L902 144.7L894 145.9L890 147.6L862 169.6L839.9 194L828.1 210L814.5 226L809.4 234L804.5 246L802.3 258L802.9 270L805.1 282L806.2 286L810 291.7L818 294.5L824.7 294Z" stroke-opacity="0.46"/><path d="M832.9 278L842 271.9L854.7 258L882 232.5L890 223.2L895.5 214L904.1 194L914 178L916.3 170L915.3 162L910 155.4L906 153.6L898 154L891.2 158L870 173.9L854 188.9L818 235L813.2 246L811 254L810.6 262L812.6 270L818 276.9L822 279L826 279.6L832.9 278Z" stroke-opacity="0.51"/><path d="M837 266L846.9 254L862 242.9L880.2 226L888.9 214L892.8 202L896.4 178L894 175.6L882 178.4L866 188.1L854.9 198L822 247.2L818.5 258L820.6 266L826 269.8L830 269.9L837 266Z" stroke-opacity="0.55"/></svg><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/scholarship-estimator/">Scholarship Estimator</a><span aria-hidden="true">/</span><span aria-current="page">Methodology</span></nav>
+  <h1>How the <em>math</em> works</h1>
+  <p class="lede">A plain-language explanation of how Atlas Legis estimates merit scholarship amounts, from raw ABA data to the dollar figures you see in the table.</p>
+  <div class="acts"><a class="btn line" href="/scholarship-estimator/">Back to the estimator</a></div></div></header>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><a href="#inputs">Data sources</a><a href="#year">Data year</a><a href="#steps">The six steps</a><a href="#need-based">Need-based schools</a><a href="#limits">Limitations</a></div><i class="read" aria-hidden="true"></i></nav>
 
-  <div class="al-sb-spacer"></div>
-  <div class="al-sb-foot">
-    <button class="al-sb-link al-theme-toggle" id="alThemeToggle" type="button" aria-label="Toggle dark mode">
-      <svg id="alThemeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <svg id="alThemeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-    </button>
-    <a class="al-sb-link" href="/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
-    <a class="al-sb-link" href="/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
-    <a class="al-sb-link" href="/about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>About</a>
-    <a class="al-sb-link" href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
+<section class="wrap sec split" id="inputs"><div class="side"><h2 class="sec-h">Data sources</h2><p>All figures come from <strong>ABA 509 Required Disclosure</strong> filings, which every ABA-accredited law school must submit annually. Three file types feed the estimator.</p></div>
+<dl class="defs">
+  <div><dt>First Year Class</dt><dd>LSAT and GPA percentiles (p25 / p50 / p75) for the Fall 2026 entering class, all students.</dd></div>
+  <div><dt>Grants &amp; Scholarships</dt><dd>Percentage of full-time students receiving grants, the share in each grant tier, and full-time grant amount percentiles (2025–26 academic year).</dd></div>
+  <div><dt>Tuition &amp; Living Expenses</dt><dd>Annual full-time resident and non-resident tuition for 2026–27.</dd></div>
+</dl></section>
+
+<section class="wrap sec split" id="year"><div class="side"><h2 class="sec-h">The most recent ABA report, not an average</h2></div><div class="prose">
+  <p>Every input comes from a single year: the ABA's 2026 Standard 509 release. LSAT and GPA percentiles describe the Fall 2026 entering class; grant percentiles, the share of students receiving aid, and the grant tiers describe the 2025–26 academic year; tuition is for 2026–27.</p>
+  <p>Using the latest report keeps every estimate tied to the numbers a school actually reported most recently, rather than a blend of older years that may no longer reflect its current class or aid budget.</p>
+  <div class="note"><p><strong>% Receiving aid</strong> is the share of full-time students receiving any grant, as reported in the 2026 filing.</p></div></div></section>
+
+<section class="wrap sec" id="steps"><h2 class="sec-h">Step-by-step estimate</h2><p class="sec-intro">One worked example runs through all six steps: an applicant with an LSAT of 163 and a GPA of 4.00.</p>
+<ol class="work" role="list">
+  <li><div><h3>Score your LSAT against the school's distribution</h3><p>Your LSAT is placed within the school's p25 / p50 / p75 band using linear interpolation, producing a score from 0 to 1. The anchors are fixed: p25 → 0.25, p50 → 0.50, p75 → 0.75. Values outside the band extrapolate linearly and are capped at 0 and 1.0.</p></div>
+    <div><figure class="dg" data-rv><svg viewBox="0 0 640 150" role="img" aria-label="LSAT 163 sits halfway between the 25th percentile, 161, and the median, 165, and scores 0.375."><line x1="20" x2="620" y1="74" y2="74" class="dg-l"/><rect x="170" y="68" width="300" height="12" class="dg-b"/><line x1="170" x2="170" y1="61" y2="87" class="dg-t"/><text x="170" y="50" class="dg-a">161</text><text x="170" y="108" class="dg-s">25th, 0.25</text><line x1="320" x2="320" y1="61" y2="87" class="dg-t"/><text x="320" y="50" class="dg-a">165</text><text x="320" y="108" class="dg-s">50th, 0.50</text><line x1="470" x2="470" y1="61" y2="87" class="dg-t"/><text x="470" y="50" class="dg-a">167</text><text x="470" y="108" class="dg-s">75th, 0.75</text><text x="20" y="108" class="dg-s st">0</text><text x="620" y="108" class="dg-s en">1.00</text>
+<g class="dg-m" style="--from:-225px"><circle cx="245" cy="74" r="9"/></g><text x="245" y="50" class="dg-v">LSAT 163</text><text x="245" y="136" class="dg-v">0.375</text></svg></figure><p class="formula">Between p25 and p50:<br>score = 0.25 + 0.25 × (LSAT − p25) / (p50 − p25)</p><p class="formula ex">Example: LSAT 163, p25/p50/p75 = 161/165/167<br>score = 0.25 + 0.25 × (163 − 161) / (165 − 161) = <strong>0.375</strong></p></div></li>
+  <li><div><h3>Score your GPA the same way</h3><p>Identical interpolation is applied to your GPA using the school's GPA percentile band.</p></div>
+    <div><figure class="dg" data-rv><svg viewBox="0 0 640 150" role="img" aria-label="GPA 4.00 is above the 75th percentile, 3.87, and scores 1.00."><line x1="20" x2="620" y1="74" y2="74" class="dg-l"/><rect x="170" y="68" width="300" height="12" class="dg-b"/><line x1="170" x2="170" y1="61" y2="87" class="dg-t"/><text x="170" y="50" class="dg-a">3.49</text><text x="170" y="108" class="dg-s">25th, 0.25</text><line x1="320" x2="320" y1="61" y2="87" class="dg-t"/><text x="320" y="50" class="dg-a">3.74</text><text x="320" y="108" class="dg-s">50th, 0.50</text><line x1="470" x2="470" y1="61" y2="87" class="dg-t"/><text x="470" y="50" class="dg-a">3.87</text><text x="470" y="108" class="dg-s">75th, 0.75</text><text x="20" y="108" class="dg-s st">0</text><text x="620" y="108" class="dg-s en">1.00</text>
+<g class="dg-m" style="--from:-600px"><circle cx="620" cy="74" r="9"/></g><text x="590" y="50" class="dg-v">4.00</text><text x="590" y="136" class="dg-v">1.00</text></svg></figure><p class="formula">Above p75 (extrapolates upward):<br>score = 0.75 + 0.25 × (GPA − p75) / (p75 − p50), capped at 1.0</p><p class="formula ex">Example: GPA 4.00, p25/p50/p75 = 3.49/3.74/3.87<br>score = 0.75 + 0.25 × (4.00 − 3.87) / (3.87 − 3.74) = <strong>1.00</strong></p></div></li>
+  <li><div><h3>Blend into one combined score (60 / 40)</h3><p>LSAT and GPA scores are merged with a 60 / 40 weighting, reflecting that LSAT is generally the more heavily weighted factor in admissions decisions.</p></div>
+    <div><figure class="dg" data-rv><svg viewBox="0 0 640 118" role="img" aria-label="0.225 from the LSAT plus 0.400 from the GPA gives a combined score of 0.625."><rect x="20" y="42" width="600" height="26" class="dg-tr"/><g class="dg-g"><rect x="20" y="42" width="135" height="26" class="dg-f1"/><rect x="157" y="42" width="238" height="26" class="dg-f2"/></g><text x="22" y="30" class="dg-a st">LSAT 0.60 × 0.375</text><text x="393" y="30" class="dg-a en">GPA 0.40 × 1.00</text><line x1="395" x2="395" y1="36" y2="82" class="dg-t"/><text x="395" y="102" class="dg-v">0.625</text></svg></figure><p class="formula">combined = (0.60 × LSAT score) + (0.40 × GPA score)</p><p class="formula ex">Example: combined = (0.60 × 0.375) + (0.40 × 1.00) = <strong>0.625</strong></p></div></li>
+  <li><div><h3>Map the score to a dollar estimate</h3><p>The combined score is matched against the school's grant p25 / p50 / p75 dollar amounts using the same interpolation logic. A score of 0.25 anchors to the grant p25 amount, 0.50 to p50, 0.75 to p75. Scores outside that range extrapolate linearly. Grant estimates are floored at $0.</p></div>
+    <div><figure class="dg" data-rv><svg viewBox="0 0 640 150" role="img" aria-label="A score of 0.625 sits halfway between the median grant, $34,867, and the 75th percentile grant, $45,293, which gives $40,080."><line x1="20" x2="620" y1="74" y2="74" class="dg-l"/><rect x="170" y="68" width="300" height="12" class="dg-b"/><line x1="170" x2="170" y1="61" y2="87" class="dg-t"/><text x="170" y="50" class="dg-a">$21,370</text><text x="170" y="108" class="dg-s">25th, 0.25</text><line x1="320" x2="320" y1="61" y2="87" class="dg-t"/><text x="320" y="50" class="dg-a">$34,867</text><text x="320" y="108" class="dg-s">50th, 0.50</text><line x1="470" x2="470" y1="61" y2="87" class="dg-t"/><text x="470" y="50" class="dg-a">$45,293</text><text x="470" y="108" class="dg-s">75th, 0.75</text><text x="20" y="108" class="dg-s st">0</text><text x="620" y="108" class="dg-s en">1.00</text>
+<g class="dg-m" style="--from:-375px"><circle cx="395" cy="74" r="9"/></g><text x="395" y="50" class="dg-v">0.625</text><text x="395" y="136" class="dg-v">$40,080</text></svg></figure><p class="formula">Between 0.50 and 0.75 anchors:<br>grant = p50g + (score − 0.50) / 0.25 × (p75g − p50g)</p><p class="formula ex">Example: score = 0.625, p25/p50/p75 = $21,370 / $34,867 / $45,293<br>grant = $34,867 + 0.5 × ($45,293 − $34,867) = <strong>$40,080</strong></p></div></li>
+  <li><div><h3>Assign applicant strength and confidence labels</h3><p><strong>Strength</strong> reflects where the combined score falls: 0.60 or higher is Strong, 0.38 or higher is Competitive, and below 0.38 is Reach.</p></div>
+    <div><figure class="dg" data-rv><svg viewBox="0 0 640 112" role="img" aria-label="Below 0.38 is Reach, 0.38 to 0.60 is Competitive, 0.60 and above is Strong. The example, 0.625, is Strong."><rect x="20" y="42" width="226" height="22" class="dg-z1"/><rect x="250" y="42" width="128" height="22" class="dg-z2"/><rect x="382" y="42" width="238" height="22" class="dg-z3"/><text x="22" y="30" class="dg-a st">Reach</text><text x="252" y="30" class="dg-a st">Competitive</text><text x="618" y="30" class="dg-a en">Strong</text><text x="248" y="88" class="dg-s">0.38</text><text x="364" y="88" class="dg-s">0.60</text><g class="dg-m" style="--from:-375px"><circle cx="395" cy="53" r="9"/></g><text x="412" y="90" class="dg-v st">0.625</text></svg></figure><p><strong>Confidence</strong> reflects how far your stats sit from the school's observed range:</p><dl class="conf-d"><div><dt>High</dt><dd>Both LSAT and GPA fall within the p25–p75 band</dd></div><div><dt>Medium</dt><dd>One stat is within the band; the other is near it (within 5 LSAT points or 0.20 GPA points)</dd></div><div><dt>Low</dt><dd>One or both stats require significant extrapolation beyond observed data</dd></div></dl></div></li>
+  <li><div><h3>Calculate net cost</h3><p>Net cost subtracts the estimated grant from the school's annual tuition (resident or non-resident, per your selection). If the estimated grant exceeds tuition, net cost is shown as $0. Where a school reports only a price per credit, annual tuition is that price times the credits the degree requires, divided by three years, and the net cost is marked with an asterisk.</p></div>
+    <div><figure class="dg" data-rv><svg viewBox="0 0 640 122" role="img" aria-label="An estimated grant of $40,080 is larger than tuition of $36,500, so net cost is $0."><text x="22" y="18" class="dg-a st">Tuition $36,500</text><rect x="20" y="26" width="546.4" height="22" class="dg-tr"/><text x="22" y="76" class="dg-a st">Estimated grant $40,080</text><g class="dg-g"><rect x="20" y="84" width="600" height="22" class="dg-f1"/></g><line x1="566.4" x2="566.4" y1="20" y2="112" class="dg-t"/><text x="618" y="18" class="dg-v en">Net cost $0</text></svg></figure><p class="formula">net cost = max(0, annual tuition − estimated grant)</p><p class="formula ex">Example: $36,500 tuition − $40,080 grant = max(0, −$3,580) = <strong>$0</strong></p></div></li>
+</ol></section>
+
+<section class="wrap sec split" id="need-based"><div class="side"><h2 class="sec-h">Need-based schools</h2></div><div class="prose"><p>Harvard, Yale, and Stanford are flagged as need-based. Grant estimates are suppressed for these schools because their financial aid is awarded primarily on demonstrated financial need rather than LSAT and GPA credentials. Contact each school's financial aid office directly for accurate aid information.</p></div></section>
+
+<section class="wrap sec split" id="limits"><div class="side"><h2 class="sec-h">Limitations</h2></div><div class="prose"><p>These estimates are statistical projections based on historical patterns, not guarantees of what any individual school will offer.</p>
+<ul>
+  <li>Actual awards depend on factors outside the ABA data: application cycle dynamics, class composition goals, competing offers, demonstrated interest, and each school's budget in a given year.</li>
+  <li>The model assumes merit aid scales linearly with applicant strength between the p25 and p75 anchors, which simplifies how schools actually structure their award tiers.</li>
+  <li>Schools that award grants to nearly all students may show high estimates even for weaker profiles, because the ABA data does not distinguish between merit and nominal aid.</li>
+  <li>Extrapolation beyond the observed p25–p75 range (flagged as Low confidence) is inherently less reliable than interpolation within it.</li>
+  <li>Tuition figures reflect the 2026 ABA filing and do not include fees, living expenses, or bar preparation costs. At schools that report tuition only per credit, the annual figure is calculated, and the bill can be lower where a school caps full-time charges.</li>
+  <li>Only schools present in the 2026 grants filing are included. Schools that closed or lost ABA accreditation before 2026 are excluded.</li>
+</ul></div></section>
+<section class="field close"><svg class="terrain" viewBox="60 180 400 211" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M359.7 314L374 306.4L382.9 298L390.3 286L394.8 270L394.9 254L391.6 238L384.8 222L374 207.5L366 200.8L354 194.9L342 192.8L334 193.3L326 195.2L318 198.9L310 204.4L294 218.7L290 220.3L286 219.3L269.1 202L258 193.8L246 188.9L230 187.5L222 188.9L214 191.8L204.3 198L193.7 210L188.3 222L186.2 234L187.6 250L191.8 262L200.2 274L210 281.1L218 284.3L230 286.5L238 286.4L250 284L258 280.7L278 267.5L282 266.1L286 267.3L290 272L300 290L308.8 302L314 307.5L322 313.6L330 317L338 317.8L350 316.8L359.7 314ZM228.7 462L238 458.1L243.8 454L251 446L255.6 438L259.5 426L261.2 414L261.6 398L260.2 390L248.5 378L234.2 366L207.4 350L202.8 346L199 338L196.1 318L193.8 310L189.8 302L182 293.5L174 289L162 286.2L150 286.5L126 291.5L118 290.9L114 289L111.4 286L110.3 282L113.2 254L112.8 242L111.3 234L104.6 218L98 209.1L90 201.7L82 196.3L74 192.6L58 189.1L50 189.1L38 191L22 196.9L10 204.4L0 214L0 302L2.8 306L23.3 322L26.4 326L28.2 334L26.5 358L27.9 374L35 394L45.1 410L58 423.8L70 432.6L86 439.8L98 442L110 441.9L122 439.3L130 436L150 424.1L158 422.3L162 424L166 427.8L180.7 446L194 456.9L202 460.8L210 463L218 463.7L228.7 462ZM840.3 618L850 613.2L858 607.3L869.2 594L876.2 578L877.7 570L878.2 558L876.3 546L871.1 534L849.9 506L842 492.1L830.5 462L829.2 454L829.7 446L839.1 422L846 395.1L849.9 386L858 373.5L888.2 334L896 318L902 297.2L908.8 282L956.8 218L963.9 206L969.2 194L971.8 186L973.9 174L974.3 162L973.1 150L967.5 130L963.8 122L956.2 110L944.5 98L930 89.1L914 84.4L894 83.7L878 86.5L866 90.5L854 96.5L826.9 114L818.2 118L786 128.6L750 143L734 144.2L698 140.7L654 145L614 143.4L608 142L602 138.8L582 118.2L574 112L558 104.5L535 98L530 94.7L526 89.4L515.5 70L506 60.7L494 55.1L482 53.9L470 56.6L458 64.4L453.2 70L448.9 78L446.5 90L447.8 102L453.7 114L462 122.9L478 134L481.5 138L483.1 142L483.6 146L482 154.6L477.4 162L458.6 178L451.8 186L445.6 198L441.9 214L440.9 230L442.1 250L445 266L454.3 302L455 310L454 317.2L449.4 326L433.1 346L418 369.2L410 373.6L386 374.7L362 380.8L358 381.5L354 380.7L350 375L341.7 354L333.3 342L326 335.6L322 333.6L314 331.6L306 331.9L290 337.1L282 342.6L275.2 350L270.6 358L266.5 370L264.6 382L264.7 386L266.3 390L269.5 394L280.9 402L298 408.4L314 409L338 402.9L342 402.8L346 405.7L356.4 430L366.6 442L378 448.7L386 451L406 453.8L410 456.2L413 462L413.5 466L408.5 498L408.3 506L410.4 518L415.8 530L422 537.6L430 544L438 548L454 551.9L510 557.9L522 556.9L530 554.8L538 551.7L558 540.9L566 539.3L602 547.1L614 547.3L622 546.1L634 542.1L646.8 534L657.5 522L670.2 498L674.1 494L678 492.8L682 493.2L694 501L709.7 518L717.1 530L730.8 558L741.2 574L757.4 594L770 605.3L782 613L793.4 618L794 620L838 620L840.3 618Z" stroke-opacity="0.12"/><path d="M248.3 270L254 267L260.1 262L268 250L270.4 238L268.3 226L261.4 214L250 204.8L238 201.1L225.7 202L218 205L211 210L206 215.8L202.5 222L199.6 234L199.8 242L202 250L206 257.8L210 262.6L222 270.6L234 273L242 272.2L248.3 270ZM353 302L358 300.5L366 296.2L372.7 290L378.1 282L381.2 274L382.6 266L381.8 250L379.8 242L374.5 230L369.1 222L362 214.9L350 208.3L342 206.9L334 207.6L326 210.6L318 216.4L313 222L308.1 230L303.2 246L303 258L304.2 266L310.5 282L316.3 290L322 295.3L330 300.1L338 302.5L346 303.1L353 302ZM317.5 390L322.9 386L327.7 378L328.6 370L326.4 362L322 356L314 350.9L306 349.8L298 351.7L290.1 358L286.1 366L285.5 374L288.2 382L294 388.4L302 392.1L310 392.5L317.5 390ZM114.5 430L126 425.6L134 420.3L144.6 410L153 398L159.6 382L162 368.6L165.4 358L175.7 342L179 334L179.8 322L177 314L174 309.9L169.5 306L162 302.8L154 302.2L134 306.5L126 306.6L106 302.4L96.8 298L94.2 294L94.1 290L101.2 266L102.9 254L102.7 246L100.3 234L94.4 222L87.8 214L78 206.6L67.1 202L58 200.1L50 199.8L34 202.8L18 210.7L5.7 222L0 230L0 286L5.3 294L10 298.9L18 305.1L34.6 314L39.7 318L41.7 322L41.1 330L36.5 350L36.1 366L39.7 382L43.2 390L50.6 402L58 410.6L66 417.8L82 427.4L98 431.4L106 431.5L114.5 430ZM228.1 446L234 442.3L238.2 438L243.7 426L244.2 414L239.6 398L230 383.4L218 373.4L210 370L202 368.6L190 370.4L183.5 374L179.3 378L176.5 382L173.8 390L174.1 402L179.6 418L189.8 434L202 444.5L214 448.4L222 448.1L228.1 446ZM830.8 610L838 607.6L846 603.1L852.3 598L859.1 590L863.4 582L865.9 574L867.2 566L867 558L864.2 546L860.5 538L855.3 530L838.7 510L833.8 502L814.7 458L812.4 450L812.3 442L815.6 434L825 418L832.1 394L836 386L877.6 330L884.1 318L894 290.2L898.1 282L943.5 222L951.5 210L959.9 194L964.4 178L965.1 158L960.5 138L954.9 126L949.6 118L942.5 110L930 100.9L914 95.2L894 94.3L882 96.3L870 100.4L858 106.8L836.3 122L826 127.7L790 141.1L762 153.6L754 156.1L742 156.7L714 151.8L698 150.7L658 155.2L606 155.7L598.1 154L594 151.3L580.9 134L574 126.6L566 120.7L558 117L546 114.3L530 114.5L518 117L510 122L507.1 126L503.9 134L497.2 162L494 170.6L490 175.3L474 184.6L467.3 190L461.2 198L457.7 206L454.2 226L454.6 250L456.6 262L467.9 306L469.1 318L466.7 326L464.1 330L448.8 346L440.5 358L435.6 370L432.9 382L426.5 418L429.9 446L430 458L428.2 470L423.3 490L422 502L423.6 514L427.2 522L434.4 530L446 536.4L506 546.4L518 545.9L530 542.5L538.6 538L554 527L562 524.2L570 525.5L586 531.8L598 535.2L606 536.1L618 535.3L626 533L634 529L645.8 518L652.3 506L658 482L662 474.3L670 471.1L678 471.6L686.2 474L694 478.7L718 505.3L726 517.6L736.7 542L748.1 562L762.2 582L773.6 594L786 603L802 609.7L818 611.9L830.8 610Z" stroke-opacity="0.16"/><path d="M247.1 258L254.7 250L257.6 242L257.8 234L254 223.6L246 215.5L238 212.3L230 212.4L222 215.6L215.4 222L211.8 230L211.5 242L214.7 250L222 257.8L230 261.3L238 261.5L247.1 258ZM355.2 290L361.7 286L365.6 282L370 274L372.2 262L370.6 250L363.9 234L358.1 226L354 222.2L346 218.2L342 217.5L334 218.6L328 222L323.9 226L317.7 238L314.7 254L315 262L316.9 270L323.7 282L334 289.8L346 292.2L355.2 290ZM310 378L313.8 374L314.2 370L311.9 366L306 364L301.7 366L299.8 370L300.2 374L304.5 378L310 378ZM111.5 422L118 420L128 414L136 406L141.2 398L144.8 390L148 378L151.8 346L154 342L162 335.3L165.9 330L166.9 326L166.4 322L163.8 318L158 315L150 316.1L142 320L134 320.4L106 311.7L75.3 306L74.2 302L86 282.3L91.5 270L94.3 258L94.4 246L91.4 234L83.8 222L74 214.1L62 209.2L50 208L38 209.9L26 214.9L16.4 222L9.3 230L4.6 238L2 245.2L0 246L0 270L2 271.5L4.3 278L10 287.1L22 297.8L34 303.6L60.4 310L60.5 314L47.6 338L44.1 350L43.2 358L43.9 370L46 378L51.3 390L56.6 398L70 411.5L82 418.7L98 423L111.5 422ZM225.9 434L229.6 430L231.4 426L232 418L229.5 410L223.3 398L218.5 390L214 385.4L206 381.6L198 382L192 386L188.1 394L188.4 402L191.5 410L200.3 426L207.9 434L214 436.6L218 436.9L225.9 434ZM827.2 602L834 599.9L842 595.3L851.2 586L855.6 578L857.8 570L858.4 562L857.4 554L854.8 546L850.3 538L826.9 510L808 470L800.8 458L788.7 442L786.7 438L787.3 434L793.2 430L806 424L812.1 418L816.1 410L819.3 394L823.3 386L843.7 362L867.3 330L876.7 314L890 282L898 270.4L924.4 238L948.5 202L956.5 182L958.5 166L955.7 146L948.7 130L938 116.4L930 110.2L922 106L914 103.4L906 102.3L886 103.8L874 107.6L866 111.5L838 132L830 136.7L778 158.3L762 166.2L754 167.9L742 166.5L714 159.8L698 158.7L662 163.2L626 163.4L598 168L590 167.9L586 165.6L576.6 146L567.5 134L558 127.7L546 124.6L534 125.8L524.7 130L516.8 138L511.5 150L509.9 162L511.4 186L510 189.9L506 191.7L490 191.5L482 193.3L474.8 198L469.5 206L467.4 214L465.6 230L465.1 250L468.1 266L482.6 318L482.8 326L478.5 334L455.7 354L450.3 362L447.1 370L445.5 382L445.9 406L442.4 430L440.8 462L432.8 502L435 514L441.3 522L450 526.4L474 529.8L506 536.9L518 536.2L530 531.7L541.9 522L554 507.6L558 506.1L562 506.8L582 519.4L594 524.6L606 526.7L618 525.6L626 522.6L632.7 518L638 512.3L641.7 506L645.2 494L645.6 466L646.6 462L649.8 458L654 456.3L662 455.9L690 460.7L698 463L702.9 466L714 482.8L730 500.3L737.1 514L747.9 542L767.8 574L778 585.9L790 595.3L802 600.8L814 603.1L827.2 602Z" stroke-opacity="0.21"/><path d="M239.6 250L244.5 246L246.6 242L246.9 234L245.5 230L242 225.6L238 223.3L234 222.6L230 223.4L226 225.8L223 230L221.7 234L222.5 242L224.7 246L230 250.2L234 251.2L239.6 250ZM349 282L354 279.9L359.4 274L361.9 266L361.4 258L358 248.7L350 234L346 230.3L342 228.9L336.4 230L332.2 234L329 242L325.7 258L326.3 266L329.8 274L334 278.6L342 282.3L349 282ZM62.1 294L68.5 290L74 284.9L79.2 278L83.4 270L87.2 254L86.8 246L84.8 238L80.5 230L77.1 226L66 218.5L58 216.2L50 215.6L42 216.6L34 219.2L26 223.7L18.8 230L10.9 242L8.3 250L7.5 258L8.2 266L10.8 274L19.1 286L26 291.4L34 295.2L42 297L50 297.3L62.1 294ZM112.5 414L122 409.2L129.4 402L134.5 394L137.8 386L140.4 374L141 362L139.6 350L137 342L131.8 334L127.4 330L118 324.1L110 320.7L94 317.4L86 317.4L78 318.9L70 322.5L65.3 326L58.2 334L53.8 342L51.1 350L50 358L50.8 370L53 378L56.6 386L62 394L70 402.5L78 408.5L86 412.6L94 415L102 415.8L112.5 414ZM520.8 526L528.1 522L535.2 514L538.3 506L538.6 498L535.9 490L533.3 486L518.4 470L514 462L512.2 454L510.3 430L502.3 406L501.4 398L503.6 390L510 381L518 374.7L534 370L538 367.4L540.9 362L540.7 358L538 352.7L534 348.9L514 339.1L506 338.1L498 340L466 357.6L461.5 362L456.9 370L455.7 382L459.2 398L459.2 406L452.6 430L451.4 442L451.3 470L444.4 498L443.8 506L446 511.5L450 514.9L454 516.3L474 517.5L498 525.9L506 527.7L514 527.8L520.8 526Z" stroke-opacity="0.25"/><path d="M347.9 270L350.5 266L350 261.3L346 256.6L342 256.2L339.8 258L337.7 262L338 266.1L342 270.6L346 271L347.9 270ZM60.2 286L69.9 278L77.1 266L79.5 258L80.2 250L77.3 238L71.3 230L62 224.4L50 222.8L36.7 226L24.8 234L16.8 246L14.6 258L16.8 270L21.5 278L25.3 282L34 287.5L46 289.8L54 288.7L60.2 286ZM114.7 406L124 398L128.8 390L131.7 382L133.3 374L133.5 362L132.2 354L129.2 346L123.7 338L119.4 334L106 326.6L98 324.7L90 324.2L82 325.5L74 328.8L63.7 338L59.2 346L56.8 354L56.5 366L58.3 374L61.7 382L70.4 394L78 400.5L86 405.3L94 408.3L102 409.3L110 408.1L114.7 406Z" stroke-opacity="0.29"/><path d="M50.5 282L59 278L66.4 270L71.8 258L72.5 246L69.1 238L62 232.1L58 230.7L50 230.1L38 233.5L30 239L24.6 246L21.9 254L22.9 266L27.3 274L34 279.7L42 282.5L50.5 282ZM107 402L114.9 398L118.7 394L123 386L126.5 370L126.2 362L124.3 354L117.1 342L106 334.1L94 331.1L82 332.7L74 337.1L70 340.9L64.6 350L62.7 362L65.2 374L72.4 386L82 395L94 401.3L102 402.7L107 402Z" stroke-opacity="0.34"/><path d="M52.3 274L58 269.4L62.5 262L65 254L64.6 246L62 241.5L56 238L50 237.4L42 239.4L34 244.6L30 250L28.5 254L28.4 262L32.4 270L38 274.4L46 276L52.3 274ZM108.6 394L114 388.8L118.5 378L119.9 366L117.1 354L111.8 346L102 339.1L90 337.1L82 339.1L74 345.3L69.5 354L68.7 362L72 374L78 382.5L90 392.1L98 395.5L102 395.9L108.6 394Z" stroke-opacity="0.38"/><path d="M107.4 382L111.4 374L112.6 366L111.3 358L109.4 354L106 349.7L98 344.5L90 343.5L82 346.5L78 350.7L75.3 358L76 366L80.2 374L86 379.9L94 384.6L102 385.7L107.4 382Z" stroke-opacity="0.42"/><path d="M95.3 374L98 374L102 371.4L104.3 366L104.2 362L102.9 358L99.7 354L94 351.1L90 351.2L85.1 354L83 358L82.8 362L84.1 366L87.1 370L90 372.3L95.3 374Z" stroke-opacity="0.46"/></svg><div class="wrap"><h2>Try it with <em>your numbers</em></h2><p>The estimator runs these six steps for all 197 schools at once.</p><div class="acts"><a class="btn big" href="/scholarship-estimator/">Open the estimator<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></div></div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-g">
+    <div><div class="foot-wm">Atlas Legis</div><p>Law school data from the schools' own ABA disclosures. Free, independent, and without composite scores.</p></div>
+    <div><h2>The atlas</h2><ul role="list"><li><a href="/map/">Map</a></li><li><a href="/schools/">Schools</a></li><li><a href="/rankings/">Rankings</a></li><li><a href="/medians/">2026 medians</a></li><li><a href="/guides/">Guides</a></li></ul></div><div><h2>The tools</h2><ul role="list"><li><a href="/finder/">School Finder</a></li><li><a href="/scholarship-estimator/">Scholarship Estimator</a></li><li><a href="/debt-planner/">Debt Planner</a></li><li><a href="/docket/">Docket</a></li></ul></div><div><h2>The record</h2><ul role="list"><li><a href="/methodology.html">Methodology</a></li><li><a href="/estimator-methodology.html" aria-current="page">Estimator methodology</a></li><li><a href="/sources.html">Sources</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
   </div>
-</aside>
-
-<div class="al-shell">
-
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Scholarship Estimator</div>
-    <h1>How the <em>math</em> works</h1>
-    <p class="hero-lead">A plain-language explanation of how Atlas Legis estimates merit scholarship amounts — from raw ABA data to the dollar figures you see in the table.</p>
-    <div class="hero-actions">
-      <a href="/scholarship-estimator/" class="btn-secondary">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M10 3H3v10h10V6M10 3l3 3M10 3v3h3"/>
-        </svg>
-        Back to Estimator
-      </a>
-    </div>
-  </div>
-</div>
-
-<div class="main">
-
-  <!-- Data Sources -->
-  <div class="section fade-up">
-    <div class="section-label">Inputs</div>
-    <div class="section-title">Data sources</div>
-    <div class="prose">
-      <p>All figures come from <strong>ABA 509 Required Disclosure</strong> filings, which every ABA-accredited law school must submit annually. Three file types feed the estimator:</p>
-    </div>
-    <div class="source-grid">
-      <div class="source-card">
-        <div class="source-tag">File 1</div>
-        <div class="source-name">First Year Class</div>
-        <div class="source-desc">LSAT and GPA percentiles (p25 / p50 / p75) for the Fall 2026 entering class, all students.</div>
-      </div>
-      <div class="source-card">
-        <div class="source-tag">File 2</div>
-        <div class="source-name">Grants &amp; Scholarships</div>
-        <div class="source-desc">Percentage of full-time students receiving grants, the share in each grant tier, and full-time grant amount percentiles (2025–26 academic year).</div>
-      </div>
-      <div class="source-card">
-        <div class="source-tag">File 3</div>
-        <div class="source-name">Tuition &amp; Living Expenses</div>
-        <div class="source-desc">Annual full-time resident and non-resident tuition for 2026–27.</div>
-      </div>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- Multi-year averaging -->
-  <div class="section fade-up">
-    <div class="section-label">Data year</div>
-    <div class="section-title">The most recent ABA report, not an average</div>
-    <div class="prose">
-      <p>Every input comes from a single year: the ABA's 2026 Standard 509 release. LSAT and GPA percentiles describe the Fall 2026 entering class; grant percentiles, the share of students receiving aid, and the grant tiers describe the 2025–26 academic year; tuition is for 2026–27.</p>
-      <p>Using the latest report keeps every estimate tied to the numbers a school actually reported most recently, rather than a blend of older years that may no longer reflect its current class or aid budget.</p>
-    </div>
-    <div class="callout">
-      <p><strong>% Receiving aid</strong> is the share of full-time students receiving any grant, as reported in the 2026 filing.</p>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- Calculation steps -->
-  <div class="section fade-up">
-    <div class="section-label">Calculation</div>
-    <div class="section-title">Step-by-step estimate</div>
-    <div class="steps">
-
-      <div class="step">
-        <div class="step-number-col">
-          <div class="step-number">1</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Score your LSAT against the school's distribution</div>
-          <div class="step-desc">
-            Your LSAT is placed within the school's p25 / p50 / p75 band using linear interpolation, producing a score from 0 to 1. The anchors are fixed: p25 → 0.25, p50 → 0.50, p75 → 0.75. Values outside the band extrapolate linearly and are capped at 0 and 1.0.
-            <div class="formula">
-              Between p25 and p50:<br>
-              score = 0.25 + 0.25 × (LSAT − p25) / (p50 − p25)<br><br>
-              <span class="comment">Example: LSAT 163, p25/p50/p75 = 161/165/167</span><br>
-              score = 0.25 + 0.25 × (163 − 161) / (165 − 161) = <strong>0.375</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-number-col">
-          <div class="step-number">2</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Score your GPA the same way</div>
-          <div class="step-desc">
-            Identical interpolation is applied to your GPA using the school's GPA percentile band.
-            <div class="formula">
-              Above p75 (extrapolates upward):<br>
-              score = 0.75 + 0.25 × (GPA − p75) / (p75 − p50), capped at 1.0<br><br>
-              <span class="comment">Example: GPA 4.00, p25/p50/p75 = 3.49/3.74/3.87</span><br>
-              score = 0.75 + 0.25 × (4.00 − 3.87) / (3.87 − 3.74) = <strong>1.00</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-number-col">
-          <div class="step-number">3</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Blend into one combined score (60 / 40)</div>
-          <div class="step-desc">
-            LSAT and GPA scores are merged with a 60 / 40 weighting, reflecting that LSAT is generally the more heavily weighted factor in admissions decisions.
-            <div class="formula">
-              combined = (0.60 × LSAT score) + (0.40 × GPA score)<br><br>
-              <span class="comment">Example:</span><br>
-              combined = (0.60 × 0.375) + (0.40 × 1.00) = <strong>0.625</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-number-col">
-          <div class="step-number">4</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Map the score to a dollar estimate</div>
-          <div class="step-desc">
-            The combined score is matched against the school's grant p25 / p50 / p75 dollar amounts using the same interpolation logic. A score of 0.25 anchors to the grant p25 amount, 0.50 to p50, 0.75 to p75. Scores outside that range extrapolate linearly. Grant estimates are floored at $0.
-            <div class="formula">
-              Between 0.50 and 0.75 anchors:<br>
-              grant = p50g + (score − 0.50) / 0.25 × (p75g − p50g)<br><br>
-              <span class="comment">Example: score = 0.625, p25/p50/p75 = $21,370 / $34,867 / $45,293</span><br>
-              grant = $34,867 + 0.5 × ($45,293 − $34,867) = <strong>$40,080</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-number-col">
-          <div class="step-number">5</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Assign applicant strength and confidence labels</div>
-          <div class="step-desc">
-            <strong>Strength</strong> reflects where the combined score falls:<br>
-            &nbsp;&nbsp;≥ 0.60 → Strong &nbsp;|&nbsp; ≥ 0.38 → Competitive &nbsp;|&nbsp; &lt; 0.38 → Reach<br><br>
-            <strong>Confidence</strong> reflects how far your stats sit from the school's observed range:<br>
-            &nbsp;&nbsp;<em>High</em> — both LSAT and GPA fall within the p25–p75 band<br>
-            &nbsp;&nbsp;<em>Medium</em> — one stat is within the band; the other is near it (within 5 LSAT points or 0.20 GPA points)<br>
-            &nbsp;&nbsp;<em>Low</em> — one or both stats require significant extrapolation beyond observed data
-          </div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="step-number-col">
-          <div class="step-number">6</div>
-          <div class="step-line"></div>
-        </div>
-        <div class="step-body">
-          <div class="step-title">Calculate net cost</div>
-          <div class="step-desc">
-            Net cost subtracts the estimated grant from the school's annual tuition (resident or non-resident, per your selection). If the estimated grant exceeds tuition, net cost is shown as $0. Schools without full-time tuition data — typically those charging per credit hour — show a dash.
-            <div class="formula">
-              net cost = max(0, annual tuition − estimated grant)<br><br>
-              <span class="comment">Example: $36,500 tuition − $40,080 grant = max(0, −$3,580) = <strong>$0</strong></span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- Need-based -->
-  <div class="section fade-up">
-    <div class="section-label">Special cases</div>
-    <div class="section-title">Need-based schools</div>
-    <div class="prose">
-      <p>Harvard, Yale, and Stanford are flagged as need-based. Grant estimates are suppressed for these schools because their financial aid is awarded primarily on demonstrated financial need rather than LSAT and GPA credentials. Contact each school's financial aid office directly for accurate aid information.</p>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- Limitations -->
-  <div class="section fade-up">
-    <div class="section-label">Caveats</div>
-    <div class="section-title">Limitations</div>
-    <div class="prose">
-      <p>These estimates are statistical projections based on historical patterns — not guarantees of what any individual school will offer.</p>
-    </div>
-    <div class="limit-list">
-      <div class="limit-item"><div class="limit-dot"></div><span>Actual awards depend on factors outside the ABA data: application cycle dynamics, class composition goals, competing offers, demonstrated interest, and each school's budget in a given year.</span></div>
-      <div class="limit-item"><div class="limit-dot"></div><span>The model assumes merit aid scales linearly with applicant strength between the p25 and p75 anchors, which simplifies how schools actually structure their award tiers.</span></div>
-      <div class="limit-item"><div class="limit-dot"></div><span>Schools that award grants to nearly all students may show high estimates even for weaker profiles, because the ABA data does not distinguish between merit and nominal aid.</span></div>
-      <div class="limit-item"><div class="limit-dot"></div><span>Extrapolation beyond the observed p25–p75 range (flagged as Low confidence) is inherently less reliable than interpolation within it.</span></div>
-      <div class="limit-item"><div class="limit-dot"></div><span>Tuition figures reflect the 2026 ABA filing and do not include fees, living expenses, or bar preparation costs. Schools that report tuition only per credit show no annual figure.</span></div>
-      <div class="limit-item"><div class="limit-dot"></div><span>Only schools present in the 2026 grants filing are included. Schools that closed or lost ABA accreditation before 2026 are excluded.</span></div>
-    </div>
-  </div>
-
-</div><!-- /main -->
-
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">Atlas Legis</div>
-    <ul class="footer-links" role="list">
-      <li><a href="/about.html">About</a></li>
-      <li><a href="/contact.html">Contact</a></li>
-      <li><a href="/sources.html">Sources</a></li>
-      <li><a href="/methodology.html" aria-current="page">Methodology</a></li>
-    </ul>
-    <p class="footer-copy">© <span id="footer-year"></span> Atlas Legis. Data from ABA Required Disclosures. Estimates are for informational purposes only.</p>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('footer-year').textContent = new Date().getFullYear();
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-</script>
-
-</div><!-- /al-shell -->
-
-<script>
-(function () {
-  var sidebar = document.getElementById('alSidebar');
-  var toggle = document.getElementById('alSbToggle');
-  var scrim = document.getElementById('alSbScrim');
-  var themeBtn = document.getElementById('alThemeToggle');
-  var iconMoon = document.getElementById('alThemeIconMoon');
-  var iconSun = document.getElementById('alThemeIconSun');
-  function syncTheme() {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    iconMoon.style.display = isDark ? 'none' : 'block';
-    iconSun.style.display = isDark ? 'block' : 'none';
-  }
-  syncTheme();
-  themeBtn.addEventListener('click', function () {
-    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    localStorage.setItem('atlas-theme', isDark ? 'light' : 'dark');
-    syncTheme();
-  });
-  function closeNav() { sidebar.classList.remove('open'); scrim.classList.remove('open'); }
-  function openNav() { sidebar.classList.add('open'); scrim.classList.add('open'); }
-  toggle.addEventListener('click', function () {
-    sidebar.classList.contains('open') ? closeNav() : openNav();
-  });
-  scrim.addEventListener('click', closeNav);
-  sidebar.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { if (window.innerWidth <= 900) closeNav(); });
-  });
-})();
-</script>
-
+  <p class="foot-c">© 2026 Atlas Legis. Data from ABA Required Disclosures. Estimates are for informational purposes only.</p>
+</div></footer>
+<dialog class="index" id="index" aria-label="Site index">
+  <div class="index-top"><span class="wm" aria-hidden="true">Atlas Legis</span><button class="menu-btn" type="button" id="menu-close"><i></i><span>Close</span></button></div>
+  <nav class="wrap index-g" aria-label="Site index"><div class=""><h2>The atlas</h2><ul role="list"><li style="--n:0"><a href="/map/"><b>Map</b><span>Every school, plotted</span></a></li><li style="--n:1"><a href="/schools/"><b>Schools</b><span>197 profiles, A to Y</span></a></li><li style="--n:2"><a href="/rankings/"><b>Rankings</b><span>Sorted by outcome</span></a></li><li style="--n:3"><a href="/medians/"><b>2026 medians</b><span>LSAT and GPA, year over year</span></a></li><li style="--n:4"><a href="/guides/"><b>Guides</b><span>Answers for applicants</span></a></li></ul></div><div class=""><h2>The tools</h2><ul role="list"><li style="--n:5"><a href="/finder/"><b>School Finder</b><span>Match schools to your priorities</span></a></li><li style="--n:6"><a href="/scholarship-estimator/"><b>Scholarship Estimator</b><span>Merit aid, school by school</span></a></li><li style="--n:7"><a href="/debt-planner/"><b>Debt Planner</b><span>What a degree costs to repay</span></a></li><li style="--n:8"><a href="/docket/"><b>Docket</b><span>The daily guess-the-school game</span></a></li></ul></div><div class="rec"><h2>The record</h2><ul role="list"><li style="--n:9"><a href="/methodology.html"><b>Methodology</b></a></li><li style="--n:10"><a href="/estimator-methodology.html" aria-current="page"><b>Estimator methodology</b></a></li><li style="--n:11"><a href="/sources.html"><b>Sources</b></a></li><li style="--n:12"><a href="/about.html"><b>About</b></a></li><li style="--n:13"><a href="/contact.html"><b>Contact</b></a></li></ul></div></nav>
+</dialog>
 </body>
 </html>

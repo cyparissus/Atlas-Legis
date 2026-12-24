@@ -30,7 +30,7 @@ const MARKED = /<!-- AL-ANALYTICS-START[\s\S]*?<!-- AL-ANALYTICS-END -->/;
 
 function walk(dir, out = []) {
   for (const f of fs.readdirSync(dir)) {
-    if (['.git', 'node_modules', 'reports', 'data', '.claude', 'workers', 'tmp'].includes(f)) continue;
+    if (['.git', 'node_modules', 'reports', 'data', '.claude', 'workers', 'tmp', '_src', '_docs', 'assets'].includes(f)) continue;
     const p = path.join(dir, f);
     const st = fs.statSync(p);
     if (st.isDirectory()) walk(p, out);
@@ -44,6 +44,7 @@ for (const file of walk(ROOT)) {
   const rel = path.relative(ROOT, file).replace(/\\/g, '/');
   if (rel.startsWith('scripts/')) continue; // templates are patched by hand
   const html = fs.readFileSync(file, 'utf8');
+  if (html.includes('Written by scripts/build-site.js')) { already++; continue; } // the build adds the tag itself
   let out;
   if (MARKED.test(html)) out = html.replace(MARKED, SNIPPET);
   else if (OLD.test(html)) out = html.replace(OLD, SNIPPET);

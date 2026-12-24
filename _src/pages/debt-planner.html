@@ -1,0 +1,53 @@
+<!-- page {"url": "/debt-planner/", "styles": ["tools"], "scripts": ["debt-core", "debt-planner"], "bodyClass": "p-debt", "crumbs": [["Home", "/"], ["Debt Planner"]]} -->
+<header class="field open">{{terrain 60 180 400 211}}<div class="wrap">
+  {{crumbs}}
+  <h1>Model your <em>law school debt</em></h1>
+  <p class="lede">Project your total borrowing across three scenarios using the federal loan rules and rates in force since July 1, 2026. Adjust tuition, scholarship, and cost of living to model your own situation.</p>
+  <p class="stamp">Rules as of {{rulesAsOf}}. {{rateYear}} rates: {{unsubRate}} unsubsidized, {{plusRate}} Grad PLUS.</p>
+</div></header>
+
+<div class="wrap planner">
+  <section class="input-card" aria-labelledby="inputs-h">
+    <h2 id="inputs-h">Your numbers</h2>
+    <div class="input-grid">
+      <div class="input-group full"><label class="lbl" for="schoolSelect">School</label><select class="sel" id="schoolSelect"><option value="">Select a school, or enter tuition below</option>{{debtOptions}}</select></div>
+      <fieldset class="input-group full" id="residencyGroup" style="display:none"><legend class="lbl">Residency</legend><div class="radio-group"><div class="radio-pill"><input type="radio" name="residency" id="res-in" value="in" checked/><label for="res-in">In-state</label></div><div class="radio-pill"><input type="radio" name="residency" id="res-out" value="out"/><label for="res-out">Out-of-state</label></div></div></fieldset>
+      <div class="input-group"><label class="lbl" for="tuitionInput">Annual tuition</label><div class="usd"><input class="inp" type="number" id="tuitionInput" min="0" max="200000" placeholder="63994" inputmode="numeric" aria-describedby="tuitionFlag"/></div><p class="tuition-flag" id="tuitionFlag"></p></div>
+      <div class="input-group"><label class="lbl" for="scholarshipInput">Annual scholarship</label><div class="usd"><input class="inp" type="number" id="scholarshipInput" min="0" max="200000" placeholder="0" value="0" inputmode="numeric"/></div></div>
+      <div class="input-group full"><label class="lbl" for="colInput">Annual cost of living</label><div class="usd"><input class="inp" type="number" id="colInput" min="0" max="100000" placeholder="22000" value="20000" inputmode="numeric" aria-describedby="col-n"/></div><p class="field-note" id="col-n">Housing, food, transport. Excludes tuition.</p></div>
+      <fieldset class="input-group full"><legend class="lbl">Where you are now</legend><div class="radio-group"><div class="radio-pill"><input type="radio" name="status" id="st-new" value="new" checked aria-describedby="status-n"/><label for="st-new">New student</label></div><div class="radio-pill"><input type="radio" name="status" id="st-cont" value="continuing" aria-describedby="status-n"/><label for="st-cont">Already borrowing</label></div></div><p class="field-note" id="status-n"></p></fieldset>
+      <fieldset class="input-group cont-only" hidden><legend class="lbl">Years finished</legend><div class="radio-group"><div class="radio-pill"><input type="radio" name="done" id="dn-1" value="1" checked/><label for="dn-1">One</label></div><div class="radio-pill"><input type="radio" name="done" id="dn-2" value="2"/><label for="dn-2">Two</label></div></div></fieldset>
+      <div class="input-group cont-only" hidden><label class="lbl" for="balanceInput">Federal balance today</label><div class="usd"><input class="inp" type="number" id="balanceInput" min="0" max="1000000" placeholder="Estimate it" inputmode="numeric" aria-describedby="bal-n"/></div></div>
+      <p class="field-note full cont-only" id="bal-n" hidden>Leave the balance empty and the planner estimates it from the costs above.</p>
+      <div class="input-group"><label class="lbl" for="pubSalaryInput">Public interest starting salary</label><div class="usd"><input class="inp" type="number" id="pubSalaryInput" min="20000" max="500000" value="55000" inputmode="numeric" aria-describedby="pub-n"/></div><p class="field-note" id="pub-n">For the income-based payment.</p></div>
+      <div class="input-group"><label class="lbl" for="privSalaryInput">Private sector starting salary</label><div class="usd"><input class="inp" type="number" id="privSalaryInput" min="20000" max="1000000" value="85000" inputmode="numeric" aria-describedby="priv-n"/></div><p class="field-note" id="priv-n">For the debt-to-income calculation.</p></div>
+      <div class="input-group full"><label class="lbl" for="depInput">Dependents you will claim</label><input class="inp" type="number" id="depInput" min="0" max="10" value="0" inputmode="numeric" aria-describedby="dep-n"/><p class="field-note" id="dep-n">Each one lowers the income-based payment by $50 a month.</p></div>
+      <div class="input-group new-only"><label class="lbl" for="privRateInput">Private loan rate</label><div class="pctf"><input class="inp" type="number" id="privRateInput" min="0" max="30" step="0.01" placeholder="None" inputmode="decimal" aria-describedby="pr-n"/></div></div>
+      <div class="input-group new-only"><label class="lbl" for="privYearsInput">Private loan years</label><input class="inp" type="number" id="privYearsInput" min="1" max="30" value="10" inputmode="numeric" aria-describedby="pr-n"/></div>
+      <p class="field-note full new-only" id="pr-n">Optional, and your own assumption. Use it to see what borrowing the uncovered amount privately would cost. Atlas Legis does not supply a rate, because lenders set one for each borrower.</p>
+    </div>
+  </section>
+
+  <section class="results-section" id="resultsSection" aria-label="Projections">
+    <div class="empty-state" id="emptyState"><h2>Three ways the same degree can cost you</h2><p>Select a school or enter your tuition to see projections.</p>
+      <dl class="defs"><div><dt>Standard</dt><dd>Your scholarship holds to graduation, then you repay on the federal Tiered Standard Plan: fixed payments for 10 to 25 years, depending on the balance.</dd></div><div><dt>High Risk</dt><dd>A conditional scholarship is lost after Year 1, and Years 2 and 3 borrow at full tuition.</dd></div><div><dt>Public Interest</dt><dd>Income-based payments under the Repayment Assistance Plan for ten years at a government or nonprofit employer, then forgiveness.</dd></div></dl></div>
+    <p class="note old-link" id="oldLink" hidden><strong>This link was made before the July 2026 loan rules.</strong> Your school, costs and salaries carried over. The loan type did not, because new students can no longer take Grad PLUS loans, so the results differ from when it was shared.</p>
+    <div id="gapCard" class="gap-card" hidden></div>
+    <div id="scenarioGrid" class="scenario-grid" style="display:none"></div>
+    <div id="chartCard" class="chart-card" style="display:none">
+      <div class="chart-h"><h2>Loan balance over time</h2><p class="fine" id="chart-note"></p></div>
+      <div class="chart-k"><span id="chart-read" aria-live="polite"></span><span class="k k-s"><i></i>Standard <b id="cv-s"></b></span><span class="k k-h" id="legend-hr"><i></i>High Risk <b id="cv-h"></b></span><span class="k k-p"><i></i>Public Interest (PSLF) <b id="cv-p"></b></span></div>
+      <div id="balanceChart" tabindex="0" role="img" aria-label="Loan balance by year for each scenario. Use the left and right arrow keys to read each year, or open the table below."></div>
+      <details class="more"><summary>Show the balances as a table</summary><table class="tbl" id="chart-table"></table></details>
+    </div>
+    <div id="shareRow" class="share-row" style="display:none">
+      <button class="btn line" type="button" id="copy-link">{{icon link}}Copy link to this plan</button>
+      <p class="disclaimer fine">Projections are estimates for planning purposes only. They assume full-time study, loans paid out at the start of each school year, {{rateYear}} rates for every year still to come, simple interest until repayment begins six months after graduation, and a salary that does not change. High Risk assumes the scholarship is lost after the first year. Public Interest assumes 120 qualifying payments at a government or nonprofit employer. Verify details with your financial aid office and <a href="https://studentaid.gov" target="_blank" rel="noopener">StudentAid.gov</a>.</p>
+    </div>
+    <noscript><p class="empty">The planner needs JavaScript to run.</p></noscript>
+  </section>
+</div>
+{{debtRules}}
+<div class="toast" id="toast" role="status">Link copied to clipboard</div>
+<section class="field close">{{terrain 640 90 360 190}}<div class="wrap"><h2>A smaller loan starts with <em>a larger grant</em></h2><p>Estimate the merit scholarship each school might offer you, then bring the number back here.</p><div class="acts"><a class="btn big" href="/scholarship-estimator/">Scholarship Estimator{{icon arrow go}}</a><a class="btn big line" href="/rankings/scholarships/">Most generous schools</a></div></div></section>
+{{debtSchools}}

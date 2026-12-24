@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build-site.js. Edit the source in _src/ or scripts/lib/render/, not this file. -->
 <html lang="en">
 <head>
-<!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
+  <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -33,669 +34,165 @@
   <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University of Denver Sturm College of Law — Admissions, Employment &amp; Scholarships | Atlas Legis</title>
   <meta name="description" content="University of Denver Sturm College of Law in Denver, CO: median LSAT 161, GPA 3.70, 36.49% acceptance rate. ABA admissions, jobs and bar passage data." />
   <link rel="canonical" href="https://atlaslegis.com/schools/university-of-denver-sturm-college-of-law/" />
   <!-- AL-SEO:HEAD -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Atlas Legis" />
-  <meta property="og:title" content="University of Denver Sturm College of Law — Admissions, Employment & Scholarships | Atlas Legis" />
+  <meta property="og:title" content="University of Denver Sturm College of Law — Admissions, Employment &amp; Scholarships | Atlas Legis" />
   <meta property="og:description" content="University of Denver Sturm College of Law in Denver, CO: median LSAT 161, GPA 3.70, 36.49% acceptance rate. ABA admissions, jobs and bar passage data." />
   <meta property="og:url" content="https://atlaslegis.com/schools/university-of-denver-sturm-college-of-law/" />
   <meta name="twitter:card" content="summary" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollegeOrUniversity","name":"University of Denver Sturm College of Law","url":"https://www.law.du.edu","address":{"@type":"PostalAddress","addressLocality":"Denver","addressRegion":"CO","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.6767,"longitude":-104.9619},"mainEntityOfPage":"https://atlaslegis.com/schools/university-of-denver-sturm-college-of-law/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollegeOrUniversity","name":"University of Denver Sturm College of Law","url":"https://www.law.du.edu","address":{"@type":"PostalAddress","addressLocality":"Denver","addressRegion":"CO","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":39.6792,"longitude":-104.9612},"mainEntityOfPage":"https://atlaslegis.com/schools/university-of-denver-sturm-college-of-law/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://atlaslegis.com/"},{"@type":"ListItem","position":2,"name":"Schools","item":"https://atlaslegis.com/schools/"},{"@type":"ListItem","position":3,"name":"University of Denver Sturm College of Law","item":"https://atlaslegis.com/schools/university-of-denver-sturm-college-of-law/"}]}</script>
   <!-- /AL-SEO:HEAD -->
-  <title>University of Denver Sturm College of Law — Admissions, Employment & Scholarships | Atlas Legis</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home",    "item": "https://atlaslegis.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Schools", "item": "https://atlaslegis.com/schools/" },
-      { "@type": "ListItem", "position": 3, "name": "University of Denver Sturm College of Law", "item": "https://atlaslegis.com/schools/university-of-denver-sturm-college-of-law/" }
-    ]
-  }
-  </script>
-
-  <style>
-  :root {
-    --em-50:  #ecfdf5; --em-100: #d1fae5; --em-200: #a7f3d0;
-    --em-300: #6ee7b7; --em-400: #34d399; --em-500: #10b981;
-    --em-600: #059669; --em-700: #047857; --em-800: #065f46; --em-900: #064e3b;
-    --ink:    #0d1117; --ink-2: #1e2a3a; --ink-3: #334155;
-    --muted:  #64748b; --subtle: #94a3b8;
-    --border: #e2e8f0; --border-2: #f1f5f9;
-    --surface: #ffffff; --bg: #f6f8fb; --bg-2: #f0f4f8;
-    --rank-up: #059669; --rank-down: #dc2626;
-    --serif: 'Instrument Serif', Georgia, serif;
-    --sans:  'Inter', system-ui, sans-serif;
-    --r-sm: 7px; --r-md: 10px; --r-lg: 14px;
-    --sh-card: 0 1px 2px rgba(13,17,23,.04);
-    --sbw: 252px;
-  }
-  * , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: var(--sans); background: var(--bg); color: var(--ink);
-    line-height: 1.5; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  ul { list-style: none; }
-  svg { display: block; }
-  .mobile-topbar {
-    display: none; position: sticky; top: 0; z-index: 150; background: var(--surface);
-    border-bottom: 1px solid var(--border); align-items: center; gap: 10px; padding: 10px 14px;
-  }
-  .mobile-topbar-word { font-family: var(--serif); font-size: 1.05rem; color: var(--em-700); letter-spacing: -.01em; }
-  .mt-toggle {
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    width: 34px; height: 34px; border-radius: var(--r-sm); background: var(--surface);
-    border: 1px solid var(--border); cursor: pointer;
-  }
-  .mt-toggle svg { width: 17px; height: 17px; color: var(--ink); }
-  .sb-scrim { display: none; position: fixed; inset: 0; background: rgba(13,17,23,.35); z-index: 155; }
-  .sidebar {
-    position: fixed; top: 0; left: 0; bottom: 0; width: var(--sbw);
-    background: var(--surface); border-right: 1px solid var(--border);
-    display: flex; flex-direction: column; padding: 22px 16px 18px;
-    overflow-y: auto; z-index: 160; transition: transform .22s ease;
-  }
-  .sb-brand { padding: 2px 8px 4px; }
-  .sb-wordmark { font-family: var(--serif); font-size: 1.32rem; color: var(--em-700); letter-spacing: -.01em; line-height: 1; }
-  .sb-tagline { font-size: .68rem; font-weight: 500; color: var(--subtle); letter-spacing: .03em; margin-top: 4px; }
-  .sb-map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--em-600); color: #fff; font-size: .82rem; font-weight: 600; padding: 9px 14px; border-radius: var(--r-sm); margin: 12px 8px 4px; transition: background .14s; }
-  .sb-map-btn:hover { background: var(--em-700); }
-  .sb-map-btn svg { width: 15px; height: 15px; color: #fff; }
-  .sb-school { padding: 16px 8px 18px; border-top: 1px solid var(--border-2); margin-top: 14px; }
-  .sb-school-name { font-size: .82rem; font-weight: 600; color: var(--ink-2); line-height: 1.35; }
-  .sb-school-loc { font-size: .74rem; color: var(--subtle); margin-top: 3px; }
-  .sb-group-lbl { font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--subtle); padding: 4px 8px; margin-top: 4px; }
-  .sb-nav { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
-  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: var(--r-sm); font-size: .84rem; font-weight: 500; color: var(--muted); transition: background .12s, color .12s; position: relative; }
-  .sb-link svg { width: 17px; height: 17px; flex-shrink: 0; color: var(--subtle); transition: color .12s; }
-  .sb-link:hover { background: var(--em-50); color: var(--ink); }
-  .sb-link:hover svg { color: var(--em-600); }
-  .sb-link.active { background: var(--em-50); color: var(--ink); font-weight: 600; }
-  .sb-link.active svg { color: var(--em-600); }
-  .sb-link.active::before { content: ''; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--em-600); }
-  .sb-divider { height: 1px; background: var(--border-2); margin: 12px 6px; }
-  .sb-spacer { flex: 1; }
-  .sb-foot { display: flex; flex-direction: column; gap: 1px; padding-top: 6px; border-top: 1px solid var(--border-2); }
-  .sb-foot .sb-link { color: var(--subtle); font-size: .8rem; }
-  .sb-foot .sb-link svg { width: 16px; height: 16px; }
-  .main { margin-left: var(--sbw); padding: 30px 36px 64px; max-width: 1180px; }
-  .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
-  .topbar-bc { font-size: .78rem; color: var(--subtle); margin-bottom: 8px; }
-  .topbar-bc a:hover { color: var(--em-600); }
-  .topbar-bc span { color: var(--border); margin: 0 4px; }
-  .topbar h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -.02em; color: var(--ink); line-height: 1.15; }
-  .topbar-loc { display: flex; align-items: center; gap: 5px; font-size: .84rem; color: var(--muted); margin-top: 8px; }
-  .topbar-loc svg { width: 13px; height: 13px; color: var(--em-500); }
-  .topbar-actions { display: flex; align-items: center; gap: 10px; }
-  .btn-ghost { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: 8px 14px; font-size: .82rem; font-weight: 600; color: var(--ink-2); transition: border-color .12s, color .12s; }
-  .btn-ghost:hover { border-color: var(--em-500); color: var(--em-700); }
-  .btn-ghost svg { width: 13px; height: 13px; }
-  .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
-  .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px 18px 17px; box-shadow: var(--sh-card); }
-  .metric-lbl { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-  .metric-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-  .metric-val { font-family: var(--serif); font-size: 2rem; font-weight: 400; letter-spacing: -.02em; color: var(--ink); }
-  .metric-val sup { font-family: var(--sans); font-size: .9rem; font-weight: 500; margin-left: 1px; color: var(--ink-2); }
-  .metric-delta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .delta-badge { display: inline-flex; align-items: center; gap: 3px; font-size: .82rem; font-weight: 700; }
-  .delta-badge svg { width: 11px; height: 11px; }
-  .delta-badge.up { color: var(--rank-up); }
-  .delta-badge.down { color: var(--rank-down); }
-  .delta-badge.flat { color: var(--subtle); font-weight: 600; }
-  .metric-sub { font-size: .71rem; color: var(--subtle); text-align: right; max-width: 140px; line-height: 1.4; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--sh-card); margin-bottom: 16px; overflow: hidden; }
-  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 16px 20px 14px; border-bottom: 1px solid var(--border-2); }
-  .card-head h2 { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; letter-spacing: -.005em; color: var(--ink); }
-  .card-note { font-size: .73rem; color: var(--subtle); font-weight: 500; white-space: nowrap; }
-  .card-body { padding: 20px; }
-  .trend-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; }
-  .trend-main { padding: 18px 20px; position: relative; }
-  .trend-side { padding: 18px 20px; border-left: 1px solid var(--border-2); }
-  .trend-title { font-size: .78rem; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; }
-  .trend-caption { font-size: .72rem; color: var(--subtle); margin-bottom: 14px; }
-  .chart-wrap { position: relative; }
-  .gridline { stroke: var(--border-2); stroke-width: 1; }
-  .axis-lbl { font-family: var(--sans); font-size: 9.5px; fill: var(--subtle); font-weight: 500; }
-  .line-path { fill: none; stroke: var(--em-600); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-  .area-path { fill: url(#areaGrad); }
-  .pt { fill: var(--em-600); stroke: #fff; stroke-width: 2; }
-  .pt-ghost { fill: var(--surface); stroke: var(--em-600); stroke-width: 1.5; }
-  .range-row { margin-bottom: 22px; }
-  .range-row:last-child { margin-bottom: 0; }
-  .range-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-  .range-name { font-size: .85rem; font-weight: 600; color: var(--ink-2); }
-  .range-vals { font-family: var(--serif); font-size: 1rem; color: var(--ink); letter-spacing: -.005em; }
-  .range-vals b { font-weight: 400; color: var(--em-700); }
-  .range-track { position: relative; height: 8px; background: var(--bg-2); border-radius: 100px; margin-bottom: 8px; }
-  .range-band { position: absolute; top: 0; bottom: 0; background: var(--em-200); border-radius: 100px; }
-  .range-marker { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--em-700); border: 2.5px solid var(--surface); box-shadow: 0 0 0 1.5px var(--em-700); transform: translate(-50%, -50%); }
-  .range-scale { display: flex; justify-content: space-between; font-size: .68rem; color: var(--subtle); }
-  .range-info-rows { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-2); display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 16px; }
-  .range-info-item { min-width: 0; }
-  .range-info-lbl { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
-  .range-info-val { font-size: .88rem; font-weight: 600; color: var(--ink); }
-  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; }
-  .insight-grid.single { grid-template-columns: 1fr; }
-  .insight { padding: 20px 20px 22px; }
-  .insight-grid:not(.single) .insight:first-child { border-right: 1px solid var(--border-2); }
-  .insight-icon { width: 36px; height: 36px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-  .insight-icon.a { background: var(--em-50); }
-  .insight-icon.a svg { color: var(--em-700); }
-  .insight-icon.b { background: var(--bg-2); }
-  .insight-icon.b svg { color: var(--em-800); }
-  .insight-icon svg { width: 18px; height: 18px; }
-  .insight h3 { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; color: var(--ink); margin-bottom: 6px; letter-spacing: -.005em; }
-  .insight p { font-size: .82rem; color: var(--muted); line-height: 1.55; margin-bottom: 12px; max-width: 42ch; }
-  .insight-link { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; font-weight: 600; color: var(--em-600); }
-  .insight-link svg { width: 13px; height: 13px; transition: transform .14s; }
-  .insight-link:hover { color: var(--em-700); }
-  .insight-link:hover svg { transform: translateX(2px); }
-  .kpi-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(135deg, var(--em-800) 0%, var(--em-600) 100%); border-radius: var(--r-lg); padding: 20px 22px; margin: 20px 20px 4px; }
-  .kpi-lbl { font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: 6px; }
-  .kpi-val { font-family: var(--serif); font-weight: 400; font-size: 2.2rem; color: #fff; letter-spacing: -.02em; line-height: 1; }
-  .kpi-val span { font-family: var(--sans); font-size: 1rem; font-weight: 300; opacity: .75; }
-  .kpi-sub { font-size: .75rem; color: rgba(255,255,255,.5); margin-top: 4px; }
-  .kpi-tag { flex-shrink: 0; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: var(--r-sm); padding: 5px 12px; font-size: .72rem; font-weight: 600; color: rgba(255,255,255,.85); white-space: nowrap; }
-  .bar-chart { padding: 20px; }
-  .bar-list { display: flex; flex-direction: column; gap: 13px; }
-  .bar-item { display: grid; grid-template-columns: 150px 1fr 54px; align-items: center; gap: 12px; }
-  .bar-item-lbl { font-size: .79rem; color: var(--ink-2); font-weight: 500; }
-  .bar-item-lbl small { display: block; font-size: .68rem; font-weight: 400; color: var(--subtle); margin-top: 1px; }
-  .bar-track { position: relative; height: 18px; background: var(--bg-2); border-radius: 5px; overflow: hidden; }
-  .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 5px; background: var(--em-500); }
-  .bar-fill.sub { background: var(--em-800); z-index: 2; }
-  .bar-item-val { font-family: var(--serif); font-size: .98rem; color: var(--ink); text-align: right; }
-  .bar-legend-note { font-size: .72rem; color: var(--subtle); margin-top: 16px; line-height: 1.55; }
-  .bar-legend-note .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
-  .compare-wrap { padding: 4px 20px 20px; }
-  .compare-row { margin-bottom: 16px; }
-  .compare-row:last-child { margin-bottom: 0; }
-  .compare-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
-  .compare-lbl { font-size: .8rem; font-weight: 600; color: var(--ink-2); }
-  .compare-num { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
-  .compare-track { position: relative; height: 20px; background: var(--bg-2); border-radius: 6px; overflow: visible; }
-  .compare-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 6px; }
-  .compare-fill.school { background: var(--em-600); }
-  .compare-fill.bench { background: var(--subtle); opacity: .55; }
-  .compare-ref-line { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink-2); }
-  .compare-gap-note { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; border-radius: var(--r-sm); font-size: .78rem; color: var(--ink-2); }
-  .compare-gap-note.neg { background: #fdecea; }
-  .compare-gap-note.pos { background: var(--em-50); }
-  .compare-gap-note strong.neg { color: var(--rank-down); }
-  .compare-gap-note strong.pos { color: var(--rank-up); }
-  .compare-caption { font-size: .72rem; color: var(--subtle); margin-top: 12px; line-height: 1.5; }
-  .rank-hero { padding: 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-  .rank-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 400; color: var(--ink); letter-spacing: -.02em; line-height: 1; }
-  .rank-num-lbl { font-size: .74rem; color: var(--subtle); margin-top: 6px; }
-  .rank-badge-flat { display: inline-flex; align-items: center; gap: 6px; border-radius: 100px; padding: 6px 12px 6px 8px; font-size: .78rem; font-weight: 600; }
-  .rank-badge-flat.up { background: var(--em-50); color: var(--rank-up); }
-  .rank-badge-flat.down { background: #fdecea; color: var(--rank-down); }
-  .rank-badge-flat.same { background: var(--bg); color: var(--muted); border: 1px solid var(--border-2); }
-  .rank-timeline { display: flex; align-items: center; padding: 0 20px 20px; gap: 10px; }
-  .rank-tl-pt { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
-  .rank-tl-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--em-600); }
-  .rank-tl-dot.ghost { background: var(--border); }
-  .rank-tl-yr { font-size: .68rem; color: var(--subtle); }
-  .rank-tl-line { flex: 1; height: 1px; background: var(--border); }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .page-footer { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .data-note { font-size: .75rem; color: var(--subtle); line-height: 1.6; margin-bottom: 20px; }
-  .data-note a { color: var(--em-600); font-weight: 500; }
-  .data-note a:hover { text-decoration: underline; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 10px; }
-  .footer-links a { font-size: .78rem; color: var(--muted); font-weight: 500; }
-  .footer-links a:hover { color: var(--em-700); }
-  .footer-copy { font-size: .72rem; color: var(--subtle); }
-  @media (max-width: 900px) {
-    .sidebar { transform: translateX(-100%); }
-    .sidebar.open { transform: translateX(0); }
-    .mobile-topbar { display: flex; }
-    .sb-scrim.open { display: block; }
-    .main { margin-left: 0; padding: 20px 18px 56px; }
-    .metric-row { grid-template-columns: 1fr 1fr; }
-    .btn-ghost { display: none; }
-  }
-  @media (max-width: 760px) {
-    .trend-grid { grid-template-columns: 1fr; }
-    .trend-side { border-left: none; border-top: 1px solid var(--border-2); }
-  }
-  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) {
-    .insight-grid { grid-template-columns: 1fr; }
-    .insight-grid:not(.single) .insight:first-child { border-right: none; border-bottom: 1px solid var(--border-2); }
-  }
-  @media (max-width: 560px) {
-    .bar-item { grid-template-columns: 108px 1fr 44px; }
-    .range-info-rows { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 520px) {
-    .metric-row { grid-template-columns: 1fr !important; }
-  }
-/* AL-SEO-CSS */
-  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-  .al-est-btn { display: flex; align-items: center; gap: 6px; background: var(--em-600); color: #fff; border-radius: 100px; padding: 8px 14px; font-size: .82rem; font-weight: 600; transition: background .14s; }
-  .al-est-btn:hover { background: var(--em-700); }
-  .al-est-btn svg { width: 13px; height: 13px; }
-  .al-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-2); }
-  .al-cta { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; padding: 7px 13px; border-radius: var(--r-sm); border: 1px solid var(--border); color: var(--ink-3); background: var(--surface); transition: border-color .14s, color .14s, background .14s; }
-  .al-cta svg, .al-est-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
-  .al-cta:hover { border-color: var(--em-500); color: var(--em-700); }
-  .al-cta.primary { background: var(--em-50); border-color: var(--em-200); color: var(--em-800); }
-  .al-cta.primary:hover { background: var(--em-100); border-color: var(--em-400); }
-  .al-sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-2); border-top: 1px solid var(--border-2); }
-  .al-sim { display: block; background: var(--surface); padding: 14px 18px; transition: background .12s; }
-  .al-sim:hover { background: var(--em-50); }
-  .al-sim-name { font-size: .86rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
-  .al-sim-meta { font-size: .74rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .al-sim-foot { padding: 12px 18px; font-size: .74rem; color: var(--subtle); border-top: 1px solid var(--border-2); }
-  .al-sim-foot a { color: var(--em-700); font-weight: 600; }
-  @media (max-width: 900px) { .topbar-actions .al-est-btn { display: flex; } }
-  @media (max-width: 720px) { .al-sim-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 460px) { .al-sim-grid { grid-template-columns: 1fr; } }
-/* /AL-SEO-CSS */
-</style>
-<link rel="stylesheet" href="/theme.css">
-<script src="/theme.js"></script>
-<style id="aba-2026-css">
-  .range-prev { font-size: .72rem; color: var(--subtle); margin-top: 7px; font-variant-numeric: tabular-nums; }
-  .range-prev b { color: var(--muted); font-weight: 600; }
-  .range-chg { display: inline-block; font-weight: 600; margin-left: 6px; color: var(--muted); }
-  .range-chg.up { color: var(--rank-up); }
-  .range-chg.down { color: var(--rank-down); }
-</style>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="theme-color" content="#f4f7f4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)" />
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('atlas-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.classList.add('js');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.from.index>a.entry.index)e.viewTransition.types.add('back');var k=sessionStorage.getItem('al-vt'),h=document.querySelector('[data-vt-name]');sessionStorage.removeItem('al-vt');if(k===location.pathname&&h){h.style.viewTransitionName='school-name';e.viewTransition.finished.finally(function(){h.style.viewTransitionName=''})}}catch(x){}});
+addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var p=new URL(e.activation.entry.url).pathname;if(!/^\/schools\/[^/]+\/$/.test(p))return;var c=window.__alClicked;if(!c||c.getAttribute('href')!==p)return;(c.querySelector('[data-vt]')||c).style.viewTransitionName='school-name';sessionStorage.setItem('al-vt',p)}catch(x){}});})();</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/al.css?v=74a4be91" />
+  <link rel="stylesheet" href="/assets/css/school.css?v=8bc7da41" />
+  <script src="/assets/js/al.js?v=60601a41" defer></script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/reports/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
-
-<div class="mobile-topbar">
-  <button class="mt-toggle" id="sbToggle" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <span class="mobile-topbar-word">Atlas Legis</span>
+<body class="p-school">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="wm" href="/" aria-label="Atlas Legis, home"><span aria-hidden="true" class="keep" style="--i:0">A</span><span aria-hidden="true" class="fold" style="--i:1">t</span><span aria-hidden="true" class="fold" style="--i:2">l</span><span aria-hidden="true" class="fold" style="--i:3">a</span><span aria-hidden="true" class="fold" style="--i:4">s</span><span aria-hidden="true" class="fold" style="--i:5"> </span><span aria-hidden="true" class="slide" style="--i:6">L</span><span aria-hidden="true" class="fold" style="--i:7">e</span><span aria-hidden="true" class="fold" style="--i:8">g</span><span aria-hidden="true" class="fold" style="--i:9">i</span><span aria-hidden="true" class="fold" style="--i:10">s</span></a>
+  <nav class="bar-nav" aria-label="Main"><a href="/schools/" aria-current="true">Schools</a><a href="/rankings/">Rankings</a><a href="/medians/">Medians</a><a href="/finder/">Finder</a><a href="/scholarship-estimator/">Scholarships</a><a href="/debt-planner/">Debt planner</a><a href="/guides/">Guides</a></nav>
+  <div class="bar-act">
+    <button class="icon-btn theme-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark"><svg class="ic t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="ic t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></svg></button>
+    <a class="btn" href="/map/"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5zM9 4v13M15 6.5v13"/></svg>View map</a>
+    <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog"><i></i><span>Menu</span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<header class="field open school-open" id="overview">
+<svg class="terrain plate" viewBox="181.2 213 230 115" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<path d="M236.9 276.9L241.9 274.7L245.1 274.3L248.6 276.9L248.6 283.3L235.5 311L232.3 313.9L229.1 313.9L222.7 308.7L218.2 302.4L216.3 296.8L216.7 292.9L218.3 289.7L221.2 286.5L236.9 276.9M388.5 289.7L392 289.3L395.2 290.4L397.7 292.9L399.2 296.1L399.7 299.3L399.1 305.6L397.6 308.8L393.8 312L388.8 312.4L385.6 310.9L383.4 308.8L381.8 305.6L381.4 302.4L382.5 296.1L385.6 291.4L388.5 289.7M333.9 213L337.7 215.7L340.9 215.9L345.7 213M228.8 328L225.9 325.5L211.8 305.6L209 299.3L208.9 292.9L211.6 286.5L216.3 281.5L241.9 265.2L248.3 263.5L251.5 263.8L254.7 265.6L258 270.5L258.7 280.1L255.9 289.7L247.5 305.6L241.9 319.2L238.7 324.8L235.1 328M358.7 248.1L360.1 245.9L362.7 248.1L362 251.3L360.1 252.8L358.7 251.3L358.7 248.1M318.3 276.9L321.8 277.3L324.2 280.1L324.3 283.3L321.8 287.1L318.6 288.5L315.4 287.9L314.1 286.5L313.5 283.3L314.4 280.1L318.3 276.9M385.6 283.3L392 282.3L398.4 284.3L401.6 287.1L404.6 292.9L405.5 299.3L404.7 308.8L401.6 317.1L398.4 320L392 321L385.6 319.5L379.3 316.1L376 312L374.9 305.6L376.5 296.1L379.3 289.2L382.4 285.2L385.6 283.3M200.8 213L199.2 222.6L193.9 235.4L193.3 238.6L194 240.6L197.6 238.6L213.1 222.3L219 213M326.7 213L328.1 218.7L331.3 222.2L337.7 224.7L350.5 226.6L352.4 229L348.7 244.9L347.2 257.7L347.6 260.9L350 264.1L353.7 265.6L360.1 266.3L363.3 265.9L367.2 264.1L369.8 260.9L371.7 251.3L370.6 241.8L369.5 238.6L366.5 233.9L363.3 231.2L353.7 227.7L351.3 225.8L354.3 213M220.1 328L214.7 318.4L207 308.8L203.2 302.4L202.4 296.1L203.5 289.7L206.5 283.3L209.9 279.1L238.7 260.4L248.3 256.6L254.7 256.9L257.9 258.2L261.2 260.9L263.4 264.1L265.8 273.7L265.4 283.3L263 292.9L245.2 328M347.1 328L350.5 324.7L353.7 323.3L363.3 321.3L366.5 314L374.4 286.5L378 280.1L382.4 277.3L388.8 276.5L398.4 278L404.8 281.5L408.3 286.5L410 292.9L410.3 302.4L408.9 318.4L406.7 328M361.9 328L363.3 325L366.5 322.5L376.1 324.1L388.7 328M308.5 264.1L312.2 262.7L315.4 263.3L328.1 267.4L334.5 271.4L335.6 273.7L335.2 280.1L332.9 286.5L328.1 293.3L321.8 297.3L315.4 298.9L309 298.9L305.8 297.9L303.7 296.1L302.6 292.8L303.1 283.3L305.8 269.9L308.5 264.1M190.3 213L189.6 219.4L185.8 229L181.2 242.8M224.9 213L219.5 224.6L206.8 242.7L200.4 253L197.2 256.5L194 258.2L190.8 258.7L186.4 257.7L182.6 254.5L181.2 251.6M321.6 213L320.1 225.8L320.9 229L324.9 230.7L334.5 232.9L338.5 235.4L340.5 238.6L341.1 241.8L340.9 245.9L339.4 251.3L337.6 254.5L334.5 257L331.3 257.7L328.1 257.4L322.6 254.5L320 251.3L318.6 248.1L316.8 235.4L315.4 233.3L312.2 232.4L302.6 233.1L296.2 235.1L293 237.3L289.7 241.8L288.5 244.9L288 251.3L288.7 254.5L295.2 270.5L295.2 280.1L293 287.7L289.8 292.8L283.4 297.1L280.2 297.8L277 297.1L274.4 292.9L273.4 286.5L272.9 267.3L271.3 260.9L269.4 257.7L264.3 253.3L257.9 250.7L251.5 250.2L241.9 252.7L222.7 264.9L206.8 272.8L203 276.9L199.8 283.3L196.3 296.1L195.8 302.4L196.3 305.6L198 308.8L209.9 320.3L214.5 328M361.9 213L364.3 219.4L369.7 226L373.3 232.2L375.9 241.8L377 254.5L378.3 264.1L380.3 267.3L382.4 268.8L387.8 270.5L404.7 273.7L411.2 276.8M181.2 311.5L184.3 315.2L185 318.4L184 328M253.7 328L257.9 321.5L261.1 318.1L264.3 316.2L267.4 316.3L277.9 328M283.9 328L286.6 326.3L296.4 315.2L302.6 309.8L309 307L324.9 302.8L331.3 299.3L336.7 292.9L344.1 280.1L347.3 277L350.5 275.5L356.9 274.7L363.3 275.8L366.5 278L367.6 280.1L368 286.5L366.1 296.1L361.7 305.6L356.9 310.5L344.1 318.4L340.9 322.5L338.3 328M229.6 213L224.8 225.8L213.5 244.9L210.4 254.5L211.2 257.7L213.1 259.2L216.3 259.6L222.7 257.8L233.3 251.3L241.9 246.8L248.3 244.8L254.7 243.7L267.4 243.4L270.6 243L273.8 241.3L277.6 235.4L278.9 229L278 225.8L270.6 217.4L268.1 213M287.7 213L286.7 219.4L287.8 222.6L293 224.7L302.6 224.6L309 222.5L312.2 220.1L316.5 213M372.8 213L378.5 229L381.6 251.3L383.2 257.7L384.9 260.9L388.8 264.2L395.2 266.2L401.6 266.6L408 265.7L411.2 264.4M181.2 266.2L190.5 270.5L193 273.7L193.6 276.9L193.1 283.3L190.8 292.2L187.6 298.5L184.4 301.1L181.2 301.8M189.7 328L194 321L197.2 319.8L200.4 320.2L203.6 321.9L208.8 328M295.5 328L300.1 321.6L305.8 315.9L312.2 312.3L318.6 310.5L328.1 309.6L331.3 309.9L334.5 311.6L335 315.2L332.3 328M350.5 286.1L347.3 289.4L345.4 292.9L343.1 299.3L343 302.4L344.1 303.8L347.3 304.4L350.5 303.7L353.7 302.2L357 299.3L359.8 292.9L359.9 289.7L358.5 286.5L356.9 285.2L353.7 284.8L350.5 286.1M234.3 213L227.7 238.6L229.1 242.2L232.3 242.2L238.7 240.8L254.7 236.4L261.7 232.2L263.4 229L263.9 225.8L261.6 213M296.5 213L299.4 215.9L304 216.2L305.8 215.8L309.7 213M397.3 213L388.8 217.8L386 222.6L384.8 232.2L386 248.1L388.3 254.5L391.2 257.7L395.2 259.6L398.4 259.9L404.8 257.8L407.9 254.5L411.2 245M181.2 279.3L183.5 283.3L183.1 286.5L181.2 289.8M302.8 328L309 321L315.4 317.8L321.8 317.7L324.9 319.9L326.4 324.8L326.2 328M240.3 213L238.8 219.4L238.9 225.8L240.9 229L245.1 230L249.3 229L253.3 225.8L254.9 222.6L255.4 219.4L254.8 213M395.2 228.1L392 234.1L391.7 241.8L392.3 244.9L394.2 248.1L395.2 249.2L398.4 249.7L401.6 247.3L402.8 244.9L403.8 235.4L401.6 228.2L398.4 226.7L395.2 228.1" stroke-opacity=".2"/>
+<path d="M150.2 401.3L154 401.1L154 400.3L155.4 399.4L155.8 397.9L155.3 395.1L152.7 394.5L152.1 393L152.8 391.8L153.4 389.2L152.6 388.2L153.5 387.1L153.1 386L154.4 386.1L156.8 383.8L158 380.5L158.6 380.3L158.5 377.6L159.2 376.6L158.9 375L161.2 373.2L161.4 371.9L167.7 369.1L167.3 366.9L164.8 364.1L164.3 362.7L163.5 357.8L162.3 356.3L161.3 353.6L161.9 350.8L162.6 349.1L162.1 348.5L163.6 348L164 343.1L163.3 340.7L164.2 337L163.7 336.1L164 332.6L165.2 331.2L164.3 328.5L164.5 326.1L168.1 325.4L169.2 326.1L171.6 326.3L172.2 328.4L173.4 329.6L174.9 329.7L177.5 326.3L180.9 308.2L227.2 316.4L243.4 319L243.7 319.2L268.9 322.8L261.2 378.5L259.5 390.3L251.2 450.1L246.9 449.4L212.8 444.4L190 431.2L176.7 423.5L170.3 419.7L147.5 405.9L148.1 403.2L150.2 401.3ZM397.1 267.1L435.3 269.2L462 270L512.3 270.4L514.1 272.6L516.8 273.5L517.3 272.7L518.8 272.9L519.7 274.3L518.3 276.2L518 277.6L517.1 278L516.8 279.6L515.9 281L519.2 285.1L520.6 288.1L521.8 289L523.2 288.9L524.8 289.5L524.5 290.3L524.8 314.9L524.8 315.9L525 338.5L509.1 338.7L458.6 338.2L425.7 337L392.9 335.4L394.3 314.2L394.4 311.5L395.9 286.8L397.1 267.1ZM372.5 151.9L372.7 151.8L374.2 135L374.5 130.6L427.6 134.2L462.6 135.7L491.6 136.1L491.3 138.6L489.9 140.7L487.2 142.6L486.9 143.5L488.4 145.4L489.6 147.9L490.7 148L492.7 149.2L493.3 150.4L493.1 191.1L490.7 191.1L490.6 192.2L491.9 193.5L491.8 195.6L491 195.7L491.3 197.3L492.7 197.4L493.3 199.7L492.1 201.3L492.2 203.3L491.5 204.2L491.5 205.8L490 207.6L490.1 209.1L492 210.8L493.1 213.9L490.4 213.6L488.7 211.3L489.1 210.2L487.2 209.9L487.2 209.1L484.4 207.8L481.8 207.5L480.5 205.8L479 205.3L476.8 205.7L473.9 205.4L472.8 205.8L470.2 205.1L469.1 206.8L467.3 207.5L465.5 206.1L460 203.1L459.5 201.9L433 201L408.4 199.8L404.7 199.5L368.7 196.8L369.3 190L372.3 154.6L372.5 151.9ZM372.5 151.9L372.3 154.6L369.3 190L368.7 196.8L364.9 242L351.4 240.9L328.6 238.6L324.6 238.1L281.2 232.7L261.4 229.9L247.9 227.8L250 215.1L251.5 205.3L254.1 189.2L257.5 168.2L257.5 167.7L260.3 150L261.5 141.3L262.1 138.3L266.3 138.9L267.5 139.4L281.8 141.3L292.8 142.8L293.4 143L323.8 146.9L324.6 147L342.8 149.1L344.2 149.1L372.5 151.9ZM268.9 322.8L307.2 327.6L307.3 327.8L338.2 331L352.1 332.3L375.9 334.1L375 345.4L374.3 345.4L374 349.5L372.2 373.7L370 403.2L368.1 423.6L366.3 447.1L353.9 446.2L299.1 440.9L298.3 443.1L298.9 444.8L300.2 445.9L268.5 442.1L267.2 452.2L251.2 450.1L259.5 390.3L261.2 378.5L268.9 322.8ZM202.5 196.9L206 197.7L221.5 200.3L232.7 202.2L233 202.3L251.5 205.3L250 215.1L247.9 227.8L261.4 229.9L281.2 232.7L279.6 243.9L274.7 279.8L274 284L272.6 294L272.5 296.5L268.9 322.8L243.7 319.2L243.4 319L227.2 316.4L180.9 308.2L186.9 276.9L188.2 270.8L194.3 239L198.2 219L202.5 196.9ZM368.7 196.8L404.7 199.5L408.4 199.8L433 201L459.5 201.9L460 203.1L465.5 206.1L467.3 207.5L469.1 206.8L470.2 205.1L472.8 205.8L473.9 205.4L476.8 205.7L479 205.3L480.5 205.8L481.8 207.5L484.4 207.8L487.2 209.1L487.2 209.9L489.1 210.2L488.7 211.3L490.4 213.6L493.1 213.9L493.9 214.1L493.6 217.3L495.1 219.9L494.6 221.3L496 222.4L495.9 224L498.3 225.7L497.7 227.2L499.3 229.6L498.7 230.9L499 231.9L498.4 233.8L498.9 235.7L500.4 237L501.6 237.2L501.6 239.5L502.4 240.6L501.6 241.4L501.7 243.3L502.4 244.1L502.8 247.9L503.6 250.1L503 251.1L503.3 252.7L502.4 254.1L504.1 255.5L504.4 257.2L504.4 258.4L505.6 258.5L505.6 259.8L507 263.3L509.2 264.8L509.4 266.3L510.8 267.8L510.3 269.4L512.3 270.4L462 270L435.3 269.2L397.1 267.1L398.5 244.5L364.9 242L368.7 196.8ZM105.9 175.1L105.9 175.1L126.9 180.5L128.4 180.8L154 186.6L164.6 189.1L186.4 193.6L190.1 194.2L193.4 195.1L202.5 196.9L198.2 219L194.3 239L188.2 270.8L186.9 276.9L180.9 308.2L177.5 326.3L174.9 329.7L173.4 329.6L172.2 328.4L171.6 326.3L169.2 326.1L168.1 325.4L164.5 326.1L164.3 328.5L165.2 331.2L164 332.6L163.7 336.1L164.2 337L163.3 340.7L164 343.1L163.6 348L162.1 348.5L162.6 349.1L161.9 350.8L150.8 334.1L139 316.5L123.6 293.2L117.5 283.9L103.8 263.4L95.5 250.9L88.9 241L90.1 236L95.1 217.4L98.9 202.5L105.9 175.1Z" stroke-opacity=".2" stroke-dasharray="2 4"/>
+<path d="M281.2 232.7L324.6 238.1L328.6 238.6L351.4 240.9L364.9 242L398.5 244.5L397.1 267.1L395.9 286.8L394.4 311.5L394.3 314.2L392.9 335.4L381.2 334.6L375.9 334.1L352.1 332.3L338.2 331L307.3 327.8L307.2 327.6L268.9 322.8L272.5 296.5L272.6 294L274 284L274.7 279.8L279.6 243.9L281.2 232.7Z" fill="#8ee2b7" fill-opacity=".07" stroke="#d1ece0" stroke-opacity=".62" stroke-width="1.2"/>
+<path d="M359.7 314L374 306.4L382.9 298L390.3 286L394.8 270L394.9 254L391.6 238L384.8 222L374 207.5L366 200.8L354 194.9L342 192.8L334 193.3L326 195.2L318 198.9L310 204.4L294 218.7L290 220.3L286 219.3L269.1 202L258 193.8L246 188.9L230 187.5L222 188.9L214 191.8L204.3 198L193.7 210L188.3 222L186.2 234L187.6 250L191.8 262L200.2 274L210 281.1L218 284.3L230 286.5L238 286.4L250 284L258 280.7L278 267.5L282 266.1L286 267.3L290 272L300 290L308.8 302L314 307.5L322 313.6L330 317L338 317.8L350 316.8L359.7 314ZM228.7 462L238 458.1L243.8 454L251 446L255.6 438L259.5 426L261.2 414L261.6 398L260.2 390L248.5 378L234.2 366L207.4 350L202.8 346L199 338L196.1 318L193.8 310L189.8 302L182 293.5L174 289L162 286.2L150 286.5L126 291.5L118 290.9L114 289L111.4 286L110.3 282L113.2 254L112.8 242L111.3 234L104.6 218L98 209.1L90 201.7L82 196.3L74 192.6L58 189.1L50 189.1L38 191L22 196.9L10 204.4L0 214L0 302L2.8 306L23.3 322L26.4 326L28.2 334L26.5 358L27.9 374L35 394L45.1 410L58 423.8L70 432.6L86 439.8L98 442L110 441.9L122 439.3L130 436L150 424.1L158 422.3L162 424L166 427.8L180.7 446L194 456.9L202 460.8L210 463L218 463.7L228.7 462ZM840.3 618L850 613.2L858 607.3L869.2 594L876.2 578L877.7 570L878.2 558L876.3 546L871.1 534L849.9 506L842 492.1L830.5 462L829.2 454L829.7 446L839.1 422L846 395.1L849.9 386L858 373.5L888.2 334L896 318L902 297.2L908.8 282L956.8 218L963.9 206L969.2 194L971.8 186L973.9 174L974.3 162L973.1 150L967.5 130L963.8 122L956.2 110L944.5 98L930 89.1L914 84.4L894 83.7L878 86.5L866 90.5L854 96.5L826.9 114L818.2 118L786 128.6L750 143L734 144.2L698 140.7L654 145L614 143.4L608 142L602 138.8L582 118.2L574 112L558 104.5L535 98L530 94.7L526 89.4L515.5 70L506 60.7L494 55.1L482 53.9L470 56.6L458 64.4L453.2 70L448.9 78L446.5 90L447.8 102L453.7 114L462 122.9L478 134L481.5 138L483.1 142L483.6 146L482 154.6L477.4 162L458.6 178L451.8 186L445.6 198L441.9 214L440.9 230L442.1 250L445 266L454.3 302L455 310L454 317.2L449.4 326L433.1 346L418 369.2L410 373.6L386 374.7L362 380.8L358 381.5L354 380.7L350 375L341.7 354L333.3 342L326 335.6L322 333.6L314 331.6L306 331.9L290 337.1L282 342.6L275.2 350L270.6 358L266.5 370L264.6 382L264.7 386L266.3 390L269.5 394L280.9 402L298 408.4L314 409L338 402.9L342 402.8L346 405.7L356.4 430L366.6 442L378 448.7L386 451L406 453.8L410 456.2L413 462L413.5 466L408.5 498L408.3 506L410.4 518L415.8 530L422 537.6L430 544L438 548L454 551.9L510 557.9L522 556.9L530 554.8L538 551.7L558 540.9L566 539.3L602 547.1L614 547.3L622 546.1L634 542.1L646.8 534L657.5 522L670.2 498L674.1 494L678 492.8L682 493.2L694 501L709.7 518L717.1 530L730.8 558L741.2 574L757.4 594L770 605.3L782 613L793.4 618L794 620L838 620L840.3 618Z" stroke-opacity="0.3"/><path d="M248.3 270L254 267L260.1 262L268 250L270.4 238L268.3 226L261.4 214L250 204.8L238 201.1L225.7 202L218 205L211 210L206 215.8L202.5 222L199.6 234L199.8 242L202 250L206 257.8L210 262.6L222 270.6L234 273L242 272.2L248.3 270ZM353 302L358 300.5L366 296.2L372.7 290L378.1 282L381.2 274L382.6 266L381.8 250L379.8 242L374.5 230L369.1 222L362 214.9L350 208.3L342 206.9L334 207.6L326 210.6L318 216.4L313 222L308.1 230L303.2 246L303 258L304.2 266L310.5 282L316.3 290L322 295.3L330 300.1L338 302.5L346 303.1L353 302Z" stroke-opacity="0.34"/><path d="M247.1 258L254.7 250L257.6 242L257.8 234L254 223.6L246 215.5L238 212.3L230 212.4L222 215.6L215.4 222L211.8 230L211.5 242L214.7 250L222 257.8L230 261.3L238 261.5L247.1 258ZM355.2 290L361.7 286L365.6 282L370 274L372.2 262L370.6 250L363.9 234L358.1 226L354 222.2L346 218.2L342 217.5L334 218.6L328 222L323.9 226L317.7 238L314.7 254L315 262L316.9 270L323.7 282L334 289.8L346 292.2L355.2 290Z" stroke-opacity="0.38"/><path d="M239.6 250L244.5 246L246.6 242L246.9 234L245.5 230L242 225.6L238 223.3L234 222.6L230 223.4L226 225.8L223 230L221.7 234L222.5 242L224.7 246L230 250.2L234 251.2L239.6 250ZM349 282L354 279.9L359.4 274L361.9 266L361.4 258L358 248.7L350 234L346 230.3L342 228.9L336.4 230L332.2 234L329 242L325.7 258L326.3 266L329.8 274L334 278.6L342 282.3L349 282Z" stroke-opacity="0.42"/><path d="M347.9 270L350.5 266L350 261.3L346 256.6L342 256.2L339.8 258L337.7 262L338 266.1L342 270.6L346 271L347.9 270Z" stroke-opacity="0.46"/>
+<g stroke="none" fill="#d1ece0" fill-opacity=".5"><circle cx="235.2" cy="242.9" r="0.78"/><circle cx="233.6" cy="230.9" r="0.78"/><circle cx="202" cy="393.9" r="0.78"/><circle cx="342.4" cy="262.8" r="0.78"/><circle cx="218.4" cy="424.6" r="0.78"/><circle cx="390.9" cy="413" r="0.78"/><circle cx="306.9" cy="371.2" r="0.78"/><circle cx="340.1" cy="232.6" r="0.78"/></g>
+<g class="here" transform="translate(346.8 270.5)"><circle r="5.98" stroke="#eef7f1" stroke-opacity=".5"/><circle r="2.99" stroke="#eef7f1" stroke-opacity=".9"/><circle r="1.38" fill="#eef7f1" stroke="none"/></g>
+</svg>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/schools/">Schools</a><span aria-hidden="true">/</span><span aria-current="page">University of Denver Sturm College of Law</span></nav>
+  <h1 class="long" data-vt-name>University of Denver Sturm College of Law</h1>
+  <p class="where"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.500a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>Denver, CO</span><span class="deg figure">39.68° N, 104.96° W</span></p>
+  <div class="acts"><!-- AL-SEO:TOPBTN --><a class="btn" href="/scholarship-estimator/?school=university-of-denver-sturm-college-of-law" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_header","school":"university-of-denver-sturm-college-of-law"}'>Estimate my scholarship<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><!-- /AL-SEO:TOPBTN -->
+    <a class="btn line" href="/reports/university-of-denver-sturm-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 report<svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </div>
-<div class="sb-scrim" id="sbScrim"></div>
+</header>
+<section class="wrap" aria-label="Key figures"><dl class="stats"><div class="stat"><dt>Median LSAT</dt><dd class="figure">161</dd><dd class="stat-n"><span class="up"><span aria-hidden="true">↑</span> <span class="vh">Up</span>1 pt</span> vs. Class of 2025 (160) · 16-yr high</dd></div><div class="stat"><dt>Median GPA</dt><dd class="figure">3.70</dd><dd class="stat-n"><span class="up"><span aria-hidden="true">↑</span> <span class="vh">Up</span>0.04</span> vs. Class of 2025 (3.66) · 16-yr high</dd></div><div class="stat"><dt>Bar-required jobs (FTLT)</dt><dd class="figure">77.2<sup>%</sup></dd><dd class="stat-n"><span class="flat">Class of 2025</span> 220 of 285 graduates</dd></div></dl></section>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><a href="#trends">Trends</a><a href="#admissions">Admissions</a><a href="#employment">Employment</a><a href="#scholarships">Scholarships</a><a href="#bar-passage">Bar passage</a><a href="#rankings">Ranking</a><a href="#similar">Similar schools</a></div></nav>
+<section class="wrap says card" aria-labelledby="insights-h"><h2 class="vh" id="insights-h">Insights</h2><div class="says-g"><div class="insight" data-rv><h3 class="big">Admissions medians reach a 16-year high</h3><p>Median LSAT is 161 (up 1 pt) and median GPA is 3.70 (up 0.04) for the Fall 2026 entering class. Both full-time medians are the highest in Atlas Legis's tracked history (2011–2026).</p><a class="link" href="#admissions">View admissions range</a></div><div class="insight" data-rv><h3 class="big">Most students receive a scholarship</h3><p>76% of the school's 687 full-time J.D. students hold some level of tuition scholarship — the largest share falls in the half to full tuition tier.</p><a class="link" href="#scholarships">View scholarship breakdown</a></div></div></section>
+<section class="sec wrap card" id="trends" aria-labelledby="trends-h">
+  <div class="sec-top card-head"><h2 class="sec-h" id="trends-h">Admissions trends</h2><p class="fine card-note">2011 – 2026. 50th percentile, full-time entering class by year.</p></div>
+  <div class="lc-2" data-rv><figure class="lc" tabindex="0" data-lc='{"x":[0,66.7,133.3,200,266.7,333.3,400,466.7,533.3,600,666.7,733.3,800,866.7,933.3,1000],"y":[104.1,134.7,165.3,226.5,195.9,195.9,195.9,165.3,134.7,134.7,104.1,104.1,104.1,134.7,104.1,73.5],"l":["160","159","158","156","157","157","157","158","159","159","160","160","160","159","160","161"],"t":[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]}' role="group" aria-label="Median LSAT by year, 2011 to 2026: from 160 to 161. Use the arrow keys to read each year.">
+  <div class="lc-h"><h3>Median LSAT</h3><p class="lc-read" aria-live="polite"><b>161</b> <span>2026</span></p></div>
+  <div class="lc-p">
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path class="lc-grid" d="M0 257.1H1000"/><path class="lc-grid" d="M0 104.1H1000"/>
+      <g class="draw"><path class="lc-area" d="M0 104.1L66.7 134.7L133.3 165.3L200 226.5L266.7 195.9L333.3 195.9L400 195.9L466.7 165.3L533.3 134.7L600 134.7L666.7 104.1L733.3 104.1L800 104.1L866.7 134.7L933.3 104.1L1000 73.5L1000 300L0 300Z"/><path class="lc-line" d="M0 104.1L66.7 134.7L133.3 165.3L200 226.5L266.7 195.9L333.3 195.9L400 195.9L466.7 165.3L533.3 134.7L600 134.7L666.7 104.1L733.3 104.1L800 104.1L866.7 134.7L933.3 104.1L1000 73.5"/><path class="lc-pts" d="M0 104.1h0M66.7 134.7h0M133.3 165.3h0M200 226.5h0M266.7 195.9h0M333.3 195.9h0M400 195.9h0M466.7 165.3h0M533.3 134.7h0M600 134.7h0M666.7 104.1h0M733.3 104.1h0M800 104.1h0M866.7 134.7h0M933.3 104.1h0M1000 73.5h0"/><path class="lc-last" d="M1000 73.5h0"/></g>
+      <line class="lc-rule" x1="1000" x2="1000" y1="0" y2="300"/><path class="lc-dot" d="M1000 73.5h0"/>
+    </svg>
+    <span class="lc-y" style="top:85.71%">155</span><span class="lc-y" style="top:34.69%">160</span>
+    <span class="lc-x" style="left:0%">2011</span><span class="lc-x" style="left:20%">2014</span><span class="lc-x" style="left:40%">2017</span><span class="lc-x" style="left:60%">2020</span><span class="lc-x" style="left:80%">2023</span><span class="lc-x end" style="left:100%">2026</span>
+  </div><div class="lc-foot"></div>
+</figure><figure class="lc" tabindex="0" data-lc='{"x":[0,66.7,133.3,200,266.7,333.3,400,466.7,533.3,600,666.7,733.3,800,866.7,933.3,1000],"y":[180,223.6,196.4,223.6,207.3,234.5,201.8,196.4,185.5,147.3,103.6,125.5,120,92.7,87.3,65.5],"l":["3.50","3.42","3.47","3.42","3.45","3.40","3.46","3.47","3.49","3.56","3.64","3.60","3.61","3.66","3.67","3.71"],"t":[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]}' role="group" aria-label="Median GPA by year, 2011 to 2026: from 3.50 to 3.71. Use the arrow keys to read each year.">
+  <div class="lc-h"><h3>Median GPA</h3><p class="lc-read" aria-live="polite"><b>3.71</b> <span>2026</span></p></div>
+  <div class="lc-p">
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path class="lc-grid" d="M0 234.5H1000"/><path class="lc-grid" d="M0 125.5H1000"/><path class="lc-grid" d="M0 16.4H1000"/>
+      <g class="draw"><path class="lc-area" d="M0 180L66.7 223.6L133.3 196.4L200 223.6L266.7 207.3L333.3 234.5L400 201.8L466.7 196.4L533.3 185.5L600 147.3L666.7 103.6L733.3 125.5L800 120L866.7 92.7L933.3 87.3L1000 65.5L1000 300L0 300Z"/><path class="lc-line" d="M0 180L66.7 223.6L133.3 196.4L200 223.6L266.7 207.3L333.3 234.5L400 201.8L466.7 196.4L533.3 185.5L600 147.3L666.7 103.6L733.3 125.5L800 120L866.7 92.7L933.3 87.3L1000 65.5"/><path class="lc-pts" d="M0 180h0M66.7 223.6h0M133.3 196.4h0M200 223.6h0M266.7 207.3h0M333.3 234.5h0M400 201.8h0M466.7 196.4h0M533.3 185.5h0M600 147.3h0M666.7 103.6h0M733.3 125.5h0M800 120h0M866.7 92.7h0M933.3 87.3h0M1000 65.5h0"/><path class="lc-last" d="M1000 65.5h0"/></g>
+      <line class="lc-rule" x1="1000" x2="1000" y1="0" y2="300"/><path class="lc-dot" d="M1000 65.5h0"/>
+    </svg>
+    <span class="lc-y" style="top:78.18%">3.4</span><span class="lc-y" style="top:41.82%">3.6</span><span class="lc-y" style="top:5.45%">3.8</span>
+    <span class="lc-x" style="left:0%">2011</span><span class="lc-x" style="left:20%">2014</span><span class="lc-x" style="left:40%">2017</span><span class="lc-x" style="left:60%">2020</span><span class="lc-x" style="left:80%">2023</span><span class="lc-x end" style="left:100%">2026</span>
+  </div><div class="lc-foot"></div>
+</figure></div>
 
-<aside class="sidebar" id="sidebar" aria-label="Site navigation">
-  <div class="sb-brand">
-    <div class="sb-wordmark">Atlas Legis</div>
-    <div class="sb-tagline">Law School Analytics</div>
+  <details class="more"><summary>Every year as a table</summary><div class="more-t"><table class="tbl"><thead><tr><th scope="col">Entering class</th><th scope="col" class="r">Median LSAT</th><th scope="col" class="r">Median GPA</th></tr></thead><tbody><tr><th scope="row">2026</th><td class="r">161</td><td class="r">3.71</td></tr><tr><th scope="row">2025</th><td class="r">160</td><td class="r">3.67</td></tr><tr><th scope="row">2024</th><td class="r">159</td><td class="r">3.66</td></tr><tr><th scope="row">2023</th><td class="r">160</td><td class="r">3.61</td></tr><tr><th scope="row">2022</th><td class="r">160</td><td class="r">3.60</td></tr><tr><th scope="row">2021</th><td class="r">160</td><td class="r">3.64</td></tr><tr><th scope="row">2020</th><td class="r">159</td><td class="r">3.56</td></tr><tr><th scope="row">2019</th><td class="r">159</td><td class="r">3.49</td></tr><tr><th scope="row">2018</th><td class="r">158</td><td class="r">3.47</td></tr><tr><th scope="row">2017</th><td class="r">157</td><td class="r">3.46</td></tr><tr><th scope="row">2016</th><td class="r">157</td><td class="r">3.40</td></tr><tr><th scope="row">2015</th><td class="r">157</td><td class="r">3.45</td></tr><tr><th scope="row">2014</th><td class="r">156</td><td class="r">3.42</td></tr><tr><th scope="row">2013</th><td class="r">158</td><td class="r">3.47</td></tr><tr><th scope="row">2012</th><td class="r">159</td><td class="r">3.42</td></tr><tr><th scope="row">2011</th><td class="r">160</td><td class="r">3.50</td></tr></tbody></table></div></details>
+</section>
+<section class="sec wrap split card" id="admissions" aria-labelledby="admissions-h">
+  <div class="side card-head"><h2 class="sec-h" id="admissions-h">Admissions range</h2><p class="fine card-note">Class of 2026, ABA 509. Each bar runs from the 25th to the 75th percentile and the line marks the median. The thin bar beneath is 2025.</p></div>
+  <div><div class="rng">
+  <div class="rng-h"><h3>LSAT</h3><p class="figure"><span>157</span> <b>161</b> <span>163</span></p></div>
+  <div class="rng-t" role="img" aria-label="LSAT: 25th percentile 157, median 161, 75th percentile 163">
+    <i class="band" style="left:40%;width:20%"></i><i class="was" style="left:36.67%;width:20%"></i><i class="was-m" style="left:50%"></i><i class="mark" style="left:53.33%"></i>
   </div>
-  <a class="sb-map-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
-  <div class="sb-school">
-    <div class="sb-school-name">University of Denver Sturm College of Law</div>
-    <div class="sb-school-loc">Denver, CO</div>
+  <div class="rng-s" aria-hidden="true"><span>145</span><span>175</span></div>
+  <p class="fine rng-p"><b>2025</b> 156 – 160 – 162, <span class="up">median +1</span></p>
+</div><div class="rng">
+  <div class="rng-h"><h3>Undergraduate GPA</h3><p class="figure"><span>3.42</span> <b>3.70</b> <span>3.83</span></p></div>
+  <div class="rng-t" role="img" aria-label="Undergraduate GPA: 25th percentile 3.42, median 3.70, 75th percentile 3.83">
+    <i class="band" style="left:42%;width:41%"></i><i class="was" style="left:36%;width:44%"></i><i class="was-m" style="left:66%"></i><i class="mark" style="left:70%"></i>
   </div>
-  <div class="sb-nav">
-    <a class="sb-link active" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>Overview</a>
-    <a class="sb-link" href="#admissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10l-10-5-10 5 10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Admissions</a>
-    <a class="sb-link" href="#employment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Employment</a>
-    <a class="sb-link" href="#scholarships"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 8h18M12 8c-1.7-2.5-3.8-4-5.2-2.6-1.4 1.4.4 2.6 5.2 2.6zm0 0c1.7-2.5 3.8-4 5.2-2.6 1.4 1.4-.4 2.6-5.2 2.6z"/></svg>Scholarships</a>
-    <a class="sb-link" href="#bar-passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6zM19 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6zM5 7h14M9 21h6"/></svg>Bar Passage</a>
-    <a class="sb-link" href="#rankings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 5M17 6h3a3 3 0 0 1-3 5"/></svg>Rankings</a>
+  <div class="rng-s" aria-hidden="true"><span>3.0</span><span>4.0</span></div>
+  <p class="fine rng-p"><b>2025</b> 3.36 – 3.66 – 3.80, <span class="up">median +0.04</span></p>
+</div>
+    <dl class="facts"><div><dt>1L class size</dt><dd class="figure">276</dd></div><div><dt>Acceptance rate</dt><dd class="figure">36.49%</dd></div><div><dt>Annual tuition</dt><dd class="figure">$63,390</dd></div><div><dt>Application deadline</dt><dd class="figure">6/1/2027</dd></div><div><dt>Application fee</dt><dd class="figure">$65</dd></div></dl>
   </div>
-  <div class="sb-divider"></div>
-  <div class="sb-group-lbl">Tools &amp; Directory</div>
-  <div class="sb-nav">
-    <a class="sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
-    <a class="sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
-    <a class="sb-link" href="/medians/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
-    <a class="sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
-    <a class="sb-link" href="/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
-    <a class="sb-link" href="/debt-planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
-    <a class="sb-link" href="/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
+</section>
+<section class="sec wrap split card" id="employment" aria-labelledby="employment-h">
+  <div class="side card-head"><h2 class="sec-h" id="employment-h">Employment outcomes</h2><p class="fine card-note">Class of 2025</p>
+    <p class="huge figure">77.2<sup>%</sup></p><p class="cap">Bar-required jobs (FTLT). The ABA's count of full-time, long-term jobs that require bar admission: 220 of 285 graduates, including 2 in jobs the school funds.</p></div>
+  <div><ul class="bars" role="list" data-rv><li class="bar-item"><span class="bar-l">Any Law Firm <small>incl. BigLaw</small></span><span class="track"><i style="--v:0.996"></i><i class="sub" style="--v:0.238"></i></span><b class="figure">49.8%</b><small class="bar-s">BigLaw, 251+ attorneys: 11.9%</small></li><li class="bar-item"><span class="bar-l">Government</span><span class="track"><i style="--v:0.238"></i></span><b class="figure">11.9%</b></li><li class="bar-item"><span class="bar-l">Public Interest</span><span class="track"><i style="--v:0.218"></i></span><b class="figure">10.9%</b></li><li class="bar-item"><span class="bar-l">Business & Industry</span><span class="track"><i style="--v:0.182"></i></span><b class="figure">9.1%</b></li><li class="bar-item"><span class="bar-l">Unemployed, Seeking</span><span class="track"><i style="--v:0.168"></i></span><b class="figure">8.4%</b></li><li class="bar-item"><span class="bar-l">All Clerkships <small>incl. federal</small></span><span class="track"><i style="--v:0.162"></i><i class="sub" style="--v:0.008"></i></span><b class="figure">8.1%</b><small class="bar-s">Federal clerkships: 0.4%</small></li><li class="bar-item"><span class="bar-l">JD Advantage</span><span class="track"><i style="--v:0.148"></i></span><b class="figure">7.4%</b></li><li class="bar-item"><span class="bar-l">Education</span><span class="track"><i style="--v:0.008"></i></span><b class="figure">0.4%</b></li></ul>
+  <p class="fine">Share of the total graduating class (ABA denominator). The darker part of a bar is a subset already counted in it. Bars are drawn to 50%.</p></div>
+</section>
+<section class="sec wrap split card" id="scholarships" aria-labelledby="scholarships-h">
+  <div class="side card-head"><h2 class="sec-h" id="scholarships-h">Scholarship distribution</h2><p class="fine card-note">687 full-time J.D. students</p></div>
+  <div>
+    <div class="stack" role="img" aria-label="No scholarship: 162; Less than ½ tuition: 201; Half to full tuition: 304; Full tuition: 0; More than full tuition: 20" data-rv><i class="t0" style="flex-grow:162"></i><i class="t1" style="flex-grow:201"></i><i class="t2" style="flex-grow:304"></i><i class="t4" style="flex-grow:20"></i></div>
+    <ul class="key" role="list"><li class="bar-item"><i class="t0"></i><span>No scholarship</span><b class="figure">162</b><small class="figure">23.6%</small></li><li class="bar-item"><i class="t1"></i><span>Less than ½ tuition</span><b class="figure">201</b><small class="figure">29.3%</small></li><li class="bar-item"><i class="t2"></i><span>Half to full tuition</span><b class="figure">304</b><small class="figure">44.3%</small></li><li class="bar-item zero"><i class="t3"></i><span>Full tuition</span><b class="figure">0</b><small class="figure">0.0%</small></li><li class="bar-item"><i class="t4"></i><span>More than full tuition</span><b class="figure">20</b><small class="figure">2.9%</small></li></ul>
+    <p class="fine">Share of all 687 full-time J.D. students, 2025–26 academic year (2026 ABA 509 report).</p>
+    <!-- AL-SEO:CTA --><div class="acts-row">
+      <a class="btn" href="/scholarship-estimator/?school=university-of-denver-sturm-college-of-law" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"university-of-denver-sturm-college-of-law"}'>Estimate your scholarship at University of Denver Sturm College of Law<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn line" href="/debt-planner/?school=university-of-denver-sturm-college-of-law" data-al-event="debt_planner_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"university-of-denver-sturm-college-of-law"}'>Plan your debt here</a>
+    </div><!-- /AL-SEO:CTA -->
   </div>
-  <div class="sb-spacer"></div>
-  <div class="sb-foot">
-    <a class="sb-link" href="/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
-    <a class="sb-link" href="/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
-    <a class="sb-link" href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
+</section>
+<div class="sec wrap halves"><section class="half card" id="bar-passage" aria-labelledby="bar-h">
+  <div class="card-head"><h2 class="sec-h" id="bar-h">First-time bar passage</h2><p class="fine card-note">Class of 2024</p></div>
+  <p class="huge figure">84.89<sup>%</sup></p>
+  <div class="cmp" data-rv>
+    <div><span>This school</span><span class="track"><i style="--v:0.8489"></i></span><b class="figure">84.89%</b></div>
+    <div class="avg"><span>ABA weighted average</span><span class="track"><i style="--v:0.8506999999999999"></i></span><b class="figure">85.07%</b></div>
   </div>
-</aside>
+  <p class="cmp-n"><b class="down figure">−0.18 pts</b> below the ABA weighted average for peer schools in the same jurisdictions.</p>
+  <p class="fine">Based on 225 first-time takers.</p>
+</section><section class="half card" id="rankings" aria-labelledby="rank-h">
+  <div class="card-head"><h2 class="sec-h" id="rank-h">U.S. News ranking</h2><p class="fine card-note">2026</p></div>
+  <p class="huge figure">#91</p>
+  <p class="cap">2026 overall rank</p>
+  <div class="rk" data-rv><div><i></i><b class="figure">#88</b><small>2025</small></div><span class="rk-m"><span class="down"><span aria-hidden="true">↓</span> Down 3 spots</span></span><div class="now"><i></i><b class="figure">#91</b><small>2026</small></div></div>
+</section></div>
 
-<main class="main" id="overview">
-  <div class="topbar">
-    <div>
-      <div class="topbar-bc"><a href="/">Home</a><span>›</span><a href="/schools/">Schools</a><span>›</span>University of Denver Sturm College of Law</div>
-      <h1>University of Denver Sturm College of Law</h1>
-      <div class="topbar-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Denver, CO</div>
-    </div>
-    <div class="topbar-actions">
-      <!-- AL-SEO:TOPBTN --><a class="al-est-btn" href="/scholarship-estimator/?school=university-of-denver-sturm-college-of-law" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_header","school":"university-of-denver-sturm-college-of-law"}'>Estimate my scholarship<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><!-- /AL-SEO:TOPBTN -->
-      <a class="btn-ghost" href="/reports/university-of-denver-sturm-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 Report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
-    </div>
-  </div>
-
-  <div class="metric-row">
-    <div class="metric-card">
-      <div class="metric-lbl">Median LSAT</div>
-      <div class="metric-bottom">
-        <div class="metric-val">161</div>
-        <div class="metric-delta">
-          <span class="delta-badge up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>1 pts</span>
-          <span class="metric-sub">vs. Class of 2025 (160) · 16-yr high</span>
-        </div>
-      </div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-lbl">Median GPA</div>
-      <div class="metric-bottom">
-        <div class="metric-val">3.70</div>
-        <div class="metric-delta">
-          <span class="delta-badge up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>0.04</span>
-          <span class="metric-sub">vs. Class of 2025 (3.66) · 16-yr high</span>
-        </div>
-      </div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-lbl">Bar-Required Jobs (FTLT)</div>
-      <div class="metric-bottom">
-        <div class="metric-val">80.7<sup>%</sup></div>
-        <div class="metric-delta">
-          <span class="delta-badge flat">Class of 2025</span>
-          <span class="metric-sub">Full-time, long-term</span>
-        </div>
-      </div>
-    </div></div>
-  
-  <div class="card">
-    <div class="card-head">
-      <h2>Admissions Trends</h2>
-      <span class="card-note">2011 – 2026</span>
-    </div>
-    <div class="trend-grid">
-      <div class="trend-main">
-        <div class="trend-title">Median LSAT</div>
-        <div class="trend-caption">50th-percentile score, full-time entering class by year</div>
-        <div class="chart-wrap">
-          <svg viewBox="0 0 640 220" width="100%" style="overflow: visible;" role="img" aria-label="Median LSAT from 2011 to 2026">
-            <defs>
-              <linearGradient id="areaGrad-university-of-denver-sturm-college-of-law" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#059669" stop-opacity="0.16"/>
-                <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line class="gridline" x1="40" y1="16.0" x2="624" y2="16.0"/><line class="gridline" x1="40" y1="74.7" x2="624" y2="74.7"/><line class="gridline" x1="40" y1="133.3" x2="624" y2="133.3"/><line class="gridline" x1="40" y1="192.0" x2="624" y2="192.0"/>
-            <text class="axis-lbl" x="34" y="19.0" text-anchor="end">164</text><text class="axis-lbl" x="34" y="77.7" text-anchor="end">161</text><text class="axis-lbl" x="34" y="136.3" text-anchor="end">157</text><text class="axis-lbl" x="34" y="195.0" text-anchor="end">154</text>
-            <path class="area-path" style="fill:url(#areaGrad-university-of-denver-sturm-college-of-law)" d="M40.0,86.4 L78.9,104.0 L117.9,121.6 L156.8,156.8 L195.7,139.2 L234.7,139.2 L273.6,139.2 L312.5,121.6 L351.5,104.0 L390.4,104.0 L429.3,86.4 L468.3,86.4 L507.2,86.4 L546.1,104.0 L585.1,86.4 L624.0,68.8 L624.0,192.0 L40.0,192.0 Z"/>
-            <path class="line-path" d="M40.0,86.4 L78.9,104.0 L117.9,121.6 L156.8,156.8 L195.7,139.2 L234.7,139.2 L273.6,139.2 L312.5,121.6 L351.5,104.0 L390.4,104.0 L429.3,86.4 L468.3,86.4 L507.2,86.4 L546.1,104.0 L585.1,86.4 L624.0,68.8"/>
-            <circle class="pt-ghost" cx="40.0" cy="86.4" r="3"/><circle class="pt-ghost" cx="78.9" cy="104.0" r="3"/><circle class="pt-ghost" cx="117.9" cy="121.6" r="3"/><circle class="pt-ghost" cx="156.8" cy="156.8" r="3"/><circle class="pt-ghost" cx="195.7" cy="139.2" r="3"/><circle class="pt-ghost" cx="234.7" cy="139.2" r="3"/><circle class="pt-ghost" cx="273.6" cy="139.2" r="3"/><circle class="pt-ghost" cx="312.5" cy="121.6" r="3"/><circle class="pt-ghost" cx="351.5" cy="104.0" r="3"/><circle class="pt-ghost" cx="390.4" cy="104.0" r="3"/><circle class="pt-ghost" cx="429.3" cy="86.4" r="3"/><circle class="pt-ghost" cx="468.3" cy="86.4" r="3"/><circle class="pt-ghost" cx="507.2" cy="86.4" r="3"/><circle class="pt-ghost" cx="546.1" cy="104.0" r="3"/><circle class="pt-ghost" cx="585.1" cy="86.4" r="3"/><circle class="pt" cx="624.0" cy="68.8" r="4.5"/>
-            <text class="axis-lbl" x="40.0" y="208" text-anchor="middle">2011</text><text class="axis-lbl" x="156.8" y="208" text-anchor="middle">2014</text><text class="axis-lbl" x="273.6" y="208" text-anchor="middle">2017</text><text class="axis-lbl" x="390.4" y="208" text-anchor="middle">2020</text><text class="axis-lbl" x="507.2" y="208" text-anchor="middle">2023</text><text class="axis-lbl" x="624.0" y="208" text-anchor="middle">2026</text>
-          </svg>
-        </div>
-      </div>
-      <div class="trend-side">
-        <div class="trend-title">Median GPA</div>
-        <div class="trend-caption">50th-percentile GPA, full-time entering class by year</div>
-        <svg viewBox="0 0 320 140" width="100%" style="overflow: visible;" role="img" aria-label="Median GPA from 2011 to 2026">
-          <line class="gridline" x1="14" y1="12.0" x2="306" y2="12.0"/>
-          <line class="gridline" x1="14" y1="118.0" x2="306" y2="118.0"/>
-          <path class="line-path" d="M14.0,72.6 L33.5,84.7 L52.9,77.1 L72.4,84.7 L91.9,80.1 L111.3,87.7 L130.8,78.6 L150.3,77.1 L169.7,74.1 L189.2,63.5 L208.7,51.4 L228.1,57.4 L247.6,55.9 L267.1,48.3 L286.5,46.8 L306.0,40.8"/>
-          <circle class="pt-ghost" cx="14.0" cy="72.6" r="2.5"/><circle class="pt-ghost" cx="33.5" cy="84.7" r="2.5"/><circle class="pt-ghost" cx="52.9" cy="77.1" r="2.5"/><circle class="pt-ghost" cx="72.4" cy="84.7" r="2.5"/><circle class="pt-ghost" cx="91.9" cy="80.1" r="2.5"/><circle class="pt-ghost" cx="111.3" cy="87.7" r="2.5"/><circle class="pt-ghost" cx="130.8" cy="78.6" r="2.5"/><circle class="pt-ghost" cx="150.3" cy="77.1" r="2.5"/><circle class="pt-ghost" cx="169.7" cy="74.1" r="2.5"/><circle class="pt-ghost" cx="189.2" cy="63.5" r="2.5"/><circle class="pt-ghost" cx="208.7" cy="51.4" r="2.5"/><circle class="pt-ghost" cx="228.1" cy="57.4" r="2.5"/><circle class="pt-ghost" cx="247.6" cy="55.9" r="2.5"/><circle class="pt-ghost" cx="267.1" cy="48.3" r="2.5"/><circle class="pt-ghost" cx="286.5" cy="46.8" r="2.5"/><circle class="pt" cx="306.0" cy="40.8" r="4"/>
-        </svg>
-        <div class="mini-chart-lbl" style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--subtle);margin-top:6px;"><span>2011</span><span>2026</span></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="card">
-    <div class="card-head"><h2>Insights</h2></div>
-    <div class="insight-grid">
-      
-      <div class="insight">
-        <div class="insight-icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
-        <h3>Admissions medians reach a 16-year high</h3>
-        <p>Median LSAT is 161 (up 1 pts) and median GPA is 3.70 (up 0.04) for the Fall 2026 entering class. Both full-time medians are the highest in Atlas Legis's tracked history (2011–2026).</p>
-        <a class="insight-link" href="#admissions">View admissions range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="insight">
-        <div class="insight-icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 8h18"/></svg></div>
-        <h3>Most students receive a scholarship</h3>
-        <p>76% of the school's 687 full-time J.D. students hold some level of tuition scholarship — the largest share falls in the half to full tuition tier.</p>
-        <a class="insight-link" href="#scholarships">View scholarship breakdown <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </div>
-  
-  <div class="card" id="admissions">
-    <div class="card-head">
-      <h2>Admissions Range</h2>
-      <span class="card-note">Class of 2026 · ABA 509</span>
-    </div>
-    <div class="card-body">
-      <div class="range-row">
-        <div class="range-top"><span class="range-name">LSAT</span><span class="range-vals">157 – <b>161</b> – 163</span></div>
-        <div class="range-track">
-          <div class="range-band" style="left:40.0%; width:20.0%;"></div>
-          <div class="range-marker" style="left:53.3%;"></div>
-        </div>
-        <div class="range-scale"><span>145</span><span>175</span></div>
-        <div class="range-prev"><b>2025:</b> 156 – 160 – 162<span class="range-chg up">median +1</span></div>
-      </div>
-      <div class="range-row">
-        <div class="range-top"><span class="range-name">Undergraduate GPA</span><span class="range-vals">3.42 – <b>3.70</b> – 3.83</span></div>
-        <div class="range-track">
-          <div class="range-band" style="left:42.0%; width:41.0%;"></div>
-          <div class="range-marker" style="left:70.0%;"></div>
-        </div>
-        <div class="range-scale"><span>3.0</span><span>4.0</span></div>
-        <div class="range-prev"><b>2025:</b> 3.36 – 3.66 – 3.80<span class="range-chg up">median +0.04</span></div>
-      </div>
-      <div class="range-info-rows">
-        <div class="range-info-item"><div class="range-info-lbl">1L Class Size</div><div class="range-info-val">276</div></div>
-        <div class="range-info-item"><div class="range-info-lbl">Annual Tuition</div><div class="range-info-val">$63,390</div></div>
-        <div class="range-info-item"><div class="range-info-lbl">App. Deadline</div><div class="range-info-val">6/1/2027</div></div>
-        <div class="range-info-item"><div class="range-info-lbl">App. Fee</div><div class="range-info-val">$65</div></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="card" id="employment">
-    <div class="card-head">
-      <h2>Employment Outcomes</h2>
-      <span class="card-note">Class of 2025</span>
-    </div>
-    <div class="kpi-banner">
-      <div>
-        <div class="kpi-lbl">Bar-Required Jobs (FTLT)</div>
-        <div class="kpi-val">80.7<span>%</span></div>
-        <div class="kpi-sub">Full-time, long-term · of total graduates</div>
-      </div>
-      <div class="kpi-tag">Class of 2025</div>
-    </div>
-    <div class="bar-chart">
-      <div class="bar-list">
-        
-        <div class="bar-item">
-          <div class="bar-item-lbl">Any Law Firm<small>incl. BigLaw</small></div>
-          <div class="bar-track"><div class="bar-fill" style="width:49.8%;"></div><div class="bar-fill sub" style="width:11.9%;"></div></div>
-          <div class="bar-item-val">49.8%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Government</div>
-          <div class="bar-track"><div class="bar-fill" style="width:11.9%;"></div></div>
-          <div class="bar-item-val">11.9%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Public Interest</div>
-          <div class="bar-track"><div class="bar-fill" style="width:10.9%;"></div></div>
-          <div class="bar-item-val">10.9%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Business &amp; Industry</div>
-          <div class="bar-track"><div class="bar-fill" style="width:9.1%;"></div></div>
-          <div class="bar-item-val">9.1%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Unemployed, Seeking</div>
-          <div class="bar-track"><div class="bar-fill" style="width:8.4%;"></div></div>
-          <div class="bar-item-val">8.4%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">All Clerkships<small>incl. federal</small></div>
-          <div class="bar-track"><div class="bar-fill" style="width:8.1%;"></div><div class="bar-fill sub" style="width:0.4%;"></div></div>
-          <div class="bar-item-val">8.1%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">JD Advantage</div>
-          <div class="bar-track"><div class="bar-fill" style="width:7.4%;"></div></div>
-          <div class="bar-item-val">7.4%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Education</div>
-          <div class="bar-track"><div class="bar-fill" style="width:0.4%;"></div></div>
-          <div class="bar-item-val">0.4%</div>
-        </div>
-      </div>
-      <p class="bar-legend-note"><span class="dot" style="background:var(--em-500);"></span>Share of the total graduating class (ABA denominator).<span class="dot" style="background:var(--em-800); margin-left:10px;"></span>Darker segment = subset already counted in the bar above it.</p>
-    </div>
-  </div>
-  
-  <div class="card" id="scholarships">
-    <div class="card-head">
-      <h2>Scholarship Distribution</h2>
-      <span class="card-note">687 full-time J.D. students</span>
-    </div>
-    <div class="bar-chart">
-      <div class="bar-list">
-        
-        <div class="bar-item">
-          <div class="bar-item-lbl">No scholarship</div>
-          <div class="bar-track"><div class="bar-fill" style="width:23.6%; background:#cbd5e1;"></div></div>
-          <div class="bar-item-val">162</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Less than ½ tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:29.3%; background:var(--em-200);"></div></div>
-          <div class="bar-item-val">201</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Half to full tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:44.3%; background:var(--em-400);"></div></div>
-          <div class="bar-item-val">304</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Full tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:0.0%; background:var(--em-600);"></div></div>
-          <div class="bar-item-val">0</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">More than full tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:2.9%; background:var(--em-800);"></div></div>
-          <div class="bar-item-val">20</div>
-        </div>
-      </div>
-      <p class="bar-legend-note">Bars scale to share of all 687 full-time J.D. students, 2025–26 academic year (2026 ABA 509 report).</p><!-- AL-SEO:CTA -->
-      <div class="al-cta-row">
-        <a class="al-cta primary" href="/scholarship-estimator/?school=university-of-denver-sturm-college-of-law" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"university-of-denver-sturm-college-of-law"}'>Estimate your scholarship at University of Denver Sturm College of Law<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="al-cta" href="/debt-planner/?school=university-of-denver-sturm-college-of-law" data-al-event="debt_planner_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"university-of-denver-sturm-college-of-law"}'>Plan your debt here<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div><!-- /AL-SEO:CTA -->
-    </div>
-  </div>
-  <div class="two-col">
-      <div class="card" id="bar-passage">
-        <div class="card-head">
-          <h2>First-Time Bar Passage</h2>
-          <span class="card-note">Class of 2024</span>
-        </div>
-        <div class="compare-wrap">
-          <div class="compare-row">
-            <div class="compare-top"><span class="compare-lbl">This School</span><span class="compare-num">84.89%</span></div>
-            <div class="compare-track">
-              <div class="compare-fill school" style="width:84.89%;"></div>
-              <div class="compare-ref-line" style="left:85.07%;"></div>
-            </div>
-          </div>
-          
-          <div class="compare-row">
-            <div class="compare-top"><span class="compare-lbl">ABA Weighted Avg</span><span class="compare-num">85.07%</span></div>
-            <div class="compare-track"><div class="compare-fill bench" style="width:85.07%;"></div></div>
-          </div>
-          
-          <div class="compare-gap-note neg">
-            <strong class="neg">-0.18 pts</strong>&nbsp;below the ABA weighted average for peer schools in the same jurisdictions.
-          </div>
-          <p class="compare-caption">Based on 225 first-time takers.</p>
-        </div>
-      </div>
-      <div class="card" id="rankings">
-        <div class="card-head">
-          <h2>U.S. News Ranking</h2>
-          <span class="card-note">2026</span>
-        </div>
-        <div class="rank-hero">
-          <div>
-            <div class="rank-num">#91</div>
-            <div class="rank-num-lbl">2026 Overall Rank</div>
-          </div>
-          <div class="rank-badge-flat down"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>↓3 spots</div>
-        </div>
-        
-        <div class="rank-timeline">
-          <div class="rank-tl-pt"><div class="rank-tl-dot ghost"></div><div class="rank-tl-yr">2025 · #88</div></div>
-          <div class="rank-tl-line"></div>
-          <div class="rank-tl-pt"><div class="rank-tl-dot"></div><div class="rank-tl-yr">2026 · #91</div></div>
-        </div>
-      </div></div>
-
-  <!-- AL-SEO:SIMILAR -->
-  <div class="card" id="similar">
-    <div class="card-head">
-      <h2>Schools with Similar Medians</h2>
-      <span class="card-note">2026 ABA 509</span>
-    </div>
-    <div class="al-sim-grid">
-      <a class="al-sim" href="/schools/stetson-university-college-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"stetson-university-college-of-law"}'><div class="al-sim-name">Stetson University College of Law</div><div class="al-sim-meta">LSAT 161 · GPA 3.70 · Gulfport, FL</div></a>
-      <a class="al-sim" href="/schools/georgia-state-university-college-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"georgia-state-university-college-of-law"}'><div class="al-sim-name">Georgia State University College of Law</div><div class="al-sim-meta">LSAT 161 · GPA 3.69 · Atlanta, GA</div></a>
-      <a class="al-sim" href="/schools/texas-tech-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"texas-tech-university-school-of-law"}'><div class="al-sim-name">Texas Tech University School of Law</div><div class="al-sim-meta">LSAT 161 · GPA 3.73 · Lubbock, TX</div></a>
-      <a class="al-sim" href="/schools/seattle-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"seattle-university-school-of-law"}'><div class="al-sim-name">Seattle University School of Law</div><div class="al-sim-meta">LSAT 161 · GPA 3.65 · Seattle, WA</div></a>
-      <a class="al-sim" href="/schools/santa-clara-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"santa-clara-university-school-of-law"}'><div class="al-sim-name">Santa Clara University School of Law</div><div class="al-sim-meta">LSAT 161 · GPA 3.52 · Santa Clara, CA</div></a>
-      <a class="al-sim" href="/schools/university-of-st-thomas-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"university-of-st-thomas-school-of-law"}'><div class="al-sim-name">University of St. Thomas School of Law</div><div class="al-sim-meta">LSAT 160 · GPA 3.70 · Minneapolis, MN</div></a>
-    </div>
-    <div class="al-sim-foot">Closest median LSAT, then median GPA, to University of Denver Sturm College of Law (LSAT 161 · GPA 3.70). Compare every school's 2026 and 2025 medians on the <a href="/medians/">2026 Medians page</a>.</div>
-  </div>
+<!-- AL-SEO:SIMILAR -->
+<section class="sec wrap card" id="similar" aria-labelledby="similar-h">
+  <div class="sec-top card-head"><h2 class="sec-h" id="similar-h">Schools with similar medians</h2><p class="fine card-note">2026 ABA 509</p></div>
+  <div class="sims"><a class="tile sim" href="/schools/stetson-university-college-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"stetson-university-college-of-law"}' data-rv><span class="sim-n" data-vt>Stetson University College of Law</span><span class="fine">Gulfport, FL</span><span class="sim-v figure">LSAT 161 <i></i> GPA 3.70</span></a><a class="tile sim" href="/schools/georgia-state-university-college-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"georgia-state-university-college-of-law"}' data-rv><span class="sim-n" data-vt>Georgia State University College of Law</span><span class="fine">Atlanta, GA</span><span class="sim-v figure">LSAT 161 <i></i> GPA 3.69</span></a><a class="tile sim" href="/schools/texas-tech-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"texas-tech-university-school-of-law"}' data-rv><span class="sim-n" data-vt>Texas Tech University School of Law</span><span class="fine">Lubbock, TX</span><span class="sim-v figure">LSAT 161 <i></i> GPA 3.73</span></a><a class="tile sim" href="/schools/seattle-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"seattle-university-school-of-law"}' data-rv><span class="sim-n" data-vt>Seattle University School of Law</span><span class="fine">Seattle, WA</span><span class="sim-v figure">LSAT 161 <i></i> GPA 3.65</span></a><a class="tile sim" href="/schools/santa-clara-university-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"santa-clara-university-school-of-law"}' data-rv><span class="sim-n" data-vt>Santa Clara University School of Law</span><span class="fine">Santa Clara, CA</span><span class="sim-v figure">LSAT 161 <i></i> GPA 3.52</span></a><a class="tile sim" href="/schools/university-of-st-thomas-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"university-of-denver-sturm-college-of-law","target":"university-of-st-thomas-school-of-law"}' data-rv><span class="sim-n" data-vt>University of St. Thomas School of Law</span><span class="fine">Minneapolis, MN</span><span class="sim-v figure">LSAT 160 <i></i> GPA 3.70</span></a></div>
+  <p class="fine sim-f">Closest median LSAT, then median GPA, to University of Denver Sturm College of Law (LSAT 161 · GPA 3.70). Compare every school's 2026 and 2025 medians on the <a href="/medians/">2026 Medians page</a>.</p>
+</section>
 <!-- /AL-SEO:SIMILAR -->
-  <div class="page-footer">
-    <p class="data-note">
-      Data sourced from ABA Standard 509 Information Reports and ABA Employment Summary disclosures.
-      Employment percentages use total graduating class as denominator, matching ABA reporting standards.
-      <a href="/methodology.html">View methodology →</a><br><a href="/reports/university-of-denver-sturm-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 Report (PDF) →</a>
-    </p>
-    <div class="footer-links">
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/sources.html">Sources</a>
-      <a href="/methodology.html">Methodology</a>
-      <a href="/schools/">All Schools</a>
-      <a href="/rankings/">Rankings</a>
-    </div>
-    <div class="footer-copy">© 2026 Atlas Legis. Data from ABA Required Disclosures.</div>
-  </div>
+<div class="wrap"><p class="fine data-note">Data sourced from ABA Standard 509 Information Reports and ABA Employment Summary disclosures. Employment percentages use total graduating class as denominator, matching ABA reporting standards. <a href="/methodology.html">View methodology</a> or the <a href="/reports/university-of-denver-sturm-college-of-law.pdf" target="_blank" rel="noopener">ABA 509 report (PDF)</a>.</p></div>
 </main>
-
-<script>
-  (function () {
-    var sidebar = document.getElementById('sidebar');
-    var toggle = document.getElementById('sbToggle');
-    var scrim = document.getElementById('sbScrim');
-    function close() { sidebar.classList.remove('open'); scrim.classList.remove('open'); }
-    function open() { sidebar.classList.add('open'); scrim.classList.add('open'); }
-    toggle.addEventListener('click', function () {
-      sidebar.classList.contains('open') ? close() : open();
-    });
-    scrim.addEventListener('click', close);
-    sidebar.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { if (window.innerWidth <= 900) close(); });
-    });
-  })();
-</script>
-
+<footer class="foot"><div class="wrap">
+  <div class="foot-g">
+    <div><div class="foot-wm">Atlas Legis</div><p>Law school data from the schools' own ABA disclosures. Free, independent, and without composite scores.</p></div>
+    <div><h2>The atlas</h2><ul role="list"><li><a href="/map/">Map</a></li><li><a href="/schools/" aria-current="false">Schools</a></li><li><a href="/rankings/">Rankings</a></li><li><a href="/medians/">2026 medians</a></li><li><a href="/guides/">Guides</a></li></ul></div><div><h2>The tools</h2><ul role="list"><li><a href="/finder/">School Finder</a></li><li><a href="/scholarship-estimator/">Scholarship Estimator</a></li><li><a href="/debt-planner/">Debt Planner</a></li><li><a href="/docket/">Docket</a></li></ul></div><div><h2>The record</h2><ul role="list"><li><a href="/methodology.html">Methodology</a></li><li><a href="/estimator-methodology.html">Estimator methodology</a></li><li><a href="/sources.html">Sources</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  </div>
+  <p class="foot-c">© 2026 Atlas Legis. Data from ABA Required Disclosures.</p>
+</div></footer>
+<dialog class="index" id="index" aria-label="Site index">
+  <div class="index-top"><span class="wm" aria-hidden="true">Atlas Legis</span><button class="menu-btn" type="button" id="menu-close"><i></i><span>Close</span></button></div>
+  <nav class="wrap index-g" aria-label="Site index"><div class=""><h2>The atlas</h2><ul role="list"><li style="--n:0"><a href="/map/"><b>Map</b><span>Every school, plotted</span></a></li><li style="--n:1"><a href="/schools/" aria-current="true"><b>Schools</b><span>197 profiles, A to Y</span></a></li><li style="--n:2"><a href="/rankings/"><b>Rankings</b><span>Sorted by outcome</span></a></li><li style="--n:3"><a href="/medians/"><b>2026 medians</b><span>LSAT and GPA, year over year</span></a></li><li style="--n:4"><a href="/guides/"><b>Guides</b><span>Answers for applicants</span></a></li></ul></div><div class=""><h2>The tools</h2><ul role="list"><li style="--n:5"><a href="/finder/"><b>School Finder</b><span>Match schools to your priorities</span></a></li><li style="--n:6"><a href="/scholarship-estimator/"><b>Scholarship Estimator</b><span>Merit aid, school by school</span></a></li><li style="--n:7"><a href="/debt-planner/"><b>Debt Planner</b><span>What a degree costs to repay</span></a></li><li style="--n:8"><a href="/docket/"><b>Docket</b><span>The daily guess-the-school game</span></a></li></ul></div><div class="rec"><h2>The record</h2><ul role="list"><li style="--n:9"><a href="/methodology.html"><b>Methodology</b></a></li><li style="--n:10"><a href="/estimator-methodology.html"><b>Estimator methodology</b></a></li><li style="--n:11"><a href="/sources.html"><b>Sources</b></a></li><li style="--n:12"><a href="/about.html"><b>About</b></a></li><li style="--n:13"><a href="/contact.html"><b>Contact</b></a></li></ul></div></nav>
+</dialog>
 </body>
 </html>

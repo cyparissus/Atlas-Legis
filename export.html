@@ -1,128 +1,104 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build-site.js. Edit the source in _src/ or scripts/lib/render/, not this file. -->
 <html lang="en">
 <head>
+  <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function (h) {
+      if (h !== 'atlaslegis.com' && h !== 'www.atlaslegis.com') { window.AL_ANALYTICS_OFF = true; return; }
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LWMH5ER9YS';
+      document.head.appendChild(s);
+      gtag('js', new Date());
+      var cfg = {};
+      if (location.pathname.indexOf('/debt-planner') === 0) cfg.page_location = location.origin + location.pathname;
+      gtag('config', 'G-LWMH5ER9YS', cfg);
+    })(location.hostname);
+    function alTrack(name, params) {
+      try {
+        if (window.AL_ANALYTICS_OFF) { console.info('[analytics off] ' + name, params || {}); return; }
+        gtag('event', name, params || {});
+      } catch (e) {}
+    }
+    // Declarative tracking: <a data-al-event="name" data-al-params='{"k":"v"}'>
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('[data-al-event]') : null;
+      if (!el) return;
+      var p = {};
+      try { p = JSON.parse(el.getAttribute('data-al-params') || '{}'); } catch (x) {}
+      alTrack(el.getAttribute('data-al-event'), p);
+    }, true);
+  </script>
+  <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
   <title>Atlas Legis — Card Export Bookmarklet</title>
-  <style>
-    :root {
-      --em-600: #059669; --em-700: #047857;
-      --ink: #0d1117; --ink-3: #334155;
-      --muted: #64748b; --subtle: #94a3b8;
-      --border: #e2e8f0; --bg: #f6f8fb; --surface: #ffffff;
-      --serif: Georgia, serif; --sans: system-ui, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--sans); background: var(--bg); color: var(--ink);
-           line-height: 1.6; padding: 48px 24px 72px; -webkit-font-smoothing: antialiased; }
 
-    .wrap { max-width: 620px; margin: 0 auto; }
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- AL-SEO:HEAD -->
 
-    .wordmark { font-family: var(--serif); font-size: 1.1rem; color: var(--em-700);
-                letter-spacing: -.01em; margin-bottom: 32px; display: block; }
-
-    h1 { font-family: var(--serif); font-size: 1.9rem; font-weight: 400;
-         letter-spacing: -.02em; color: var(--ink); margin-bottom: 10px; }
-    .subtitle { font-size: .95rem; color: var(--muted); margin-bottom: 40px; }
-
-    /* ── Bookmarklet button ── */
-    .bm-wrap { background: var(--surface); border: 1px solid var(--border);
-               border-radius: 14px; padding: 28px; margin-bottom: 36px;
-               box-shadow: 0 1px 4px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.04); }
-    .bm-label { font-size: .72rem; font-weight: 600; letter-spacing: .08em;
-                text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
-    .bm-link {
-      display: inline-block;
-      background: var(--em-600); color: #fff;
-      font-size: .88rem; font-weight: 600;
-      padding: 11px 22px; border-radius: 8px;
-      text-decoration: none; cursor: grab;
-      box-shadow: 0 2px 8px rgba(5,150,105,.25);
-      transition: background .14s, box-shadow .14s;
-      user-select: none;
-    }
-    .bm-link:hover { background: var(--em-700); box-shadow: 0 4px 12px rgba(5,150,105,.3); }
-    .bm-hint { margin-top: 14px; font-size: .8rem; color: var(--subtle); }
-
-    /* ── Steps ── */
-    .steps { display: flex; flex-direction: column; gap: 0; margin-bottom: 36px; }
-    .step { display: grid; grid-template-columns: 32px 1fr;
-            gap: 0 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
-    .step:last-child { border-bottom: none; }
-    .step-num { width: 28px; height: 28px; border-radius: 50%;
-                background: var(--em-600); color: #fff;
-                font-size: .78rem; font-weight: 700;
-                display: flex; align-items: center; justify-content: center;
-                flex-shrink: 0; margin-top: 2px; }
-    .step-body { display: flex; flex-direction: column; gap: 4px; }
-    .step-title { font-size: .92rem; font-weight: 600; color: var(--ink); }
-    .step-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
-    code { font-family: monospace; font-size: .82rem; background: var(--bg);
-           border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; color: var(--ink-3); }
-
-    /* ── Notes ── */
-    .notes { background: var(--surface); border: 1px solid var(--border);
-             border-radius: 14px; padding: 24px;
-             box-shadow: 0 1px 4px rgba(0,0,0,.06); }
-    .notes-title { font-size: .72rem; font-weight: 600; letter-spacing: .08em;
-                   text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-    .notes ul { padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
-    .notes li { font-size: .83rem; color: var(--ink-3); line-height: 1.6; }
-    .notes li strong { color: var(--ink); }
-  </style>
+  <!-- /AL-SEO:HEAD -->
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="theme-color" content="#f4f7f4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)" />
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('atlas-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.classList.add('js');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.from.index>a.entry.index)e.viewTransition.types.add('back');var k=sessionStorage.getItem('al-vt'),h=document.querySelector('[data-vt-name]');sessionStorage.removeItem('al-vt');if(k===location.pathname&&h){h.style.viewTransitionName='school-name';e.viewTransition.finished.finally(function(){h.style.viewTransitionName=''})}}catch(x){}});
+addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var p=new URL(e.activation.entry.url).pathname;if(!/^\/schools\/[^/]+\/$/.test(p))return;var c=window.__alClicked;if(!c||c.getAttribute('href')!==p)return;(c.querySelector('[data-vt]')||c).style.viewTransitionName='school-name';sessionStorage.setItem('al-vt',p)}catch(x){}});})();</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/al.css?v=74a4be91" />
+  <link rel="stylesheet" href="/assets/css/story.css?v=9ae13e6a" />
+  <script src="/assets/js/al.js?v=60601a41" defer></script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/reports/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
-  <div class="wrap">
-
-    <span class="wordmark">Atlas Legis</span>
-    <h1>Card Export Bookmarklet</h1>
-    <p class="subtitle">Drag the button below to your bookmarks bar — then click it on any school profile page to download each card as a PNG.</p>
-
-    <!-- ── The bookmarklet itself ── -->
-    <div class="bm-wrap">
-      <div class="bm-label">Step 1 — Drag this to your bookmarks bar</div>
-      <a class="bm-link" href="javascript:(function(){function run(){var h1=document.querySelector('h1');var school=h1?h1.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''):'school';var cards=document.querySelectorAll('.card');if(!cards.length){alert('No cards found on this page.');return;}var i=0;function next(){if(i>=cards.length)return;var card=cards[i];var headEl=card.querySelector('.card-head h2');var label=headEl?headEl.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''):'card-'+(i+1);i++;var scale=2;var r=parseInt(window.getComputedStyle(card).borderRadius||'0')*scale;html2canvas(card,{scale:scale,useCORS:true,backgroundColor:'#ffffff',logging:false}).then(function(canvas){var out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;var ctx=out.getContext('2d');var w=out.width,h=out.height;ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(w-r,0);ctx.quadraticCurveTo(w,0,w,r);ctx.lineTo(w,h-r);ctx.quadraticCurveTo(w,h,w-r,h);ctx.lineTo(r,h);ctx.quadraticCurveTo(0,h,0,h-r);ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();ctx.clip();ctx.drawImage(canvas,0,0);var a=document.createElement('a');a.download=school+'_'+label+'.png';a.href=out.toDataURL('image/png');document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(next,400);});}next();}if(window.html2canvas){run();}else{var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=run;document.head.appendChild(s);}})();">Export Cards as PNG</a>
-      <p class="bm-hint">Drag the green button up into your browser's bookmarks bar. If the bar isn't visible, press <code>Ctrl+Shift+B</code> (Windows) or <code>Cmd+Shift+B</code> (Mac) to show it. Once saved, you only need to do this once.</p>
-    </div>
-
-    <!-- ── Usage instructions ── -->
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <div class="step-title">Navigate to any school profile page</div>
-          <div class="step-desc">Open a school page on Atlas Legis — e.g. Cornell, Stanford, Yale. The page must be fully loaded.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <div class="step-title">Click "Export Cards as PNG" in your bookmarks bar</div>
-          <div class="step-desc">The bookmarklet loads a rendering library in the background (first use only takes a second), then silently captures each card and triggers a download for each one.</div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-body">
-          <div class="step-title">Check your Downloads folder</div>
-          <div class="step-desc">Files are named automatically — e.g. <code>cornell-law-school_admissions-profile.png</code>, <code>cornell-law-school_employment-outcomes.png</code>. Drop them straight into PowerPoint via Insert → Pictures.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── Notes / caveats ── -->
-    <div class="notes">
-      <div class="notes-title">Things to know</div>
-      <ul>
-        <li><strong>Browser compatibility:</strong> Works in Chrome, Edge, and Firefox. Safari may block automatic downloads after the first file — click Allow if prompted.</li>
-        <li><strong>Downloads stagger 400ms apart</strong> to avoid the browser suppressing them as a spam flood. A page with 7 cards takes about 3 seconds total.</li>
-        <li><strong>Font rendering:</strong> Output uses system serif/sans-serif fallbacks instead of the site's Google Fonts. Layout, colors, and spacing are pixel-perfect — only the typeface may differ slightly.</li>
-        <li><strong>Resolution:</strong> Cards are rendered at 2× pixel density — sharp on high-DPI screens and projectors.</li>
-        <li><strong>No internet required after first use</strong> on a given browser session — the rendering library is cached once loaded.</li>
-      </ul>
-    </div>
-
+<body class="p-story p-export">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="wm" href="/" aria-label="Atlas Legis, home"><span aria-hidden="true" class="keep" style="--i:0">A</span><span aria-hidden="true" class="fold" style="--i:1">t</span><span aria-hidden="true" class="fold" style="--i:2">l</span><span aria-hidden="true" class="fold" style="--i:3">a</span><span aria-hidden="true" class="fold" style="--i:4">s</span><span aria-hidden="true" class="fold" style="--i:5"> </span><span aria-hidden="true" class="slide" style="--i:6">L</span><span aria-hidden="true" class="fold" style="--i:7">e</span><span aria-hidden="true" class="fold" style="--i:8">g</span><span aria-hidden="true" class="fold" style="--i:9">i</span><span aria-hidden="true" class="fold" style="--i:10">s</span></a>
+  <nav class="bar-nav" aria-label="Main"><a href="/schools/">Schools</a><a href="/rankings/">Rankings</a><a href="/medians/">Medians</a><a href="/finder/">Finder</a><a href="/scholarship-estimator/">Scholarships</a><a href="/debt-planner/">Debt planner</a><a href="/guides/">Guides</a></nav>
+  <div class="bar-act">
+    <button class="icon-btn theme-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark"><svg class="ic t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="ic t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></svg></button>
+    <a class="btn" href="/map/"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5zM9 4v13M15 6.5v13"/></svg>View map</a>
+    <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog"><i></i><span>Menu</span></button>
   </div>
+</div></header>
+<main id="main" tabindex="-1">
+<!-- The link below is a bookmarklet. Saved copies live in people's browsers, so profiles must keep .card, .card-head h2, and colors that html2canvas 1.4.1 can read (no color-mix() inside a card). -->
+<header class="field open story-open"><svg class="terrain" viewBox="0 100 460 243" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M83.7 158L94 154.2L106 146.5L114.9 138L130 120L138 115.3L146 116L166 123.7L178 126.7L194 129L214 130L226 129L238 125.3L246 120.7L253.1 114L260 102L262.2 90L260.8 78L255.2 66L248.7 58L238 49.1L206 28.1L192.3 22L182 19.4L162 17.3L154 15.3L131.4 2L130 0L78 0L77 2L70 7.2L63.6 14L55.8 26L29.1 78L23.5 98L23.4 114L26.3 126L32.2 138L38 145.1L46 151.9L54 156.2L66 159.5L74 159.7L83.7 158ZM359.7 314L374 306.4L382.9 298L390.3 286L394.8 270L394.9 254L391.6 238L384.8 222L374 207.5L366 200.8L354 194.9L342 192.8L334 193.3L326 195.2L318 198.9L310 204.4L294 218.7L290 220.3L286 219.3L269.1 202L258 193.8L246 188.9L230 187.5L222 188.9L214 191.8L204.3 198L193.7 210L188.3 222L186.2 234L187.6 250L191.8 262L200.2 274L210 281.1L218 284.3L230 286.5L238 286.4L250 284L258 280.7L278 267.5L282 266.1L286 267.3L290 272L300 290L308.8 302L314 307.5L322 313.6L330 317L338 317.8L350 316.8L359.7 314ZM228.7 462L238 458.1L243.8 454L251 446L255.6 438L259.5 426L261.2 414L261.6 398L260.2 390L248.5 378L234.2 366L207.4 350L202.8 346L199 338L196.1 318L193.8 310L189.8 302L182 293.5L174 289L162 286.2L150 286.5L126 291.5L118 290.9L114 289L111.4 286L110.3 282L113.2 254L112.8 242L111.3 234L104.6 218L98 209.1L90 201.7L82 196.3L74 192.6L58 189.1L50 189.1L38 191L22 196.9L10 204.4L0 214L0 302L2.8 306L23.3 322L26.4 326L28.2 334L26.5 358L27.9 374L35 394L45.1 410L58 423.8L70 432.6L86 439.8L98 442L110 441.9L122 439.3L130 436L150 424.1L158 422.3L162 424L166 427.8L180.7 446L194 456.9L202 460.8L210 463L218 463.7L228.7 462ZM840.3 618L850 613.2L858 607.3L869.2 594L876.2 578L877.7 570L878.2 558L876.3 546L871.1 534L849.9 506L842 492.1L830.5 462L829.2 454L829.7 446L839.1 422L846 395.1L849.9 386L858 373.5L888.2 334L896 318L902 297.2L908.8 282L956.8 218L963.9 206L969.2 194L971.8 186L973.9 174L974.3 162L973.1 150L967.5 130L963.8 122L956.2 110L944.5 98L930 89.1L914 84.4L894 83.7L878 86.5L866 90.5L854 96.5L826.9 114L818.2 118L786 128.6L750 143L734 144.2L698 140.7L654 145L614 143.4L608 142L602 138.8L582 118.2L574 112L558 104.5L535 98L530 94.7L526 89.4L515.5 70L506 60.7L494 55.1L482 53.9L470 56.6L458 64.4L453.2 70L448.9 78L446.5 90L447.8 102L453.7 114L462 122.9L478 134L481.5 138L483.1 142L483.6 146L482 154.6L477.4 162L458.6 178L451.8 186L445.6 198L441.9 214L440.9 230L442.1 250L445 266L454.3 302L455 310L454 317.2L449.4 326L433.1 346L418 369.2L410 373.6L386 374.7L362 380.8L358 381.5L354 380.7L350 375L341.7 354L333.3 342L326 335.6L322 333.6L314 331.6L306 331.9L290 337.1L282 342.6L275.2 350L270.6 358L266.5 370L264.6 382L264.7 386L266.3 390L269.5 394L280.9 402L298 408.4L314 409L338 402.9L342 402.8L346 405.7L356.4 430L366.6 442L378 448.7L386 451L406 453.8L410 456.2L413 462L413.5 466L408.5 498L408.3 506L410.4 518L415.8 530L422 537.6L430 544L438 548L454 551.9L510 557.9L522 556.9L530 554.8L538 551.7L558 540.9L566 539.3L602 547.1L614 547.3L622 546.1L634 542.1L646.8 534L657.5 522L670.2 498L674.1 494L678 492.8L682 493.2L694 501L709.7 518L717.1 530L730.8 558L741.2 574L757.4 594L770 605.3L782 613L793.4 618L794 620L838 620L840.3 618Z" stroke-opacity="0.12"/><path d="M75.5 146L82 145L90 141.9L102 133.6L112 122L126 98.7L130 94.4L134 92.3L138 92L142 93.4L158 104.7L166 109L182 113.4L202 114.8L218 114.8L230 112.1L238 107.2L244.7 98L246.6 90L245.7 82L242.1 74L238 68.8L230.2 62L198 39.4L190 35.6L182 33.5L174 32.7L158 33.5L150 32.3L142 27.5L125.7 14L118 10L110 7.7L102 7.2L94 8.4L86 11.6L78 17.4L68 30L58 50.5L42.2 78L36.5 94L35.3 106L36.1 114L38.4 122L46 134.5L50 138.3L58 143.3L66 145.7L75.5 146ZM248.3 270L254 267L260.1 262L268 250L270.4 238L268.3 226L261.4 214L250 204.8L238 201.1L225.7 202L218 205L211 210L206 215.8L202.5 222L199.6 234L199.8 242L202 250L206 257.8L210 262.6L222 270.6L234 273L242 272.2L248.3 270ZM353 302L358 300.5L366 296.2L372.7 290L378.1 282L381.2 274L382.6 266L381.8 250L379.8 242L374.5 230L369.1 222L362 214.9L350 208.3L342 206.9L334 207.6L326 210.6L318 216.4L313 222L308.1 230L303.2 246L303 258L304.2 266L310.5 282L316.3 290L322 295.3L330 300.1L338 302.5L346 303.1L353 302ZM114.5 430L126 425.6L134 420.3L144.6 410L153 398L159.6 382L162 368.6L165.4 358L175.7 342L179 334L179.8 322L177 314L174 309.9L169.5 306L162 302.8L154 302.2L134 306.5L126 306.6L106 302.4L96.8 298L94.2 294L94.1 290L101.2 266L102.9 254L102.7 246L100.3 234L94.4 222L87.8 214L78 206.6L67.1 202L58 200.1L50 199.8L34 202.8L18 210.7L5.7 222L0 230L0 286L5.3 294L10 298.9L18 305.1L34.6 314L39.7 318L41.7 322L41.1 330L36.5 350L36.1 366L39.7 382L43.2 390L50.6 402L58 410.6L66 417.8L82 427.4L98 431.4L106 431.5L114.5 430ZM830.8 610L838 607.6L846 603.1L852.3 598L859.1 590L863.4 582L865.9 574L867.2 566L867 558L864.2 546L860.5 538L855.3 530L838.7 510L833.8 502L814.7 458L812.4 450L812.3 442L815.6 434L825 418L832.1 394L836 386L877.6 330L884.1 318L894 290.2L898.1 282L943.5 222L951.5 210L959.9 194L964.4 178L965.1 158L960.5 138L954.9 126L949.6 118L942.5 110L930 100.9L914 95.2L894 94.3L882 96.3L870 100.4L858 106.8L836.3 122L826 127.7L790 141.1L762 153.6L754 156.1L742 156.7L714 151.8L698 150.7L658 155.2L606 155.7L598.1 154L594 151.3L580.9 134L574 126.6L566 120.7L558 117L546 114.3L530 114.5L518 117L510 122L507.1 126L503.9 134L497.2 162L494 170.6L490 175.3L474 184.6L467.3 190L461.2 198L457.7 206L454.2 226L454.6 250L456.6 262L467.9 306L469.1 318L466.7 326L464.1 330L448.8 346L440.5 358L435.6 370L432.9 382L426.5 418L429.9 446L430 458L428.2 470L423.3 490L422 502L423.6 514L427.2 522L434.4 530L446 536.4L506 546.4L518 545.9L530 542.5L538.6 538L554 527L562 524.2L570 525.5L586 531.8L598 535.2L606 536.1L618 535.3L626 533L634 529L645.8 518L652.3 506L658 482L662 474.3L670 471.1L678 471.6L686.2 474L694 478.7L718 505.3L726 517.6L736.7 542L748.1 562L762.2 582L773.6 594L786 603L802 609.7L818 611.9L830.8 610Z" stroke-opacity="0.16"/><path d="M218.3 102L226 100.7L230.4 98L233.4 94L234.4 86L230 78L210.6 66L190 47.9L178 44L165.9 46L158.7 50L154.2 54L151.1 58L149.5 66L152.4 78L156.4 86L162 93L170 98.6L178 101.1L186 101.5L202 100.1L218.3 102ZM82.2 134L94 126.7L104.5 114L108.7 106L118 82.6L132.1 62L134.8 54L134 46L131.3 38L126.3 30L122 25.4L117.3 22L110 18.9L102 18.2L94 19.9L86 24.7L78.3 34L67 58L51.7 82L47.2 94L46 102L46.2 110L48 118L52.3 126L56.1 130L62 133.8L70 135.9L82.2 134ZM247.1 258L254.7 250L257.6 242L257.8 234L254 223.6L246 215.5L238 212.3L230 212.4L222 215.6L215.4 222L211.8 230L211.5 242L214.7 250L222 257.8L230 261.3L238 261.5L247.1 258ZM355.2 290L361.7 286L365.6 282L370 274L372.2 262L370.6 250L363.9 234L358.1 226L354 222.2L346 218.2L342 217.5L334 218.6L328 222L323.9 226L317.7 238L314.7 254L315 262L316.9 270L323.7 282L334 289.8L346 292.2L355.2 290ZM111.5 422L118 420L128 414L136 406L141.2 398L144.8 390L148 378L151.8 346L154 342L162 335.3L165.9 330L166.9 326L166.4 322L163.8 318L158 315L150 316.1L142 320L134 320.4L106 311.7L75.3 306L74.2 302L86 282.3L91.5 270L94.3 258L94.4 246L91.4 234L83.8 222L74 214.1L62 209.2L50 208L38 209.9L26 214.9L16.4 222L9.3 230L4.6 238L2 245.2L0 246L0 270L2 271.5L4.3 278L10 287.1L22 297.8L34 303.6L60.4 310L60.5 314L47.6 338L44.1 350L43.2 358L43.9 370L46 378L51.3 390L56.6 398L70 411.5L82 418.7L98 423L111.5 422ZM827.2 602L834 599.9L842 595.3L851.2 586L855.6 578L857.8 570L858.4 562L857.4 554L854.8 546L850.3 538L826.9 510L808 470L800.8 458L788.7 442L786.7 438L787.3 434L793.2 430L806 424L812.1 418L816.1 410L819.3 394L823.3 386L843.7 362L867.3 330L876.7 314L890 282L898 270.4L924.4 238L948.5 202L956.5 182L958.5 166L955.7 146L948.7 130L938 116.4L930 110.2L922 106L914 103.4L906 102.3L886 103.8L874 107.6L866 111.5L838 132L830 136.7L778 158.3L762 166.2L754 167.9L742 166.5L714 159.8L698 158.7L662 163.2L626 163.4L598 168L590 167.9L586 165.6L576.6 146L567.5 134L558 127.7L546 124.6L534 125.8L524.7 130L516.8 138L511.5 150L509.9 162L511.4 186L510 189.9L506 191.7L490 191.5L482 193.3L474.8 198L469.5 206L467.4 214L465.6 230L465.1 250L468.1 266L482.6 318L482.8 326L478.5 334L455.7 354L450.3 362L447.1 370L445.5 382L445.9 406L442.4 430L440.8 462L432.8 502L435 514L441.3 522L450 526.4L474 529.8L506 536.9L518 536.2L530 531.7L541.9 522L554 507.6L558 506.1L562 506.8L582 519.4L594 524.6L606 526.7L618 525.6L626 522.6L632.7 518L638 512.3L641.7 506L645.2 494L645.6 466L646.6 462L649.8 458L654 456.3L662 455.9L690 460.7L698 463L702.9 466L714 482.8L730 500.3L737.1 514L747.9 542L767.8 574L778 585.9L790 595.3L802 600.8L814 603.1L827.2 602Z" stroke-opacity="0.21"/><path d="M74.2 126L82 123L86 119.9L91.6 114L97 106L101.7 94L104.2 74L105.7 70L115.8 58L119.8 50L120.1 42L118.9 38L114 31.6L106 27.9L98 28.6L90.3 34L87.6 38L84.9 46L83.3 58L81.7 62L63.5 82L57.8 94L56.1 106L57.2 114L58.9 118L62 122.2L66 124.9L74.2 126ZM239.6 250L244.5 246L246.6 242L246.9 234L245.5 230L242 225.6L238 223.3L234 222.6L230 223.4L226 225.8L223 230L221.7 234L222.5 242L224.7 246L230 250.2L234 251.2L239.6 250ZM349 282L354 279.9L359.4 274L361.9 266L361.4 258L358 248.7L350 234L346 230.3L342 228.9L336.4 230L332.2 234L329 242L325.7 258L326.3 266L329.8 274L334 278.6L342 282.3L349 282ZM62.1 294L68.5 290L74 284.9L79.2 278L83.4 270L87.2 254L86.8 246L84.8 238L80.5 230L77.1 226L66 218.5L58 216.2L50 215.6L42 216.6L34 219.2L26 223.7L18.8 230L10.9 242L8.3 250L7.5 258L8.2 266L10.8 274L19.1 286L26 291.4L34 295.2L42 297L50 297.3L62.1 294ZM112.5 414L122 409.2L129.4 402L134.5 394L137.8 386L140.4 374L141 362L139.6 350L137 342L131.8 334L127.4 330L118 324.1L110 320.7L94 317.4L86 317.4L78 318.9L70 322.5L65.3 326L58.2 334L53.8 342L51.1 350L50 358L50.8 370L53 378L56.6 386L62 394L70 402.5L78 408.5L86 412.6L94 415L102 415.8L112.5 414ZM520.8 526L528.1 522L535.2 514L538.3 506L538.6 498L535.9 490L533.3 486L518.4 470L514 462L512.2 454L510.3 430L502.3 406L501.4 398L503.6 390L510 381L518 374.7L534 370L538 367.4L540.9 362L540.7 358L538 352.7L534 348.9L514 339.1L506 338.1L498 340L466 357.6L461.5 362L456.9 370L455.7 382L459.2 398L459.2 406L452.6 430L451.4 442L451.3 470L444.4 498L443.8 506L446 511.5L450 514.9L454 516.3L474 517.5L498 525.9L506 527.7L514 527.8L520.8 526Z" stroke-opacity="0.25"/><path d="M78.9 110L86 103.2L90.4 94L89.6 86L86 82.4L81.5 82L73.9 86L70 91.5L67.9 98L68.2 106L70 110.2L74 111.8L78.9 110ZM347.9 270L350.5 266L350 261.3L346 256.6L342 256.2L339.8 258L337.7 262L338 266.1L342 270.6L346 271L347.9 270ZM60.2 286L69.9 278L77.1 266L79.5 258L80.2 250L77.3 238L71.3 230L62 224.4L50 222.8L36.7 226L24.8 234L16.8 246L14.6 258L16.8 270L21.5 278L25.3 282L34 287.5L46 289.8L54 288.7L60.2 286ZM114.7 406L124 398L128.8 390L131.7 382L133.3 374L133.5 362L132.2 354L129.2 346L123.7 338L119.4 334L106 326.6L98 324.7L90 324.2L82 325.5L74 328.8L63.7 338L59.2 346L56.8 354L56.5 366L58.3 374L61.7 382L70.4 394L78 400.5L86 405.3L94 408.3L102 409.3L110 408.1L114.7 406Z" stroke-opacity="0.29"/><path d="M50.5 282L59 278L66.4 270L71.8 258L72.5 246L69.1 238L62 232.1L58 230.7L50 230.1L38 233.5L30 239L24.6 246L21.9 254L22.9 266L27.3 274L34 279.7L42 282.5L50.5 282ZM107 402L114.9 398L118.7 394L123 386L126.5 370L126.2 362L124.3 354L117.1 342L106 334.1L94 331.1L82 332.7L74 337.1L70 340.9L64.6 350L62.7 362L65.2 374L72.4 386L82 395L94 401.3L102 402.7L107 402Z" stroke-opacity="0.34"/><path d="M52.3 274L58 269.4L62.5 262L65 254L64.6 246L62 241.5L56 238L50 237.4L42 239.4L34 244.6L30 250L28.5 254L28.4 262L32.4 270L38 274.4L46 276L52.3 274ZM108.6 394L114 388.8L118.5 378L119.9 366L117.1 354L111.8 346L102 339.1L90 337.1L82 339.1L74 345.3L69.5 354L68.7 362L72 374L78 382.5L90 392.1L98 395.5L102 395.9L108.6 394Z" stroke-opacity="0.38"/><path d="M47.5 266L51.9 262L53.7 258L54 253.9L52 250L50 248.8L46 248.4L42 249.6L37.7 254L36.7 258L37.4 262L42 266.4L47.5 266Z" stroke-opacity="0.42"/></svg><div class="wrap">
+  <h1>Save a profile's cards <em>as images.</em></h1><p class="lede">A bookmark that downloads each card on a school profile as a PNG, ready for slides.</p></div></header>
+
+<section class="wrap sec split" id="add"><div class="side"><h2 class="sec-h">Add it once</h2></div><div>
+  <p class="bm"><a class="btn big" href="javascript:(function(){function run(){var h1=document.querySelector('h1');var school=h1?h1.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''):'school';var cards=document.querySelectorAll('.card');if(!cards.length){alert('No cards found on this page.');return;}var i=0;function next(){if(i>=cards.length)return;var card=cards[i];var headEl=card.querySelector('.card-head h2');var label=headEl?headEl.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''):'card-'+(i+1);i++;var scale=2;var r=parseInt(window.getComputedStyle(card).borderRadius||'0')*scale;html2canvas(card,{scale:scale,useCORS:true,backgroundColor:document.documentElement.getAttribute('data-theme')==='dark'?'#08130e':'#ffffff',logging:false}).then(function(canvas){var out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;var ctx=out.getContext('2d');var w=out.width,h=out.height;ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(w-r,0);ctx.quadraticCurveTo(w,0,w,r);ctx.lineTo(w,h-r);ctx.quadraticCurveTo(w,h,w-r,h);ctx.lineTo(r,h);ctx.quadraticCurveTo(0,h,0,h-r);ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();ctx.clip();ctx.drawImage(canvas,0,0);var a=document.createElement('a');a.download=school+'_'+label+'.png';a.href=out.toDataURL('image/png');document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(next,400);});}next();}if(window.html2canvas){run();}else{var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=run;document.head.appendChild(s);}})();">Export Cards as PNG</a></p>
+  <p class="fine bm-n">Drag this button to your bookmarks bar. If the bar is hidden, press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> on Windows or <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>B</kbd> on a Mac.</p></div></section>
+
+<section class="wrap sec" id="use"><h2 class="sec-h">Then use it on any profile</h2>
+<ol class="tries" role="list">
+  <li><h3>Open a <a href="/schools/">school profile</a></h3><p>Cornell, Stanford, Yale, any of them. Let the page finish loading.</p></li>
+  <li><h3>Click the bookmark</h3><p>It loads a rendering library, then captures each card and downloads it.</p></li>
+  <li><h3>Check your Downloads folder</h3><p>Files are named for the school and card, such as <code>cornell-law-school_admissions-range.png</code>. In PowerPoint, use Insert, then Pictures.</p></li>
+</ol></section>
+
+<section class="wrap sec split" id="notes"><div class="side"><h2 class="sec-h">Things to know</h2></div><dl class="defs">
+  <div><dt>Browsers</dt><dd>Works in Chrome, Edge and Firefox. Safari may stop after the first file. Choose Allow if it asks.</dd></div>
+  <div><dt>Timing</dt><dd>Downloads are spaced 400 milliseconds apart so the browser does not block them.</dd></div>
+  <div><dt>Size</dt><dd>Images are saved at twice the screen size, so they stay sharp on projectors.</dd></div>
+  <div><dt>Light and dark</dt><dd>Cards are saved in the theme you are viewing. Light suits most slides.</dd></div>
+  <div><dt>Connection</dt><dd>The rendering library comes from cdnjs.cloudflare.com, so the first use on a page needs a connection.</dd></div>
+</dl></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-g">
+    <div><div class="foot-wm">Atlas Legis</div><p>Law school data from the schools' own ABA disclosures. Free, independent, and without composite scores.</p></div>
+    <div><h2>The atlas</h2><ul role="list"><li><a href="/map/">Map</a></li><li><a href="/schools/">Schools</a></li><li><a href="/rankings/">Rankings</a></li><li><a href="/medians/">2026 medians</a></li><li><a href="/guides/">Guides</a></li></ul></div><div><h2>The tools</h2><ul role="list"><li><a href="/finder/">School Finder</a></li><li><a href="/scholarship-estimator/">Scholarship Estimator</a></li><li><a href="/debt-planner/">Debt Planner</a></li><li><a href="/docket/">Docket</a></li></ul></div><div><h2>The record</h2><ul role="list"><li><a href="/methodology.html">Methodology</a></li><li><a href="/estimator-methodology.html">Estimator methodology</a></li><li><a href="/sources.html">Sources</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  </div>
+  <p class="foot-c">© 2026 Atlas Legis. Data from ABA Required Disclosures.</p>
+</div></footer>
+<dialog class="index" id="index" aria-label="Site index">
+  <div class="index-top"><span class="wm" aria-hidden="true">Atlas Legis</span><button class="menu-btn" type="button" id="menu-close"><i></i><span>Close</span></button></div>
+  <nav class="wrap index-g" aria-label="Site index"><div class=""><h2>The atlas</h2><ul role="list"><li style="--n:0"><a href="/map/"><b>Map</b><span>Every school, plotted</span></a></li><li style="--n:1"><a href="/schools/"><b>Schools</b><span>197 profiles, A to Y</span></a></li><li style="--n:2"><a href="/rankings/"><b>Rankings</b><span>Sorted by outcome</span></a></li><li style="--n:3"><a href="/medians/"><b>2026 medians</b><span>LSAT and GPA, year over year</span></a></li><li style="--n:4"><a href="/guides/"><b>Guides</b><span>Answers for applicants</span></a></li></ul></div><div class=""><h2>The tools</h2><ul role="list"><li style="--n:5"><a href="/finder/"><b>School Finder</b><span>Match schools to your priorities</span></a></li><li style="--n:6"><a href="/scholarship-estimator/"><b>Scholarship Estimator</b><span>Merit aid, school by school</span></a></li><li style="--n:7"><a href="/debt-planner/"><b>Debt Planner</b><span>What a degree costs to repay</span></a></li><li style="--n:8"><a href="/docket/"><b>Docket</b><span>The daily guess-the-school game</span></a></li></ul></div><div class="rec"><h2>The record</h2><ul role="list"><li style="--n:9"><a href="/methodology.html"><b>Methodology</b></a></li><li style="--n:10"><a href="/estimator-methodology.html"><b>Estimator methodology</b></a></li><li style="--n:11"><a href="/sources.html"><b>Sources</b></a></li><li style="--n:12"><a href="/about.html"><b>About</b></a></li><li style="--n:13"><a href="/contact.html"><b>Contact</b></a></li></ul></div></nav>
+</dialog>
 </body>
 </html>

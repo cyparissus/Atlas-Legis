@@ -1,0 +1,39 @@
+<!-- page {"url": "/methodology.html", "styles": ["story"], "scripts": ["story"], "bodyClass": "p-story", "crumbs": [["Home", "/"], ["Methodology"]]} -->
+<header class="field open story-open">{{terrain 560 70 440 232}}<div class="wrap">{{crumbs}}
+  <h1>No composite scores. <em>No adjustments.</em> Just the ABA's numbers.</h1>
+  <p class="lede">Every employment figure on Atlas Legis comes directly from official ABA disclosures. No rankings publications, no third-party aggregators. Here is exactly how the numbers are sourced, defined, and calculated.</p></div></header>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><a href="#principles">Principles</a><a href="#the-source">The source</a><a href="#the-calculation">The calculation</a><a href="#definitions">Definitions</a><a href="#what-we-dont-do">What we don't do</a></div><i class="read" aria-hidden="true"></i></nav>
+
+<section class="wrap sec" id="principles"><h2 class="sec-h">Three rules we don't break</h2><p class="sec-intro">Everything below follows from these three commitments. If a shortcut would violate one of them, we don't take it.</p>
+<ol class="tries" role="list">
+  <li data-rv><h3>Raw-data integrity</h3><p>Official ABA counts, preserved exactly as reported. Nothing added, nothing removed.</p></li>
+  <li data-rv style="--n:1"><h3>Denominator clarity</h3><p>Every percentage is clearly labeled. Total graduates and subcategory totals are never mixed.</p></li>
+  <li data-rv style="--n:2"><h3>Comparative neutrality</h3><p>No composite scores, no weighting schemes. Schools are presented, not ranked by us.</p></li>
+</ol></section>
+
+<section class="wrap sec split" id="the-source"><div class="side"><h2 class="sec-h">Straight from the ABA Employment Summary</h2></div><div class="prose">
+  <p>All employment figures are drawn from the <strong>ABA Employment Summary Reports for the Class of {{employmentClass}}</strong>, which every ABA-accredited law school is required to publish under accreditation rules. These are the most authoritative, standardized employment disclosures available for U.S. law schools.</p>
+  <div class="note"><p><strong>Unit of analysis.</strong> The graduating class of each reporting institution. Data reflects outcomes as reported by each school to the ABA. Atlas Legis does not modify, estimate, or infer any values.</p></div></div></section>
+
+<section class="wrap sec split" id="the-calculation"><div class="side"><h2 class="sec-h">No stored percentages, only raw counts</h2></div><div><div class="prose">
+  <p>No percentages are stored in our dataset. Every figure you see on the site is <strong>calculated from raw graduate counts</strong>. This preserves precision and makes the underlying math fully auditable.</p>
+  <p>Unless otherwise noted, <strong>total graduates</strong> is always the denominator: the total number of graduates reported by the school, including those with unknown employment status. Values are rounded to one decimal place. No smoothing, weighting, or statistical adjustments are applied.</p></div>
+  {{denominator}}</div></section>
+
+<section class="wrap sec split" id="definitions"><div class="side"><h2 class="sec-h">What each metric means</h2><p>Six terms that show up across the site, and exactly what they include.</p></div>
+<dl class="defs">
+  <div data-rv><dt>Bar-required jobs</dt><dd>The ABA's own count of full-time, long-term jobs for which the graduate must pass a bar exam and be licensed to practice law. Judicial clerkships are included. Full-time means at least 35 hours a week, and long-term means the employer expects the job to last a year or more. Jobs paid for by the law school or its university are included when they meet the same tests and pay at least $40,000 a year; where a school has any, its profile says how many.<span class="sum-f"><i>Full-time, long-term, bar admission required</i><b>÷ Total graduates</b></span></dd></div>
+  <div data-rv><dt>BigLaw</dt><dd>Employment at law firms with 251 or more attorneys, the threshold commonly used to define "BigLaw" in legal recruiting. Combines the 251–500 and 501+ attorney firm-size bands.<span class="sum-f"><i>251–500 attorneys</i><i>501+ attorneys</i><b>÷ Total graduates</b></span></dd></div>
+  <div data-rv><dt>Federal clerkships</dt><dd>Placements in federal judicial clerkships only. "All Clerkships" is the broader figure that also includes state/local, tribal, and international clerkships.</dd></div>
+  <div data-rv><dt>Employed full-time, long-term</dt><dd>The ABA's own count of graduates in full-time jobs expected to last a year or more, whether or not the job needs a law degree. Shown in the map's school panel and comparison. The breakdown by employer type counts every job, including part-time and short-term ones, so its parts can add up to more.<span class="sum-f"><i>Full-time, long-term, any kind of job</i><b>÷ Total graduates</b></span></dd></div>
+  <div data-rv><dt>Law firm distribution</dt><dd>Shown two ways: <strong>as % of total graduates</strong> (how many of all graduating students landed at each firm size), and <strong>as % of law firm hires</strong>, which sums to 100% and shows where within the firm-size spectrum a school's placements concentrate.</dd></div>
+  <div data-rv><dt>JD-Advantage</dt><dd>Positions that don't require bar passage but where a JD is considered advantageous, such as compliance, consulting, or legal operations roles. Not counted within bar-required jobs.</dd></div>
+</dl></section>
+
+<section class="wrap sec split" id="what-we-dont-do"><div class="side"><h2 class="sec-h">What Atlas Legis deliberately avoids</h2></div><div class="prose">
+  <p><strong>No composite employment scores.</strong> We don't combine metrics into a single score that obscures the underlying tradeoffs between BigLaw placement, public interest work, and clerkships.</p>
+  <p><strong>No imputation.</strong> If a school didn't report a value, it shows as unavailable. We never fill in missing employment data.</p>
+  <p><strong>No third-party aggregators.</strong> Every number traces directly back to a school's official ABA filing, not a rankings publication or secondary source.</p>
+  <div class="note"><p><strong>What we do instead.</strong> Present the full ABA-reported distribution so you can weigh what matters to you, whether that's BigLaw, public service, clerkships, or geography.</p></div></div></section>
+
+<section class="field close">{{terrain 0 60 460 243}}<div class="wrap"><h2>Follow a number back to <em>its document</em></h2><p>See exactly which documents the numbers on this site come from, or how the scholarship estimate is worked out.</p><div class="acts"><a class="btn big" href="/sources.html">View data sources</a><a class="btn big line" href="/estimator-methodology.html">Estimator methodology</a></div></div></section>

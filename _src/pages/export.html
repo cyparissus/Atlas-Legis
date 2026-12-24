@@ -1,0 +1,23 @@
+<!-- page {"url": "/export.html", "styles": ["story"], "bodyClass": "p-story p-export"} -->
+<!-- The link below is a bookmarklet. Saved copies live in people's browsers, so profiles must keep .card, .card-head h2, and colors that html2canvas 1.4.1 can read (no color-mix() inside a card). -->
+<header class="field open story-open">{{terrain 0 100 460 243}}<div class="wrap">
+  <h1>Save a profile's cards <em>as images.</em></h1><p class="lede">A bookmark that downloads each card on a school profile as a PNG, ready for slides.</p></div></header>
+
+<section class="wrap sec split" id="add"><div class="side"><h2 class="sec-h">Add it once</h2></div><div>
+  <p class="bm"><a class="btn big" href="javascript:(function(){function run(){var h1=document.querySelector('h1');var school=h1?h1.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''):'school';var cards=document.querySelectorAll('.card');if(!cards.length){alert('No cards found on this page.');return;}var i=0;function next(){if(i>=cards.length)return;var card=cards[i];var headEl=card.querySelector('.card-head h2');var label=headEl?headEl.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''):'card-'+(i+1);i++;var scale=2;var r=parseInt(window.getComputedStyle(card).borderRadius||'0')*scale;html2canvas(card,{scale:scale,useCORS:true,backgroundColor:document.documentElement.getAttribute('data-theme')==='dark'?'#08130e':'#ffffff',logging:false}).then(function(canvas){var out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height;var ctx=out.getContext('2d');var w=out.width,h=out.height;ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(w-r,0);ctx.quadraticCurveTo(w,0,w,r);ctx.lineTo(w,h-r);ctx.quadraticCurveTo(w,h,w-r,h);ctx.lineTo(r,h);ctx.quadraticCurveTo(0,h,0,h-r);ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();ctx.clip();ctx.drawImage(canvas,0,0);var a=document.createElement('a');a.download=school+'_'+label+'.png';a.href=out.toDataURL('image/png');document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(next,400);});}next();}if(window.html2canvas){run();}else{var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=run;document.head.appendChild(s);}})();">Export Cards as PNG</a></p>
+  <p class="fine bm-n">Drag this button to your bookmarks bar. If the bar is hidden, press <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd> on Windows or <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>B</kbd> on a Mac.</p></div></section>
+
+<section class="wrap sec" id="use"><h2 class="sec-h">Then use it on any profile</h2>
+<ol class="tries" role="list">
+  <li><h3>Open a <a href="/schools/">school profile</a></h3><p>Cornell, Stanford, Yale, any of them. Let the page finish loading.</p></li>
+  <li><h3>Click the bookmark</h3><p>It loads a rendering library, then captures each card and downloads it.</p></li>
+  <li><h3>Check your Downloads folder</h3><p>Files are named for the school and card, such as <code>cornell-law-school_admissions-range.png</code>. In PowerPoint, use Insert, then Pictures.</p></li>
+</ol></section>
+
+<section class="wrap sec split" id="notes"><div class="side"><h2 class="sec-h">Things to know</h2></div><dl class="defs">
+  <div><dt>Browsers</dt><dd>Works in Chrome, Edge and Firefox. Safari may stop after the first file. Choose Allow if it asks.</dd></div>
+  <div><dt>Timing</dt><dd>Downloads are spaced 400 milliseconds apart so the browser does not block them.</dd></div>
+  <div><dt>Size</dt><dd>Images are saved at twice the screen size, so they stay sharp on projectors.</dd></div>
+  <div><dt>Light and dark</dt><dd>Cards are saved in the theme you are viewing. Light suits most slides.</dd></div>
+  <div><dt>Connection</dt><dd>The rendering library comes from cdnjs.cloudflare.com, so the first use on a page needs a connection.</dd></div>
+</dl></section>

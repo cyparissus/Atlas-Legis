@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build-site.js. Edit the source in _src/ or scripts/lib/render/, not this file. -->
 <html lang="en">
 <head>
-<!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
+  <!-- AL-ANALYTICS-START: Google tag, production host only (scripts/patch-analytics.js) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -33,666 +34,165 @@
   <!-- AL-ANALYTICS-END -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Columbia Law School — Admissions, Employment &amp; Scholarships | Atlas Legis</title>
   <meta name="description" content="Columbia Law School in New York, NY: median LSAT 173 and GPA 3.95, 11.94% acceptance rate. ABA data on admissions, jobs, bar passage and scholarships." />
   <link rel="canonical" href="https://atlaslegis.com/schools/columbia-law-school/" />
   <!-- AL-SEO:HEAD -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Atlas Legis" />
-  <meta property="og:title" content="Columbia Law School — Admissions, Employment & Scholarships | Atlas Legis" />
+  <meta property="og:title" content="Columbia Law School — Admissions, Employment &amp; Scholarships | Atlas Legis" />
   <meta property="og:description" content="Columbia Law School in New York, NY: median LSAT 173 and GPA 3.95, 11.94% acceptance rate. ABA data on admissions, jobs, bar passage and scholarships." />
   <meta property="og:url" content="https://atlaslegis.com/schools/columbia-law-school/" />
   <meta name="twitter:card" content="summary" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollegeOrUniversity","name":"Columbia Law School","url":"https://www.law.columbia.edu","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.8075,"longitude":-73.9626},"mainEntityOfPage":"https://atlaslegis.com/schools/columbia-law-school/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollegeOrUniversity","name":"Columbia Law School","url":"https://www.law.columbia.edu","address":{"@type":"PostalAddress","addressLocality":"New York","addressRegion":"NY","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.8068,"longitude":-73.9605},"mainEntityOfPage":"https://atlaslegis.com/schools/columbia-law-school/"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://atlaslegis.com/"},{"@type":"ListItem","position":2,"name":"Schools","item":"https://atlaslegis.com/schools/"},{"@type":"ListItem","position":3,"name":"Columbia Law School","item":"https://atlaslegis.com/schools/columbia-law-school/"}]}</script>
   <!-- /AL-SEO:HEAD -->
-  <title>Columbia Law School — Admissions, Employment & Scholarships | Atlas Legis</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home",    "item": "https://atlaslegis.com/" },
-      { "@type": "ListItem", "position": 2, "name": "Schools", "item": "https://atlaslegis.com/schools/" },
-      { "@type": "ListItem", "position": 3, "name": "Columbia Law School", "item": "https://atlaslegis.com/schools/columbia-law-school/" }
-    ]
-  }
-  </script>
-
-  <style>
-  :root {
-    --em-50:  #ecfdf5; --em-100: #d1fae5; --em-200: #a7f3d0;
-    --em-300: #6ee7b7; --em-400: #34d399; --em-500: #10b981;
-    --em-600: #059669; --em-700: #047857; --em-800: #065f46; --em-900: #064e3b;
-    --ink:    #0d1117; --ink-2: #1e2a3a; --ink-3: #334155;
-    --muted:  #64748b; --subtle: #94a3b8;
-    --border: #e2e8f0; --border-2: #f1f5f9;
-    --surface: #ffffff; --bg: #f6f8fb; --bg-2: #f0f4f8;
-    --rank-up: #059669; --rank-down: #dc2626;
-    --serif: 'Instrument Serif', Georgia, serif;
-    --sans:  'Inter', system-ui, sans-serif;
-    --r-sm: 7px; --r-md: 10px; --r-lg: 14px;
-    --sh-card: 0 1px 2px rgba(13,17,23,.04);
-    --sbw: 252px;
-  }
-  * , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    font-family: var(--sans); background: var(--bg); color: var(--ink);
-    line-height: 1.5; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
-    overflow-x: hidden;
-  }
-  a { color: inherit; text-decoration: none; }
-  ul { list-style: none; }
-  svg { display: block; }
-  .mobile-topbar {
-    display: none; position: sticky; top: 0; z-index: 150; background: var(--surface);
-    border-bottom: 1px solid var(--border); align-items: center; gap: 10px; padding: 10px 14px;
-  }
-  .mobile-topbar-word { font-family: var(--serif); font-size: 1.05rem; color: var(--em-700); letter-spacing: -.01em; }
-  .mt-toggle {
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    width: 34px; height: 34px; border-radius: var(--r-sm); background: var(--surface);
-    border: 1px solid var(--border); cursor: pointer;
-  }
-  .mt-toggle svg { width: 17px; height: 17px; color: var(--ink); }
-  .sb-scrim { display: none; position: fixed; inset: 0; background: rgba(13,17,23,.35); z-index: 155; }
-  .sidebar {
-    position: fixed; top: 0; left: 0; bottom: 0; width: var(--sbw);
-    background: var(--surface); border-right: 1px solid var(--border);
-    display: flex; flex-direction: column; padding: 22px 16px 18px;
-    overflow-y: auto; z-index: 160; transition: transform .22s ease;
-  }
-  .sb-brand { padding: 2px 8px 4px; }
-  .sb-wordmark { font-family: var(--serif); font-size: 1.32rem; color: var(--em-700); letter-spacing: -.01em; line-height: 1; }
-  .sb-tagline { font-size: .68rem; font-weight: 500; color: var(--subtle); letter-spacing: .03em; margin-top: 4px; }
-  .sb-map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--em-600); color: #fff; font-size: .82rem; font-weight: 600; padding: 9px 14px; border-radius: var(--r-sm); margin: 12px 8px 4px; transition: background .14s; }
-  .sb-map-btn:hover { background: var(--em-700); }
-  .sb-map-btn svg { width: 15px; height: 15px; color: #fff; }
-  .sb-school { padding: 16px 8px 18px; border-top: 1px solid var(--border-2); margin-top: 14px; }
-  .sb-school-name { font-size: .82rem; font-weight: 600; color: var(--ink-2); line-height: 1.35; }
-  .sb-school-loc { font-size: .74rem; color: var(--subtle); margin-top: 3px; }
-  .sb-group-lbl { font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--subtle); padding: 4px 8px; margin-top: 4px; }
-  .sb-nav { display: flex; flex-direction: column; gap: 1px; margin-bottom: 6px; }
-  .sb-link { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: var(--r-sm); font-size: .84rem; font-weight: 500; color: var(--muted); transition: background .12s, color .12s; position: relative; }
-  .sb-link svg { width: 17px; height: 17px; flex-shrink: 0; color: var(--subtle); transition: color .12s; }
-  .sb-link:hover { background: var(--em-50); color: var(--ink); }
-  .sb-link:hover svg { color: var(--em-600); }
-  .sb-link.active { background: var(--em-50); color: var(--ink); font-weight: 600; }
-  .sb-link.active svg { color: var(--em-600); }
-  .sb-link.active::before { content: ''; position: absolute; left: -16px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--em-600); }
-  .sb-divider { height: 1px; background: var(--border-2); margin: 12px 6px; }
-  .sb-spacer { flex: 1; }
-  .sb-foot { display: flex; flex-direction: column; gap: 1px; padding-top: 6px; border-top: 1px solid var(--border-2); }
-  .sb-foot .sb-link { color: var(--subtle); font-size: .8rem; }
-  .sb-foot .sb-link svg { width: 16px; height: 16px; }
-  .main { margin-left: var(--sbw); padding: 30px 36px 64px; max-width: 1180px; }
-  .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
-  .topbar-bc { font-size: .78rem; color: var(--subtle); margin-bottom: 8px; }
-  .topbar-bc a:hover { color: var(--em-600); }
-  .topbar-bc span { color: var(--border); margin: 0 4px; }
-  .topbar h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -.02em; color: var(--ink); line-height: 1.15; }
-  .topbar-loc { display: flex; align-items: center; gap: 5px; font-size: .84rem; color: var(--muted); margin-top: 8px; }
-  .topbar-loc svg { width: 13px; height: 13px; color: var(--em-500); }
-  .topbar-actions { display: flex; align-items: center; gap: 10px; }
-  .btn-ghost { display: flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; padding: 8px 14px; font-size: .82rem; font-weight: 600; color: var(--ink-2); transition: border-color .12s, color .12s; }
-  .btn-ghost:hover { border-color: var(--em-500); color: var(--em-700); }
-  .btn-ghost svg { width: 13px; height: 13px; }
-  .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
-  .metric-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px 18px 17px; box-shadow: var(--sh-card); }
-  .metric-lbl { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
-  .metric-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
-  .metric-val { font-family: var(--serif); font-size: 2rem; font-weight: 400; letter-spacing: -.02em; color: var(--ink); }
-  .metric-val sup { font-family: var(--sans); font-size: .9rem; font-weight: 500; margin-left: 1px; color: var(--ink-2); }
-  .metric-delta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-  .delta-badge { display: inline-flex; align-items: center; gap: 3px; font-size: .82rem; font-weight: 700; }
-  .delta-badge svg { width: 11px; height: 11px; }
-  .delta-badge.up { color: var(--rank-up); }
-  .delta-badge.down { color: var(--rank-down); }
-  .delta-badge.flat { color: var(--subtle); font-weight: 600; }
-  .metric-sub { font-size: .71rem; color: var(--subtle); text-align: right; max-width: 140px; line-height: 1.4; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--sh-card); margin-bottom: 16px; overflow: hidden; }
-  .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 16px 20px 14px; border-bottom: 1px solid var(--border-2); }
-  .card-head h2 { font-family: var(--serif); font-weight: 400; font-size: 1.1rem; letter-spacing: -.005em; color: var(--ink); }
-  .card-note { font-size: .73rem; color: var(--subtle); font-weight: 500; white-space: nowrap; }
-  .card-body { padding: 20px; }
-  .trend-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0; }
-  .trend-main { padding: 18px 20px; position: relative; }
-  .trend-side { padding: 18px 20px; border-left: 1px solid var(--border-2); }
-  .trend-title { font-size: .78rem; font-weight: 700; color: var(--ink-2); margin-bottom: 2px; }
-  .trend-caption { font-size: .72rem; color: var(--subtle); margin-bottom: 14px; }
-  .chart-wrap { position: relative; }
-  .gridline { stroke: var(--border-2); stroke-width: 1; }
-  .axis-lbl { font-family: var(--sans); font-size: 9.5px; fill: var(--subtle); font-weight: 500; }
-  .line-path { fill: none; stroke: var(--em-600); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
-  .area-path { fill: url(#areaGrad); }
-  .pt { fill: var(--em-600); stroke: #fff; stroke-width: 2; }
-  .pt-ghost { fill: var(--surface); stroke: var(--em-600); stroke-width: 1.5; }
-  .range-row { margin-bottom: 22px; }
-  .range-row:last-child { margin-bottom: 0; }
-  .range-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-  .range-name { font-size: .85rem; font-weight: 600; color: var(--ink-2); }
-  .range-vals { font-family: var(--serif); font-size: 1rem; color: var(--ink); letter-spacing: -.005em; }
-  .range-vals b { font-weight: 400; color: var(--em-700); }
-  .range-track { position: relative; height: 8px; background: var(--bg-2); border-radius: 100px; margin-bottom: 8px; }
-  .range-band { position: absolute; top: 0; bottom: 0; background: var(--em-200); border-radius: 100px; }
-  .range-marker { position: absolute; top: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--em-700); border: 2.5px solid var(--surface); box-shadow: 0 0 0 1.5px var(--em-700); transform: translate(-50%, -50%); }
-  .range-scale { display: flex; justify-content: space-between; font-size: .68rem; color: var(--subtle); }
-  .range-info-rows { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-2); display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 16px; }
-  .range-info-item { min-width: 0; }
-  .range-info-lbl { font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
-  .range-info-val { font-size: .88rem; font-weight: 600; color: var(--ink); }
-  .insight-grid { display: grid; grid-template-columns: 1fr 1fr; }
-  .insight-grid.single { grid-template-columns: 1fr; }
-  .insight { padding: 20px 20px 22px; }
-  .insight-grid:not(.single) .insight:first-child { border-right: 1px solid var(--border-2); }
-  .insight-icon { width: 36px; height: 36px; border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-  .insight-icon.a { background: var(--em-50); }
-  .insight-icon.a svg { color: var(--em-700); }
-  .insight-icon.b { background: var(--bg-2); }
-  .insight-icon.b svg { color: var(--em-800); }
-  .insight-icon svg { width: 18px; height: 18px; }
-  .insight h3 { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; color: var(--ink); margin-bottom: 6px; letter-spacing: -.005em; }
-  .insight p { font-size: .82rem; color: var(--muted); line-height: 1.55; margin-bottom: 12px; max-width: 42ch; }
-  .insight-link { display: inline-flex; align-items: center; gap: 5px; font-size: .8rem; font-weight: 600; color: var(--em-600); }
-  .insight-link svg { width: 13px; height: 13px; transition: transform .14s; }
-  .insight-link:hover { color: var(--em-700); }
-  .insight-link:hover svg { transform: translateX(2px); }
-  .kpi-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: linear-gradient(135deg, var(--em-800) 0%, var(--em-600) 100%); border-radius: var(--r-lg); padding: 20px 22px; margin: 20px 20px 4px; }
-  .kpi-lbl { font-size: .68rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: 6px; }
-  .kpi-val { font-family: var(--serif); font-weight: 400; font-size: 2.2rem; color: #fff; letter-spacing: -.02em; line-height: 1; }
-  .kpi-val span { font-family: var(--sans); font-size: 1rem; font-weight: 300; opacity: .75; }
-  .kpi-sub { font-size: .75rem; color: rgba(255,255,255,.5); margin-top: 4px; }
-  .kpi-tag { flex-shrink: 0; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: var(--r-sm); padding: 5px 12px; font-size: .72rem; font-weight: 600; color: rgba(255,255,255,.85); white-space: nowrap; }
-  .bar-chart { padding: 20px; }
-  .bar-list { display: flex; flex-direction: column; gap: 13px; }
-  .bar-item { display: grid; grid-template-columns: 150px 1fr 54px; align-items: center; gap: 12px; }
-  .bar-item-lbl { font-size: .79rem; color: var(--ink-2); font-weight: 500; }
-  .bar-item-lbl small { display: block; font-size: .68rem; font-weight: 400; color: var(--subtle); margin-top: 1px; }
-  .bar-track { position: relative; height: 18px; background: var(--bg-2); border-radius: 5px; overflow: hidden; }
-  .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 5px; background: var(--em-500); }
-  .bar-fill.sub { background: var(--em-800); z-index: 2; }
-  .bar-item-val { font-family: var(--serif); font-size: .98rem; color: var(--ink); text-align: right; }
-  .bar-legend-note { font-size: .72rem; color: var(--subtle); margin-top: 16px; line-height: 1.55; }
-  .bar-legend-note .dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
-  .compare-wrap { padding: 4px 20px 20px; }
-  .compare-row { margin-bottom: 16px; }
-  .compare-row:last-child { margin-bottom: 0; }
-  .compare-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 7px; }
-  .compare-lbl { font-size: .8rem; font-weight: 600; color: var(--ink-2); }
-  .compare-num { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); }
-  .compare-track { position: relative; height: 20px; background: var(--bg-2); border-radius: 6px; overflow: visible; }
-  .compare-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 6px; }
-  .compare-fill.school { background: var(--em-600); }
-  .compare-fill.bench { background: var(--subtle); opacity: .55; }
-  .compare-ref-line { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink-2); }
-  .compare-gap-note { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 10px 12px; border-radius: var(--r-sm); font-size: .78rem; color: var(--ink-2); }
-  .compare-gap-note.neg { background: #fdecea; }
-  .compare-gap-note.pos { background: var(--em-50); }
-  .compare-gap-note strong.neg { color: var(--rank-down); }
-  .compare-gap-note strong.pos { color: var(--rank-up); }
-  .compare-caption { font-size: .72rem; color: var(--subtle); margin-top: 12px; line-height: 1.5; }
-  .rank-hero { padding: 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-  .rank-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 400; color: var(--ink); letter-spacing: -.02em; line-height: 1; }
-  .rank-num-lbl { font-size: .74rem; color: var(--subtle); margin-top: 6px; }
-  .rank-badge-flat { display: inline-flex; align-items: center; gap: 6px; border-radius: 100px; padding: 6px 12px 6px 8px; font-size: .78rem; font-weight: 600; }
-  .rank-badge-flat.up { background: var(--em-50); color: var(--rank-up); }
-  .rank-badge-flat.down { background: #fdecea; color: var(--rank-down); }
-  .rank-badge-flat.same { background: var(--bg); color: var(--muted); border: 1px solid var(--border-2); }
-  .rank-timeline { display: flex; align-items: center; padding: 0 20px 20px; gap: 10px; }
-  .rank-tl-pt { display: flex; flex-direction: column; align-items: center; gap: 6px; flex-shrink: 0; }
-  .rank-tl-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--em-600); }
-  .rank-tl-dot.ghost { background: var(--border); }
-  .rank-tl-yr { font-size: .68rem; color: var(--subtle); }
-  .rank-tl-line { flex: 1; height: 1px; background: var(--border); }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .page-footer { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--border); }
-  .data-note { font-size: .75rem; color: var(--subtle); line-height: 1.6; margin-bottom: 20px; }
-  .data-note a { color: var(--em-600); font-weight: 500; }
-  .data-note a:hover { text-decoration: underline; }
-  .footer-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 10px; }
-  .footer-links a { font-size: .78rem; color: var(--muted); font-weight: 500; }
-  .footer-links a:hover { color: var(--em-700); }
-  .footer-copy { font-size: .72rem; color: var(--subtle); }
-  @media (max-width: 900px) {
-    .sidebar { transform: translateX(-100%); }
-    .sidebar.open { transform: translateX(0); }
-    .mobile-topbar { display: flex; }
-    .sb-scrim.open { display: block; }
-    .main { margin-left: 0; padding: 20px 18px 56px; }
-    .metric-row { grid-template-columns: 1fr 1fr; }
-    .btn-ghost { display: none; }
-  }
-  @media (max-width: 760px) {
-    .trend-grid { grid-template-columns: 1fr; }
-    .trend-side { border-left: none; border-top: 1px solid var(--border-2); }
-  }
-  @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) {
-    .insight-grid { grid-template-columns: 1fr; }
-    .insight-grid:not(.single) .insight:first-child { border-right: none; border-bottom: 1px solid var(--border-2); }
-  }
-  @media (max-width: 560px) {
-    .bar-item { grid-template-columns: 108px 1fr 44px; }
-    .range-info-rows { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 520px) {
-    .metric-row { grid-template-columns: 1fr !important; }
-  }
-/* AL-SEO-CSS */
-  .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
-  .al-est-btn { display: flex; align-items: center; gap: 6px; background: var(--em-600); color: #fff; border-radius: 100px; padding: 8px 14px; font-size: .82rem; font-weight: 600; transition: background .14s; }
-  .al-est-btn:hover { background: var(--em-700); }
-  .al-est-btn svg { width: 13px; height: 13px; }
-  .al-cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-2); }
-  .al-cta { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; padding: 7px 13px; border-radius: var(--r-sm); border: 1px solid var(--border); color: var(--ink-3); background: var(--surface); transition: border-color .14s, color .14s, background .14s; }
-  .al-cta svg, .al-est-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
-  .al-cta:hover { border-color: var(--em-500); color: var(--em-700); }
-  .al-cta.primary { background: var(--em-50); border-color: var(--em-200); color: var(--em-800); }
-  .al-cta.primary:hover { background: var(--em-100); border-color: var(--em-400); }
-  .al-sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border-2); border-top: 1px solid var(--border-2); }
-  .al-sim { display: block; background: var(--surface); padding: 14px 18px; transition: background .12s; }
-  .al-sim:hover { background: var(--em-50); }
-  .al-sim-name { font-size: .86rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
-  .al-sim-meta { font-size: .74rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
-  .al-sim-foot { padding: 12px 18px; font-size: .74rem; color: var(--subtle); border-top: 1px solid var(--border-2); }
-  .al-sim-foot a { color: var(--em-700); font-weight: 600; }
-  @media (max-width: 900px) { .topbar-actions .al-est-btn { display: flex; } }
-  @media (max-width: 720px) { .al-sim-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 460px) { .al-sim-grid { grid-template-columns: 1fr; } }
-/* /AL-SEO-CSS */
-</style>
-<link rel="stylesheet" href="/theme.css">
-<script src="/theme.js"></script>
-<style id="aba-2026-css">
-  .range-prev { font-size: .72rem; color: var(--subtle); margin-top: 7px; font-variant-numeric: tabular-nums; }
-  .range-prev b { color: var(--muted); font-weight: 600; }
-  .range-chg { display: inline-block; font-weight: 600; margin-left: 6px; color: var(--muted); }
-  .range-chg.up { color: var(--rank-up); }
-  .range-chg.down { color: var(--rank-down); }
-</style>
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+  <meta name="theme-color" content="#f4f7f4" media="(prefers-color-scheme: light)" /><meta name="theme-color" content="#08130e" media="(prefers-color-scheme: dark)" />
+  <script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('atlas-theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.setAttribute('data-theme',t);d.classList.add('js');
+addEventListener('pagereveal',function(e){if(!e.viewTransition)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var a=navigation.activation;if(a&&a.navigationType==='traverse'&&a.from&&a.from.index>a.entry.index)e.viewTransition.types.add('back');var k=sessionStorage.getItem('al-vt'),h=document.querySelector('[data-vt-name]');sessionStorage.removeItem('al-vt');if(k===location.pathname&&h){h.style.viewTransitionName='school-name';e.viewTransition.finished.finally(function(){h.style.viewTransitionName=''})}}catch(x){}});
+addEventListener('pageswap',function(e){if(!e.viewTransition||!e.activation||!e.activation.entry)return;try{if(sessionStorage.getItem('al-fly'))e.viewTransition.types.add('fly');var p=new URL(e.activation.entry.url).pathname;if(!/^\/schools\/[^/]+\/$/.test(p))return;var c=window.__alClicked;if(!c||c.getAttribute('href')!==p)return;(c.querySelector('[data-vt]')||c).style.viewTransitionName='school-name';sessionStorage.setItem('al-vt',p)}catch(x){}});})();</script>
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/al.css?v=74a4be91" />
+  <link rel="stylesheet" href="/assets/css/school.css?v=8bc7da41" />
+  <script src="/assets/js/al.js?v=60601a41" defer></script>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/reports/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
-<body>
-
-<div class="mobile-topbar">
-  <button class="mt-toggle" id="sbToggle" aria-label="Open navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <span class="mobile-topbar-word">Atlas Legis</span>
+<body class="p-school">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="bar-in">
+  <a class="wm" href="/" aria-label="Atlas Legis, home"><span aria-hidden="true" class="keep" style="--i:0">A</span><span aria-hidden="true" class="fold" style="--i:1">t</span><span aria-hidden="true" class="fold" style="--i:2">l</span><span aria-hidden="true" class="fold" style="--i:3">a</span><span aria-hidden="true" class="fold" style="--i:4">s</span><span aria-hidden="true" class="fold" style="--i:5"> </span><span aria-hidden="true" class="slide" style="--i:6">L</span><span aria-hidden="true" class="fold" style="--i:7">e</span><span aria-hidden="true" class="fold" style="--i:8">g</span><span aria-hidden="true" class="fold" style="--i:9">i</span><span aria-hidden="true" class="fold" style="--i:10">s</span></a>
+  <nav class="bar-nav" aria-label="Main"><a href="/schools/" aria-current="true">Schools</a><a href="/rankings/">Rankings</a><a href="/medians/">Medians</a><a href="/finder/">Finder</a><a href="/scholarship-estimator/">Scholarships</a><a href="/debt-planner/">Debt planner</a><a href="/guides/">Guides</a></nav>
+  <div class="bar-act">
+    <button class="icon-btn theme-btn" type="button" id="theme-toggle" aria-label="Switch between light and dark"><svg class="ic t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.500z"/></svg><svg class="ic t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.5 12h2M19.5 12h2M5.3 5.300l1.4 1.400M17.3 17.300l1.4 1.400M5.3 18.700l1.4-1.400M17.3 6.700l1.4-1.4"/></svg></button>
+    <a class="btn" href="/map/"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v13l6-2.5 6 2.5 6-2.5v-13l-6 2.5-6-2.5zM9 4v13M15 6.5v13"/></svg>View map</a>
+    <button class="menu-btn" type="button" id="menu-open" aria-haspopup="dialog"><i></i><span>Menu</span></button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<header class="field open school-open" id="overview">
+<svg class="terrain plate" viewBox="800.4 185.2 96 48" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<path d="M800.9 233.2L803.1 232.2L804.4 232.1L807 233.2M879.1 199.9L881.7 199L884.4 198.9L888.4 199.8L890.3 201.2L890.9 202.5L890.3 205.2L885.2 213.2L884 214.5L882.1 215.9L876.4 219.1L875.1 219.4L872.4 219.2L867.1 217.8L860.4 215.7L856.4 214.1L855.2 213.2L855 211.9L855.7 210.5L858.7 207.9L861.2 206.5L864.4 205.5L873.2 203.9L879.1 199.9M818.6 222.5L821.7 221.9L824.9 222.5L826.2 223.9L825.8 225.2L824.4 226.2L821.7 227L818.4 226.5L817.2 225.2L817.3 223.9L818.6 222.5M814.3 185.2L816.4 186.3L819.1 186.8L821.3 186.5L823.1 185.2M800.4 229.7L803.1 229L809.7 228.6L811.1 228.2L813.8 222.5L815.1 221.2L816.4 220.5L820.4 219.8L824.4 220.1L828.8 221.2L830.6 222.5L830.6 223.9L829.8 225.2L827.1 227.6L824.4 228.9L821.7 229.7L815.1 230.2L813.8 230.5L813 231.9L812.7 233.2M877.5 198.5L880.4 197.6L884.4 197.3L889.7 198.4L892.8 199.9L894 201.2L894.3 202.5L892.7 207.9L892.5 210.5L894.2 214.5L894.6 215.9L894.4 217.2L892.4 218.7L885.7 219.9L883.1 220.8L876.4 224.6L875.1 224.7L873.7 224.2L868.4 220.5L863.1 218.1L856.4 216.4L851.1 215.9L845.7 216.4L845 215.9L846.5 214.5L849.7 212.7L855.9 207.9L859.1 206L863.1 204.4L871.1 202.4L877.5 198.5M809.1 185.2L810.7 186.5L813.2 187.9L818.2 189.2L821.7 189.3L824.4 188.5L825.7 187.4L827 185.2M896.4 199L891.4 197.2L887.1 196.4L883.1 196L879.1 196.3L876.3 197.2L869.7 200.9L860.4 203.8L851.1 209.1L847.1 210.7L843.1 211.9L840.5 213.2L836.4 217.4L833.7 218.9L829.7 219.1L819.1 218L815.1 218.5L812.3 219.9L808.4 223.9L807.1 224.9L800.4 226.8M896.4 206.3L895.8 209.2L896.4 211.9M896.4 220.2L893.7 221.2L888.4 222.1L885.7 222.9L883.9 223.9L882.5 225.2L880.4 228.3L879.4 229.2L877.7 229.7L876.4 229.7L873.7 229.1L871.1 227.8L869.7 226.5L867 222.5L865.5 221.2L863.1 219.8L859.1 218.6L856.4 218.3L853.2 218.5L845.7 221.6L836.4 223.3L833.7 224.9L827.1 230L824.4 231.5L819.8 233.2M830.5 185.2L828.4 189.2L827.1 190.6L825.7 191.3L821.7 191.7L816.4 190.9L805.7 188.6L800.4 186.6M800.4 195L801.7 195.1L803.1 195.8L807.8 199.9L813.1 203.9L813.8 205.2L813.4 206.5L812.4 207.4L811.1 207.9L809.7 207.8L807.1 206.5L800.4 201.9M896.4 196.2L881.7 194.7L879.1 194.7L876.4 195.3L868.4 199.3L860.4 201.8L851.1 207.4L845.7 209.1L841.7 209.8L839.1 210.6L837.7 211.6L833.7 215.7L831.1 216.9L827.1 217.2L816.4 215.8L813.7 215.8L811.1 216.6L804.4 220.9L803.1 221.2L800.4 221.2M896.4 223L889.7 224.1L887.1 225.3L885.8 226.5L884.9 229.2L885.3 231.9L886 233.2M827.7 233.2L828.6 231.9L831.4 229.2L833.7 227.4L836.4 226L840.4 225L848.4 224.3L849.7 223.8L853.9 221.2L857.7 220.6L860.7 221.2L863.1 222.7L863.9 223.9L865.4 227.9L867.1 229.2L878.3 233.2M835.1 185.2L833.9 186.5L833.3 187.9L830.9 194.5L830.6 195.9L835.1 206.2L836.4 206.8L839.1 207.3L845.7 207.3L848.4 206.7L851.1 205.6L855.1 202.8L859.1 198.6L860.4 198L864.4 197.7L867.1 197.1L875.1 193.4L879.1 193L891.1 194.3L896.4 193.9M869.3 185.2L871.1 185.9L872.4 186.1L875.4 185.2M800.4 206.5L802 207.9L803.9 210.5L804.1 211.9L803.1 213.2L800.4 213.4M896.4 225.9L891.8 226.5L889.9 227.9L889.7 229.2L890.3 230.5L892 231.9L893.7 232.6L896.4 233.1M831.9 233.2L832.2 231.9L833.1 230.5L834.6 229.2L836.4 228.2L839.1 227.3L841.7 227L844.4 227.2L847.3 227.9L850.3 229.2L853.7 231L856.4 231.7L864.4 231.6L868.4 232.2L872.3 233.2M846 189.2L848.4 188.6L851.1 188.7L853.7 189.2L856.9 190.5L858.5 191.9L859.2 193.2L859.4 194.5L859.1 196.1L857.7 197.1L852.4 196.4L847 194.5L845 193.2L844.3 191.9L844.5 190.5L846 189.2M812.4 193.1L811.1 193.4L809.9 194.5L810.1 195.9L811 197.2L812.5 198.5L815.1 200L819.1 201L821.7 200.6L823 199.9L824.4 198.5L825 197.2L824.2 195.9L821.4 194.5L817.7 193.6L815.1 193.1L812.4 193.1M821.7 206.5L819.1 208.6L817.8 210.5L817.7 211.9L818.7 213.2L821.4 214.5L824.4 215.2L827.1 215.3L829.7 214.9L832.4 213.2L833.2 211.9L833.8 209.2L833.5 207.9L832.4 207L827.1 205.9L824.4 205.7L821.7 206.5M850.5 185.2L857.7 187.3L861.7 187.6L863 186.5L863.1 185.2M880.9 185.2L878.6 187.9L878.3 189.2L879.5 190.5L883.4 191.9L891.1 192.7L893.7 192.4L896.4 191.3M835.7 233.2L835.8 231.9L837.7 230.1L840.4 229.3L843.1 229.5L845.7 230.3L850.8 233.2M840.4 196.6L839.1 197.3L838.3 198.5L838.1 199.9L838.8 202.5L839.9 203.9L841.7 204.9L844.4 205.4L847.1 205.2L849.7 204.2L851.8 202.5L852.4 201.2L852 199.9L850 198.5L845.7 197.1L843.1 196.6L840.4 196.6M885.7 186L884.7 186.5L883.6 187.9L884 189.2L887.1 190.6L891.4 190.5L893.5 189.2L894 187.9L893.2 186.5L889.7 185.4L887.1 185.5L885.7 186" stroke-opacity=".2"/>
+<path d="M848.9 241.3L849.5 239.9L850.5 236.9L851.3 235.9L853.5 234.9L854.8 233.7L854.5 232.4L858.8 227.5L860.3 226.5L855.7 223.2L855 222L853.4 222L852.7 219.3L851.9 218.8L850.4 219L849.6 216.4L849.7 214.4L850.4 214.3L851.3 211.9L849.3 209.9L851.5 206.8L851.2 206.4L852.5 204.4L852.8 201.9L854.7 199.8L860.6 201.9L869.4 204.7L869.7 205.1L869.4 208.9L868.7 212.1L868.5 212.8L866.4 214L866.2 217.1L866.4 217.9L868.5 217.6L871 218.1L871.6 218.8L871.9 220.9L871.9 224.6L872.3 229.4L872.7 232.8L870.4 241.1L869.5 242.9L867.9 244.4L866.4 246.9L865 252.6L864 254L862.2 254.4L862.7 250.6L862.6 249.2L859.6 248.6L858.2 249.7L857.2 248.5L853.5 247L851.4 245.2L850.1 244.9L849.9 242.2L849.1 241.8L848.9 241.3ZM756.5 204.7L761.6 201.2L762.4 199.4L763.4 199.7L767.8 196.1L768.9 202.1L797.7 196.9L818.1 192.8L824.6 191.5L840.7 188L842 188.8L842.9 190.6L845.5 190.6L846.8 192.4L847.6 195.4L847.2 195.7L851 198.7L853.6 198.3L854.7 199.8L852.8 201.9L852.5 204.4L851.2 206.4L851.5 206.8L849.3 209.9L851.3 211.9L850.4 214.3L849.7 214.4L849.6 216.4L850.4 219L851.9 218.8L852.7 219.3L853.4 222L855 222L855.7 223.2L860.3 226.5L858.8 227.5L854.5 232.4L854.8 233.7L853.5 234.9L851.3 235.9L850.5 236.9L847.6 236.7L845.4 238.3L844.6 240.1L815.3 246.2L801 248.8L782.5 252.2L764.9 255.2L761.5 234.7L756.5 204.7ZM870.7 179.9L881.6 177.5L898 173.7L898.1 174L899.9 180.2L901.5 187L900.8 187.3L901.1 189.4L899.6 189.3L896.8 191L892.8 192.8L891.7 192.7L890.3 193.8L888.3 193.8L884.6 195.3L884.2 194.2L883 196.5L882.3 196.7L881.3 198.4L880.5 198.1L879.3 199.6L877.6 200.3L877.6 201.4L875.9 202L874.9 203.3L873.6 204.1L871.8 201.8L875.2 198.3L873.7 196.8L870.7 179.9Z" stroke-opacity=".2" stroke-dasharray="2 4"/>
+<path d="M767.8 196.1L769.6 194.7L772.3 192L773.7 190L776.7 188L777.8 184.7L779.7 183.2L780.6 182L780.1 180.5L778.6 178.4L777.2 178L776.9 176.2L775.8 176.1L776.1 174.5L775.1 172L781.8 168.6L784 167.7L790.1 166.6L796.6 166.5L799.9 167.9L802 166.5L806.4 165.4L809 165.3L812.8 162.8L813.5 161.1L816.4 158L819.3 157.2L819.4 154.4L818.1 151.1L816.8 150.5L817.2 149.5L818.2 149.7L819.3 148.7L818.9 147.9L814.7 146.5L814.5 145L814.9 142.6L817.1 141.2L816.9 140.3L820.4 137.6L821.5 135.8L822 133.8L825.2 128.7L827.6 125.2L831 122.3L832.1 120.8L834.2 119.6L836.8 119.3L844.9 117.7L857.2 114.3L857.8 116.3L857.6 118.2L858.6 119.1L858.3 120.3L858.5 122.7L859 123.9L860.5 125.3L861 126.6L860.7 128.2L861.7 130.3L860.8 132.5L860.9 135.8L861.5 136.2L861.9 138.2L862.8 139.3L862.8 140.6L863.7 141.5L863.3 143.5L863.4 145.8L865.2 144.5L866.5 145.9L867.9 152.4L869.5 160.4L869.8 162.6L870.6 163.7L870.2 179.2L870.7 179.9L873.7 196.8L875.2 198.3L871.8 201.8L873.6 204.1L872.3 206L872.6 208.7L873.2 206.8L876.5 204.9L876.6 204.2L881 204.1L882.2 203.3L882.1 202.4L888.1 201L890.3 200L892.5 197.8L894 195.4L895.9 194.5L894.6 196L896.1 197.1L897.7 196.5L899 197.6L901.8 194.8L902.4 195.3L898.9 198.1L894.9 201.6L887.9 206.4L885.2 208.7L882.8 210.1L880.9 210.5L877.4 212.6L873.7 213.2L871.2 214.9L871.2 214.2L869.9 214.5L868.7 212.1L869.4 208.9L869.7 205.1L869.4 204.7L860.6 201.9L854.7 199.8L853.6 198.3L851 198.7L847.2 195.7L847.6 195.4L846.8 192.4L845.5 190.6L842.9 190.6L842 188.8L840.7 188L824.6 191.5L818.1 192.8L797.7 196.9L768.9 202.1L767.8 196.1ZM868.5 212.8L869.1 214L866.8 216.9L866.2 217.1L866.4 214L868.5 212.8Z" fill="#8ee2b7" fill-opacity=".07" stroke="#d1ece0" stroke-opacity=".62" stroke-width="1.2"/>
+<path d="M840.3 618L850 613.2L858 607.3L869.2 594L876.2 578L877.7 570L878.2 558L876.3 546L871.1 534L849.9 506L842 492.1L830.5 462L829.2 454L829.7 446L839.1 422L846 395.1L849.9 386L858 373.5L888.2 334L896 318L902 297.2L908.8 282L956.8 218L963.9 206L969.2 194L971.8 186L973.9 174L974.3 162L973.1 150L967.5 130L963.8 122L956.2 110L944.5 98L930 89.1L914 84.4L894 83.7L878 86.5L866 90.5L854 96.5L826.9 114L818.2 118L786 128.6L750 143L734 144.2L698 140.7L654 145L614 143.4L608 142L602 138.8L582 118.2L574 112L558 104.5L535 98L530 94.7L526 89.4L515.5 70L506 60.7L494 55.1L482 53.9L470 56.6L458 64.4L453.2 70L448.9 78L446.5 90L447.8 102L453.7 114L462 122.9L478 134L481.5 138L483.1 142L483.6 146L482 154.6L477.4 162L458.6 178L451.8 186L445.6 198L441.9 214L440.9 230L442.1 250L445 266L454.3 302L455 310L454 317.2L449.4 326L433.1 346L418 369.2L410 373.6L386 374.7L362 380.8L358 381.5L354 380.7L350 375L341.7 354L333.3 342L326 335.6L322 333.6L314 331.6L306 331.9L290 337.1L282 342.6L275.2 350L270.6 358L266.5 370L264.6 382L264.7 386L266.3 390L269.5 394L280.9 402L298 408.4L314 409L338 402.9L342 402.8L346 405.7L356.4 430L366.6 442L378 448.7L386 451L406 453.8L410 456.2L413 462L413.5 466L408.5 498L408.3 506L410.4 518L415.8 530L422 537.6L430 544L438 548L454 551.9L510 557.9L522 556.9L530 554.8L538 551.7L558 540.9L566 539.3L602 547.1L614 547.3L622 546.1L634 542.1L646.8 534L657.5 522L670.2 498L674.1 494L678 492.8L682 493.2L694 501L709.7 518L717.1 530L730.8 558L741.2 574L757.4 594L770 605.3L782 613L793.4 618L794 620L838 620L840.3 618Z" stroke-opacity="0.3"/><path d="M830.8 610L838 607.6L846 603.1L852.3 598L859.1 590L863.4 582L865.9 574L867.2 566L867 558L864.2 546L860.5 538L855.3 530L838.7 510L833.8 502L814.7 458L812.4 450L812.3 442L815.6 434L825 418L832.1 394L836 386L877.6 330L884.1 318L894 290.2L898.1 282L943.5 222L951.5 210L959.9 194L964.4 178L965.1 158L960.5 138L954.9 126L949.6 118L942.5 110L930 100.9L914 95.2L894 94.3L882 96.3L870 100.4L858 106.8L836.3 122L826 127.7L790 141.1L762 153.6L754 156.1L742 156.7L714 151.8L698 150.7L658 155.2L606 155.7L598.1 154L594 151.3L580.9 134L574 126.6L566 120.7L558 117L546 114.3L530 114.5L518 117L510 122L507.1 126L503.9 134L497.2 162L494 170.6L490 175.3L474 184.6L467.3 190L461.2 198L457.7 206L454.2 226L454.6 250L456.6 262L467.9 306L469.1 318L466.7 326L464.1 330L448.8 346L440.5 358L435.6 370L432.9 382L426.5 418L429.9 446L430 458L428.2 470L423.3 490L422 502L423.6 514L427.2 522L434.4 530L446 536.4L506 546.4L518 545.9L530 542.5L538.6 538L554 527L562 524.2L570 525.5L586 531.8L598 535.2L606 536.1L618 535.3L626 533L634 529L645.8 518L652.3 506L658 482L662 474.3L670 471.1L678 471.6L686.2 474L694 478.7L718 505.3L726 517.6L736.7 542L748.1 562L762.2 582L773.6 594L786 603L802 609.7L818 611.9L830.8 610Z" stroke-opacity="0.34"/><path d="M827.2 602L834 599.9L842 595.3L851.2 586L855.6 578L857.8 570L858.4 562L857.4 554L854.8 546L850.3 538L826.9 510L808 470L800.8 458L788.7 442L786.7 438L787.3 434L793.2 430L806 424L812.1 418L816.1 410L819.3 394L823.3 386L843.7 362L867.3 330L876.7 314L890 282L898 270.4L924.4 238L948.5 202L956.5 182L958.5 166L955.7 146L948.7 130L938 116.4L930 110.2L922 106L914 103.4L906 102.3L886 103.8L874 107.6L866 111.5L838 132L830 136.7L778 158.3L762 166.2L754 167.9L742 166.5L714 159.8L698 158.7L662 163.2L626 163.4L598 168L590 167.9L586 165.6L576.6 146L567.5 134L558 127.7L546 124.6L534 125.8L524.7 130L516.8 138L511.5 150L509.9 162L511.4 186L510 189.9L506 191.7L490 191.5L482 193.3L474.8 198L469.5 206L467.4 214L465.6 230L465.1 250L468.1 266L482.6 318L482.8 326L478.5 334L455.7 354L450.3 362L447.1 370L445.5 382L445.9 406L442.4 430L440.8 462L432.8 502L435 514L441.3 522L450 526.4L474 529.8L506 536.9L518 536.2L530 531.7L541.9 522L554 507.6L558 506.1L562 506.8L582 519.4L594 524.6L606 526.7L618 525.6L626 522.6L632.7 518L638 512.3L641.7 506L645.2 494L645.6 466L646.6 462L649.8 458L654 456.3L662 455.9L690 460.7L698 463L702.9 466L714 482.8L730 500.3L737.1 514L747.9 542L767.8 574L778 585.9L790 595.3L802 600.8L814 603.1L827.2 602Z" stroke-opacity="0.38"/><path d="M623.5 514L632 506L636.2 494L635.5 482L626.4 454L626.9 434L629.9 430L634 430.7L654 439.6L678 447.8L686 449.1L706 448.8L726 450.4L734 448.6L742 443.6L750 435.8L766 415.7L773.5 410L782 408.2L794 411.1L800.2 410L803.2 406L804 394L808 386L834 361.9L863.7 322L868.6 314L878.5 290L885.2 278L920.5 234L939.1 206L947.4 190L951.7 174L952.1 162L950 150L945.5 138L937.6 126L929.2 118L918 111.8L906 109.5L890 110.5L874 115.4L862 122.6L844.1 138L834 144.7L814 153.2L794 165.3L778 170.2L766 178.5L762 179.7L754 179.3L722 169.1L706 166.3L690 166.7L662 170.9L626 170.9L606 175.8L594.7 182L586.6 190L574 210.9L558 223.7L554 224.2L538 220.9L526 221.8L518 220.9L506 216.2L490 205.8L486 206L481.7 210L479.8 226L475.4 242L475.2 254L481.6 274L485.5 294L488.2 302L494 312L502 321.1L510 327L514 328.1L518 327.7L526 324.6L546 313.2L554 311.5L562 312.2L574 315.7L610 335.4L630 341.2L633.7 346L634 356.2L630 361.5L614 361.4L606 363.1L595.4 370L586 380.7L582 381.9L570 381.9L566.2 386L567.7 390L570 391.7L574 392.8L586 391.9L590 394.6L612.2 418L614 422L611.5 426L602 434.9L593.3 450L575.7 470L571 482L571.9 494L576.4 502L580.2 506L586 510.5L594 514.8L602 517.2L610 517.8L618 516.5L623.5 514Z" stroke-opacity="0.42"/><path d="M693.7 438L706 435.3L726 434.1L738 429.9L742.9 426L749 418L762 390.8L766 388.9L774 389.3L782 386.8L795 378L814 369L828.1 358L835 350L848.2 330L860.9 314L871.6 290L878.3 278L911.4 238L932.7 206L941.3 190L945.1 178L946.3 166L944.9 154L940.6 142L932.8 130L924.2 122L914 117.2L902 115.8L886 118.2L874 122.5L866 127.6L842 149.2L834 154L816.1 162L811.4 166L805.2 174L794 194.9L790 198.7L786 200.5L778 200.7L770 198.1L738 182.8L722 176.5L710 173.8L698 173.1L686 174.3L666 178.2L634 177L622 178.5L610 182.4L603.5 186L598 191.1L593.8 198L587.2 222L587.4 230L605.5 258L608.9 266L609.5 274L604.5 278L594 281.9L587.3 286L580.1 294L580.1 298L584.9 306L590 310.9L598 315.7L614 321.2L618 321.5L622 320.3L625.2 318L627.8 314L630 302L634 297.1L638 297.5L646 301.9L658.2 314L663.7 322L664.7 326L663.3 330L654.6 342L653.2 350L653.8 354L658 361L662 364.1L678 369L679.4 370L680.7 374L678.2 382L675.4 386L658 399.3L651.6 406L649 414L649.6 418L654 424.7L662 429.7L682 438.2L693.7 438Z" stroke-opacity="0.46"/><path d="M809 362L822 354.3L829.4 346L841 326L855.2 310L866 286.8L871.3 278L880.4 266L908.2 234L928.7 202L936.8 186L939.9 174L940.1 162L937.2 150L933.4 142L927.8 134L918 125.7L906 122.5L890 124L882 126.2L873.8 130L842 159L821.8 170L815.4 178L809.8 194L805.3 202L798 210.2L790 215.6L782 217.1L770.7 214L742 194.3L722 184.1L706 180.5L690 180.7L666 186.5L658 186.5L638 183.9L626 184.8L612.1 190L606.7 194L603.7 198L600.6 206L599.5 214L599.7 222L601.6 230L608 242L626 265.6L630 268.9L646 277.1L671 306L678 311.1L686 313.9L698 314.9L706 312.8L714 306.2L730 282.8L742 271.2L750 266.8L754 266.2L762 268.9L767.2 274L770.2 282L770 290L768.2 298L759.7 322L760.5 334L764.5 346L774 357.8L782 363L794 365.2L802 364.2L809 362Z" stroke-opacity="0.5"/><path d="M810.1 354L817.2 350L822 345.4L826.6 338L834 320.8L850 304.8L864.4 278L873.7 266L902.3 234L925 198L931.1 186L934.4 174L934.5 162L931 150L922 136.9L918 133.4L910 129.6L902 128.9L894 129.8L886 131.6L878 135L842 168.4L829.7 178L823.4 186L817.5 198L809.2 210L794 225.8L786 229.8L778 228.9L766 225.1L762 222.6L750.8 210L746 206.1L722 191.6L710 187.9L698 187L690 187.6L670 195.4L666 195.9L642 191.3L630 191.3L618 196.2L614 199.5L610 206L607.9 218L610.4 230L618 241.3L630 252.5L638 256.6L650 258.4L656.6 262L662 274.2L666 280.5L682 295.7L690 299.4L698 299.7L706 295.6L722 275.5L746 251.8L754 249.2L762 251.9L774.8 262L778 266.2L780.8 274L781.1 282L778 299.5L770.8 326L770.4 334L772.5 342L778.8 350L790 355.6L802 356.2L810.1 354Z" stroke-opacity="0.54"/><path d="M810 346L815.3 342L818.2 338L820.4 330L821.3 318L823.1 314L827.1 310L842 299.4L862.5 270L895.8 234L906.6 218L926.5 182L928.6 174L928.5 162L925.9 154L922 147.5L916.7 142L910 137.9L902 136.5L894 137.2L886 139.8L878 144.9L858 162.9L839.7 182L805.4 226L793.4 246L791.5 254L792.3 278L787.8 310L781.2 326L779.9 334L780.8 338L783.4 342L790 346.5L802 348.1L810 346Z" stroke-opacity="0.58"/><path d="M824.7 294L830 292.3L838 286.8L890 232.3L900 218L918 185.8L921.4 178L923 170L920.9 158L914 149L910 146.6L902 144.7L894 145.9L890 147.6L862 169.6L839.9 194L828.1 210L814.5 226L809.4 234L804.5 246L802.3 258L802.9 270L805.1 282L806.2 286L810 291.7L818 294.5L824.7 294Z" stroke-opacity="0.62"/><path d="M832.9 278L842 271.9L854.7 258L882 232.5L890 223.2L895.5 214L904.1 194L914 178L916.3 170L915.3 162L910 155.4L906 153.6L898 154L891.2 158L870 173.9L854 188.9L818 235L813.2 246L811 254L810.6 262L812.6 270L818 276.9L822 279L826 279.6L832.9 278Z" stroke-opacity="0.66"/><path d="M837 266L846.9 254L862 242.9L880.2 226L888.9 214L892.8 202L896.4 178L894 175.6L882 178.4L866 188.1L854.9 198L822 247.2L818.5 258L820.6 266L826 269.8L830 269.9L837 266Z" stroke-opacity="0.7"/>
+<g stroke="none" fill="#d1ece0" fill-opacity=".5"><circle cx="883.7" cy="193.9" r="0.33"/><circle cx="853.4" cy="232.7" r="0.33"/><circle cx="869.3" cy="211" r="0.33"/><circle cx="827.8" cy="262.7" r="0.33"/><circle cx="820.3" cy="182.1" r="0.33"/><circle cx="826.3" cy="263.3" r="0.33"/><circle cx="827.2" cy="262.8" r="0.33"/><circle cx="869.3" cy="210" r="0.33"/><circle cx="850.6" cy="231.4" r="0.33"/><circle cx="884.8" cy="182.9" r="0.33"/><circle cx="853.9" cy="232" r="0.33"/><circle cx="818.8" cy="234.4" r="0.33"/><circle cx="869.4" cy="210.9" r="0.33"/><circle cx="832.6" cy="252.6" r="0.33"/><circle cx="872.7" cy="210.4" r="0.33"/><circle cx="827.9" cy="261.8" r="0.33"/><circle cx="866.5" cy="211.5" r="0.33"/><circle cx="853.5" cy="232.7" r="0.33"/><circle cx="826.4" cy="261.9" r="0.33"/><circle cx="854.8" cy="232.6" r="0.33"/><circle cx="823.1" cy="167.8" r="0.33"/><circle cx="862.9" cy="167.8" r="0.33"/><circle cx="869.7" cy="211.8" r="0.33"/><circle cx="869.2" cy="211.3" r="0.33"/><circle cx="876" cy="209.9" r="0.33"/><circle cx="895.3" cy="146.6" r="0.33"/><circle cx="826.8" cy="261.9" r="0.33"/><circle cx="832.6" cy="252.3" r="0.33"/><circle cx="871.5" cy="203.3" r="0.33"/><circle cx="884.7" cy="191.4" r="0.33"/><circle cx="870.1" cy="210.4" r="0.33"/><circle cx="882.5" cy="207.1" r="0.33"/><circle cx="848.2" cy="237.1" r="0.33"/><circle cx="826.7" cy="261.8" r="0.33"/><circle cx="885.9" cy="174.7" r="0.33"/><circle cx="824" cy="230.4" r="0.33"/><circle cx="848.2" cy="236.8" r="0.33"/></g>
+<g class="here" transform="translate(869.5 209.2)"><circle r="2.5" stroke="#eef7f1" stroke-opacity=".5"/><circle r="1.25" stroke="#eef7f1" stroke-opacity=".9"/><circle r="0.58" fill="#eef7f1" stroke="none"/></g>
+</svg>
+<div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/schools/">Schools</a><span aria-hidden="true">/</span><span aria-current="page">Columbia Law School</span></nav>
+  <h1 data-vt-name>Columbia Law School</h1>
+  <p class="where"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.500a7 7 0 1 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>New York, NY</span><span class="deg figure">40.81° N, 73.96° W</span></p>
+  <div class="acts"><!-- AL-SEO:TOPBTN --><a class="btn" href="/scholarship-estimator/?school=columbia-law-school" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_header","school":"columbia-law-school"}'>Estimate my scholarship<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><!-- /AL-SEO:TOPBTN -->
+    <a class="btn line" href="/reports/columbia-law-school.pdf" target="_blank" rel="noopener">ABA 509 report<svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </div>
-<div class="sb-scrim" id="sbScrim"></div>
+</header>
+<section class="wrap" aria-label="Key figures"><dl class="stats"><div class="stat"><dt>Median LSAT</dt><dd class="figure">173</dd><dd class="stat-n"><span class="flat">No change</span> Same as Class of 2025 (173)</dd></div><div class="stat"><dt>Median GPA</dt><dd class="figure">3.95</dd><dd class="stat-n"><span class="up"><span aria-hidden="true">↑</span> <span class="vh">Up</span>0.03</span> vs. Class of 2025 (3.92) · 16-yr high</dd></div><div class="stat"><dt>Bar-required jobs (FTLT)</dt><dd class="figure">96.5<sup>%</sup></dd><dd class="stat-n"><span class="flat">Class of 2025</span> 442 of 458 graduates</dd></div></dl></section>
+<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in"><a href="#trends">Trends</a><a href="#admissions">Admissions</a><a href="#employment">Employment</a><a href="#scholarships">Scholarships</a><a href="#bar-passage">Bar passage</a><a href="#rankings">Ranking</a><a href="#similar">Similar schools</a></div></nav>
+<section class="wrap says card" aria-labelledby="insights-h"><h2 class="vh" id="insights-h">Insights</h2><div class="says-g"><div class="insight" data-rv><h3 class="big">Admissions medians reach a 16-year high</h3><p>Median LSAT is 173 (unchanged) and median GPA is 3.95 (up 0.03) for the Fall 2026 entering class. The full-time median GPA is the highest in Atlas Legis's tracked history (2011–2026).</p><a class="link" href="#admissions">View admissions range</a></div><div class="insight" data-rv><h3 class="big">Most students receive a scholarship</h3><p>52% of the school's 1377 full-time J.D. students hold some level of tuition scholarship — the largest share falls in the less than ½ tuition tier.</p><a class="link" href="#scholarships">View scholarship breakdown</a></div></div></section>
+<section class="sec wrap card" id="trends" aria-labelledby="trends-h">
+  <div class="sec-top card-head"><h2 class="sec-h" id="trends-h">Admissions trends</h2><p class="fine card-note">2011 – 2026. 50th percentile, full-time entering class by year.</p></div>
+  <div class="lc-2" data-rv><figure class="lc" tabindex="0" data-lc='{"x":[0,66.7,133.3,200,266.7,333.3,400,466.7,533.3,600,666.7,733.3,800,866.7,933.3,1000],"y":[169.2,169.2,207.7,169.2,207.7,169.2,207.7,169.2,169.2,169.2,92.3,130.8,130.8,130.8,130.8,130.8],"l":["172","172","171","172","171","172","171","172","172","172","174","173","173","173","173","173"],"t":[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]}' role="group" aria-label="Median LSAT by year, 2011 to 2026: from 172 to 173. Use the arrow keys to read each year.">
+  <div class="lc-h"><h3>Median LSAT</h3><p class="lc-read" aria-live="polite"><b>173</b> <span>2026</span></p></div>
+  <div class="lc-p">
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path class="lc-grid" d="M0 246.2H1000"/><path class="lc-grid" d="M0 169.2H1000"/><path class="lc-grid" d="M0 92.3H1000"/><path class="lc-grid" d="M0 15.4H1000"/>
+      <g class="draw"><path class="lc-area" d="M0 169.2L66.7 169.2L133.3 207.7L200 169.2L266.7 207.7L333.3 169.2L400 207.7L466.7 169.2L533.3 169.2L600 169.2L666.7 92.3L733.3 130.8L800 130.8L866.7 130.8L933.3 130.8L1000 130.8L1000 300L0 300Z"/><path class="lc-line" d="M0 169.2L66.7 169.2L133.3 207.7L200 169.2L266.7 207.7L333.3 169.2L400 207.7L466.7 169.2L533.3 169.2L600 169.2L666.7 92.3L733.3 130.8L800 130.8L866.7 130.8L933.3 130.8L1000 130.8"/><path class="lc-pts" d="M0 169.2h0M66.7 169.2h0M133.3 207.7h0M200 169.2h0M266.7 207.7h0M333.3 169.2h0M400 207.7h0M466.7 169.2h0M533.3 169.2h0M600 169.2h0M666.7 92.3h0M733.3 130.8h0M800 130.8h0M866.7 130.8h0M933.3 130.8h0M1000 130.8h0"/><path class="lc-last" d="M1000 130.8h0"/></g>
+      <line class="lc-rule" x1="1000" x2="1000" y1="0" y2="300"/><path class="lc-dot" d="M1000 130.8h0"/>
+    </svg>
+    <span class="lc-y" style="top:82.05%">170</span><span class="lc-y" style="top:56.41%">172</span><span class="lc-y" style="top:30.77%">174</span><span class="lc-y" style="top:5.13%">176</span>
+    <span class="lc-x" style="left:0%">2011</span><span class="lc-x" style="left:20%">2014</span><span class="lc-x" style="left:40%">2017</span><span class="lc-x" style="left:60%">2020</span><span class="lc-x" style="left:80%">2023</span><span class="lc-x end" style="left:100%">2026</span>
+  </div><div class="lc-foot"></div>
+</figure><figure class="lc" tabindex="0" data-lc='{"x":[0,66.7,133.3,200,266.7,333.3,400,466.7,533.3,600,666.7,733.3,800,866.7,933.3,1000],"y":[214.3,220.4,226.5,220.4,226.5,226.5,226.5,195.9,165.3,153.1,140.8,122.4,104.1,104.1,91.8,73.5],"l":["3.72","3.71","3.70","3.71","3.70","3.70","3.70","3.75","3.80","3.82","3.84","3.87","3.90","3.90","3.92","3.95"],"t":[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]}' role="group" aria-label="Median GPA by year, 2011 to 2026: from 3.72 to 3.95. Use the arrow keys to read each year.">
+  <div class="lc-h"><h3>Median GPA</h3><p class="lc-read" aria-live="polite"><b>3.95</b> <span>2026</span></p></div>
+  <div class="lc-p">
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path class="lc-grid" d="M0 287.8H1000"/><path class="lc-grid" d="M0 165.3H1000"/><path class="lc-grid" d="M0 42.9H1000"/>
+      <g class="draw"><path class="lc-area" d="M0 214.3L66.7 220.4L133.3 226.5L200 220.4L266.7 226.5L333.3 226.5L400 226.5L466.7 195.9L533.3 165.3L600 153.1L666.7 140.8L733.3 122.4L800 104.1L866.7 104.1L933.3 91.8L1000 73.5L1000 300L0 300Z"/><path class="lc-line" d="M0 214.3L66.7 220.4L133.3 226.5L200 220.4L266.7 226.5L333.3 226.5L400 226.5L466.7 195.9L533.3 165.3L600 153.1L666.7 140.8L733.3 122.4L800 104.1L866.7 104.1L933.3 91.8L1000 73.5"/><path class="lc-pts" d="M0 214.3h0M66.7 220.4h0M133.3 226.5h0M200 220.4h0M266.7 226.5h0M333.3 226.5h0M400 226.5h0M466.7 195.9h0M533.3 165.3h0M600 153.1h0M666.7 140.8h0M733.3 122.4h0M800 104.1h0M866.7 104.1h0M933.3 91.8h0M1000 73.5h0"/><path class="lc-last" d="M1000 73.5h0"/></g>
+      <line class="lc-rule" x1="1000" x2="1000" y1="0" y2="300"/><path class="lc-dot" d="M1000 73.5h0"/>
+    </svg>
+    <span class="lc-y" style="top:95.92%">3.6</span><span class="lc-y" style="top:55.1%">3.8</span><span class="lc-y" style="top:14.29%">4.0</span>
+    <span class="lc-x" style="left:0%">2011</span><span class="lc-x" style="left:20%">2014</span><span class="lc-x" style="left:40%">2017</span><span class="lc-x" style="left:60%">2020</span><span class="lc-x" style="left:80%">2023</span><span class="lc-x end" style="left:100%">2026</span>
+  </div><div class="lc-foot"></div>
+</figure></div>
 
-<aside class="sidebar" id="sidebar" aria-label="Site navigation">
-  <div class="sb-brand">
-    <div class="sb-wordmark">Atlas Legis</div>
-    <div class="sb-tagline">Law School Analytics</div>
+  <details class="more"><summary>Every year as a table</summary><div class="more-t"><table class="tbl"><thead><tr><th scope="col">Entering class</th><th scope="col" class="r">Median LSAT</th><th scope="col" class="r">Median GPA</th></tr></thead><tbody><tr><th scope="row">2026</th><td class="r">173</td><td class="r">3.95</td></tr><tr><th scope="row">2025</th><td class="r">173</td><td class="r">3.92</td></tr><tr><th scope="row">2024</th><td class="r">173</td><td class="r">3.90</td></tr><tr><th scope="row">2023</th><td class="r">173</td><td class="r">3.90</td></tr><tr><th scope="row">2022</th><td class="r">173</td><td class="r">3.87</td></tr><tr><th scope="row">2021</th><td class="r">174</td><td class="r">3.84</td></tr><tr><th scope="row">2020</th><td class="r">172</td><td class="r">3.82</td></tr><tr><th scope="row">2019</th><td class="r">172</td><td class="r">3.80</td></tr><tr><th scope="row">2018</th><td class="r">172</td><td class="r">3.75</td></tr><tr><th scope="row">2017</th><td class="r">171</td><td class="r">3.70</td></tr><tr><th scope="row">2016</th><td class="r">172</td><td class="r">3.70</td></tr><tr><th scope="row">2015</th><td class="r">171</td><td class="r">3.70</td></tr><tr><th scope="row">2014</th><td class="r">172</td><td class="r">3.71</td></tr><tr><th scope="row">2013</th><td class="r">171</td><td class="r">3.70</td></tr><tr><th scope="row">2012</th><td class="r">172</td><td class="r">3.71</td></tr><tr><th scope="row">2011</th><td class="r">172</td><td class="r">3.72</td></tr></tbody></table></div></details>
+</section>
+<section class="sec wrap split card" id="admissions" aria-labelledby="admissions-h">
+  <div class="side card-head"><h2 class="sec-h" id="admissions-h">Admissions range</h2><p class="fine card-note">Class of 2026, ABA 509. Each bar runs from the 25th to the 75th percentile and the line marks the median. The thin bar beneath is 2025.</p></div>
+  <div><div class="rng">
+  <div class="rng-h"><h3>LSAT</h3><p class="figure"><span>171</span> <b>173</b> <span>175</span></p></div>
+  <div class="rng-t" role="img" aria-label="LSAT: 25th percentile 171, median 173, 75th percentile 175">
+    <i class="band" style="left:55%;width:20%"></i><i class="was" style="left:45%;width:30%"></i><i class="was-m" style="left:65%"></i><i class="mark" style="left:65%"></i>
   </div>
-  <a class="sb-map-btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>View Map</a>
-  <div class="sb-school">
-    <div class="sb-school-name">Columbia Law School</div>
-    <div class="sb-school-loc">New York, NY</div>
+  <div class="rng-s" aria-hidden="true"><span>160</span><span>180</span></div>
+  <p class="fine rng-p"><b>2025</b> 169 – 173 – 175, <span class="flat">median unchanged</span></p>
+</div><div class="rng">
+  <div class="rng-h"><h3>Undergraduate GPA</h3><p class="figure"><span>3.88</span> <b>3.95</b> <span>4.00</span></p></div>
+  <div class="rng-t" role="img" aria-label="Undergraduate GPA: 25th percentile 3.88, median 3.95, 75th percentile 4.00">
+    <i class="band" style="left:76%;width:24%"></i><i class="was" style="left:70%;width:26%"></i><i class="was-m" style="left:84%"></i><i class="mark" style="left:90%"></i>
   </div>
-  <div class="sb-nav">
-    <a class="sb-link active" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>Overview</a>
-    <a class="sb-link" href="#admissions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10l-10-5-10 5 10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>Admissions</a>
-    <a class="sb-link" href="#employment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Employment</a>
-    <a class="sb-link" href="#scholarships"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 8h18M12 8c-1.7-2.5-3.8-4-5.2-2.6-1.4 1.4.4 2.6 5.2 2.6zm0 0c1.7-2.5 3.8-4 5.2-2.6 1.4 1.4-.4 2.6-5.2 2.6z"/></svg>Scholarships</a>
-    <a class="sb-link" href="#bar-passage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6zM19 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6zM5 7h14M9 21h6"/></svg>Bar Passage</a>
-    <a class="sb-link" href="#rankings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a3 3 0 0 0 3 5M17 6h3a3 3 0 0 1-3 5"/></svg>Rankings</a>
+  <div class="rng-s" aria-hidden="true"><span>3.5</span><span>4.0</span></div>
+  <p class="fine rng-p"><b>2025</b> 3.85 – 3.92 – 3.98, <span class="up">median +0.03</span></p>
+</div>
+    <dl class="facts"><div><dt>1L class size</dt><dd class="figure">422</dd></div><div><dt>Acceptance rate</dt><dd class="figure">11.94%</dd></div><div><dt>Annual tuition</dt><dd class="figure">$88,996</dd></div><div><dt>Application deadline</dt><dd class="figure">11/15/2026</dd></div><div><dt>Application fee</dt><dd class="figure">$85</dd></div></dl>
   </div>
-  <div class="sb-divider"></div>
-  <div class="sb-group-lbl">Tools &amp; Directory</div>
-  <div class="sb-nav">
-    <a class="sb-link" href="/schools/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>All Schools</a>
-    <a class="sb-link" href="/rankings/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>Rankings</a>
-    <a class="sb-link" href="/medians/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>2026 Medians</a>
-    <a class="sb-link" href="/finder/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v4H4zM4 12h10v8H4zM18 12h2v8h-2z"/></svg>School Finder</a>
-    <a class="sb-link" href="/scholarship-estimator/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 1 3 2.3c0 3-6 1.4-6 4.3 0 1.4 1.3 2.4 3 2.4s3-1 3-2.4"/></svg>Scholarship Estimator</a>
-    <a class="sb-link" href="/debt-planner/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/><circle cx="7" cy="14.5" r="1"/></svg>Debt Planner</a>
-    <a class="sb-link" href="/docket/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 13l-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="M16 16l6-6"/><path d="M8 8l6-6"/><path d="M9 7l8 8"/><path d="M21 11l-8-8"/></svg>Docket <span style="margin-left:auto;font-size:.6rem;font-weight:700;letter-spacing:.06em;background:#059669;color:#fff;padding:2px 6px;border-radius:4px;">NEW</span></a>
+</section>
+<section class="sec wrap split card" id="employment" aria-labelledby="employment-h">
+  <div class="side card-head"><h2 class="sec-h" id="employment-h">Employment outcomes</h2><p class="fine card-note">Class of 2025</p>
+    <p class="huge figure">96.5<sup>%</sup></p><p class="cap">Bar-required jobs (FTLT). The ABA's count of full-time, long-term jobs that require bar admission: 442 of 458 graduates, including 8 in jobs the school funds.</p></div>
+  <div><ul class="bars" role="list" data-rv><li class="bar-item"><span class="bar-l">Any Law Firm <small>incl. BigLaw</small></span><span class="track"><i style="--v:0.9044"></i><i class="sub" style="--v:0.8611"></i></span><b class="figure">81.4%</b><small class="bar-s">BigLaw, 251+ attorneys: 77.5%</small></li><li class="bar-item"><span class="bar-l">Public Interest</span><span class="track"><i style="--v:0.0756"></i></span><b class="figure">6.8%</b></li><li class="bar-item"><span class="bar-l">All Clerkships <small>incl. federal</small></span><span class="track"><i style="--v:0.0633"></i><i class="sub" style="--v:0.0456"></i></span><b class="figure">5.7%</b><small class="bar-s">Federal clerkships: 4.1%</small></li><li class="bar-item"><span class="bar-l">Government</span><span class="track"><i style="--v:0.0311"></i></span><b class="figure">2.8%</b></li><li class="bar-item"><span class="bar-l">Unemployed, Seeking</span><span class="track"><i style="--v:0.0144"></i></span><b class="figure">1.3%</b></li><li class="bar-item"><span class="bar-l">Business & Industry</span><span class="track"><i style="--v:0.01"></i></span><b class="figure">0.9%</b></li><li class="bar-item"><span class="bar-l">JD Advantage</span><span class="track"><i style="--v:0.0078"></i></span><b class="figure">0.7%</b></li><li class="bar-item"><span class="bar-l">Education</span><span class="track"><i style="--v:0"></i></span><b class="figure">0%</b></li></ul>
+  <p class="fine">Share of the total graduating class (ABA denominator). The darker part of a bar is a subset already counted in it. Bars are drawn to 90%.</p></div>
+</section>
+<section class="sec wrap split card" id="scholarships" aria-labelledby="scholarships-h">
+  <div class="side card-head"><h2 class="sec-h" id="scholarships-h">Scholarship distribution</h2><p class="fine card-note">1377 full-time J.D. students</p></div>
+  <div>
+    <div class="stack" role="img" aria-label="No scholarship: 665; Less than ½ tuition: 538; Half to full tuition: 113; Full tuition: 61; More than full tuition: 0" data-rv><i class="t0" style="flex-grow:665"></i><i class="t1" style="flex-grow:538"></i><i class="t2" style="flex-grow:113"></i><i class="t3" style="flex-grow:61"></i></div>
+    <ul class="key" role="list"><li class="bar-item"><i class="t0"></i><span>No scholarship</span><b class="figure">665</b><small class="figure">48.3%</small></li><li class="bar-item"><i class="t1"></i><span>Less than ½ tuition</span><b class="figure">538</b><small class="figure">39.1%</small></li><li class="bar-item"><i class="t2"></i><span>Half to full tuition</span><b class="figure">113</b><small class="figure">8.2%</small></li><li class="bar-item"><i class="t3"></i><span>Full tuition</span><b class="figure">61</b><small class="figure">4.4%</small></li><li class="bar-item zero"><i class="t4"></i><span>More than full tuition</span><b class="figure">0</b><small class="figure">0.0%</small></li></ul>
+    <p class="fine">Share of all 1377 full-time J.D. students, 2025–26 academic year (2026 ABA 509 report).</p>
+    <!-- AL-SEO:CTA --><div class="acts-row">
+      <a class="btn" href="/scholarship-estimator/?school=columbia-law-school" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"columbia-law-school"}'>Estimate your scholarship at Columbia Law School<svg class="ic go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      <a class="btn line" href="/debt-planner/?school=columbia-law-school" data-al-event="debt_planner_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"columbia-law-school"}'>Plan your debt here</a>
+    </div><!-- /AL-SEO:CTA -->
   </div>
-  <div class="sb-spacer"></div>
-  <div class="sb-foot">
-    <a class="sb-link" href="/methodology.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.8c0 1.7-2.4 2-2.4 3.5"/><path d="M12 17h.01"/></svg>Methodology</a>
-    <a class="sb-link" href="/sources.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Sources</a>
-    <a class="sb-link" href="/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>Contact</a>
-  </div>
-</aside>
-
-<main class="main" id="overview">
-  <div class="topbar">
-    <div>
-      <div class="topbar-bc"><a href="/">Home</a><span>›</span><a href="/schools/">Schools</a><span>›</span>Columbia Law School</div>
-      <h1>Columbia Law School</h1>
-      <div class="topbar-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>New York, NY</div>
-    </div>
-    <div class="topbar-actions">
-      <!-- AL-SEO:TOPBTN --><a class="al-est-btn" href="/scholarship-estimator/?school=columbia-law-school" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_header","school":"columbia-law-school"}'>Estimate my scholarship<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><!-- /AL-SEO:TOPBTN -->
-      <a class="btn-ghost" href="/reports/columbia-law-school.pdf" target="_blank" rel="noopener">ABA 509 Report<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
-    </div>
+</section>
+<div class="sec wrap halves"><section class="half card" id="bar-passage" aria-labelledby="bar-h">
+  <div class="card-head"><h2 class="sec-h" id="bar-h">First-time bar passage</h2><p class="fine card-note">Class of 2024</p></div>
+  <p class="huge figure">95.85<sup>%</sup></p>
+  <div class="cmp" data-rv>
+    <div><span>This school</span><span class="track"><i style="--v:0.9584999999999999"></i></span><b class="figure">95.85%</b></div>
+    <div class="avg"><span>ABA weighted average</span><span class="track"><i style="--v:0.8498"></i></span><b class="figure">84.98%</b></div>
   </div>
 
-  <div class="metric-row">
-    <div class="metric-card">
-      <div class="metric-lbl">Median LSAT</div>
-      <div class="metric-bottom">
-        <div class="metric-val">173</div>
-        <div class="metric-delta">
-          <span class="delta-badge flat">No change</span>
-          <span class="metric-sub">Same as Class of 2025 (173)</span>
-        </div>
-      </div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-lbl">Median GPA</div>
-      <div class="metric-bottom">
-        <div class="metric-val">3.95</div>
-        <div class="metric-delta">
-          <span class="delta-badge up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>0.03</span>
-          <span class="metric-sub">vs. Class of 2025 (3.92) · 16-yr high</span>
-        </div>
-      </div>
-    </div>
-    <div class="metric-card">
-      <div class="metric-lbl">Bar-Required Jobs (FTLT)</div>
-      <div class="metric-bottom">
-        <div class="metric-val">96.7<sup>%</sup></div>
-        <div class="metric-delta">
-          <span class="delta-badge flat">Class of 2025</span>
-          <span class="metric-sub">Full-time, long-term</span>
-        </div>
-      </div>
-    </div></div>
-  
-  <div class="card">
-    <div class="card-head">
-      <h2>Admissions Trends</h2>
-      <span class="card-note">2011 – 2026</span>
-    </div>
-    <div class="trend-grid">
-      <div class="trend-main">
-        <div class="trend-title">Median LSAT</div>
-        <div class="trend-caption">50th-percentile score, full-time entering class by year</div>
-        <div class="chart-wrap">
-          <svg viewBox="0 0 640 220" width="100%" style="overflow: visible;" role="img" aria-label="Median LSAT from 2011 to 2026">
-            <defs>
-              <linearGradient id="areaGrad-columbia-law-school" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#059669" stop-opacity="0.16"/>
-                <stop offset="100%" stop-color="#059669" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line class="gridline" x1="40" y1="16.0" x2="624" y2="16.0"/><line class="gridline" x1="40" y1="74.7" x2="624" y2="74.7"/><line class="gridline" x1="40" y1="133.3" x2="624" y2="133.3"/><line class="gridline" x1="40" y1="192.0" x2="624" y2="192.0"/>
-            <text class="axis-lbl" x="34" y="19.0" text-anchor="end">176</text><text class="axis-lbl" x="34" y="77.7" text-anchor="end">173</text><text class="axis-lbl" x="34" y="136.3" text-anchor="end">171</text><text class="axis-lbl" x="34" y="195.0" text-anchor="end">168</text>
-            <path class="area-path" style="fill:url(#areaGrad-columbia-law-school)" d="M40.0,104.0 L78.9,104.0 L117.9,126.0 L156.8,104.0 L195.7,126.0 L234.7,104.0 L273.6,126.0 L312.5,104.0 L351.5,104.0 L390.4,104.0 L429.3,60.0 L468.3,82.0 L507.2,82.0 L546.1,82.0 L585.1,82.0 L624.0,82.0 L624.0,192.0 L40.0,192.0 Z"/>
-            <path class="line-path" d="M40.0,104.0 L78.9,104.0 L117.9,126.0 L156.8,104.0 L195.7,126.0 L234.7,104.0 L273.6,126.0 L312.5,104.0 L351.5,104.0 L390.4,104.0 L429.3,60.0 L468.3,82.0 L507.2,82.0 L546.1,82.0 L585.1,82.0 L624.0,82.0"/>
-            <circle class="pt-ghost" cx="40.0" cy="104.0" r="3"/><circle class="pt-ghost" cx="78.9" cy="104.0" r="3"/><circle class="pt-ghost" cx="117.9" cy="126.0" r="3"/><circle class="pt-ghost" cx="156.8" cy="104.0" r="3"/><circle class="pt-ghost" cx="195.7" cy="126.0" r="3"/><circle class="pt-ghost" cx="234.7" cy="104.0" r="3"/><circle class="pt-ghost" cx="273.6" cy="126.0" r="3"/><circle class="pt-ghost" cx="312.5" cy="104.0" r="3"/><circle class="pt-ghost" cx="351.5" cy="104.0" r="3"/><circle class="pt-ghost" cx="390.4" cy="104.0" r="3"/><circle class="pt-ghost" cx="429.3" cy="60.0" r="3"/><circle class="pt-ghost" cx="468.3" cy="82.0" r="3"/><circle class="pt-ghost" cx="507.2" cy="82.0" r="3"/><circle class="pt-ghost" cx="546.1" cy="82.0" r="3"/><circle class="pt-ghost" cx="585.1" cy="82.0" r="3"/><circle class="pt" cx="624.0" cy="82.0" r="4.5"/>
-            <text class="axis-lbl" x="40.0" y="208" text-anchor="middle">2011</text><text class="axis-lbl" x="156.8" y="208" text-anchor="middle">2014</text><text class="axis-lbl" x="273.6" y="208" text-anchor="middle">2017</text><text class="axis-lbl" x="390.4" y="208" text-anchor="middle">2020</text><text class="axis-lbl" x="507.2" y="208" text-anchor="middle">2023</text><text class="axis-lbl" x="624.0" y="208" text-anchor="middle">2026</text>
-          </svg>
-        </div>
-      </div>
-      <div class="trend-side">
-        <div class="trend-title">Median GPA</div>
-        <div class="trend-caption">50th-percentile GPA, full-time entering class by year</div>
-        <svg viewBox="0 0 320 140" width="100%" style="overflow: visible;" role="img" aria-label="Median GPA from 2011 to 2026">
-          <line class="gridline" x1="14" y1="12.0" x2="306" y2="12.0"/>
-          <line class="gridline" x1="14" y1="118.0" x2="306" y2="118.0"/>
-          <path class="line-path" d="M14.0,92.6 L33.5,94.7 L52.9,96.8 L72.4,94.7 L91.9,96.8 L111.3,96.8 L130.8,96.8 L150.3,86.2 L169.7,75.6 L189.2,71.4 L208.7,67.1 L228.1,60.8 L247.6,54.4 L267.1,54.4 L286.5,50.2 L306.0,43.8"/>
-          <circle class="pt-ghost" cx="14.0" cy="92.6" r="2.5"/><circle class="pt-ghost" cx="33.5" cy="94.7" r="2.5"/><circle class="pt-ghost" cx="52.9" cy="96.8" r="2.5"/><circle class="pt-ghost" cx="72.4" cy="94.7" r="2.5"/><circle class="pt-ghost" cx="91.9" cy="96.8" r="2.5"/><circle class="pt-ghost" cx="111.3" cy="96.8" r="2.5"/><circle class="pt-ghost" cx="130.8" cy="96.8" r="2.5"/><circle class="pt-ghost" cx="150.3" cy="86.2" r="2.5"/><circle class="pt-ghost" cx="169.7" cy="75.6" r="2.5"/><circle class="pt-ghost" cx="189.2" cy="71.4" r="2.5"/><circle class="pt-ghost" cx="208.7" cy="67.1" r="2.5"/><circle class="pt-ghost" cx="228.1" cy="60.8" r="2.5"/><circle class="pt-ghost" cx="247.6" cy="54.4" r="2.5"/><circle class="pt-ghost" cx="267.1" cy="54.4" r="2.5"/><circle class="pt-ghost" cx="286.5" cy="50.2" r="2.5"/><circle class="pt" cx="306.0" cy="43.8" r="4"/>
-        </svg>
-        <div class="mini-chart-lbl" style="display:flex;justify-content:space-between;font-size:.68rem;color:var(--subtle);margin-top:6px;"><span>2011</span><span>2026</span></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="card">
-    <div class="card-head"><h2>Insights</h2></div>
-    <div class="insight-grid">
-      
-      <div class="insight">
-        <div class="insight-icon a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
-        <h3>Admissions medians reach a 16-year high</h3>
-        <p>Median LSAT is 173 (unchanged) and median GPA is 3.95 (up 0.03) for the Fall 2026 entering class. The full-time median GPA is the highest in Atlas Legis's tracked history (2011–2026).</p>
-        <a class="insight-link" href="#admissions">View admissions range <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="insight">
-        <div class="insight-icon b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 8h18"/></svg></div>
-        <h3>Most students receive a scholarship</h3>
-        <p>52% of the school's 1377 full-time J.D. students hold some level of tuition scholarship — the largest share falls in the less than ½ tuition tier.</p>
-        <a class="insight-link" href="#scholarships">View scholarship breakdown <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </div>
-  
-  <div class="card" id="admissions">
-    <div class="card-head">
-      <h2>Admissions Range</h2>
-      <span class="card-note">Class of 2026 · ABA 509</span>
-    </div>
-    <div class="card-body">
-      <div class="range-row">
-        <div class="range-top"><span class="range-name">LSAT</span><span class="range-vals">171 – <b>173</b> – 175</span></div>
-        <div class="range-track">
-          <div class="range-band" style="left:55.0%; width:20.0%;"></div>
-          <div class="range-marker" style="left:65.0%;"></div>
-        </div>
-        <div class="range-scale"><span>160</span><span>180</span></div>
-        <div class="range-prev"><b>2025:</b> 169 – 173 – 175<span class="range-chg">median unchanged</span></div>
-      </div>
-      <div class="range-row">
-        <div class="range-top"><span class="range-name">Undergraduate GPA</span><span class="range-vals">3.88 – <b>3.95</b> – 4.00</span></div>
-        <div class="range-track">
-          <div class="range-band" style="left:76.0%; width:24.0%;"></div>
-          <div class="range-marker" style="left:90.0%;"></div>
-        </div>
-        <div class="range-scale"><span>3.5</span><span>4.0</span></div>
-        <div class="range-prev"><b>2025:</b> 3.85 – 3.92 – 3.98<span class="range-chg up">median +0.03</span></div>
-      </div>
-      <div class="range-info-rows">
-        <div class="range-info-item"><div class="range-info-lbl">1L Class Size</div><div class="range-info-val">422</div></div>
-        <div class="range-info-item"><div class="range-info-lbl">Annual Tuition</div><div class="range-info-val">$88,996</div></div>
-        <div class="range-info-item"><div class="range-info-lbl">App. Deadline</div><div class="range-info-val">11/15/2026</div></div>
-        <div class="range-info-item"><div class="range-info-lbl">App. Fee</div><div class="range-info-val">$85</div></div>
-      </div>
-    </div>
-  </div>
-  
-  <div class="card" id="employment">
-    <div class="card-head">
-      <h2>Employment Outcomes</h2>
-      <span class="card-note">Class of 2025</span>
-    </div>
-    <div class="kpi-banner">
-      <div>
-        <div class="kpi-lbl">Bar-Required Jobs (FTLT)</div>
-        <div class="kpi-val">96.7<span>%</span></div>
-        <div class="kpi-sub">Full-time, long-term · of total graduates</div>
-      </div>
-      <div class="kpi-tag">Class of 2025</div>
-    </div>
-    <div class="bar-chart">
-      <div class="bar-list">
-        
-        <div class="bar-item">
-          <div class="bar-item-lbl">Any Law Firm<small>incl. BigLaw</small></div>
-          <div class="bar-track"><div class="bar-fill" style="width:81.4%;"></div><div class="bar-fill sub" style="width:77.5%;"></div></div>
-          <div class="bar-item-val">81.4%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Public Interest</div>
-          <div class="bar-track"><div class="bar-fill" style="width:6.8%;"></div></div>
-          <div class="bar-item-val">6.8%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">All Clerkships<small>incl. federal</small></div>
-          <div class="bar-track"><div class="bar-fill" style="width:5.7%;"></div><div class="bar-fill sub" style="width:4.1%;"></div></div>
-          <div class="bar-item-val">5.7%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Government</div>
-          <div class="bar-track"><div class="bar-fill" style="width:2.8%;"></div></div>
-          <div class="bar-item-val">2.8%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Unemployed, Seeking</div>
-          <div class="bar-track"><div class="bar-fill" style="width:1.3%;"></div></div>
-          <div class="bar-item-val">1.3%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Business &amp; Industry</div>
-          <div class="bar-track"><div class="bar-fill" style="width:0.9%;"></div></div>
-          <div class="bar-item-val">0.9%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">JD Advantage</div>
-          <div class="bar-track"><div class="bar-fill" style="width:0.7%;"></div></div>
-          <div class="bar-item-val">0.7%</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Education</div>
-          <div class="bar-track"><div class="bar-fill" style="width:0%;"></div></div>
-          <div class="bar-item-val">0%</div>
-        </div>
-      </div>
-      <p class="bar-legend-note"><span class="dot" style="background:var(--em-500);"></span>Share of the total graduating class (ABA denominator).<span class="dot" style="background:var(--em-800); margin-left:10px;"></span>Darker segment = subset already counted in the bar above it.</p>
-    </div>
-  </div>
-  
-  <div class="card" id="scholarships">
-    <div class="card-head">
-      <h2>Scholarship Distribution</h2>
-      <span class="card-note">1377 full-time J.D. students</span>
-    </div>
-    <div class="bar-chart">
-      <div class="bar-list">
-        
-        <div class="bar-item">
-          <div class="bar-item-lbl">No scholarship</div>
-          <div class="bar-track"><div class="bar-fill" style="width:48.3%; background:#cbd5e1;"></div></div>
-          <div class="bar-item-val">665</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Less than ½ tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:39.1%; background:var(--em-200);"></div></div>
-          <div class="bar-item-val">538</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Half to full tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:8.2%; background:var(--em-400);"></div></div>
-          <div class="bar-item-val">113</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">Full tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:4.4%; background:var(--em-600);"></div></div>
-          <div class="bar-item-val">61</div>
-        </div>
-        <div class="bar-item">
-          <div class="bar-item-lbl">More than full tuition</div>
-          <div class="bar-track"><div class="bar-fill" style="width:0.0%; background:var(--em-800);"></div></div>
-          <div class="bar-item-val">0</div>
-        </div>
-      </div>
-      <p class="bar-legend-note">Bars scale to share of all 1377 full-time J.D. students, 2025–26 academic year (2026 ABA 509 report).</p><!-- AL-SEO:CTA -->
-      <div class="al-cta-row">
-        <a class="al-cta primary" href="/scholarship-estimator/?school=columbia-law-school" data-al-event="estimator_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"columbia-law-school"}'>Estimate your scholarship at Columbia Law School<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="al-cta" href="/debt-planner/?school=columbia-law-school" data-al-event="debt_planner_cta_click" data-al-params='{"cta_location":"school_scholarships","school":"columbia-law-school"}'>Plan your debt here<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div><!-- /AL-SEO:CTA -->
-    </div>
-  </div>
-  <div class="two-col">
-      <div class="card" id="bar-passage">
-        <div class="card-head">
-          <h2>First-Time Bar Passage</h2>
-          <span class="card-note">Class of 2024</span>
-        </div>
-        <div class="compare-wrap">
-          <div class="compare-row">
-            <div class="compare-top"><span class="compare-lbl">This School</span><span class="compare-num">95.85%</span></div>
-            <div class="compare-track">
-              <div class="compare-fill school" style="width:95.85%;"></div>
-              <div class="compare-ref-line" style="left:84.98%;"></div>
-            </div>
-          </div>
-          
-          <div class="compare-row">
-            <div class="compare-top"><span class="compare-lbl">ABA Weighted Avg</span><span class="compare-num">84.98%</span></div>
-            <div class="compare-track"><div class="compare-fill bench" style="width:84.98%;"></div></div>
-          </div>
-          
-          <p class="compare-caption">Based on 506 first-time takers.</p>
-        </div>
-      </div>
-      <div class="card" id="rankings">
-        <div class="card-head">
-          <h2>U.S. News Ranking</h2>
-          <span class="card-note">2026</span>
-        </div>
-        <div class="rank-hero">
-          <div>
-            <div class="rank-num">#9</div>
-            <div class="rank-num-lbl">2026 Overall Rank</div>
-          </div>
-          <div class="rank-badge-flat up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>↑1 spot</div>
-        </div>
-        
-        <div class="rank-timeline">
-          <div class="rank-tl-pt"><div class="rank-tl-dot ghost"></div><div class="rank-tl-yr">2025 · #10</div></div>
-          <div class="rank-tl-line"></div>
-          <div class="rank-tl-pt"><div class="rank-tl-dot"></div><div class="rank-tl-yr">2026 · #9</div></div>
-        </div>
-      </div></div>
+  <p class="fine">Based on 506 first-time takers.</p>
+</section><section class="half card" id="rankings" aria-labelledby="rank-h">
+  <div class="card-head"><h2 class="sec-h" id="rank-h">U.S. News ranking</h2><p class="fine card-note">2026</p></div>
+  <p class="huge figure">#9</p>
+  <p class="cap">2026 overall rank</p>
+  <div class="rk" data-rv><div><i></i><b class="figure">#10</b><small>2025</small></div><span class="rk-m"><span class="up"><span aria-hidden="true">↑</span> Up 1 spot</span></span><div class="now"><i></i><b class="figure">#9</b><small>2026</small></div></div>
+</section></div>
 
-  <!-- AL-SEO:SIMILAR -->
-  <div class="card" id="similar">
-    <div class="card-head">
-      <h2>Schools with Similar Medians</h2>
-      <span class="card-note">2026 ABA 509</span>
-    </div>
-    <div class="al-sim-grid">
-      <a class="al-sim" href="/schools/washington-university-in-st-louis-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"washington-university-in-st-louis-school-of-law"}'><div class="al-sim-name">Washington University in St. Louis School of Law</div><div class="al-sim-meta">LSAT 173 · GPA 3.96 · St. Louis, MO</div></a>
-      <a class="al-sim" href="/schools/cornell-law-school/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"cornell-law-school"}'><div class="al-sim-name">Cornell Law School</div><div class="al-sim-meta">LSAT 173 · GPA 3.94 · Ithaca, NY</div></a>
-      <a class="al-sim" href="/schools/nyu-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"nyu-school-of-law"}'><div class="al-sim-name">NYU School of Law</div><div class="al-sim-meta">LSAT 173 · GPA 3.92 · New York, NY</div></a>
-      <a class="al-sim" href="/schools/university-of-texas-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"university-of-texas-school-of-law"}'><div class="al-sim-name">University of Texas School of Law</div><div class="al-sim-meta">LSAT 173 · GPA 3.91 · Austin, TX</div></a>
-      <a class="al-sim" href="/schools/university-of-virginia-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"university-of-virginia-school-of-law"}'><div class="al-sim-name">University of Virginia School of Law</div><div class="al-sim-meta">LSAT 173 · GPA 3.99 · Charlottesville, VA</div></a>
-      <a class="al-sim" href="/schools/byu-j-reuben-clark-law-school/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"byu-j-reuben-clark-law-school"}'><div class="al-sim-name">BYU J. Reuben Clark Law School</div><div class="al-sim-meta">LSAT 172 · GPA 3.95 · Provo, UT</div></a>
-    </div>
-    <div class="al-sim-foot">Closest median LSAT, then median GPA, to Columbia Law School (LSAT 173 · GPA 3.95). Compare every school's 2026 and 2025 medians on the <a href="/medians/">2026 Medians page</a>.</div>
-  </div>
+<!-- AL-SEO:SIMILAR -->
+<section class="sec wrap card" id="similar" aria-labelledby="similar-h">
+  <div class="sec-top card-head"><h2 class="sec-h" id="similar-h">Schools with similar medians</h2><p class="fine card-note">2026 ABA 509</p></div>
+  <div class="sims"><a class="tile sim" href="/schools/washington-university-in-st-louis-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"washington-university-in-st-louis-school-of-law"}' data-rv><span class="sim-n" data-vt>Washington University in St. Louis School of Law</span><span class="fine">St. Louis, MO</span><span class="sim-v figure">LSAT 173 <i></i> GPA 3.96</span></a><a class="tile sim" href="/schools/cornell-law-school/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"cornell-law-school"}' data-rv><span class="sim-n" data-vt>Cornell Law School</span><span class="fine">Ithaca, NY</span><span class="sim-v figure">LSAT 173 <i></i> GPA 3.94</span></a><a class="tile sim" href="/schools/nyu-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"nyu-school-of-law"}' data-rv><span class="sim-n" data-vt>NYU School of Law</span><span class="fine">New York, NY</span><span class="sim-v figure">LSAT 173 <i></i> GPA 3.92</span></a><a class="tile sim" href="/schools/university-of-texas-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"university-of-texas-school-of-law"}' data-rv><span class="sim-n" data-vt>University of Texas School of Law</span><span class="fine">Austin, TX</span><span class="sim-v figure">LSAT 173 <i></i> GPA 3.91</span></a><a class="tile sim" href="/schools/university-of-virginia-school-of-law/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"university-of-virginia-school-of-law"}' data-rv><span class="sim-n" data-vt>University of Virginia School of Law</span><span class="fine">Charlottesville, VA</span><span class="sim-v figure">LSAT 173 <i></i> GPA 3.99</span></a><a class="tile sim" href="/schools/byu-j-reuben-clark-law-school/" data-al-event="similar_school_click" data-al-params='{"school":"columbia-law-school","target":"byu-j-reuben-clark-law-school"}' data-rv><span class="sim-n" data-vt>BYU J. Reuben Clark Law School</span><span class="fine">Provo, UT</span><span class="sim-v figure">LSAT 172 <i></i> GPA 3.95</span></a></div>
+  <p class="fine sim-f">Closest median LSAT, then median GPA, to Columbia Law School (LSAT 173 · GPA 3.95). Compare every school's 2026 and 2025 medians on the <a href="/medians/">2026 Medians page</a>.</p>
+</section>
 <!-- /AL-SEO:SIMILAR -->
-  <div class="page-footer">
-    <p class="data-note">
-      Data sourced from ABA Standard 509 Information Reports and ABA Employment Summary disclosures.
-      Employment percentages use total graduating class as denominator, matching ABA reporting standards.
-      <a href="/methodology.html">View methodology →</a><br><a href="/reports/columbia-law-school.pdf" target="_blank" rel="noopener">ABA 509 Report (PDF) →</a>
-    </p>
-    <div class="footer-links">
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/sources.html">Sources</a>
-      <a href="/methodology.html">Methodology</a>
-      <a href="/schools/">All Schools</a>
-      <a href="/rankings/">Rankings</a>
-    </div>
-    <div class="footer-copy">© 2026 Atlas Legis. Data from ABA Required Disclosures.</div>
-  </div>
+<div class="wrap"><p class="fine data-note">Data sourced from ABA Standard 509 Information Reports and ABA Employment Summary disclosures. Employment percentages use total graduating class as denominator, matching ABA reporting standards. <a href="/methodology.html">View methodology</a> or the <a href="/reports/columbia-law-school.pdf" target="_blank" rel="noopener">ABA 509 report (PDF)</a>.</p></div>
 </main>
-
-<script>
-  (function () {
-    var sidebar = document.getElementById('sidebar');
-    var toggle = document.getElementById('sbToggle');
-    var scrim = document.getElementById('sbScrim');
-    function close() { sidebar.classList.remove('open'); scrim.classList.remove('open'); }
-    function open() { sidebar.classList.add('open'); scrim.classList.add('open'); }
-    toggle.addEventListener('click', function () {
-      sidebar.classList.contains('open') ? close() : open();
-    });
-    scrim.addEventListener('click', close);
-    sidebar.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { if (window.innerWidth <= 900) close(); });
-    });
-  })();
-</script>
-
+<footer class="foot"><div class="wrap">
+  <div class="foot-g">
+    <div><div class="foot-wm">Atlas Legis</div><p>Law school data from the schools' own ABA disclosures. Free, independent, and without composite scores.</p></div>
+    <div><h2>The atlas</h2><ul role="list"><li><a href="/map/">Map</a></li><li><a href="/schools/" aria-current="false">Schools</a></li><li><a href="/rankings/">Rankings</a></li><li><a href="/medians/">2026 medians</a></li><li><a href="/guides/">Guides</a></li></ul></div><div><h2>The tools</h2><ul role="list"><li><a href="/finder/">School Finder</a></li><li><a href="/scholarship-estimator/">Scholarship Estimator</a></li><li><a href="/debt-planner/">Debt Planner</a></li><li><a href="/docket/">Docket</a></li></ul></div><div><h2>The record</h2><ul role="list"><li><a href="/methodology.html">Methodology</a></li><li><a href="/estimator-methodology.html">Estimator methodology</a></li><li><a href="/sources.html">Sources</a></li><li><a href="/about.html">About</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  </div>
+  <p class="foot-c">© 2026 Atlas Legis. Data from ABA Required Disclosures.</p>
+</div></footer>
+<dialog class="index" id="index" aria-label="Site index">
+  <div class="index-top"><span class="wm" aria-hidden="true">Atlas Legis</span><button class="menu-btn" type="button" id="menu-close"><i></i><span>Close</span></button></div>
+  <nav class="wrap index-g" aria-label="Site index"><div class=""><h2>The atlas</h2><ul role="list"><li style="--n:0"><a href="/map/"><b>Map</b><span>Every school, plotted</span></a></li><li style="--n:1"><a href="/schools/" aria-current="true"><b>Schools</b><span>197 profiles, A to Y</span></a></li><li style="--n:2"><a href="/rankings/"><b>Rankings</b><span>Sorted by outcome</span></a></li><li style="--n:3"><a href="/medians/"><b>2026 medians</b><span>LSAT and GPA, year over year</span></a></li><li style="--n:4"><a href="/guides/"><b>Guides</b><span>Answers for applicants</span></a></li></ul></div><div class=""><h2>The tools</h2><ul role="list"><li style="--n:5"><a href="/finder/"><b>School Finder</b><span>Match schools to your priorities</span></a></li><li style="--n:6"><a href="/scholarship-estimator/"><b>Scholarship Estimator</b><span>Merit aid, school by school</span></a></li><li style="--n:7"><a href="/debt-planner/"><b>Debt Planner</b><span>What a degree costs to repay</span></a></li><li style="--n:8"><a href="/docket/"><b>Docket</b><span>The daily guess-the-school game</span></a></li></ul></div><div class="rec"><h2>The record</h2><ul role="list"><li style="--n:9"><a href="/methodology.html"><b>Methodology</b></a></li><li style="--n:10"><a href="/estimator-methodology.html"><b>Estimator methodology</b></a></li><li style="--n:11"><a href="/sources.html"><b>Sources</b></a></li><li style="--n:12"><a href="/about.html"><b>About</b></a></li><li style="--n:13"><a href="/contact.html"><b>Contact</b></a></li></ul></div></nav>
+</dialog>
 </body>
 </html>

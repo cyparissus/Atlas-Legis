@@ -1,0 +1,425 @@
+{
+ "/about.html": {
+  "title": "About — Atlas Legis",
+  "description": "Atlas Legis is a free, independent law school research site built from public ABA disclosures, with no reputation surveys, paywalls or accounts.",
+  "ogTitle": "About — Atlas Legis",
+  "ogDescription": "Atlas Legis is a free, independent law school research site built from public ABA disclosures, with no reputation surveys, paywalls or accounts.",
+  "ld": []
+ },
+ "/debt-planner/": {
+  "title": "Law School Debt Planner — Loan Repayment & PSLF Scenarios | Atlas Legis",
+  "description": "Model your law school debt across three scenarios: Standard, High Risk (scholarship loss), and Public Interest (PSLF). Built on the federal loan rules in force since July 2026.",
+  "ogTitle": "Law School Debt Planner — Loan Repayment & PSLF Scenarios | Atlas Legis",
+  "ogDescription": "Model your law school debt across three scenarios: Standard, High Risk (scholarship loss), and Public Interest (PSLF). Built on the federal loan rules in force since July 2026.",
+  "ld": []
+ },
+ "/estimator-methodology.html": {
+  "title": "Scholarship Estimator Methodology — Atlas Legis",
+  "description": "How Atlas Legis calculates merit scholarship estimates using ABA 509 disclosure data — data sources, weighting, interpolation, and limitations.",
+  "ogTitle": "Scholarship Estimator Methodology — Atlas Legis",
+  "ogDescription": "How Atlas Legis calculates merit scholarship estimates using ABA 509 disclosure data — data sources, weighting, interpolation, and limitations.",
+  "ld": []
+ },
+ "/finder/": {
+  "title": "Where Should I Apply? Law School Finder — Atlas Legis",
+  "description": "Find the best law schools for your profile. Enter your LSAT score, GPA, and career priorities to get a personalized, ranked list of schools across all 197 ABA-accredited programs.",
+  "ogTitle": "Where Should I Apply? Law School Finder — Atlas Legis",
+  "ogDescription": "Enter your LSAT score, GPA, and career priorities to get a personalized match score and ranked list of law schools from all 197 ABA-accredited programs.",
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Atlas Legis Law School Finder",
+    "url": "https://atlaslegis.com/finder/",
+    "description": "Enter your LSAT score, GPA, and career goals to find and rank your best-fit law schools from all 197 ABA-accredited programs.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any"
+   }
+  ],
+  "tw": "summary_large_image"
+ },
+ "/guides/application-fee-waivers/": {
+  "title": "How Do I Request Law School Application Fee Waivers? — Atlas Legis Guides",
+  "description": "How to request a law school application fee waiver — who typically qualifies, a sample email to admissions, and how to ask.",
+  "ogTitle": "How Do I Request Law School Application Fee Waivers? — Atlas Legis Guides",
+  "ogDescription": "How to request a law school application fee waiver — who typically qualifies, a sample email to admissions, and how to ask.",
+  "ld": []
+ },
+ "/guides/": {
+  "title": "Guides — Atlas Legis",
+  "description": "Answers to the questions law school applicants ask most — application fee waivers, scholarships, and more, from Atlas Legis.",
+  "ogTitle": "Guides — Atlas Legis",
+  "ogDescription": "Answers to the questions law school applicants ask most — application fee waivers, scholarships, and more, from Atlas Legis.",
+  "ld": []
+ },
+ "/": {
+  "title": "Atlas Legis | Law School Employment Outcomes, LSAT Medians & Admissions Analytics",
+  "description": "Atlas Legis is an interactive law school analytics platform featuring employment outcomes, BigLaw and federal clerkship rates, LSAT and GPA medians, personalized admissions positioning tools, a scholarship estimator, and a law school debt planner.",
+  "ogTitle": "Atlas Legis | Law School Employment, Medians & Admissions Analytics",
+  "ogDescription": "Explore law school employment outcomes, LSAT and GPA medians, BigLaw placement, clerkships, estimate your scholarship potential, plan your law school debt, and see where you stand in admissions.",
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "EducationalOrganization",
+    "name": "Atlas Legis",
+    "url": "https://atlaslegis.com/",
+    "description": "Atlas Legis is an interactive law school analytics platform covering ABA 509 disclosures, employment outcomes, LSAT medians, GPA medians, BigLaw placement, federal clerkships, admissions positioning, scholarship estimation, and law school debt planning across 197 ABA-accredited U.S. law schools.",
+    "sameAs": [],
+    "areaServed": {
+     "@type": "Country",
+     "name": "United States"
+    },
+    "about": {
+     "@type": "Thing",
+     "name": "Law School Admissions Data",
+     "description": "ABA 509 required disclosures, LSAT and GPA percentiles, employment outcomes, BigLaw and federal clerkship placement rates for all ABA-accredited law schools."
+    }
+   }
+  ],
+  "extra": {
+   "twitter:title": "Atlas Legis | Law School Analytics Platform",
+   "twitter:description": "Compare law school employment data, medians, admissions positioning tools, scholarship estimates, and debt projections."
+  },
+  "tw": "summary_large_image"
+ },
+ "/medians/": {
+  "title": "2026 Law School Medians — Official ABA 509 LSAT & GPA | Atlas Legis",
+  "description": "Official 2026 ABA 509 LSAT and GPA medians for all 197 ABA-accredited law schools, with each school's change from 2025.",
+  "ogTitle": "2026 Law School Medians — Official ABA 509 LSAT & GPA",
+  "ogDescription": "Official 2026 ABA 509 LSAT and GPA medians for all 197 ABA-accredited law schools, with each school's change from 2025.",
+  "ld": [
+   [
+    {
+     "@context": "https://schema.org",
+     "@type": "Dataset",
+     "name": "2026 Law School LSAT & GPA Medians (ABA 509)",
+     "description": "Official 2026 ABA 509 LSAT and GPA medians for all 197 ABA-accredited law schools, with each school's change from 2025.",
+     "url": "https://atlaslegis.com/medians/",
+     "dateModified": "2026-12-16",
+     "creator": {
+      "@type": "Organization",
+      "name": "Atlas Legis",
+      "url": "https://atlaslegis.com/"
+     },
+     "isBasedOn": [
+      "https://www.abarequireddisclosures.org"
+     ],
+     "variableMeasured": [
+      "LSAT 25th percentile",
+      "LSAT median",
+      "LSAT 75th percentile",
+      "GPA 25th percentile",
+      "GPA median",
+      "GPA 75th percentile",
+      "First-year class size"
+     ],
+     "isAccessibleForFree": true
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://atlaslegis.com/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "2026 Medians",
+       "item": "https://atlaslegis.com/medians/"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "/methodology.html": {
+  "title": "Methodology — Atlas Legis",
+  "description": "How Atlas Legis calculates employment outcomes — straight from official ABA disclosures, with no third-party aggregators, composite scores, or adjustments.",
+  "ogTitle": "Methodology — Atlas Legis",
+  "ogDescription": "How Atlas Legis calculates employment outcomes — straight from official ABA disclosures, with no third-party aggregators, composite scores, or adjustments.",
+  "ld": []
+ },
+ "/rankings/bar-passage/": {
+  "title": "Law School Bar Passage Rates vs. State Average (2025) | Atlas Legis",
+  "description": "Compare first-time bar passage rates for all 197 ABA-accredited law schools against their state average. See which schools outperform — and underperform — their state bar benchmark. Data from ABA 509 disclosures, Class of 2024.",
+  "ogTitle": "Law School Bar Passage Rates vs. State Average | Atlas Legis",
+  "ogDescription": "Every ABA law school's first-time bar passage rate ranked against its state average. The comparison no one else publishes.",
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://atlaslegis.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Rankings",
+      "item": "https://atlaslegis.com/rankings/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Bar Passage",
+      "item": "https://atlaslegis.com/rankings/bar-passage/"
+     }
+    ]
+   }
+  ]
+ },
+ "/rankings/biglaw/": {
+  "title": "Best Law Schools for BigLaw Placement (2025) | Atlas Legis",
+  "description": "Law schools ranked by BigLaw placement rate — the percentage of graduates landing at firms with 251+ attorneys. Includes firm size breakdown and federal clerkship rates. ABA Class of 2025 data.",
+  "ogTitle": "Best Law Schools for BigLaw Placement | Atlas Legis",
+  "ogDescription": "Every ABA law school ranked by percentage of graduates placed at large law firms (251+ attorneys), with full firm size distribution.",
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://atlaslegis.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Rankings",
+      "item": "https://atlaslegis.com/rankings/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "BigLaw Placement",
+      "item": "https://atlaslegis.com/rankings/biglaw/"
+     }
+    ]
+   }
+  ]
+ },
+ "/rankings/federal-clerkships/": {
+  "title": "Law Schools with Highest Federal Clerkship Rates (2025) | Atlas Legis",
+  "description": "Law schools ranked by federal judicial clerkship placement rate. Includes all clerkship types — federal, state, and international — broken out separately. ABA Class of 2025 data.",
+  "ogTitle": "Law Schools with Highest Federal Clerkship Rates | Atlas Legis",
+  "ogDescription": "Every ABA law school ranked by federal clerkship placement percentage, with full clerkship breakdown. Class of 2025.",
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://atlaslegis.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Rankings",
+      "item": "https://atlaslegis.com/rankings/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Federal Clerkships",
+      "item": "https://atlaslegis.com/rankings/federal-clerkships/"
+     }
+    ]
+   }
+  ]
+ },
+ "/rankings/": {
+  "title": "Law School Rankings — Employment, Bar Passage & Scholarships | Atlas Legis",
+  "description": "ABA-sourced law school rankings you won't find elsewhere: bar passage vs. state average, BigLaw placement, federal clerkship rates, scholarship generosity, and best value schools. All 197 ABA-accredited schools, Class of 2025.",
+  "ogTitle": "Law School Rankings — Employment, Bar Passage & Scholarships | Atlas Legis",
+  "ogDescription": "Rankings built from raw ABA disclosures — not US News aggregations. Bar passage vs. state average, BigLaw, clerkships, scholarships, and value.",
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://atlaslegis.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Rankings",
+      "item": "https://atlaslegis.com/rankings/"
+     }
+    ]
+   }
+  ]
+ },
+ "/rankings/scholarships/": {
+  "title": "Most Generous Law School Scholarships — Full Tuition & Aid Rankings (2026) | Atlas Legis",
+  "description": "Law schools ranked by scholarship generosity — what percentage of students receive full tuition or more. Includes median grant amounts, % receiving any aid, and resident tuition. 2026 ABA 509 data.",
+  "ogTitle": "Most Generous Law School Scholarships | Atlas Legis",
+  "ogDescription": "Which law schools give full tuition scholarships to the most students? Ranked by % receiving full or more-than-full tuition grants, with median award amounts.",
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://atlaslegis.com/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Rankings",
+      "item": "https://atlaslegis.com/rankings/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Scholarships",
+      "item": "https://atlaslegis.com/rankings/scholarships/"
+     }
+    ]
+   }
+  ]
+ },
+ "/scholarship-estimator/": {
+  "title": "Law School Scholarship Estimator — Merit Aid by LSAT & GPA | Atlas Legis",
+  "description": "Estimate merit scholarships at 197 ABA-accredited law schools from your LSAT and GPA, using each school's official ABA 509 grant data. Free, no account.",
+  "ogTitle": "Law School Scholarship Estimator — Merit Aid by LSAT & GPA",
+  "ogDescription": "Estimate merit scholarships at 197 ABA-accredited law schools from your LSAT and GPA, using each school's official ABA 509 grant data.",
+  "ld": [
+   [
+    {
+     "@context": "https://schema.org",
+     "@type": "WebApplication",
+     "name": "Law School Scholarship Estimator",
+     "url": "https://atlaslegis.com/scholarship-estimator/",
+     "applicationCategory": "EducationalApplication",
+     "operatingSystem": "Any",
+     "description": "Estimates merit scholarship amounts at ABA-accredited law schools from an applicant's LSAT and GPA, using each school's ABA Standard 509 grant percentiles.",
+     "isAccessibleForFree": true,
+     "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+     },
+     "publisher": {
+      "@type": "Organization",
+      "name": "Atlas Legis",
+      "url": "https://atlaslegis.com/"
+     }
+    },
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://atlaslegis.com/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Scholarship Estimator",
+       "item": "https://atlaslegis.com/scholarship-estimator/"
+      }
+     ]
+    }
+   ]
+  ]
+ },
+ "/schools/": {
+  "title": "All 197 ABA-Accredited Law Schools — Admissions & Outcomes | Atlas Legis",
+  "description": "Browse all 197 ABA-accredited law schools tracked by Atlas Legis. Filter by name or location and access detailed admissions, employment, and scholarship data.",
+  "ogTitle": "All 197 ABA-Accredited Law Schools — Admissions & Outcomes | Atlas Legis",
+  "ogDescription": "Browse all 197 ABA-accredited law schools tracked by Atlas Legis. Filter by name or location and access detailed admissions, employment, and scholarship data.",
+  "ld": []
+ },
+ "/sources.html": {
+  "title": "Data Sources — Atlas Legis",
+  "description": "Every data point on Atlas Legis comes from an official public disclosure. Learn exactly where each figure originates — ABA 509 reports, employment summaries, and US News rankings.",
+  "ogTitle": "Data Sources — Atlas Legis",
+  "ogDescription": "Every data point on Atlas Legis comes from an official public disclosure. Learn exactly where each figure originates — ABA 509 reports, employment summaries, and US News rankings.",
+  "ld": []
+ },
+ "/map/": {
+  "title": "Law School Map | Every ABA-Accredited School, with Outcomes and Medians | Atlas Legis",
+  "description": "Interactive map of all 197 ABA-accredited law schools. Open a pin for employment outcomes, BigLaw and federal clerkship rates, LSAT and GPA percentiles, tuition and scholarships, or enter your scores to see where you stand.",
+  "ogTitle": "Atlas Legis | Law School Map",
+  "ogDescription": "Interactive map of all 197 ABA-accredited law schools. Open a pin for employment outcomes, BigLaw and federal clerkship rates, LSAT and GPA percentiles, tuition and scholarships, or enter your scores to see where you stand.",
+  "tw": "summary_large_image",
+  "extra": {
+   "twitter:title": "Atlas Legis | Law School Map",
+   "twitter:description": "Interactive map of all 197 ABA-accredited law schools. Open a pin for employment outcomes, BigLaw and federal clerkship rates, LSAT and GPA percentiles, tuition and scholarships, or enter your scores to see where you stand."
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Law School Map",
+    "url": "https://atlaslegis.com/map/",
+    "description": "Interactive map of all 197 ABA-accredited law schools. Open a pin for employment outcomes, BigLaw and federal clerkship rates, LSAT and GPA percentiles, tuition and scholarships, or enter your scores to see where you stand.",
+    "isPartOf": {
+     "@type": "WebSite",
+     "name": "Atlas Legis",
+     "url": "https://atlaslegis.com/"
+    },
+    "breadcrumb": {
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "Home",
+       "item": "https://atlaslegis.com/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "Map",
+       "item": "https://atlaslegis.com/map/"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "/contact.html": {
+  "title": "Contact — Atlas Legis",
+  "description": "Get in touch with Atlas Legis with corrections, questions about the data, or anything else. Email contact@atlaslegis.com.",
+  "ogTitle": "Contact — Atlas Legis",
+  "ogDescription": "Get in touch with Atlas Legis with corrections, questions about the data, or anything else. Email contact@atlaslegis.com.",
+  "ld": []
+ },
+ "/404.html": {
+  "title": "404 — These Are Not the Schools You're Looking For | Atlas Legis",
+  "robots": "noindex",
+  "noCanonical": true,
+  "og": false,
+  "ld": []
+ },
+ "/export.html": {
+  "title": "Atlas Legis — Card Export Bookmarklet",
+  "robots": "noindex, nofollow",
+  "noCanonical": true,
+  "og": false,
+  "ld": []
+ }
+}
